@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payroll Frequency Storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#EAEDF2; --paper:#F8F9FA; --ink:#344754; --muted:#5f6b72; --rule:#BCBEC0;
+  --accent:#2f6f6c; --accent-soft:#AFE2E3; --go:#5f8f22;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --v-bg:#F4F7F8; --v-ink:#344754; --v-aqua:#AFE2E3; --v-teal:#87C1BF; --v-green:#8CC040;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d272e; --paper:#26333c; --ink:#EAEDF2; --muted:#a4b1b8; --rule:#3b4a54; --accent:#AFE2E3; --accent-soft:#2c4d52; --go:#8CC040; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d272e; --paper:#26333c; --ink:#EAEDF2; --muted:#a4b1b8; --rule:#3b4a54; --accent:#AFE2E3; --accent-soft:#2c4d52; --go:#8CC040; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:14px; line-height:1.5; padding:32px 16px 64px}
+.wrap{max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:40px}
+header{display:flex; flex-direction:column; gap:14px}
+.brandrow{display:flex; align-items:center; gap:12px}
+.brandrow img{width:60px; height:auto}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+h1{font-family:var(--display); font-weight:800; font-size:clamp(30px,5vw,50px); line-height:1.03; letter-spacing:-.02em; margin:0; text-wrap:balance}
+h1 em{font-style:normal; color:var(--go)}
+.lede{max-width:74ch; color:var(--muted); margin:0; font-size:15px}
+.spec{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border:1px solid var(--rule); border-radius:10px; background:var(--paper); overflow:hidden; margin:0}
+.spec div{padding:12px 14px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); margin:0 -1px -1px 0; min-width:0}
+.spec dt{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted)}
+.spec dd{margin:2px 0 0; font-weight:600}
+section > h2{font-family:var(--display); font-size:22px; font-weight:700; margin:0 0 10px; letter-spacing:-.01em}
+.change{background:var(--paper); border:1px solid var(--rule); border-left:4px solid var(--accent); border-radius:10px; padding:16px 18px; max-width:80ch}
+.change ul{margin:6px 0 0; padding-left:20px}
+.change li{margin:4px 0}
+.script{background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:20px 22px; display:flex; flex-direction:column; gap:10px; max-width:74ch}
+.script p{margin:0; font-size:16px; line-height:1.65}
+.script .dir{font-size:13px; color:var(--muted); border-top:1px solid var(--rule); padding-top:10px}
+.timeline-bar{position:sticky; top:0; z-index:20; background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; box-shadow:0 6px 20px rgba(52,71,84,.12)}
+.timeline-bar small{color:var(--muted); font-size:12px}
+.timeline{display:flex; height:26px; border-radius:6px; overflow:hidden; background:var(--bg)}
+.timeline a{display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; border-right:1px solid var(--paper); background:var(--accent-soft); color:var(--ink); font-family:var(--mono); font-size:11px; text-decoration:none}
+.timeline a:nth-child(odd){filter:brightness(.94)}
+.timeline a:hover{background:var(--go); color:#fff}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:24px}
+.shot{display:flex; flex-direction:column; gap:10px; scroll-margin-top:90px}
+.shot-top{display:flex; justify-content:space-between; align-items:baseline; font-family:var(--mono); font-size:12px; color:var(--muted)}
+.shot-top b{font-family:var(--display); font-size:18px; color:var(--ink)}
+.shot-top b i{font-style:normal; font-family:var(--mono); font-size:10px; font-weight:500; color:#fff; background:var(--go); border-radius:99px; padding:1px 7px; margin-left:6px; vertical-align:3px}
+.vo{margin:0; font-size:14.5px; line-height:1.5}
+.vo mark{background:var(--accent-soft); color:inherit; padding:0 3px; border-radius:3px}
+.notes{margin:0; font-size:13px; color:var(--muted)}
+.notes b{color:var(--ink); font-weight:600}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{font-family:var(--mono); font-size:11px; border:1px solid var(--rule); border-radius:99px; padding:1px 8px; color:var(--muted); background:var(--paper)}
+.chip.fx{border-color:var(--accent); color:var(--accent)}
+.todo{background:var(--paper); border:1px solid var(--rule); border-left:4px solid var(--go); border-radius:10px; padding:16px 18px}
+.todo ol{margin:6px 0 0; padding-left:20px}
+.todo li{margin:4px 0}
+.legend{display:flex; flex-wrap:wrap; gap:14px; font-size:13px; color:var(--muted)}
+.legend i{display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:6px}
+.alt{display:grid; grid-template-columns:minmax(220px,280px) 1fr; gap:24px; align-items:start}
+@media (max-width:640px){.alt{grid-template-columns:1fr}}
+
+/* ===== 9:16 frames (video footage, light look) ===== */
+.frame{position:relative; aspect-ratio:9/16; border-radius:12px; overflow:hidden; container-type:inline-size; background:var(--v-bg); color:var(--v-ink); font-family:var(--body); box-shadow:0 10px 30px rgba(52,71,84,.18)}
+.frame::before{content:""; position:absolute; inset:-20%; background:
+  radial-gradient(38% 26% at 18% 20%, #AFE2E3aa, transparent 70%),
+  radial-gradient(34% 24% at 85% 72%, #87C1BF88, transparent 70%),
+  radial-gradient(28% 20% at 70% 12%, #8CC04033, transparent 70%)}
+.frame::after{content:""; position:absolute; inset:0; background-image:radial-gradient(#34475422 .7px, transparent .9px); background-size:4.2cqw 4.2cqw; pointer-events:none}
+.frame > *{position:absolute; z-index:1}
+.safe{left:8%; right:8%; top:12%; display:flex; flex-direction:column; gap:2.4cqw}
+.cap{font-family:var(--display); font-weight:800; font-size:9cqw; line-height:1.04; letter-spacing:-.02em; color:var(--v-ink); text-wrap:balance}
+.cap.sm{font-size:6.6cqw; line-height:1.1}
+.sub{font-family:var(--display); font-weight:700; font-size:5.6cqw; color:var(--v-ink)}
+.hl{background:var(--v-green); color:#fff; padding:0 1.4cqw; border-radius:1.2cqw; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+.hl.t{background:var(--v-teal)}
+.hl.s{background:var(--v-ink)}
+.tag{font-family:var(--mono); font-size:3.4cqw; letter-spacing:.1em; text-transform:uppercase; color:#2f6f6c}
+.card{background:#ffffffe0; border:1px solid #fff; border-radius:3.5cqw; box-shadow:0 3cqw 8cqw #34475422}
+.logo{width:9cqw; right:7%; top:5%; opacity:.9}
+.counter{display:flex; align-items:flex-end; gap:2cqw}
+.counter b{font-family:var(--display); font-weight:800; font-size:17cqw; line-height:.9; color:var(--v-ink); font-variant-numeric:tabular-nums}
+.counter span{font-family:var(--mono); font-size:3.2cqw; line-height:1.25; color:#5f6b72; text-transform:uppercase; letter-spacing:.08em; padding-bottom:1.4cqw}
+
+/* year-at-a-glance calendar: one still page, 12 months */
+.year{left:6%; right:6%; background:#fff; border-radius:3cqw; border-top:1.8cqw solid var(--v-ink); padding:2.6cqw 2.4cqw 3cqw; box-shadow:0 3cqw 8cqw #34475428}
+.year .yh{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1.8cqw}
+.year .yh b{font-family:var(--display); font-weight:800; font-size:5.2cqw; color:var(--v-ink); letter-spacing:-.01em}
+.year .yh small{font-family:var(--mono); font-size:2.4cqw; color:#5f6b72; letter-spacing:.06em; text-transform:uppercase}
+.months{display:grid; grid-template-columns:repeat(4,1fr); gap:2.6cqw 1.8cqw}
+.mm{border-radius:1.2cqw; padding:.4cqw}
+.mm .mt{font-family:var(--mono); font-weight:500; font-size:2.1cqw; color:var(--v-ink); letter-spacing:.06em; margin:0 0 .6cqw .2cqw}
+.mm .dw,.mm .g{display:grid; grid-template-columns:repeat(7,1fr); gap:.25cqw}
+.mm .dw span{font-family:var(--mono); font-size:1.3cqw; color:#9aa4a9; text-align:center}
+.mm .g span{height:2.35cqw; display:grid; place-items:center; font-size:1.45cqw; color:#7d888e; border-radius:.55cqw; font-weight:500}
+.mm .g span.p{background:var(--c); color:#fff; font-weight:700; box-shadow:0 .4cqw 1cqw color-mix(in srgb, var(--c) 45%, transparent)}
+.mm .g span.gh{box-shadow:inset 0 0 0 .22cqw #8CC04077}
+.mm .g span.star{outline:.45cqw solid var(--v-green); outline-offset:.35cqw; background:var(--v-green); color:#fff}
+.mm.ring{outline:.55cqw solid var(--v-green); outline-offset:.2cqw; background:#8CC04012}
+.mm.dim{opacity:.38}
+.mm.later .g span.p{background:#e4ecee; color:#7d888e; box-shadow:none}
+.pin{font-family:var(--mono); font-size:2.6cqw; color:#fff; background:var(--v-green); border-radius:99px; padding:.4cqw 1.6cqw; white-space:nowrap}
+.check{display:flex; flex-direction:column; gap:3cqw; padding:5cqw}
+.check p{margin:0; display:flex; gap:2.4cqw; align-items:center; font-size:4.4cqw; font-weight:600; color:var(--v-ink)}
+.check p i{flex:none; width:6.4cqw; height:6.4cqw; border-radius:50%; background:var(--v-green); display:grid; place-items:center; color:#fff; font-style:normal; font-size:3.6cqw; font-weight:700}
+.cols{display:grid; grid-template-columns:repeat(3,1fr); gap:3cqw; align-items:end; height:72cqw}
+.col{display:flex; flex-direction:column; align-items:center; gap:1.6cqw}
+.col .bar{width:100%; display:grid; grid-template-columns:repeat(4,1fr); gap:.9cqw; align-content:end}
+.col .bar i{height:4cqw; border-radius:.8cqw; background:var(--c)}
+.col b{font-family:var(--display); font-weight:800; font-size:10cqw; line-height:1; color:var(--v-ink)}
+.col span{font-family:var(--mono); font-size:2.8cqw; text-transform:uppercase; letter-spacing:.06em; color:#5f6b72}
+.end{left:0; right:0; top:0; bottom:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5cqw; text-align:center; padding:0 10%}
+.end .disc{width:30cqw; height:30cqw; border-radius:50%; background:#fff; display:grid; place-items:center; box-shadow:0 3cqw 8cqw #34475428, 0 0 0 1.4cqw #AFE2E355}
+.end .disc img{width:22cqw}
+/* alternative B: one still month */
+.month1{left:8%; right:8%; background:#fff; border-radius:3cqw; border-top:2cqw solid var(--v-ink); padding:3cqw; box-shadow:0 3cqw 8cqw #34475428}
+.month1 .mt{font-family:var(--display); font-weight:800; font-size:5cqw; margin-bottom:1.6cqw}
+.month1 .g{display:grid; grid-template-columns:repeat(7,1fr); gap:1cqw}
+.month1 .g span{aspect-ratio:1; display:grid; place-items:center; font-size:3cqw; color:#5f6b72; border-radius:1.2cqw; font-weight:500}
+.month1 .g span.p{background:var(--v-green); color:#fff; font-weight:700}
+.eq{font-family:var(--display); font-weight:800; font-size:7cqw; color:var(--v-ink); text-align:center}
+.eq em{font-style:normal; color:#5a8a1c}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brandrow"><img src="clear-financials-logo.png" alt="Clear Financials logo"><span class="eyebrow">Clear Financials · Week 1 · Wed, Nov 18 · Payroll · Storyboard v2</span></div>
+  <h1>Weekly, Biweekly, or <em>Semi-Monthly</em> Payroll?</h1>
+  <p class="lede">The reel now uses one still, normal calendar: a year-at-a-glance page with all 12 months on it, like a wall planner. Nothing flips. Paydays light up across the year in one calm sweep while a counter rolls up. The same page stays on screen as the schedule changes, so the viewer can see how the paydays differ. The light frosted look, keyword highlights, flat logo, Ava vlogger VO and MBG 2 stay as before.</p>
+  <dl class="spec">
+    <div><dt>Format</dt><dd>Reel 9:16 · 1080×1920</dd></div>
+    <div><dt>Length</dt><dd>~39.7 s · 9 shots</dd></div>
+    <div><dt>VO</dt><dd>VO 14 · Ava vlogger (37.6 s)</dd></div>
+    <div><dt>Music</dt><dd>MBG 2 at 0.16</dd></div>
+    <div><dt>Look</dt><dd>Light frosted + still year calendar</dd></div>
+    <div><dt>Pace</dt><dd>Slow: 1 s soft dissolves</dd></div>
+  </dl>
+  <div class="legend"><span><i style="background:#8CC040"></i>Weekly paydays</span><span><i style="background:#87C1BF"></i>Biweekly paydays</span><span><i style="background:#344754"></i>Semi-monthly paydays</span></div>
+</header>
+
+<section class="change">
+  <h2 style="margin:0">What changed from v1</h2>
+  <ul>
+    <li><b>No flipping pages.</b> The 3D wall calendar that flipped month by month is gone. Shots 1–4 use one flat, front-facing year calendar (12 months on one page) with only a slow push-in.</li>
+    <li><b>Paydays sweep instead of flip.</b> They light up month by month across the page, from January to December, in about 2.5 s, and the counter rolls up beside them.</li>
+    <li><b>One page through three schedules.</b> Between shots 2, 3 and 4 the calendar stays put and only the highlighted days change (green → teal → slate). This is easier to follow than a new calendar each time.</li>
+    <li><b>Shots 6 and 7 use the same calendar.</b> April and October are boxed on a 2027 page, and the 53 Fridays light up on a 2027 page with Dec 31 pinned. These replace the month tiles and the "F" tile grid.</li>
+    <li>The ending stays as in video v2: the fact card shrinks into the logo circle as Ava says "Got payroll questions?"</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Script (VO 14 · Ava vlogger take)</h2>
+  <div class="script">
+    <p>How often should you run payroll?</p>
+    <p>Weekly? Every Friday. That's fifty-two paydays a year!</p>
+    <p>Biweekly? Every other Friday. Twenty-six.</p>
+    <p>Semi-monthly? Twice a month, like the fifteenth and the last day. Twenty-four.</p>
+    <p>So, side by side: fifty-two... twenty-six... twenty-four.</p>
+    <p>Now, on biweekly, most years have two months with three paydays!</p>
+    <p>And 2027 has fifty-three Fridays, so weekly Friday payroll runs fifty-three times.</p>
+    <p>Oh, and states have rules here too. Many set a minimum pay frequency, and it can differ by type of worker.</p>
+    <p>Got payroll questions? Send us a message!</p>
+    <p class="dir">Caption: Your pay schedule affects cash flow, payroll processing, and your team. Here's how the common options compare. #Payroll #SmallBusinessTips</p>
+  </div>
+</section>
+
+<div class="timeline-bar">
+  <div class="timeline">
+    <a href="#s1" style="flex:2.1">1</a><a href="#s2" style="flex:3.9">2</a><a href="#s3" style="flex:3.3">3</a><a href="#s4" style="flex:4.8">4</a><a href="#s5" style="flex:4.3">5</a><a href="#s6" style="flex:4.4">6</a><a href="#s7" style="flex:5.7">7</a><a href="#s8" style="flex:6.6">8</a><a href="#s9" style="flex:4.6">9</a>
+  </div>
+  <small>0:00 → 0:39.7 · timed to the Ava take · the width of each block is its share of the runtime · tap a block to jump to that shot</small>
+</div>
+
+<section>
+<div class="grid">
+
+<!-- 1 -->
+<article class="shot" id="s1">
+  <div class="shot-top"><b>01 · Hook<i>NEW</i></b><span>0:00–0:02.1</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="safe">
+      <span class="tag">Payroll basics</span>
+      <div class="cap">How often should you run <span class="hl">payroll?</span></div>
+    </div>
+    <div class="year" style="top:42%" data-year="2026" data-mode="none"></div>
+  </div>
+  <p class="vo">"How often should you run <mark>payroll</mark>?"</p>
+  <p class="notes"><b>Motion:</b> a clean, blank 2026 year calendar fades up from slightly below and settles flat, facing the camera. It doesn't swing or tilt. The question rises in word by word, and "payroll?" gets a green highlight wipe.</p>
+  <div class="chips"><span class="chip">Fade-up + slow push-in</span><span class="chip fx">Split chars rise</span><span class="chip fx">Marker highlight</span></div>
+</article>
+
+<!-- 2 -->
+<article class="shot" id="s2">
+  <div class="shot-top"><b>02 · Weekly<i>NEW</i></b><span>0:02.1–0:06.0</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="safe">
+      <div class="cap"><span class="hl">Weekly</span></div>
+      <div class="sub">Every Friday</div>
+    </div>
+    <div class="year" style="top:31%" data-year="2026" data-mode="weekly" data-c="#8CC040"></div>
+    <div class="counter" style="left:8%; bottom:8%"><b>52</b><span>paydays<br>in 2026</span></div>
+  </div>
+  <p class="vo">"<mark>Weekly</mark>? Every Friday. That's <mark>fifty-two</mark> paydays a year!"</p>
+  <p class="notes"><b>Motion:</b> the calendar stays still. Every Friday lights up green, one month after another from January to December. Each day pops in softly, and the sweep takes about 2.5 s. The counter rolls 0 → 52 in step and lands on "fifty-two".</p>
+  <div class="chips"><span class="chip">Payday sweep</span><span class="chip fx">Odometer roll</span><span class="chip fx">Marker highlight</span></div>
+</article>
+
+<!-- 3 -->
+<article class="shot" id="s3">
+  <div class="shot-top"><b>03 · Biweekly<i>NEW</i></b><span>0:06.0–0:09.3</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="safe">
+      <div class="cap"><span class="hl t">Biweekly</span></div>
+      <div class="sub">Every other Friday</div>
+    </div>
+    <div class="year" style="top:31%" data-year="2026" data-mode="bi26" data-ghost="weekly" data-c="#87C1BF"></div>
+    <div class="counter" style="right:8%; bottom:8%; flex-direction:row-reverse; text-align:right"><b>26</b><span>paydays<br>in 2026</span></div>
+  </div>
+  <p class="vo">"<mark>Biweekly</mark>? Every other Friday. <mark>Twenty-six</mark>."</p>
+  <p class="notes"><b>Motion:</b> the same page stays on screen; only the highlights change. The green Fridays fade to faint outlines, then every other Friday lights up teal in a new January-to-December sweep. The gaps show what "every other" means. Counter: 0 → 26.</p>
+  <div class="chips"><span class="chip">In-place recolour</span><span class="chip">Payday sweep</span><span class="chip fx">Odometer roll</span></div>
+</article>
+
+<!-- 4 -->
+<article class="shot" id="s4">
+  <div class="shot-top"><b>04 · Semi-monthly<i>NEW</i></b><span>0:09.3–0:14.1</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="safe">
+      <div class="cap"><span class="hl s">Semi-monthly</span></div>
+      <div class="sub">The 15th + the last day</div>
+    </div>
+    <div class="year" style="top:31%" data-year="2026" data-mode="semi" data-c="#344754"></div>
+    <div class="counter" style="left:8%; bottom:8%"><b>24</b><span>paydays<br>a year</span></div>
+    <div class="tag" style="right:8%; bottom:9.5%; text-align:right">Fixed dates,<br>not Fridays</div>
+  </div>
+  <p class="vo">"<mark>Semi-monthly</mark>? Twice a month, like the <mark>fifteenth and the last day</mark>. <mark>Twenty-four</mark>."</p>
+  <p class="notes"><b>Motion:</b> the teal days clear, and the 15th and the last day of each month light up slate. Because they're fixed dates, they land on different weekdays and no longer line up in one column, which you can see on the page. A "Fixed dates, not Fridays" label blurs in. Counter: 0 → 24.</p>
+  <div class="chips"><span class="chip">In-place recolour</span><span class="chip">Payday sweep</span><span class="chip fx">Odometer roll</span><span class="chip fx">Blur in</span></div>
+</article>
+
+<!-- 5 -->
+<article class="shot" id="s5">
+  <div class="shot-top"><b>05 · Side by side</b><span>0:14.1–0:18.4</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="safe">
+      <span class="tag">Paydays per year</span>
+      <div class="cap sm">Side by side</div>
+    </div>
+    <div style="left:8%; right:8%; top:32%">
+      <div class="cols">
+        <div class="col"><b>52</b><div class="bar" style="--c:#8CC040" data-n="52"></div><span>Weekly</span></div>
+        <div class="col"><b>26</b><div class="bar" style="--c:#87C1BF" data-n="26"></div><span>Biweekly</span></div>
+        <div class="col"><b>24</b><div class="bar" style="--c:#344754" data-n="24"></div><span>Semi-monthly</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="vo">"So, side by side: <mark>fifty-two... twenty-six... twenty-four</mark>."</p>
+  <p class="notes"><b>Motion:</b> the calendar gently dissolves away. Rounded payday tiles drop softly into three stacks, one tile per payday, and each count rises with its stack. The numbers land exactly as Ava says them.</p>
+  <div class="chips"><span class="chip">Soft tile stack</span><span class="chip fx">Odometer roll</span></div>
+</article>
+
+<!-- 6 -->
+<article class="shot" id="s6">
+  <div class="shot-top"><b>06 · Three-payday months<i>NEW</i></b><span>0:18.4–0:22.8</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="safe">
+      <span class="tag">Biweekly · 2027</span>
+      <div class="cap sm">Two months a year get <span class="hl">three paydays</span></div>
+    </div>
+    <div class="year" style="top:30.5%" data-year="2027" data-mode="bi27" data-c="#87C1BF" data-ring="3,9" data-dim="1"></div>
+    <div class="card" style="left:8%; right:8%; bottom:4.5%; padding:2.6cqw 4cqw"><div class="tag" style="color:#5f6b72">First payday Fri, Jan 8</div><div style="font-family:var(--display); font-weight:800; font-size:5.4cqw">April + October: 3 paydays</div></div>
+  </div>
+  <p class="vo">"Now, on biweekly, most years have <mark>two months with three paydays</mark>!"</p>
+  <p class="notes"><b>Motion:</b> a 2027 year calendar fades in with the biweekly Fridays already lit teal. The other ten months dim slightly, and April and October get a green box with their third payday glowing. A frosted note slides up with the dates.</p>
+  <div class="chips"><span class="chip">Month spotlight</span><span class="chip fx">Shine sweep</span></div>
+</article>
+
+<!-- 7 -->
+<article class="shot" id="s7">
+  <div class="shot-top"><b>07 · 53 Fridays<i>NEW</i></b><span>0:22.8–0:28.5</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="safe">
+      <span class="tag">Did you know</span>
+      <div class="cap" style="font-size:7.6cqw">2027 has <span class="hl">53</span> Fridays</div>
+    </div>
+    <div class="year" style="top:27%" data-year="2027" data-mode="weekly" data-c="#8CC040" data-star="11-31"></div>
+    <div class="card" style="left:8%; right:8%; bottom:7%; padding:3cqw 4cqw; display:flex; justify-content:space-between; align-items:center"><div><div class="tag" style="color:#5f6b72">Payday #53</div><div style="font-family:var(--display); font-weight:800; font-size:5.6cqw">Fri, Dec 31, 2027</div></div><span class="pin">53 runs</span></div>
+  </div>
+  <p class="vo">"And <mark>2027 has fifty-three Fridays</mark>, so weekly Friday payroll runs <mark>fifty-three times</mark>."</p>
+  <p class="notes"><b>Motion:</b> the same Friday sweep runs on a 2027 page. When it reaches December, Dec 31 gets a ring and a soft glow as the 53rd payday. A frosted card rises with the date, and "53 runs" stamps in on "fifty-three times". Why it happens: 2027 starts and ends on a Friday.</p>
+  <div class="chips"><span class="chip">Payday sweep</span><span class="chip">Glow pulse</span><span class="chip fx">Odometer roll</span></div>
+</article>
+
+<!-- 8 -->
+<article class="shot" id="s8">
+  <div class="shot-top"><b>08 · State law</b><span>0:28.5–0:35.1</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="safe">
+      <span class="tag">Pay frequency laws</span>
+      <div class="cap sm"><span class="hl">States</span> set rules too</div>
+    </div>
+    <div class="card check" style="left:8%; right:8%; top:40%">
+      <p><i>✓</i>Rules vary state to state</p>
+      <p><i>✓</i>Many set a minimum pay frequency</p>
+      <p><i>✓</i>It can differ by worker type</p>
+    </div>
+  </div>
+  <p class="vo">"Oh, and <mark>states</mark> have rules here too. Many set a <mark>minimum pay frequency</mark>, and it can differ by <mark>type of worker</mark>."</p>
+  <p class="notes"><b>Motion:</b> unchanged from video v2. A frosted fact card rises, and each check draws on as its line types out in time with the VO.</p>
+  <div class="chips"><span class="chip fx">Typewriter</span><span class="chip">Check draw-on</span></div>
+</article>
+
+<!-- 9 -->
+<article class="shot" id="s9">
+  <div class="shot-top"><b>09 · End card</b><span>0:35.1–0:39.7</span></div>
+  <div class="frame">
+    <div class="end">
+      <div class="disc"><img src="clear-financials-logo.png" alt="Clear Financials logo"></div>
+      <div class="cap sm">Got <span class="hl">payroll questions?</span></div>
+      <div style="font-size:4.4cqw; color:#5f6b72; font-weight:600">Send us a message.</div>
+    </div>
+  </div>
+  <p class="vo">"Got <mark>payroll questions</mark>? Send us a message!"</p>
+  <p class="notes"><b>Motion:</b> unchanged from video v2. As the shot 8 line ends, the fact card shrinks straight into a white circle holding the flat logo. The caption builds with the VO and holds about 1.5 s with a gentle float while the music fades out.</p>
+  <div class="chips"><span class="chip">Card → logo circle</span><span class="chip fx">Fade-up lines</span></div>
+</article>
+
+</div>
+</section>
+
+<section>
+  <h2>Alternative B (if you'd prefer a bigger, simpler calendar)</h2>
+  <div class="alt">
+    <div class="frame">
+      <img class="logo" src="clear-financials-logo.png" alt="">
+      <div class="safe">
+        <div class="cap"><span class="hl">Weekly</span></div>
+        <div class="sub">Every Friday</div>
+      </div>
+      <div class="month1" style="top:31%" id="altMonth"></div>
+      <div class="eq" style="left:6%; right:6%; bottom:9%">4 or 5 a month → <em>52</em> a year</div>
+    </div>
+    <div class="notes" style="font-size:14px; display:flex; flex-direction:column; gap:8px">
+      <p style="margin:0"><b>One still month, with large and easy-to-read dates.</b> The calendar shows a single month and never changes page. The Fridays light up, then a short line gives the yearly total: "4 or 5 a month → 52 a year". Biweekly would show "2 a month (sometimes 3) → 26", and semi-monthly "2 a month × 12 = 24".</p>
+      <p style="margin:0"><b>Trade-off:</b> the dates are bigger and easier to read on a phone, but viewers don't see the whole year at once. The three-payday months in shot 6 and the 53rd Friday in shot 7 are harder to show this way.</p>
+      <p style="margin:0"><b>My recommendation:</b> the year-at-a-glance version above, because it shows the whole year without any page turns.</p>
+    </div>
+  </div>
+</section>
+
+<section class="todo">
+  <h2 style="margin:0">Before "go"</h2>
+  <ol>
+    <li>Choose the year-at-a-glance calendar (recommended) or Alternative B.</li>
+    <li>Everything else stays as in video v2: the script, the Ava vlogger VO, MBG 2, the slow 1-second dissolves and the end-card morph.</li>
+  </ol>
+</section>
+
+</div>
+<script>
+// Build each still year calendar. Modes: weekly = every Friday; bi26 = every other Friday from Jan 2, 2026;
+// bi27 = every other Friday from Jan 8, 2027; semi = the 15th + the last day; none = blank.
+const MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"], DAY=864e5;
+const fri=(y,m,d)=>new Date(Date.UTC(y,m,d)).getUTCDay()===5;
+const bi=(start)=>(y,m,d)=>fri(y,m,d)&&((Date.UTC(y,m,d)-start)/DAY)%14===0;
+const MODES={none:()=>false, weekly:fri, bi26:bi(Date.UTC(2026,0,2)), bi27:bi(Date.UTC(2027,0,8)), semi:(y,m,d,len)=>d===15||d===len};
+document.querySelectorAll(".year").forEach(c=>{
+  const y=+c.dataset.year, isPay=MODES[c.dataset.mode], ghost=c.dataset.ghost?MODES[c.dataset.ghost]:null;
+  const ring=(c.dataset.ring||"").split(",").filter(Boolean).map(Number), dim=!!c.dataset.dim;
+  const star=c.dataset.star?c.dataset.star.split("-").map(Number):null;
+  c.style.setProperty("--c", c.dataset.c||"#8CC040");
+  let count=0, h=`<div class="yh"><b>${y}</b><small>Paydays</small></div><div class="months">`;
+  for(let m=0;m<12;m++){
+    const first=new Date(Date.UTC(y,m,1)).getUTCDay(), len=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+    const cls=["mm", ring.includes(m)?"ring":"", (dim&&ring.length&&!ring.includes(m))?"dim":""].join(" ");
+    h+=`<div class="${cls}"><div class="mt">${MON[m]}</div><div class="dw">${"SMTWTFS".split("").map(d=>`<span>${d}</span>`).join("")}</div><div class="g">`;
+    for(let i=0;i<first;i++) h+=`<span></span>`;
+    for(let d=1;d<=len;d++){
+      const p=isPay(y,m,d,len); if(p) count++;
+      const s=star&&star[0]===m&&star[1]===d;
+      h+=`<span class="${s?"p star":p?"p":(ghost&&ghost(y,m,d,len))?"gh":""}">${d}</span>`;
+    }
+    for(let i=first+len;i<42;i++) h+=`<span></span>`;
+    h+=`</div></div>`;
+  }
+  c.innerHTML=h+"</div>"; c.dataset.count=count;
+});
+// side-by-side tile stacks
+document.querySelectorAll(".col .bar").forEach(b=>{b.innerHTML="<i></i>".repeat(+b.dataset.n)});
+// alternative B: one still month (May 2026: 5 Fridays)
+(()=>{const y=2026,m=4,first=new Date(Date.UTC(y,m,1)).getUTCDay(),len=31;let h=`<div class="mt">May 2026</div><div class="g">`;
+  "SMTWTFS".split("").forEach(d=>h+=`<span style="aspect-ratio:auto;font-family:var(--mono);font-size:2.4cqw;color:#9aa4a9">${d}</span>`);
+  for(let i=0;i<first;i++)h+="<span></span>";for(let d=1;d<=len;d++)h+=`<span class="${fri(y,m,d)?"p":""}">${d}</span>`;
+  document.getElementById("altMonth").innerHTML=h+"</div>"})();
+</script>
+</body>
+</html>

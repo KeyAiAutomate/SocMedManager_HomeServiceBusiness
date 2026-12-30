@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cash Flow vs. Profit Storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#EAEDF2; --paper:#F8F9FA; --ink:#344754; --muted:#5f6b72; --rule:#BCBEC0;
+  --accent:#2f6f6c; --accent-soft:#AFE2E3; --go:#5f8f22; --warn:#a55a1c;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --v-teal:#2f6f6c; --v-deep:rgba(30,72,74,.9); --v-white:#F8F9FA; --v-ink:#344754; --v-green:#8CC040; --v-amber:#a55a1c;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:14px; line-height:1.5; padding:32px 16px 64px}
+.wrap{max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:40px}
+header{display:flex; flex-direction:column; gap:14px}
+.brandrow{display:flex; align-items:center; gap:12px}
+.brandrow img{width:60px; height:auto}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+h1{font-family:var(--display); font-weight:800; font-size:clamp(30px,5vw,50px); line-height:1.03; letter-spacing:-.02em; margin:0; text-wrap:balance}
+h1 em{font-style:normal; color:var(--go)}
+.lede{max-width:74ch; color:var(--muted); margin:0; font-size:15px}
+.spec{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border:1px solid var(--rule); border-radius:10px; background:var(--paper); overflow:hidden; margin:0}
+.spec div{padding:12px 14px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); margin:0 -1px -1px 0; min-width:0}
+.spec dt{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted)}
+.spec dd{margin:2px 0 0; font-weight:600}
+h2.sec{font-family:var(--display); font-size:22px; margin:0 0 12px}
+.script{background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:20px 22px; display:flex; flex-direction:column; gap:12px; max-width:74ch}
+.script p{margin:0; font-size:16px; line-height:1.65}
+.script mark{background:var(--accent-soft); color:inherit; padding:0 3px; border-radius:3px}
+.script .dir{font-size:13px; color:var(--muted); border-top:1px solid var(--rule); padding-top:10px}
+.math{background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:16px 20px; max-width:74ch; font-family:var(--mono); font-size:13px; display:grid; grid-template-columns:1fr auto; gap:4px 24px}
+.math .t{border-top:1px solid var(--rule); padding-top:4px; font-weight:600}
+.vwrap{overflow-x:auto}
+.vtable{width:100%; border-collapse:collapse; background:var(--paper); border:1px solid var(--rule)}
+.vtable th{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); text-align:left; font-weight:500}
+.vtable th,.vtable td{padding:10px 14px; border-bottom:1px solid var(--rule); vertical-align:middle}
+.vtable tr:last-child td{border-bottom:0}
+.vtable audio{width:260px; max-width:100%; height:34px}
+.vtable .pick td{background:rgba(140,192,64,.12)}
+.badge{font-family:var(--mono); font-size:10.5px; background:var(--go); color:#fff; padding:1px 7px; border-radius:10px; margin-left:6px}
+.num{font-variant-numeric:tabular-nums; font-family:var(--mono); font-size:13px}
+.timeline-bar{position:sticky; top:0; z-index:20; background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; box-shadow:0 6px 20px rgba(52,71,84,.12)}
+.timeline-bar small{color:var(--muted); font-size:12px}
+.timeline{display:flex; height:26px; border-radius:6px; overflow:hidden; background:var(--bg)}
+.timeline a{height:100%; min-width:0; overflow:hidden; border-right:1px solid var(--paper); background:var(--accent-soft); color:var(--ink); font-family:var(--mono); font-size:10px; display:flex; align-items:center; justify-content:center; text-decoration:none}
+.timeline a.les{background:#87C1BF}
+.timeline a.end{background:var(--rule)}
+.act{display:flex; flex-direction:column; gap:16px}
+.act-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; border-bottom:1px solid var(--rule); padding-bottom:8px}
+.act-head h2{font-family:var(--display); font-size:22px; font-weight:700; margin:0}
+.act-head span{font-family:var(--mono); font-size:12px; color:var(--muted)}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:22px}
+.shot{display:flex; flex-direction:column; gap:10px; min-width:0; scroll-margin-top:90px}
+.shot-top{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-family:var(--mono); font-size:12px; font-variant-numeric:tabular-nums; white-space:nowrap}
+.shot-top b{font-weight:500; overflow:hidden; text-overflow:ellipsis}
+.notes{display:flex; flex-direction:column; gap:7px; margin:0}
+.notes div{display:grid; grid-template-columns:62px 1fr; gap:8px}
+.notes dt{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); padding-top:2px}
+.notes dd{margin:0; min-width:0}
+.notes .vo dd{font-style:italic}
+.todo{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; max-width:78ch}
+.todo b{color:var(--warn)}
+.credits{margin:0; padding-left:18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:4px 24px; font-size:12px; color:var(--muted)}
+
+/* ================= 9:16 frame · Ref 4 look ================= */
+/* Layout grid for every frame:
+   safe area  x 8.3–91.7 %, y 13.5–81.25 %  (dashed line)
+   keyword    one block, top 15.5 %, centred
+   zone       x 10–90 %, y 29–79 %; the main object is centred inside it */
+.frame{position:relative; container-type:inline-size; aspect-ratio:9/16; border-radius:10px; overflow:hidden; background:var(--v-white); isolation:isolate; font-family:var(--body); color:var(--v-ink)}
+.frame.aqua{background:radial-gradient(90% 55% at 15% 12%,#e3f5f5 0,transparent 70%),radial-gradient(80% 60% at 95% 85%,#87C1BF 0,transparent 75%),linear-gradient(160deg,#AFE2E3,#F8F9FA 55%,#AFE2E3)}
+.frame .bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0}
+.frame .bg.soft{filter:blur(7px) saturate(.8); opacity:.5; transform:scale(1.1)}
+.frame .scrim{position:absolute; inset:0; z-index:1; background:linear-gradient(180deg,rgba(20,34,38,.5),rgba(20,34,38,.12) 34%,rgba(20,34,38,.2) 60%,rgba(20,34,38,.55))}
+.frame.light .scrim{background:linear-gradient(180deg,rgba(248,249,250,.92),rgba(248,249,250,.35) 32%,rgba(248,249,250,0) 60%)}
+.frame .safe{position:absolute; inset:13.5% 8.3% 18.75%; border:1px dashed rgba(52,71,84,.22); border-radius:4px; z-index:5; pointer-events:none}
+.frame.photo:not(.light) .safe{border-color:rgba(255,255,255,.3)}
+.frame .tag{position:absolute; left:6px; bottom:6px; z-index:6; font-family:var(--mono); font-size:10px; color:#fff; background:rgba(52,71,84,.78); padding:2px 6px; border-radius:4px}
+.kw{position:absolute; left:10%; right:10%; top:15.5%; z-index:3; font-family:var(--display); font-weight:800; font-size:6.8cqw; line-height:1.2; letter-spacing:-.01em; text-align:center; text-wrap:balance; color:var(--v-ink)}
+.frame.photo:not(.light) .kw{color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.hl{background:var(--v-teal); color:#fff; padding:0 .2em; border-radius:.14em; text-shadow:none; white-space:nowrap}
+.hl.g{background:#5f8f22}
+.hl.a{background:var(--v-amber)}
+.blur{filter:blur(.12em); opacity:.55}
+.blur2{filter:blur(.25em); opacity:.25}
+.zone{position:absolute; z-index:3; left:10%; right:10%; top:29%; bottom:21%; display:flex; flex-direction:column; justify-content:center; gap:3cqw}
+.zone.full{top:15.5%}
+
+/* dark-teal glass card */
+.glass{border-radius:5cqw; padding:5cqw; background:var(--v-deep); color:#fff; backdrop-filter:blur(8px); box-shadow:0 4cqw 8cqw -3cqw rgba(0,0,0,.6); text-align:center; display:flex; flex-direction:column; align-items:center; gap:1.5cqw}
+.glass .big{font-family:var(--display); font-weight:800; font-size:15cqw; line-height:1.2; font-variant-numeric:tabular-nums; white-space:nowrap}
+.glass .big.lo{color:#f3c69a}
+.glass .sub{font-size:4.6cqw; line-height:1.3; font-weight:500}
+.glass .lab{font:500 3.3cqw var(--mono); letter-spacing:.12em; text-transform:uppercase; color:#AFE2E3}
+.glass svg{width:10cqw; height:10cqw}
+
+/* two cards with "≠" */
+.neq{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:2.4cqw}
+.neq .glass{padding:5cqw 2cqw; gap:1.6cqw}
+.neq .glass b{font-family:var(--display); font-size:7.4cqw; line-height:1.2}
+.neq .glass span{font-size:3.6cqw; color:#e3f5f5; line-height:1.3}
+.neq .glass.cash{background:rgba(248,249,250,.96); color:var(--v-ink)}
+.neq .glass.cash span{color:#5f6b72}
+.neq .sym{font-family:var(--display); font-weight:800; font-size:11cqw; color:var(--v-teal)}
+
+/* 3D reason card */
+.stage3d{perspective:120cqw; padding:0 3cqw}
+.lesson{position:relative; transform:rotateY(-14deg) rotateX(6deg); background:linear-gradient(150deg,rgba(47,111,108,.97),rgba(30,72,74,.97)); color:#fff; border-radius:5cqw; padding:6cqw; display:flex; flex-direction:column; gap:2.4cqw; box-shadow:-3cqw 7cqw 12cqw -4cqw rgba(20,40,45,.6), inset 0 0 0 1px rgba(255,255,255,.18)}
+.lesson::after{content:""; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(115deg,rgba(255,255,255,.22),transparent 38%); pointer-events:none}
+.lesson .lab{font-family:var(--mono); font-size:3.6cqw; letter-spacing:.12em; text-transform:uppercase; color:#AFE2E3}
+.lesson .ico{width:14cqw; height:14cqw; border-radius:3.5cqw; background:rgba(255,255,255,.12); display:grid; place-items:center}
+.lesson .ico svg{width:8.5cqw; height:8.5cqw}
+.lesson b{font-family:var(--display); font-size:9cqw; line-height:1.2; letter-spacing:-.01em}
+.lesson .what{font-size:4.5cqw; color:#e3f5f5}
+.dots{display:flex; gap:1.6cqw; margin-top:1.5cqw}
+.dots i{flex:1; height:1.3cqw; border-radius:1cqw; background:rgba(255,255,255,.22)}
+.dots i.on{background:var(--v-green)}
+
+/* frosted UI card */
+.frost{border-radius:4cqw; padding:4.4cqw; background:rgba(248,249,250,.95); color:var(--v-ink); backdrop-filter:blur(10px); box-shadow:0 4cqw 9cqw -3cqw rgba(0,0,0,.45); display:flex; flex-direction:column; gap:1.2cqw; font-size:3.7cqw}
+.frost .hd{display:flex; justify-content:space-between; align-items:center; gap:2cqw; font-family:var(--display); font-weight:700; font-size:4.8cqw}
+.frost .hd small{font:500 3cqw var(--mono); color:#5f6b72; white-space:nowrap}
+.row{display:grid; grid-template-columns:1fr auto; gap:.5cqw 2cqw; padding:1.7cqw 0; border-bottom:1px solid #dfe4e8; align-items:center}
+.row:last-child{border-bottom:0}
+.row .nm{font-weight:600; white-space:nowrap}
+.row .amt{font-variant-numeric:tabular-nums; font-weight:600; text-align:right; white-space:nowrap}
+.row .amt.in{color:#4f7d1c}
+.row .amt.out{color:var(--v-amber)}
+.row .dt{font-size:3cqw; color:#6d777d; white-space:nowrap}
+.pill{justify-self:end; font:600 3cqw var(--body); padding:.4cqw 2cqw; border-radius:3cqw; background:#EAEDF2; color:#5f6b72; white-space:nowrap}
+.pill.paid{background:#e6f2d4; color:#4f7d1c}
+.pill.open{background:#d9f1f1; color:#2f6f6c}
+.pill.exp{background:#fbe6d5; color:#a55a1c}
+.chip{align-self:flex-start; display:inline-flex; align-items:center; gap:1.4cqw; background:var(--v-green); color:#fff; font-weight:600; font-size:4cqw; padding:1.1cqw 3cqw; border-radius:4cqw; white-space:nowrap}
+.chip.teal{background:var(--v-teal)}
+.chip svg{width:3.6cqw; height:3.6cqw}
+
+/* bank app card (phone-sized) */
+.bank{align-self:center; width:72%; border-radius:6cqw; padding:5cqw 5cqw 4cqw; background:rgba(248,249,250,.97); box-shadow:0 5cqw 10cqw -3cqw rgba(0,0,0,.5); display:flex; flex-direction:column; gap:1.2cqw; text-align:center}
+.bank small{font:500 3cqw var(--mono); color:#5f6b72; letter-spacing:.06em}
+.bank .bal{font-family:var(--display); font-weight:800; font-size:11cqw; line-height:1.2; font-variant-numeric:tabular-nums; color:var(--v-ink)}
+.bank .chg{align-self:center; font-weight:600; font-size:3.6cqw; color:var(--v-amber); background:#fbe6d5; border-radius:3cqw; padding:.6cqw 2.4cqw; white-space:nowrap}
+.bank .chg.ok{color:#4f7d1c; background:#e6f2d4}
+
+/* paper documents */
+.paper{position:relative; background:#fff; color:var(--v-ink); padding:5.5cqw 5.5cqw 4.5cqw; box-shadow:0 5cqw 9cqw -3cqw rgba(30,50,55,.55); display:flex; flex-direction:column; gap:1.5cqw; font-size:3.8cqw}
+.paper b.t{font-family:var(--display); font-size:6cqw; letter-spacing:.01em; line-height:1.25}
+.paper small{font-size:3.1cqw; color:#5f6b72}
+.paper p{margin:0; display:flex; justify-content:space-between; gap:2cqw; border-bottom:1px solid #EAEDF2; padding-bottom:1.4cqw; font-variant-numeric:tabular-nums; white-space:nowrap}
+.paper p small{font-size:3cqw}
+.paper p .neg{color:var(--v-amber)}
+.paper p.net{font-weight:700; border:0; background:#eef6e2; color:#3f6a12; padding:1.4cqw 1.8cqw; border-radius:1.4cqw; font-size:4.4cqw}
+.paper p.net.lo{background:#fbe6d5; color:#8a4a15}
+.paper .wm{position:absolute; top:3cqw; right:3cqw; font:500 3cqw var(--mono); color:#6d777d; border:1px solid #BCBEC0; border-radius:3px; padding:0 1.2cqw}
+.rcpt{align-self:flex-end; width:56%; margin-right:3cqw; background:#fff; color:var(--v-ink); padding:3.2cqw; font-size:3.2cqw; line-height:1.35; box-shadow:0 3cqw 6cqw -2cqw rgba(0,0,0,.4); display:flex; flex-direction:column; gap:.8cqw; transform:rotate(-4deg)}
+.rcpt b{font-family:var(--mono); font-size:3.5cqw; letter-spacing:.06em}
+.rcpt span{display:flex; justify-content:space-between; border-top:1px dashed #BCBEC0; padding-top:.8cqw; white-space:nowrap}
+
+/* the brief's split: P&L ↔ bank, joined by "timing" */
+.split{display:flex; flex-direction:column; align-items:stretch; gap:0}
+.split .mini-pl,.split .mini-bank{display:flex; justify-content:space-between; align-items:center; gap:2cqw; padding:3.6cqw 4.4cqw; box-shadow:0 4cqw 8cqw -3cqw rgba(0,0,0,.45)}
+.split .mini-pl{background:#fff; border-radius:1.2cqw}
+.split .mini-bank{background:rgba(248,249,250,.97); border-radius:5cqw}
+.split .who{display:flex; flex-direction:column; gap:.4cqw}
+.split .who b{font-family:var(--display); font-size:5cqw; line-height:1.2}
+.split .who small{font:500 2.9cqw var(--mono); color:#5f6b72; letter-spacing:.06em; white-space:nowrap}
+.split .val{font-family:var(--display); font-weight:800; font-size:8.4cqw; line-height:1.2; font-variant-numeric:tabular-nums; white-space:nowrap}
+.split .val.up{color:#4f7d1c}
+.split .val.dn{color:var(--v-amber)}
+.link{position:relative; height:17cqw; display:grid; place-items:center}
+.link::before{content:""; position:absolute; left:50%; top:1cqw; bottom:1cqw; border-left:.7cqw dashed var(--v-teal); transform:translateX(-50%)}
+.link::after{content:""; position:absolute; left:50%; bottom:0; transform:translateX(-50%); border:2.2cqw solid transparent; border-top:2.6cqw solid var(--v-teal); border-bottom:0}
+.link span{position:relative; z-index:1; font:600 4.2cqw var(--body); letter-spacing:.06em; text-transform:uppercase; background:var(--v-teal); color:#fff; padding:1cqw 3.6cqw; border-radius:4cqw; white-space:nowrap; box-shadow:0 0 0 1.4cqw rgba(47,111,108,.18)}
+.link span.q{background:#fff; color:var(--v-teal); box-shadow:0 0 0 .5cqw var(--v-teal)}
+
+/* timeline: invoice sent vs paid */
+.when{display:grid; grid-template-columns:auto 1fr; gap:0 3cqw; align-items:start}
+.when .dot{width:5cqw; height:5cqw; border-radius:50%; background:var(--v-teal); margin-top:.6cqw; position:relative}
+.when .dot.lt{background:#fff; box-shadow:inset 0 0 0 .8cqw var(--v-teal)}
+.when .bar{grid-column:1; justify-self:center; width:.6cqw; height:7cqw; background:repeating-linear-gradient(180deg,var(--v-teal) 0 1.2cqw,transparent 1.2cqw 2.2cqw)}
+.when .txt{display:flex; flex-direction:column; gap:.4cqw}
+.when .txt b{font-size:4.2cqw}
+.when .txt small{font-size:3.2cqw; color:#5f6b72}
+
+/* loan split meter */
+.meter{display:flex; height:9cqw; border-radius:2cqw; overflow:hidden; font:600 3.3cqw var(--body); color:#fff}
+.meter span{display:grid; place-items:center; white-space:nowrap}
+.meter .i{flex:1.6; background:var(--v-amber)}
+.meter .p{flex:8.4; background:var(--v-teal)}
+.legend{display:grid; grid-template-columns:auto 1fr auto; gap:1.2cqw 2cqw; align-items:center; font-size:3.5cqw}
+.legend i{width:3cqw; height:3cqw; border-radius:.8cqw}
+.legend b{font-variant-numeric:tabular-nums; white-space:nowrap}
+
+/* two bars: profit holds, cash drops */
+.cmp{gap:2.6cqw}
+.cmp .lbl{display:flex; justify-content:space-between; font-size:3.8cqw; font-variant-numeric:tabular-nums; white-space:nowrap; margin-bottom:1cqw}
+.cmp .lbl b{font-weight:600}
+.track{height:4.4cqw; border-radius:2.2cqw; background:#dfe4e8; overflow:hidden; position:relative}
+.track i{display:block; height:100%; border-radius:2.2cqw}
+.track i.g{background:var(--v-green)}
+.track i.a{background:var(--v-amber)}
+.track i.ghost{position:absolute; inset:0 auto 0 0; background:repeating-linear-gradient(135deg,rgba(165,90,28,.28) 0 1cqw,transparent 1cqw 2cqw)}
+
+/* recap + end card */
+.mini{display:flex; align-items:center; gap:3cqw; background:rgba(30,72,74,.92); color:#fff; border-radius:3.4cqw; padding:3cqw 3.6cqw; font-weight:600; font-size:4.8cqw; box-shadow:0 3cqw 6cqw -3cqw rgba(0,0,0,.5); white-space:nowrap}
+.mini.lt{background:rgba(248,249,250,.97); color:var(--v-ink)}
+.mini .ic{width:9cqw; height:9cqw; border-radius:2.4cqw; background:rgba(255,255,255,.12); display:grid; place-items:center; flex:none}
+.mini.lt .ic{background:#d9f1f1}
+.mini .ic svg{width:5.4cqw; height:5.4cqw}
+.mini small{font:500 3cqw var(--mono); color:#AFE2E3; letter-spacing:.08em; display:block}
+.mini.lt small{color:#2f6f6c}
+.pace{display:flex; gap:2cqw; justify-content:center}
+.pace span{font:600 3.8cqw var(--body); background:rgba(248,249,250,.94); color:var(--v-ink); padding:1.1cqw 3.2cqw; border-radius:4cqw; white-space:nowrap; box-shadow:0 2cqw 4cqw -2cqw rgba(0,0,0,.4)}
+.endwrap{align-items:center; text-align:center; gap:5cqw}
+.endwrap img{width:40cqw; height:auto}
+.endwrap .pg{font-family:var(--display); font-weight:800; font-size:7.4cqw; line-height:1.15; text-wrap:balance}
+.endwrap .inv{font-size:5cqw; font-weight:500; line-height:1.35}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brandrow"><img src="clear-financials-logo.png" alt="Clear Financials logo"><span class="eyebrow">Clear Financials · Week 4 · Tue, Dec 8 · Bookkeeping · Educational</span></div>
+  <h1>Profitable but still <em>short on cash?</em></h1>
+  <p class="lede">Cash Flow vs. Profit. One sample coffee shop runs through the whole video: it makes a $4,000 profit in November, yet its bank balance drops $1,600. The video explains the gap with the brief's points: unpaid invoices, then a loan payment and inventory that use cash but aren't expenses. It ends on "track both". The look is Ref 4, because the brief asks for a realistic split: real photos, soft aqua frosted gradients, dark-teal glass cards, paper reports marked "Sample", and keywords that blur into teal boxes. The brief's visual, a P&amp;L next to a bank balance joined by an arrow labelled "timing", is the video's central image. It appears with a "?" in shot 8, and the "timing" label lands in shot 16. Every frame uses the same layout grid as the last video. The keyword line sits at the top and the main object is centred inside the safe area.</p>
+  <dl class="spec">
+    <div><dt>Format</dt><dd>Reel 9:16 · 1080×1920</dd></div>
+    <div><dt>Length</dt><dd>1:10.9 (Andrew take)</dd></div>
+    <div><dt>Shots</dt><dd>21</dd></div>
+    <div><dt>Look</dt><dd>Ref 4 · realistic photos</dd></div>
+    <div><dt>VO</dt><dd>VO 20 · pick below</dd></div>
+    <div><dt>Music</dt><dd>MBG 1 at 0.11 (or MBG 2)</dd></div>
+    <div><dt>Mascot</dt><dd>None</dd></div>
+    <div><dt>End card</dt><dd>Flat logo + "Follow for more cash flow tips", no URL</dd></div>
+  </dl>
+</header>
+
+<section>
+  <h2 class="sec">Script · VO 20 (191 words)</h2>
+  <div class="script">
+    <p>You made a <mark>profit</mark> this month. So why is your <mark>bank account</mark> almost empty? Because profit and cash <mark>aren't the same thing</mark>.</p>
+    <p>Profit is <mark>on paper</mark>. Cash is what's <mark>in the bank</mark>, right now.</p>
+    <p>Say you run a coffee shop that also does <mark>catering</mark>. November sales: twelve thousand. Expenses: eight thousand. That's <mark>four thousand in profit</mark>. But your bank balance <mark>went down</mark> sixteen hundred. Where did it go?</p>
+    <p>First, <mark>unpaid invoices</mark>. A sale usually counts as income <mark>when you send the invoice</mark>, not when you get paid. Two catering clients still owe you thirty-five hundred. Profit, but <mark>not cash yet</mark>.</p>
+    <p>Second, cash that leaves <mark>without being an expense</mark>. Your loan payment? Only the <mark>interest</mark> is an expense. The other nine hundred <mark>pays down the loan</mark>. Bulk coffee beans? That's <mark>inventory</mark> until it sells. Another twelve hundred. Your cash drops. Your profit <mark>doesn't move</mark>.</p>
+    <p>It all comes down to <mark>timing</mark>. That's why owners <mark>track both</mark>. The profit and loss shows if you're <mark>making money</mark>. The <mark>cash flow statement</mark> shows where the cash went.</p>
+    <p>Profit on paper. Cash in the bank. Track both, and there are <mark>no surprises</mark>. Follow for more <mark>cash flow tips</mark>.</p>
+    <p class="dir">Highlighted words are the only words on screen (no running subtitles). It covers all four brief points in order. Jargon is explained where it appears: "profit and loss", "inventory", "pays down the loan" (principal) and "cash flow statement". It is purely educational, with no service mention and no "send us a message". The brief's CTA, "Follow for more cash flow tips", is kept because it isn't a pitch.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">VO options · VO 20</h2>
+  <div class="vwrap"><table class="vtable">
+    <thead><tr><th>Voice</th><th>Style</th><th>Length</th><th>Listen</th></tr></thead>
+    <tbody>
+      <tr class="pick"><td><b>Andrew</b><span class="badge">suggested</span></td><td>Warm male creator, natural pace (+3%)</td><td class="num">1:08.6</td><td><audio controls preload="none" src="../../VO/VO%2020%20Voice%20Options/VO%2020%20-%20Andrew%20natural.mp3"></audio></td></tr>
+      <tr><td><b>Emma</b></td><td>Bright female creator, natural pace (+3%)</td><td class="num">1:10.9</td><td><audio controls preload="none" src="../../VO/VO%2020%20Voice%20Options/VO%2020%20-%20Emma%20natural.mp3"></audio></td></tr>
+      <tr><td><b>Ava</b></td><td>Friendly female creator, natural pace (+5%)</td><td class="num">1:11.6</td><td><audio controls preload="none" src="../../VO/VO%2020%20Voice%20Options/VO%2020%20-%20Ava%20natural.mp3"></audio></td></tr>
+      <tr><td><b>Brian</b></td><td>Casual male creator, relaxed (+5%)</td><td class="num">1:12.3</td><td><audio controls preload="none" src="../../VO/VO%2020%20Voice%20Options/VO%2020%20-%20Brian%20natural.mp3"></audio></td></tr>
+      <tr><td><b>Aria</b></td><td>Polished female narrator, longer pauses (+5%)</td><td class="num">1:25.6</td><td><audio controls preload="none" src="../../VO/VO%2020%20Voice%20Options/VO%2020%20-%20Aria%20narrator.mp3"></audio></td></tr>
+      <tr><td><b>Christopher</b></td><td>Steady male narrator, longer pauses (+5%)</td><td class="num">1:26.8</td><td><audio controls preload="none" src="../../VO/VO%2020%20Voice%20Options/VO%2020%20-%20Christopher%20narrator.mp3"></audio></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2 class="sec">The numbers (they tie out on screen)</h2>
+  <div class="math">
+    <span>November sales (invoiced and counter)</span><span>$12,000</span>
+    <span>Expenses, paid (includes $150 loan interest)</span><span>−$8,000</span>
+    <span class="t">Net profit on the P&amp;L</span><span class="t">+$4,000</span>
+    <span>Catering invoices not yet paid</span><span>−$3,500</span>
+    <span>Loan principal ($1,050 payment − $150 interest)</span><span>−$900</span>
+    <span>Coffee beans bought, still on the shelf (inventory)</span><span>−$1,200</span>
+    <span class="t">Change in the bank balance</span><span class="t">−$1,600</span>
+  </div>
+</section>
+
+<div class="timeline-bar" aria-label="Shot timeline">
+  <small>Timeline · 0:00 – 1:10.9 · cuts timed to the Andrew take's word timings (other voices are re-timed to their own take at render)</small>
+  <nav class="timeline">
+    <a href="#s1" style="flex:1.78">1</a><a href="#s2" style="flex:2.63">2</a><a href="#s3" style="flex:2.84">3</a>
+    <a href="#s4" style="flex:1.48">4</a><a href="#s5" style="flex:2.03">5</a>
+    <a href="#s6" style="flex:2.62">6</a><a href="#s7" style="flex:6.16">7</a><a href="#s8" style="flex:3.61">8</a>
+    <a class="les" href="#s9" style="flex:2.23">9</a><a href="#s10" style="flex:5.09">10</a><a href="#s11" style="flex:5.03">11</a>
+    <a class="les" href="#s12" style="flex:3.69">12</a><a href="#s13" style="flex:6.08">13</a><a href="#s14" style="flex:4.87">14</a><a href="#s15" style="flex:2.91">15</a>
+    <a href="#s16" style="flex:1.47">16</a><a href="#s17" style="flex:4.31">17</a><a href="#s18" style="flex:2.91">18</a>
+    <a href="#s19" style="flex:2.38">19</a><a href="#s20" style="flex:2.56">20</a><a class="end" href="#s21" style="flex:4.17">21</a>
+  </nav>
+</div>
+
+<!-- ================= HOOK ================= -->
+<section class="act">
+  <div class="act-head"><h2>Hook</h2><span>0:00.0 – 0:07.2 · shots 1–3</span></div>
+  <div class="grid">
+
+    <article class="shot" id="s1">
+      <div class="shot-top"><b>01 · Profitable</b><span>0:00.0 – 0:01.8</span></div>
+      <div class="frame aqua">
+        <div class="kw"><span class="hl g">Profitable…</span></div>
+        <div class="zone"><div class="paper">
+          <span class="wm">SAMPLE</span>
+          <b class="t">Profit and Loss</b><small>November 2026</small>
+          <p><span>Sales</span><span>$12,000</span></p>
+          <p><span>Expenses</span><span>$8,000</span></p>
+          <p class="net"><span>Net profit</span><span>$4,000</span></p>
+        </div></div>
+        <div class="safe"></div><span class="tag">aqua + paper P&amp;L</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Soft aqua frosted gradient. A clean paper P&amp;L marked "Sample" floats up into the zone. Opens on the brief's on-screen title, part 1.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"You made a profit this month."</dd></div>
+        <div><dt>Motion</dt><dd>"Profitable…" blurs in letter by letter in a green box. The net-profit line fills green and counts up to $4,000 on "profit".</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s2">
+      <div class="shot-top"><b>02 · Short on cash</b><span>0:01.8 – 0:04.4</span></div>
+      <div class="frame photo light">
+        <img class="bg" src="photos/phone-hand.jpg" alt="Hand holding a phone against a plain light wall" style="object-position:50% 50%">
+        <div class="scrim"></div>
+        <div class="kw">…but still <span class="hl a">short on cash?</span></div>
+        <div class="zone" style="justify-content:flex-end"><div class="bank">
+          <small>BUSINESS CHECKING ••4417</small>
+          <div class="bal">$612.40</div>
+          <span class="chg">Available now</span>
+        </div></div>
+        <div class="safe"></div><span class="tag">photo + bank balance card</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Real photo: a hand holding up a phone against a plain light wall. A generic bank-balance card (no real bank brand) sits low in the zone, over the phone screen.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"So why is your bank account almost empty?"</dd></div>
+        <div><dt>Motion</dt><dd>Whip-pan from shot 1 (horizontal motion blur). The balance rolls down on an odometer to $612.40 and "short on cash?" wipes into an amber box.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s3">
+      <div class="shot-top"><b>03 · Not the same</b><span>0:04.4 – 0:07.2</span></div>
+      <div class="frame aqua">
+        <div class="kw">Not the <span class="hl">same thing</span></div>
+        <div class="zone"><div class="neq">
+          <div class="glass"><span class="lab">P&amp;L</span><b>Profit</b><span>on paper</span></div>
+          <span class="sym">≠</span>
+          <div class="glass cash"><span class="lab" style="color:#2f6f6c">BANK</span><b>Cash</b><span>in the bank</span></div>
+        </div></div>
+        <div class="safe"></div><span class="tag">two cards + ≠</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Two cards side by side, the same size: a dark-teal "Profit" card and a white "Cash" card, with a large "≠" between them.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Because profit and cash aren't the same thing."</dd></div>
+        <div><dt>Motion</dt><dd>The P&amp;L from shot 1 shrinks into the left card and the bank card from shot 2 into the right. The "=" draws in, then a slash strikes through it to make "≠" on "aren't".</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- ================= DEFINITIONS ================= -->
+<section class="act">
+  <div class="act-head"><h2>Two simple definitions</h2><span>0:07.2 – 0:10.8 · shots 4–5</span></div>
+  <div class="grid">
+
+    <article class="shot" id="s4">
+      <div class="shot-top"><b>04 · On paper</b><span>0:07.2 – 0:08.7</span></div>
+      <div class="frame photo light">
+        <img class="bg" src="photos/white-desk.jpg" alt="White desk with notebook, phone, glasses and laptop" style="object-position:78% 50%">
+        <div class="scrim"></div>
+        <div class="kw">Profit is <span class="hl">on paper</span></div>
+        <div class="zone"><div class="glass">
+          <span class="lab">Profit</span>
+          <div class="sub">Sales <b>−</b> expenses</div>
+          <div class="big" style="font-size:12cqw">= $4,000</div>
+        </div></div>
+        <div class="safe"></div><span class="tag">photo + glass formula</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Real photo: a clean white desk with a notebook and laptop. A dark-teal glass card shows the idea in one line: sales minus expenses equals profit.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Profit is on paper."</dd></div>
+        <div><dt>Motion</dt><dd>The left card from shot 3 grows into this card. "on paper" blurs into its teal box.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s5">
+      <div class="shot-top"><b>05 · In the bank</b><span>0:08.7 – 0:10.8</span></div>
+      <div class="frame photo">
+        <img class="bg" src="photos/phone-laptop.jpg" alt="Person holding a phone beside a laptop at a wooden desk" style="object-position:38% 50%">
+        <div class="scrim"></div>
+        <div class="kw">Cash is <span class="hl">in the bank</span></div>
+        <div class="zone"><div class="bank">
+          <small>RIGHT NOW</small>
+          <div class="bal">$612.40</div>
+          <span class="chg">What you can spend today</span>
+        </div></div>
+        <div class="safe"></div><span class="tag">photo + bank card</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Real photo: an owner checking a phone beside a laptop. The bank card returns, centred, with "What you can spend today".</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Cash is what's in the bank, right now."</dd></div>
+        <div><dt>Motion</dt><dd>Slide from shot 4 (the glass card leaves left, the bank card enters right). A small pulse on "right now".</dd></div>
+        <div><dt>Out</dt><dd>Defocus into the coffee shop.</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- ================= EXAMPLE ================= -->
+<section class="act">
+  <div class="act-head"><h2>The example · one coffee shop, one month</h2><span>0:10.8 – 0:23.1 · shots 6–8</span></div>
+  <div class="grid">
+
+    <article class="shot" id="s6">
+      <div class="shot-top"><b>06 · Coffee shop</b><span>0:10.8 – 0:13.4</span></div>
+      <div class="frame photo">
+        <img class="bg" src="photos/cafe-counter.jpg" alt="Coffee shop counter with chalkboard menus and a barista at the register" style="object-position:72% 50%">
+        <div class="scrim"></div>
+        <div class="kw">A <span class="hl">coffee shop</span></div>
+        <div class="zone" style="justify-content:flex-end"><div class="frost">
+          <div class="hd">Sample business <small>NOVEMBER</small></div>
+          <div class="row"><span class="nm">Counter sales</span><span class="pill paid">Paid at the till</span></div>
+          <div class="row"><span class="nm">Office catering</span><span class="pill open">Invoiced</span></div>
+        </div></div>
+        <div class="safe"></div><span class="tag">photo + frosted card</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Real photo: a busy coffee shop counter with chalkboard menus and a barista at the register. A small frosted card sits low so the counter stays visible. It sets up the two kinds of sales: paid at the till, and invoiced catering.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Say you run a coffee shop that also does catering."</dd></div>
+        <div><dt>Motion</dt><dd>Slow push in on the counter. The two rows drop in on "coffee shop" and "catering".</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s7">
+      <div class="shot-top"><b>07 · The profit</b><span>0:13.4 – 0:19.5</span></div>
+      <div class="frame aqua">
+        <img class="bg soft" src="photos/cafe-counter.jpg" alt="">
+        <div class="kw"><span class="hl g">$4,000 profit</span></div>
+        <div class="zone"><div class="paper">
+          <span class="wm">SAMPLE</span>
+          <b class="t">Profit and Loss</b><small>Nov 1 – Nov 30, 2026</small>
+          <p><span>Sales <small>· money earned</small></span><span>$12,000</span></p>
+          <p><span>Expenses <small>· money spent</small></span><span class="neg">−$8,000</span></p>
+          <p class="net"><span>Net profit</span><span>$4,000</span></p>
+        </div></div>
+        <div class="safe"></div><span class="tag">paper P&amp;L over blurred café</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>The coffee-shop photo blurs back. The month's paper P&amp;L comes forward, with each line explained in plain words.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"November sales: twelve thousand. Expenses: eight thousand. That's four thousand in profit."</dd></div>
+        <div><dt>Motion</dt><dd>Each line counts up on its number. The net line fills green on "four thousand", then the keyword blurs in.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s8">
+      <div class="shot-top"><b>08 · Where did it go?</b><span>0:19.5 – 0:23.1</span></div>
+      <div class="frame aqua">
+        <div class="kw">Where did <span class="hl">it go?</span></div>
+        <div class="zone"><div class="split">
+          <div class="mini-pl"><span class="who"><small>PROFIT &amp; LOSS · NOV</small><b>Profit</b></span><span class="val up">+$4,000</span></div>
+          <div class="link"><span class="q">?</span></div>
+          <div class="mini-bank"><span class="who"><small>BANK · NOV</small><b>Cash</b></span><span class="val dn">−$1,600</span></div>
+        </div></div>
+        <div class="safe"></div><span class="tag">the brief's split · arrow with "?"</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>The brief's realistic split, stacked to fit 9:16: the P&amp;L result on top (paper), the bank change below (app card), joined by a dashed teal arrow. For now the arrow's label is only a "?".</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"But your bank balance went down sixteen hundred. Where did it go?"</dd></div>
+        <div><dt>Motion</dt><dd>The P&amp;L shrinks to the top strip. The bank strip rises in below, and its number rolls from $0 down to −$1,600 in amber on "went down". The arrow draws downward and the "?" pops on "Where".</dd></div>
+        <div><dt>Out</dt><dd>Camera pushes into the arrow, which opens into reason card 1.</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- ================= REASON 1 ================= -->
+<section class="act">
+  <div class="act-head"><h2>Reason 1 · Unpaid invoices</h2><span>0:23.1 – 0:35.5 · shots 9–11</span></div>
+  <div class="grid">
+
+    <article class="shot" id="s9">
+      <div class="shot-top"><b>09 · Reason card 1</b><span>0:23.1 – 0:25.4</span></div>
+      <div class="frame aqua">
+        <img class="bg soft" src="photos/man-phone-cafe.jpg" alt="">
+        <div class="zone"><div class="stage3d"><div class="lesson">
+          <span class="lab">Reason 1 of 2</span>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 12h7M9 16h5"/></svg></span>
+          <b>Unpaid invoices</b>
+          <span class="what">Counted, but not collected</span>
+          <div class="dots"><i class="on"></i><i></i></div>
+        </div></div></div>
+        <div class="safe"></div><span class="tag">3D reason card</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Glossy dark-teal 3D card with depth and a soft shadow, over the next photo blurred. The same card system as the QuickBooks Skills video, but worded "Reason".</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"First, unpaid invoices."</dd></div>
+        <div><dt>Motion</dt><dd>The card swings in on Y (−40° → −14°), a sheen sweeps across it, and the first progress bar fills green.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s10">
+      <div class="shot-top"><b>10 · Counted when invoiced</b><span>0:25.4 – 0:30.5</span></div>
+      <div class="frame aqua">
+        <div class="kw">Counted when you <span class="hl">invoice</span></div>
+        <div class="zone"><div class="frost">
+          <div class="hd">Catering invoice #208 <small>$2,000</small></div>
+          <div class="when">
+            <span class="dot"></span>
+            <span class="txt"><b>Nov 14 · Invoice sent</b><small>Shows as income on the P&amp;L ✓</small></span>
+            <span class="bar"></span><span></span>
+            <span class="dot lt"></span>
+            <span class="txt"><b>Dec 14 · Client pays</b><small>Cash reaches the bank</small></span>
+          </div>
+          <span class="chip teal">30 days between the two</span>
+        </div></div>
+        <div class="safe"></div><span class="tag">frosted timeline card</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>A frosted card with a short vertical timeline for one sample catering invoice: sent Nov 14 (counted as income), paid Dec 14 (cash arrives).</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"A sale usually counts as income when you send the invoice, not when you get paid."</dd></div>
+        <div><dt>Motion</dt><dd>The first dot lights on "send the invoice" and its tick appears. The dashed line draws down slowly toward the second, hollow dot on "get paid". The "30 days" chip pops in last.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s11">
+      <div class="shot-top"><b>11 · Not cash yet</b><span>0:30.5 – 0:35.5</span></div>
+      <div class="frame aqua">
+        <img class="bg soft" src="photos/man-phone-cafe.jpg" alt="">
+        <div class="kw">Profit, but <span class="hl">not cash yet</span></div>
+        <div class="zone"><div class="frost">
+          <div class="hd">Still owed to you <small>SAMPLE</small></div>
+          <div class="row"><span class="nm">#208 · Office lunch</span><span class="amt">$2,000</span><span class="dt">Due Dec 14</span><span class="pill open">Open</span></div>
+          <div class="row"><span class="nm">#211 · Team breakfast</span><span class="amt">$1,500</span><span class="dt">Due Dec 22</span><span class="pill open">Open</span></div>
+          <div class="row"><span class="nm">Total not collected</span><span class="amt out">−$3,500</span></div>
+        </div></div>
+        <div class="safe"></div><span class="tag">frosted list over blurred photo</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>The photo of an owner checking his phone at a café table sits blurred in the background, so no face sits behind the card. A frosted list of the two open catering invoices (fictional), with the total still owed.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Two catering clients still owe you thirty-five hundred. Profit, but not cash yet."</dd></div>
+        <div><dt>Motion</dt><dd>The two invoices drop in on "two catering clients" and the total counts to $3,500. On "not cash yet" the total turns amber and a small copy of it flies up to the top-right corner, where it waits for the bridge in shot 18.</dd></div>
+        <div><dt>Out</dt><dd>Defocus into reason card 2.</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- ================= REASON 2 ================= -->
+<section class="act">
+  <div class="act-head"><h2>Reason 2 · Cash out, but not an expense</h2><span>0:35.5 – 0:53.0 · shots 12–15</span></div>
+  <div class="grid">
+
+    <article class="shot" id="s12">
+      <div class="shot-top"><b>12 · Reason card 2</b><span>0:35.5 – 0:39.2</span></div>
+      <div class="frame aqua">
+        <img class="bg soft" src="photos/calculator.jpg" alt="">
+        <div class="zone"><div class="stage3d"><div class="lesson">
+          <span class="lab">Reason 2 of 2</span>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M12 21v-3M9.5 19.5L12 22l2.5-2.5"/></svg></span>
+          <b>Cash out, not an expense</b>
+          <span class="what">Loan payments &amp; inventory</span>
+          <div class="dots"><i class="on"></i><i class="on"></i></div>
+        </div></div></div>
+        <div class="safe"></div><span class="tag">3D reason card</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>The same 3D card, with a new icon (cash leaving) and both progress bars green.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Second, cash that leaves without being an expense."</dd></div>
+        <div><dt>Motion</dt><dd>The same swing-in as shot 9, in the same position and at the same angle.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s13">
+      <div class="shot-top"><b>13 · Loan payment</b><span>0:39.2 – 0:45.3</span></div>
+      <div class="frame photo">
+        <img class="bg" src="photos/calculator.jpg" alt="Desk with a calculator, open notebook and laptop in soft window light" style="object-position:42% 50%">
+        <div class="scrim"></div>
+        <div class="kw">Only the <span class="hl">interest</span> is an expense</div>
+        <div class="zone"><div class="frost">
+          <div class="hd">Espresso machine loan <small>NOV PAYMENT</small></div>
+          <div class="meter"><span class="i">$150</span><span class="p">$900</span></div>
+          <div class="legend">
+            <i style="background:#a55a1c"></i><span>Interest · an expense</span><b>$150</b>
+            <i style="background:#2f6f6c"></i><span>Principal · pays down the loan</span><b>$900</b>
+          </div>
+          <div class="row"><span class="nm">Left the bank</span><span class="amt out">$1,050</span></div>
+        </div></div>
+        <div class="safe"></div><span class="tag">photo + loan split meter</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Real photo: a desk with a calculator and notebook in soft window light. A frosted card shows one $1,050 loan payment split into a small amber interest part and a large teal principal part.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Your loan payment? Only the interest is an expense. The other nine hundred pays down the loan."</dd></div>
+        <div><dt>Motion</dt><dd>The full $1,050 bar fills on "loan payment?". It splits apart on "only the interest": the $150 slice slides toward a small "P&amp;L" label and the $900 slice stays teal. The $900 slice then copies up to the corner beside the $3,500.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s14">
+      <div class="shot-top"><b>14 · Inventory</b><span>0:45.3 – 0:50.1</span></div>
+      <div class="frame aqua">
+        <img class="bg soft" src="photos/cafe-counter.jpg" alt="">
+        <div class="kw"><span class="hl">Inventory</span> until it sells</div>
+        <div class="zone">
+          <div class="rcpt"><b>BEAN SUPPLY CO.</b>Nov 20 · Bulk order<span><i>Espresso 60 lb</i><i>840.00</i></span><span><i>Blend 30 lb</i><i>360.00</i></span><span><b>TOTAL</b><b>1,200.00</b></span></div>
+          <div class="frost">
+            <div class="row"><span class="nm">Bulk coffee beans</span><span class="amt out">−$1,200</span><span class="dt">Paid Nov 20</span><span class="pill">On the shelf</span></div>
+            <span class="chip teal"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5l6-3 6 3v6l-6 3-6-3z"/><path d="M2 5l6 3 6-3M8 8v6"/></svg>Expense later, when sold</span>
+          </div>
+        </div>
+        <div class="safe"></div><span class="tag">receipt + frosted card</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>A paper supplier receipt (fictional "Bean Supply Co.") tilted above a frosted card, over the café photo blurred.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Bulk coffee beans? That's inventory until it sells. Another twelve hundred."</dd></div>
+        <div><dt>Motion</dt><dd>The receipt slides in on "coffee beans?". The pill reads "On the shelf" and the teal chip types in on "inventory" (it becomes an expense only when the coffee is sold). On "another twelve hundred" the −$1,200 copies to the corner, making three amber chips.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s15">
+      <div class="shot-top"><b>15 · Profit doesn't move</b><span>0:50.1 – 0:53.0</span></div>
+      <div class="frame aqua">
+        <div class="kw">Profit <span class="hl">doesn't move</span></div>
+        <div class="zone"><div class="frost cmp">
+          <div class="hd">November <small>SAMPLE</small></div>
+          <div><div class="lbl"><span>Profit</span><b>$4,000</b></div><div class="track"><i class="g" style="width:100%"></i></div></div>
+          <div><div class="lbl"><span>Cash in the bank</span><b style="color:#a55a1c">−$1,600</b></div><div class="track"><i class="ghost" style="width:100%"></i><i class="a" style="width:28%"></i></div></div>
+        </div></div>
+        <div class="safe"></div><span class="tag">frosted card · two bars</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Two bars in one frosted card. The green profit bar stays full and still. The cash bar is shorter, and a striped ghost shows how much it lost.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Your cash drops. Your profit doesn't move."</dd></div>
+        <div><dt>Motion</dt><dd>The cash bar steps down three times, once per amber chip ($3,500, $900, $1,200), on "cash drops". The profit bar gives one small steady pulse on "doesn't move" and does not change.</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- ================= PAYOFF ================= -->
+<section class="act">
+  <div class="act-head"><h2>Payoff · timing, and tracking both</h2><span>0:53.0 – 1:01.7 · shots 16–18</span></div>
+  <div class="grid">
+
+    <article class="shot" id="s16">
+      <div class="shot-top"><b>16 · Timing</b><span>0:53.0 – 0:54.5</span></div>
+      <div class="frame aqua">
+        <div class="kw">It comes down to <span class="hl">timing</span></div>
+        <div class="zone"><div class="split">
+          <div class="mini-pl"><span class="who"><small>PROFIT &amp; LOSS · NOV</small><b>Profit</b></span><span class="val up">+$4,000</span></div>
+          <div class="link"><span>Timing</span></div>
+          <div class="mini-bank"><span class="who"><small>BANK · NOV</small><b>Cash</b></span><span class="val dn">−$1,600</span></div>
+        </div></div>
+        <div class="safe"></div><span class="tag">the brief's split · "timing" arrow</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>The split from shot 8 returns in exactly the same layout. This is the brief's visual direction: P&amp;L and bank joined by an arrow labelled "timing".</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"It all comes down to timing."</dd></div>
+        <div><dt>Motion</dt><dd>The "?" flips like a card to read "TIMING" on the word "timing". A soft light glints along the dashed arrow.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s17">
+      <div class="shot-top"><b>17 · Track both</b><span>0:54.5 – 0:58.8</span></div>
+      <div class="frame photo light">
+        <img class="bg" src="photos/notes-laptop.jpg" alt="Man writing notes beside an open laptop" style="object-position:40% 50%">
+        <div class="scrim"></div>
+        <div class="kw">Owners <span class="hl">track both</span></div>
+        <div class="zone" style="justify-content:flex-end">
+          <div class="mini lt"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6f6c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V5M16 20v-7M22 20H2"/></svg></span><span><small>PROFIT &amp; LOSS</small>Am I making money?</span></div>
+          <div class="mini"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h13M12 7l5 5-5 5"/><path d="M21 4v16"/></svg></span><span><small>CASH FLOW STATEMENT</small>Where did cash go?</span></div>
+        </div>
+        <div class="safe"></div><span class="tag">photo + two report tiles</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Real photo: an owner writing notes beside a laptop. Two report tiles of the same width sit low in the zone, each with the question that report answers.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"That's why owners track both. The profit and loss shows if you're making money."</dd></div>
+        <div><dt>Motion</dt><dd>Both tiles slide up on "track both". The P&amp;L tile lights on "profit and loss", and its question types in with a cursor.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s18">
+      <div class="shot-top"><b>18 · Cash flow statement</b><span>0:58.8 – 1:01.7</span></div>
+      <div class="frame aqua">
+        <div class="kw">Where the <span class="hl">cash went</span></div>
+        <div class="zone"><div class="paper">
+          <span class="wm">SAMPLE</span>
+          <b class="t">Cash Flow</b><small>Statement · November 2026 · simplified</small>
+          <p><span>Net profit</span><span>$4,000</span></p>
+          <p><span>Unpaid invoices</span><span class="neg">−$3,500</span></p>
+          <p><span>Loan principal</span><span class="neg">−$900</span></p>
+          <p><span>Coffee bean inventory</span><span class="neg">−$1,200</span></p>
+          <p class="net lo"><span>Change in cash</span><span>−$1,600</span></p>
+        </div></div>
+        <div class="safe"></div><span class="tag">paper cash flow statement</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>A simplified paper cash flow statement marked "Sample". It starts from the $4,000 profit and lands on the −$1,600 bank change, so the numbers from the whole video tie out.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"The cash flow statement shows where the cash went."</dd></div>
+        <div><dt>Motion</dt><dd>The three amber chips that have waited in the corner since shots 11, 13 and 14 fly down into their lines, one after another. The bottom line then rolls to −$1,600 and settles.</dd></div>
+        <div><dt>Out</dt><dd>Defocus to the recap.</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- ================= CLOSE ================= -->
+<section class="act">
+  <div class="act-head"><h2>Recap &amp; close</h2><span>1:01.7 – 1:10.8 · shots 19–21</span></div>
+  <div class="grid">
+
+    <article class="shot" id="s19">
+      <div class="shot-top"><b>19 · Recap</b><span>1:01.7 – 1:04.1</span></div>
+      <div class="frame aqua">
+        <div class="kw"><span class="hl">Know the difference</span></div>
+        <div class="zone">
+          <div class="mini"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 12h7M9 16h5"/></svg></span><span><small>PROFIT</small>On paper</span></div>
+          <div class="mini lt"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6f6c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></svg></span><span><small>CASH</small>In the bank</span></div>
+        </div>
+        <div class="safe"></div><span class="tag">recap pair</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>The two ideas from shot 3 return as one aligned pair of tiles, the same width.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Profit on paper. Cash in the bank."</dd></div>
+        <div><dt>Motion</dt><dd>Each tile slides up into place on its phrase.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s20">
+      <div class="shot-top"><b>20 · No surprises</b><span>1:04.1 – 1:06.7</span></div>
+      <div class="frame photo">
+        <img class="bg" src="photos/owner-cafe.jpg" alt="Smiling woman working on a laptop in a café" style="object-position:50% 40%">
+        <div class="scrim"></div>
+        <div class="kw">No <span class="hl">surprises</span></div>
+        <div class="zone" style="justify-content:flex-end">
+          <div class="frost">
+            <div class="row"><span class="nm">Profit · P&amp;L</span><span class="pill paid">Checked ✓</span></div>
+            <div class="row"><span class="nm">Cash · bank</span><span class="pill paid">Checked ✓</span></div>
+          </div>
+        </div>
+        <div class="safe"></div><span class="tag">photo + small check card</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Real photo: a smiling owner at her laptop in a café. A small two-row card sits low so her face stays clear of the keyword and the card.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Track both, and there are no surprises."</dd></div>
+        <div><dt>Motion</dt><dd>Both "Checked" pills turn green one after the other on "track both". "surprises" blurs into its box.</dd></div>
+        <div><dt>Out</dt><dd>The card morphs into the logo circle (no blank pause).</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s21">
+      <div class="shot-top"><b>21 · End card</b><span>1:06.7 – 1:10.8</span></div>
+      <div class="frame aqua">
+        <div class="zone full endwrap" style="bottom:18.75%">
+          <img src="clear-financials-logo.png" alt="Clear Financials logo">
+          <div class="pg">Profit is on paper. Cash is in the bank.</div>
+          <div class="inv">Follow for more cash flow tips.</div>
+          <div class="pace"><span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#2f6f6c" stroke-width="2.4" stroke-linejoin="round" style="vertical-align:-1px;margin-right:4px"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Save this for later</span></div>
+        </div>
+        <div class="safe"></div><span class="tag">flat logo end card</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Flat logo (no 3D), centred, with the takeaway, the brief's CTA and a small "Save this for later" pill. No website and no service mention.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Follow for more cash flow tips."</dd></div>
+        <div><dt>Motion</dt><dd>The logo settles in, the takeaway blurs in word by word, and the CTA and save pill follow. A gentle float for about 2.2 s after the VO, then a 3 s music fade.</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">Notes for approval</h2>
+  <ol class="todo">
+    <li><b>Script:</b> 191 words, about 1:11 at a natural pace. All four brief points are covered, and one coffee-shop example carries the numbers from start to finish. If you want it nearer 1:00, cut shot 6's catering line and shot 14's receipt detail.</li>
+    <li><b>Look:</b> Ref 4 realistic, because the brief asks for a "realistic split". The split is stacked (P&amp;L above, bank below) because two cards side by side would be too small to read in 9:16.</li>
+    <li><b>Educational only:</b> there is no service mention and no "send us a message". The brief's CTA, "Follow for more cash flow tips", is kept as spoken and on the end card.</li>
+    <li><b>Voice:</b> pick one of the six VO 20 takes above. All are at a natural pace (+3–5%, not sped up). The shot times are set to Andrew; any other pick gets its cuts re-timed from its own word timings.</li>
+    <li><b>Music:</b> MBG 1 at 0.11 by default, or MBG 2.</li>
+    <li>Type <b>"go"</b> to render.</li>
+  </ol>
+</section>
+
+<section>
+  <h2 class="sec">Photo credits (all CC0, Unsplash via Wikimedia Commons, reused from earlier storyboards)</h2>
+  <ul class="credits">
+    <li>phone-hand.jpg · hand holding a phone (Unsplash)</li>
+    <li>white-desk.jpg · "White work table with notes, smartphone and laptop (Unsplash)"</li>
+    <li>phone-laptop.jpg · "Man with smartphone and laptop (Unsplash)"</li>
+    <li>cafe-counter.jpg · coffee shop counter (Unsplash)</li>
+    <li>man-phone-cafe.jpg · "Man sitting with laptop (Unsplash)"</li>
+    <li>calculator.jpg · desk with calculator and notebook (Unsplash)</li>
+    <li>notes-laptop.jpg · "Businessman working and writing notes in office (Unsplash)"</li>
+    <li>owner-cafe.jpg · woman working on a laptop in a café (Unsplash)</li>
+  </ul>
+</section>
+
+</div>
+</body>
+</html>

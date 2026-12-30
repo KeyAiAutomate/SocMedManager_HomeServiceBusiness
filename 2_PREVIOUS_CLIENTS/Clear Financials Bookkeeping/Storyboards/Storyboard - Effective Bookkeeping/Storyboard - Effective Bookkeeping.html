@@ -1,0 +1,220 @@
+<title>Effective Bookkeeping Storyboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+
+/* Layout: production sheet. Brand header, spec strip, script, copy map, sticky timeline, then acts as grids of rendered 9:16 frames with shot notes. */
+:root{
+  --bg:#EAEDF2; --paper:#F8F9FA; --ink:#344754; --muted:#5f6b72; --rule:#BCBEC0;
+  --accent:#2f6f6c; --accent-soft:#AFE2E3; --go:#5f8f22; --warn:#a55a1c;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d272e; --paper:#26333c; --ink:#EAEDF2; --muted:#a4b1b8; --rule:#3b4a54; --accent:#AFE2E3; --accent-soft:#2c4d52; --go:#8CC040; --warn:#e3a066; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d272e; --paper:#26333c; --ink:#EAEDF2; --muted:#a4b1b8; --rule:#3b4a54; --accent:#AFE2E3; --accent-soft:#2c4d52; --go:#8CC040; --warn:#e3a066; color-scheme:dark}
+body{background:var(--bg); color:var(--ink); font-family:var(--body); font-size:14px; line-height:1.5; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); padding-block:32px 64px}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg)}
+a{color:var(--accent)}
+.wrap{max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:40px}
+header{display:flex; flex-direction:column; gap:14px}
+.brandrow{display:flex; align-items:center; gap:12px}
+.brandrow img{width:64px; height:auto}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+h1{font-family:var(--display); font-weight:800; font-size:clamp(30px,5vw,52px); line-height:1.02; letter-spacing:-.02em; margin:0; text-wrap:balance}
+h1 em{font-style:normal; color:var(--go)}
+.lede{max-width:70ch; color:var(--muted); margin:0; font-size:15px}
+.spec{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border:1px solid var(--rule); border-radius:10px; background:var(--paper); overflow:hidden; margin:0}
+.spec div{padding:12px 14px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); margin:0 -1px -1px 0; min-width:0}
+.spec dt{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted)}
+.spec dd{margin:2px 0 0; font-weight:600; font-variant-numeric:tabular-nums}
+.act{display:flex; flex-direction:column; gap:16px}
+.act-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; border-bottom:1px solid var(--rule); padding-bottom:8px}
+.act-head h2{font-family:var(--display); font-size:22px; font-weight:700; margin:0; letter-spacing:-.01em}
+.act-head span{font-family:var(--mono); font-size:12px; color:var(--muted)}
+.act-head p{flex-basis:100%; margin:0; color:var(--muted); max-width:70ch}
+.script{background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:20px 22px; display:flex; flex-direction:column; gap:12px; max-width:72ch}
+.script p{margin:0; font-size:16px; line-height:1.65}
+.script .dir{font-size:13px; color:var(--muted); border-top:1px solid var(--rule); padding-top:10px}
+.mapwrap{overflow-x:auto; border:1px solid var(--rule); border-radius:10px}
+.map{width:100%; border-collapse:collapse; background:var(--paper); font-size:14px}
+.map th{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); text-align:left; font-weight:500}
+.map th,.map td{padding:10px 14px; border-bottom:1px solid var(--rule); vertical-align:top; min-width:200px}
+.map tr:last-child td{border-bottom:0}
+.map .chg{color:var(--warn); font-weight:600}
+.timeline-bar{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; box-shadow:0 6px 20px rgba(52,71,84,.12)}
+.timeline-bar small{color:var(--muted); font-size:12px}
+.timeline{display:flex; height:26px; border-radius:6px; overflow:hidden; background:var(--bg)}
+.timeline button{all:unset; box-sizing:border-box; cursor:pointer; height:100%; min-width:0; overflow:hidden; border-right:1px solid var(--paper); background:var(--accent-soft); color:var(--ink); font-family:var(--mono); font-size:10px; display:flex; align-items:center; justify-content:center}
+.timeline button.alt{background:var(--rule)}
+.timeline button:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:20px}
+.shot{display:flex; flex-direction:column; gap:10px; min-width:0; scroll-margin-top:90px}
+.shot-top{display:flex; justify-content:space-between; align-items:baseline; font-family:var(--mono); font-size:12px; font-variant-numeric:tabular-nums}
+.shot-top b{font-weight:500}
+.shot-top .ph{font-size:10px; background:var(--accent-soft); border-radius:4px; padding:1px 5px; margin-left:6px}
+.notes{display:flex; flex-direction:column; gap:8px; margin:0}
+.notes div{display:grid; grid-template-columns:62px 1fr; gap:8px; min-width:0}
+.notes dt{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); padding-top:2px}
+.notes dd{margin:0; min-width:0}
+.notes .vo dd{font-style:italic}
+.chip{display:inline-block; font-family:var(--mono); font-size:11px; background:var(--accent-soft); color:var(--ink); padding:1px 7px; border-radius:10px}
+.todo{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; max-width:75ch}
+.todo b{color:var(--warn); font-weight:600}
+h2.sec{font-family:var(--display); font-size:22px; margin:0}
+
+.frame{display:block; aspect-ratio:9/16; border-radius:10px; overflow:hidden; background:var(--rule)}
+.frame img{display:block; width:100%; height:100%; object-fit:cover}
+.frame:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+@media (max-width:600px){.timeline button{font-size:0}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="brandrow"><img src="clear-financials-logo.png" alt="Clear Financials Bookkeeping logo"><div class="eyebrow">Clear Financials Bookkeeping · Storyboard · for approval</div></div>
+  <h1>Your books are the <em>cornerstone.</em></h1>
+  <p class="lede">An educational reel for small business owners. It shows what good bookkeeping actually gives you: a clear view of revenue, expenses and cash flow, a better decision on a real question, and an early look at what's coming. Every frame below is rendered in the 3D desk world from Bill Reminders v2, in the Ref2 style. Click a frame to see it full size.</p>
+  <dl class="spec">
+    <div><dt>Format</dt><dd>9:16 · 1080 × 1920</dd></div>
+    <div><dt>Runtime</dt><dd>About 1:01 (estimate)</dd></div>
+    <div><dt>Voice-over</dt><dd>186 words · VO 11, not recorded yet</dd></div>
+    <div><dt>Shots</dt><dd>19</dd></div>
+    <div><dt>Mascot</dt><dd>None</dd></div>
+    <div><dt>End card</dt><dd>Question only, no website</dd></div>
+  </dl>
+</header>
+
+<section class="act" id="script">
+  <div class="act-head"><h2>Video script (VO)</h2><span>Natural pace, no added pauses · 186 words</span></div>
+  <div class="script"><p>Your bank balance says you&#x27;re fine. But can it tell you why?</p><p>Bookkeeping is simply recording every dollar that moves through your business. It&#x27;s the cornerstone of financial stability, because every big decision rests on it.</p><p>Good books give you clarity on three things. Revenue: what you earned. Expenses: what you spent. Cash flow: the money actually moving in and out.</p><p>Picture this. You&#x27;re thinking about hiring help. March shows twelve thousand dollars in sales. But four thousand hasn&#x27;t been paid yet. And seven thousand went to expenses. That leaves one thousand dollars. So maybe not this month. That&#x27;s an informed decision.</p><p>Now keep your records accurate, month after month, and you start to see trends: patterns that repeat over time. Maybe sales dip every January. That lets you forecast, which means making your best estimate of what&#x27;s coming. So you can adapt early. Set money aside before the slow month arrives. That&#x27;s how clear records support long-term success.</p><p>This week, open your last three months. Write down your revenue, your expenses, and the cash left at month&#x27;s end. What&#x27;s the first pattern you notice?</p></div>
+</section>
+
+<section class="act">
+  <div class="act-head"><h2>How your copy was used</h2><p>Your text is 37 words, about 12 seconds spoken. Every idea stays, and the rest of the script adds plain meanings and one worked example.</p></div>
+  <div class="mapwrap"><table class="map">
+    <thead><tr><th>Your copy</th><th>In the video</th></tr></thead>
+    <tbody>
+      <tr><td>Effective bookkeeping is the cornerstone of financial stability for any business.</td><td>Act 2, shots 03 and 04. The word cornerstone is kept and shown as a ledger holding up the blocks.</td></tr>
+      <tr><td>It provides clarity on cash flow, expenses, and revenue</td><td>Act 3, shots 05 to 08, with each term explained in a few words</td></tr>
+      <tr><td>guiding informed decision-making.</td><td>Act 4, shots 09 to 12, told through one hiring decision</td></tr>
+      <tr><td>With accurate records, businesses can forecast, identify trends</td><td>Act 5, shots 13 to 15, with both terms explained on a coin-roll chart</td></tr>
+      <tr><td>and adapt strategies for long-term success.</td><td>Act 5, shots 16 and 17, shown as saving ahead of a slow month</td></tr>
+      <tr><td><span class="chg">Added</span></td><td>A hook (Act 1), and an action plus a comment question (Act 6), so the post gives viewers something to do</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<div class="timeline-bar"><div class="timeline" id="timeline"></div><small>Jump to a shot. Timecodes are estimated from the word count and will be retimed to the recorded VO.</small></div>
+
+<section class="act"><div class="act-head"><h2>Act 1 · Hook</h2><span>0:00.0 – 0:04.0</span><p>Start with something every owner checks, then question it.</p></div><div class="grid"><article class="shot" id="s01" data-in="0.0" data-out="2.0" data-k="0">
+  <div class="shot-top"><b>01<span class="ph">PHONE</span></b><span>0:00.0 – 0:02.0</span></div>
+  <a class="frame" href="frames/01.jpg" target="_blank" rel="noopener"><img src="frames/01.jpg" alt="Shot 01: A phone on the sunlit desk shows a healthy sample balance. Slow push-in." loading="lazy" width="720" height="1280"></a>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Your bank balance says you&#x27;re fine."</dd></div><div><dt>Visual</dt><dd>A phone on the sunlit desk shows a healthy sample balance. Slow push-in.</dd></div><div><dt>Motion</dt><dd><span class="chip">Words blur in</span></dd></div><div><dt>Next</dt><dd>Camera lifts up and back</dd></div></dl>
+</article><article class="shot" id="s02" data-in="2.0" data-out="4.0" data-k="0">
+  <div class="shot-top"><b>02<span class="ph">DESK</span></b><span>0:02.0 – 0:04.0</span></div>
+  <a class="frame" href="frames/02.jpg" target="_blank" rel="noopener"><img src="frames/02.jpg" alt="Shot 02: The lift reveals loose receipts scattered around the phone. The balance alone explains nothing." loading="lazy" width="720" height="1280"></a>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"But can it tell you why?"</dd></div><div><dt>Visual</dt><dd>The lift reveals loose receipts scattered around the phone. The balance alone explains nothing.</dd></div><div><dt>Motion</dt><dd><span class="chip">Amber word pops on &quot;why?&quot;</span></dd></div><div><dt>Next</dt><dd>Glide across the desk to the ledger</dd></div></dl>
+</article></div></section><section class="act"><div class="act-head"><h2>Act 2 · The cornerstone</h2><span>0:04.0 – 0:11.9</span><p>Your line, kept: bookkeeping is the base everything else rests on.</p></div><div class="grid"><article class="shot" id="s03" data-in="4.0" data-out="7.6" data-k="1">
+  <div class="shot-top"><b>03<span class="ph">LEDGER</span></b><span>0:04.0 – 0:07.6</span></div>
+  <a class="frame" href="frames/03.jpg" target="_blank" rel="noopener"><img src="frames/03.jpg" alt="Shot 03: An open ledger with money in and money out. The rows write themselves in as the camera drifts." loading="lazy" width="720" height="1280"></a>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Bookkeeping is simply recording every dollar that moves through your business."</dd></div><div><dt>Visual</dt><dd>An open ledger with money in and money out. The rows write themselves in as the camera drifts.</dd></div><div><dt>Motion</dt><dd><span class="chip">Rows write on, line by line</span></dd></div><div><dt>Next</dt><dd>Ledger closes, camera drops to desk level</dd></div></dl>
+</article><article class="shot" id="s04" data-in="7.6" data-out="11.9" data-k="1">
+  <div class="shot-top"><b>04<span class="ph">BLOCKS</span></b><span>0:07.6 – 0:11.9</span></div>
+  <a class="frame" href="frames/04.jpg" target="_blank" rel="noopener"><img src="frames/04.jpg" alt="Shot 04: The closed ledger, Your Books, sits at the base. Three wooden blocks land on it one by one: Decisions, Plans, Growth." loading="lazy" width="720" height="1280"></a>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"It&#x27;s the cornerstone of financial stability, because every big decision rests on it."</dd></div><div><dt>Visual</dt><dd>The closed ledger, Your Books, sits at the base. Three wooden blocks land on it one by one: Decisions, Plans, Growth.</dd></div><div><dt>Motion</dt><dd><span class="chip">Blocks drop and settle, each with a small bounce</span></dd></div><div><dt>Next</dt><dd>Glide right to the coin stacks</dd></div></dl>
+</article></div></section><section class="act"><div class="act-head"><h2>Act 3 · Three things you can see</h2><span>0:11.9 – 0:20.1</span><p>Your line: &quot;clarity on cash flow, expenses, and revenue.&quot; Each term gets a plain meaning.</p></div><div class="grid"><article class="shot" id="s05" data-in="11.9" data-out="14.5" data-k="2">
+  <div class="shot-top"><b>05<span class="ph">COINS</span></b><span>0:11.9 – 0:14.5</span></div>
+  <a class="frame" href="frames/05.jpg" target="_blank" rel="noopener"><img src="frames/05.jpg" alt="Shot 05: Three coin stacks with paper labels, seen together for the only time." loading="lazy" width="720" height="1280"></a>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Good books give you clarity on three things."</dd></div><div><dt>Visual</dt><dd>Three coin stacks with paper labels, seen together for the only time.</dd></div><div><dt>Motion</dt><dd><span class="chip">Stacks grow up from the desk</span></dd></div><div><dt>Next</dt><dd>Push in on the first stack</dd></div></dl>
+</article><article class="shot" id="s06" data-in="14.5" data-out="15.8" data-k="2">
+  <div class="shot-top"><b>06<span class="ph">COINS</span></b><span>0:14.5 – 0:15.8</span></div>
+  <a class="frame" href="frames/06.jpg" target="_blank" rel="noopener"><img src="frames/06.jpg" alt="Shot 06: Coins drop onto the Revenue stack." loading="lazy" width="720" height="1280"></a>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Revenue: what you earned."</dd></div><div><dt>Visual</dt><dd>Coins drop onto the Revenue stack.</dd></div><div><dt>Motion</dt><dd><span class="chip">Coin drop, words blur in</span></dd></div><div><dt>Next</dt><dd>One slide along the row, no cut</dd></div></dl>
+</article><article class="shot" id="s07" data-in="15.8" data-out="17.2" data-k="2">
+  <div class="shot-top"><b>07<span class="ph">COINS</span></b><span>0:15.8 – 0:17.2</span></div>
+  <a class="frame" href="frames/07.jpg" target="_blank" rel="noopener"><img src="frames/07.jpg" alt="Shot 07: Coins lift off the Expenses stack and leave the frame." loading="lazy" width="720" height="1280"></a>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Expenses: what you spent."</dd></div><div><dt>Visual</dt><dd>Coins lift off the Expenses stack and leave the frame.</dd></div><div><dt>Motion</dt><dd><span class="chip">Coins lift away</span></dd></div><div><dt>Next</dt><dd>Same slide continues</dd></div></dl>
+</article><article class="shot" id="s08" data-in="17.2" data-out="20.1" data-k="2">
+  <div class="shot-top"><b>08<span class="ph">COINS</span></b><span>0:17.2 – 0:20.1</span></div>
+  <a class="frame" href="frames/08.jpg" target="_blank" rel="noopener"><img src="frames/08.jpg" alt="Shot 08: Coins spiral up and down around the Cash flow stack, in both directions at once." loading="lazy" width="720" height="1280"></a>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Cash flow: the money actually moving in and out."</dd></div><div><dt>Visual</dt><dd>Coins spiral up and down around the Cash flow stack, in both directions at once.</dd></div><div><dt>Motion</dt><dd><span class="chip">Two coin streams, one rising and one falling</span></dd></div><div><dt>Next</dt><dd>Glide left and up to the tablet</dd></div></dl>
+</article></div></section><section class="act"><div class="act-head"><h2>Act 4 · One real decision</h2><span>0:20.1 – 0:33.7</span><p>Your line: &quot;guiding informed decision-making.&quot; One scenario, with figures that add up.</p></div><div class="grid"><article class="shot" id="s09" data-in="20.1" data-out="24.8" data-k="3">
+  <div class="shot-top"><b>09<span class="ph">TABLET</span></b><span>0:20.1 – 0:24.8</span></div>
+  <a class="frame" href="frames/09.jpg" target="_blank" rel="noopener"><img src="frames/09.jpg" alt="Shot 09: A tablet shows a March summary. A sticky note reads &quot;Hire help?&quot;" loading="lazy" width="720" height="1280"></a>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Picture this. You&#x27;re thinking about hiring help. March shows twelve thousand dollars in sales."</dd></div><div><dt>Visual</dt><dd>A tablet shows a March summary. A sticky note reads &quot;Hire help?&quot;</dd></div><div><dt>Motion</dt><dd><span class="chip">Number rolls up to $12,000</span></dd></div><div><dt>Next</dt><dd>Camera holds with a slow drift</dd></div></dl>
+</article><article class="shot" id="s10" data-in="24.8" data-out="27.1" data-k="3">
+  <div class="shot-top"><b>10<span class="ph">TABLET</span></b><span>0:24.8 – 0:27.1</span></div>
+  <a class="frame" href="frames/10.jpg" target="_blank" rel="noopener"><img src="frames/10.jpg" alt="Shot 10: A new amber line slides in under Sales." loading="lazy" width="720" height="1280"></a>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"But four thousand hasn&#x27;t been paid yet."</dd></div><div><dt>Visual</dt><dd>A new amber line slides in under Sales.</dd></div><div><dt>Motion</dt><dd><span class="chip">Row slides in, number rolls</span></dd></div><div><dt>Next</dt><dd>Same drift continues</dd></div></dl>
+</article><article class="shot" id="s11" data-in="27.1" data-out="29.0" data-k="3">
+  <div class="shot-top"><b>11<span class="ph">TABLET</span></b><span>0:27.1 – 0:29.0</span></div>
+  <a class="frame" href="frames/11.jpg" target="_blank" rel="noopener"><img src="frames/11.jpg" alt="Shot 11: A second amber line slides in." loading="lazy" width="720" height="1280"></a>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"And seven thousand went to expenses."</dd></div><div><dt>Visual</dt><dd>A second amber line slides in.</dd></div><div><dt>Motion</dt><dd><span class="chip">Row slides in, number rolls</span></dd></div><div><dt>Next</dt><dd>Same drift continues</dd></div></dl>
+</article><article class="shot" id="s12" data-in="29.0" data-out="33.7" data-k="3">
+  <div class="shot-top"><b>12<span class="ph">TABLET</span></b><span>0:29.0 – 0:33.7</span></div>
+  <a class="frame" href="frames/12.jpg" target="_blank" rel="noopener"><img src="frames/12.jpg" alt="Shot 12: The teal result lands at $1,000. &quot;Not yet&quot; is pencilled on the sticky note." loading="lazy" width="720" height="1280"></a>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"That leaves one thousand dollars. So maybe not this month. That&#x27;s an informed decision."</dd></div><div><dt>Visual</dt><dd>The teal result lands at $1,000. &quot;Not yet&quot; is pencilled on the sticky note.</dd></div><div><dt>Motion</dt><dd><span class="chip">Result card rises, handwriting on the note</span></dd></div><div><dt>Next</dt><dd>Glide up and over the desk</dd></div></dl>
+</article></div></section><section class="act"><div class="act-head"><h2>Act 5 · See what&#x27;s coming</h2><span>0:33.7 – 0:52.8</span><p>Your line: &quot;forecast, identify trends, and adapt strategies for long-term success.&quot;</p></div><div class="grid"><article class="shot" id="s13" data-in="33.7" data-out="39.9" data-k="4">
+  <div class="shot-top"><b>13<span class="ph">CHART</span></b><span>0:33.7 – 0:39.9</span></div>
+  <a class="frame" href="frames/13.jpg" target="_blank" rel="noopener"><img src="frames/13.jpg" alt="Shot 13: Coin rolls lay out two years of monthly sales, like a bar chart on the desk. Each row grows as its month is reached." loading="lazy" width="720" height="1280"></a>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Now keep your records accurate, month after month, and you start to see trends: patterns that repeat over time."</dd></div><div><dt>Visual</dt><dd>Coin rolls lay out two years of monthly sales, like a bar chart on the desk. Each row grows as its month is reached.</dd></div><div><dt>Motion</dt><dd><span class="chip">Rows grow month by month</span></dd></div><div><dt>Next</dt><dd>Push toward the top rows</dd></div></dl>
+</article><article class="shot" id="s14" data-in="39.9" data-out="41.6" data-k="4">
+  <div class="shot-top"><b>14<span class="ph">CHART</span></b><span>0:39.9 – 0:41.6</span></div>
+  <a class="frame" href="frames/14.jpg" target="_blank" rel="noopener"><img src="frames/14.jpg" alt="Shot 14: Amber bands light up both January rows, so the repeat is easy to see." loading="lazy" width="720" height="1280"></a>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Maybe sales dip every January."</dd></div><div><dt>Visual</dt><dd>Amber bands light up both January rows, so the repeat is easy to see.</dd></div><div><dt>Motion</dt><dd><span class="chip">Band wipes across each row</span></dd></div><div><dt>Next</dt><dd>Glide down to the last row</dd></div></dl>
+</article><article class="shot" id="s15" data-in="41.6" data-out="45.9" data-k="4">
+  <div class="shot-top"><b>15<span class="ph">CHART</span></b><span>0:41.6 – 0:45.9</span></div>
+  <a class="frame" href="frames/15.jpg" target="_blank" rel="noopener"><img src="frames/15.jpg" alt="Shot 15: Below December, a translucent coin roll fades in for next January." loading="lazy" width="720" height="1280"></a>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"That lets you forecast, which means making your best estimate of what&#x27;s coming."</dd></div><div><dt>Visual</dt><dd>Below December, a translucent coin roll fades in for next January.</dd></div><div><dt>Motion</dt><dd><span class="chip">Ghost coins fade in, one at a time</span></dd></div><div><dt>Next</dt><dd>Glide down to desk level</dd></div></dl>
+</article><article class="shot" id="s16" data-in="45.9" data-out="50.2" data-k="4">
+  <div class="shot-top"><b>16<span class="ph">JAR</span></b><span>0:45.9 – 0:50.2</span></div>
+  <a class="frame" href="frames/16.jpg" target="_blank" rel="noopener"><img src="frames/16.jpg" alt="Shot 16: Coins drop into a glass jar labelled January." loading="lazy" width="720" height="1280"></a>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"So you can adapt early. Set money aside before the slow month arrives."</dd></div><div><dt>Visual</dt><dd>Coins drop into a glass jar labelled January.</dd></div><div><dt>Motion</dt><dd><span class="chip">Coin drop into the jar</span></dd></div><div><dt>Next</dt><dd>Glide back to the ledger</dd></div></dl>
+</article><article class="shot" id="s17" data-in="50.2" data-out="52.8" data-k="4">
+  <div class="shot-top"><b>17<span class="ph">BLOCKS</span></b><span>0:50.2 – 0:52.8</span></div>
+  <a class="frame" href="frames/17.jpg" target="_blank" rel="noopener"><img src="frames/17.jpg" alt="Shot 17: Back to the tower from shot 04. A fourth block lands on top: Long-term success." loading="lazy" width="720" height="1280"></a>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"That&#x27;s how clear records support long-term success."</dd></div><div><dt>Visual</dt><dd>Back to the tower from shot 04. A fourth block lands on top: Long-term success.</dd></div><div><dt>Motion</dt><dd><span class="chip">Block drop, a callback to shot 04</span></dd></div><div><dt>Next</dt><dd>Glide left to the notebook</dd></div></dl>
+</article></div></section><section class="act"><div class="act-head"><h2>Act 6 · Your turn</h2><span>0:52.8 – 1:01.4</span><p>One action anyone can finish this week, then a question for the comments. No offer.</p></div><div class="grid"><article class="shot" id="s18" data-in="52.8" data-out="59.4" data-k="5">
+  <div class="shot-top"><b>18<span class="ph">NOTEBOOK</span></b><span>0:52.8 – 0:59.4</span></div>
+  <a class="frame" href="frames/18.jpg" target="_blank" rel="noopener"><img src="frames/18.jpg" alt="Shot 18: A spiral notebook. Each item ticks as the voice names it." loading="lazy" width="720" height="1280"></a>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"This week, open your last three months. Write down your revenue, your expenses, and the cash left at month&#x27;s end."</dd></div><div><dt>Visual</dt><dd>A spiral notebook. Each item ticks as the voice names it.</dd></div><div><dt>Motion</dt><dd><span class="chip">Tick draw, line by line</span></dd></div><div><dt>Next</dt><dd>Camera rises to the full desk</dd></div></dl>
+</article><article class="shot" id="s19" data-in="59.4" data-out="61.4" data-k="5">
+  <div class="shot-top"><b>19<span class="ph">END</span></b><span>0:59.4 – 1:01.4</span></div>
+  <a class="frame" href="frames/19.jpg" target="_blank" rel="noopener"><img src="frames/19.jpg" alt="Shot 19: The whole sunlit desk from above, with the logo and the question, held for 3 seconds. No website." loading="lazy" width="720" height="1280"></a>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"What&#x27;s the first pattern you notice?"</dd></div><div><dt>Visual</dt><dd>The whole sunlit desk from above, with the logo and the question, held for 3 seconds. No website.</dd></div><div><dt>Motion</dt><dd><span class="chip">Words blur in, logo settles</span></dd></div><div><dt>Next</dt><dd>End</dd></div></dl>
+</article></div></section>
+
+<section class="act">
+  <h2 class="sec">Before I render</h2>
+  <ul class="todo">
+    <li><b>Script:</b> please approve the longer script, or tell me if you want a short reel using only your 37 words.</li>
+    <li><b>Look:</b> this uses the same desk as Bill Reminders v2. Tell me if you'd like a change so the two reels feel less alike.</li>
+    <li><b>Voice-over:</b> please record the script and add it to the VO folder as VO 11. It's saved as VO 11 Script - Effective Bookkeeping.txt. I'll time every shot to the recording and won't add pauses.</li>
+    <li><b>Music:</b> MBG 1 is proposed, at the same low level as Bill Reminders. Tell me if you'd rather use MBG 2.</li>
+    <li><b>Text effects:</b> all 26 effects in Motion Graphics References have now been used at least once, so the text uses the soft blur-in from Bill Reminders. The new motion here is in the objects: falling blocks, the coin-roll chart and the jar.</li>
+    <li><b>Sample figures:</b> the balance, the March figures and the January dip are made up for illustration. The March figures add up: $12,000 in sales, less $4,000 unpaid, less $7,000 in expenses, leaves $1,000.</li>
+    <li>Type <b>"go"</b> when you're happy and I'll build and render it.</li>
+  </ul>
+</section>
+</div>
+
+<script>
+(() => {
+  const tl = document.getElementById('timeline');
+  const shots = [...document.querySelectorAll('article.shot')];
+  const total = Math.max(...shots.map(s => +s.dataset.out));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  shots.forEach(s => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.style.flex = String((s.dataset.out - s.dataset.in) / total);
+    if (s.dataset.k % 2) b.className = 'alt';
+    b.textContent = s.id.slice(1);
+    b.title = 'Go to shot ' + s.id.slice(1);
+    b.addEventListener('click', () => s.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'}));
+    tl.appendChild(b);
+  });
+})();
+</script>

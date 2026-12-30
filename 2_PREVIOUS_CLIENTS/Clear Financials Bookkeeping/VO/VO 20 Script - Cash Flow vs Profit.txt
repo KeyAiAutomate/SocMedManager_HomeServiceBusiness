@@ -1,0 +1,28 @@
+VO 20 Script - Cash Flow vs. Profit (Profitable but still short on cash?)
+Week 4 · Tue, Dec 8 · Reel ~1:11 · 191 words · natural pace, educational creator delivery
+
+You made a profit this month. So why is your bank account almost empty? Because profit and cash aren't the same thing.
+
+Profit is on paper. Cash is what's in the bank, right now.
+
+Say you run a coffee shop that also does catering. November sales: twelve thousand. Expenses: eight thousand. That's four thousand in profit. But your bank balance went down sixteen hundred. Where did it go?
+
+First, unpaid invoices. A sale usually counts as income when you send the invoice, not when you get paid. Two catering clients still owe you thirty-five hundred. Profit, but not cash yet.
+
+Second, cash that leaves without being an expense. Your loan payment? Only the interest is an expense. The other nine hundred pays down the loan. Bulk coffee beans? That's inventory until it sells. Another twelve hundred. Your cash drops. Your profit doesn't move.
+
+It all comes down to timing. That's why owners track both. The profit and loss shows if you're making money. The cash flow statement shows where the cash went.
+
+Profit on paper. Cash in the bank. Track both, and there are no surprises. Follow for more cash flow tips.
+
+---
+Numbers: profit +4,000 - unpaid invoices 3,500 - loan principal 900 - inventory 1,200 = change in cash -1,600.
+
+
+Voice takes (VO 20 Voice Options/), edge-tts, natural pace:
+Andrew natural       en-US-AndrewMultilingualNeural  +3% +1Hz  1:08.6  (storyboard timed to this one)
+Emma natural         en-US-EmmaMultilingualNeural    +3% +2Hz  1:10.9
+Ava natural          en-US-AvaMultilingualNeural     +5% +2Hz  1:11.6
+Brian natural        en-US-BrianMultilingualNeural   +5% +1Hz  1:12.3
+Aria narrator        en-US-AriaNeural                +5%       1:25.6
+Christopher narrator en-US-ChristopherNeural         +5%       1:26.8

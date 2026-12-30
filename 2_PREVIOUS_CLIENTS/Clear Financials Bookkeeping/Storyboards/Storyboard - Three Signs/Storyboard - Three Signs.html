@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3 Signs Your Books Need Attention · Storyboard v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Poppins:wght@500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#EAEDF2; --paper:#F8F9FA; --ink:#344754; --muted:#5f6b72; --rule:#BCBEC0;
+  --accent:#2f6f6c; --accent-soft:#AFE2E3; --go:#5f8f22;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --cap:"Poppins","Segoe UI",system-ui,sans-serif;
+  --teal:#2f7f78; --teal-d:#24645f; --slate:#2c3a40; --amber:#d98a2b; --green:#8CC040;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:14px; line-height:1.5; padding:32px 16px 64px}
+.wrap{max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:40px}
+header{display:flex; flex-direction:column; gap:14px}
+.brandrow{display:flex; align-items:center; gap:12px}
+.brandrow img{width:60px; height:auto}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+h1{font-family:var(--display); font-weight:800; font-size:clamp(30px,5vw,50px); line-height:1.03; letter-spacing:-.02em; margin:0; text-wrap:balance}
+h1 em{font-style:normal; color:var(--go)}
+.lede{max-width:74ch; color:var(--muted); margin:0; font-size:15px}
+.spec{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border:1px solid var(--rule); border-radius:10px; background:var(--paper); overflow:hidden; margin:0}
+.spec div{padding:12px 14px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); margin:0 -1px -1px 0; min-width:0}
+.spec dt{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted)}
+.spec dd{margin:2px 0 0; font-weight:600}
+section > h2{font-family:var(--display); font-size:22px; font-weight:700; margin:0 0 10px; letter-spacing:-.01em}
+.change{background:var(--paper); border:1px solid var(--rule); border-left:4px solid var(--accent); border-radius:10px; padding:16px 18px; max-width:80ch}
+.change ul{margin:6px 0 0; padding-left:20px}
+.change li{margin:4px 0}
+.refs{display:flex; gap:10px; overflow-x:auto; padding-bottom:4px}
+.refs figure{margin:0; flex:0 0 120px}
+.refs img{width:120px; aspect-ratio:9/16; object-fit:cover; border-radius:8px; display:block; border:1px solid var(--rule)}
+.refs figcaption{font-size:11.5px; color:var(--muted); margin-top:4px; line-height:1.35}
+.script{background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:20px 22px; display:flex; flex-direction:column; gap:10px; max-width:74ch}
+.script p{margin:0; font-size:16px; line-height:1.65}
+.script .dir{font-size:13px; color:var(--muted); border-top:1px solid var(--rule); padding-top:10px}
+.timeline-bar{position:sticky; top:0; z-index:20; background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; box-shadow:0 6px 20px rgba(52,71,84,.08)}
+.timeline-bar small{color:var(--muted); font-size:12px}
+.timeline{display:flex; height:26px; border-radius:6px; overflow:hidden; background:var(--bg)}
+.timeline a{display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; border-right:1px solid var(--paper); background:var(--accent-soft); color:var(--ink); font-family:var(--mono); font-size:11px; text-decoration:none}
+.timeline a:nth-child(odd){filter:brightness(.94)}
+.timeline a:hover{background:var(--go); color:#fff}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:28px}
+.shot{display:flex; flex-direction:column; gap:10px; scroll-margin-top:90px}
+.shot-top{display:flex; justify-content:space-between; align-items:baseline; font-family:var(--mono); font-size:12px; color:var(--muted)}
+.shot-top b{font-family:var(--display); font-size:18px; color:var(--ink)}
+.vo{margin:0; font-size:14.5px; line-height:1.5}
+.vo mark{background:var(--accent-soft); color:inherit; padding:0 3px; border-radius:3px}
+.notes{margin:0; font-size:13px; color:var(--muted)}
+.notes b{color:var(--ink); font-weight:600}
+ol.todo{margin:6px 0 0; padding-left:20px}
+ol.todo li{margin:6px 0}
+code{font-family:var(--mono); font-size:12.5px; background:var(--bg); padding:1px 5px; border-radius:4px}
+
+/* ============ 9:16 frame: the sunlit desk world ============ */
+.frame{position:relative; aspect-ratio:9/16; width:100%; border-radius:14px; overflow:hidden; container-type:inline-size; box-shadow:0 10px 28px rgba(52,71,84,.18); isolation:isolate;
+  background:
+    radial-gradient(120% 70% at 70% 30%, rgba(255,214,160,.38), transparent 60%),
+    repeating-linear-gradient(97deg, rgba(90,45,15,.0) 0 1.2cqw, rgba(90,45,15,.06) 1.2cqw 1.5cqw, rgba(255,230,200,.04) 1.5cqw 3.1cqw),
+    repeating-linear-gradient(97deg, transparent 0 23.6cqw, rgba(70,35,12,.35) 23.6cqw 24cqw),
+    linear-gradient(170deg,#c98a4f,#b5743c 55%,#a5662f);}
+.frame.close{background:
+    radial-gradient(110% 60% at 60% 40%, rgba(255,214,160,.42), transparent 62%),
+    repeating-linear-gradient(94deg, rgba(90,45,15,.0) 0 2.4cqw, rgba(90,45,15,.07) 2.4cqw 3cqw, rgba(255,230,200,.05) 3cqw 6cqw),
+    repeating-linear-gradient(94deg, transparent 0 47cqw, rgba(70,35,12,.35) 47cqw 47.7cqw),
+    linear-gradient(170deg,#cb8d52,#b5743c 60%,#a1622c);}
+/* window gobo: soft diagonal mullion + leaf shadows */
+.frame::after{content:""; position:absolute; inset:-20%; z-index:30; pointer-events:none; mix-blend-mode:multiply; filter:blur(1.6cqw);
+  background:
+    linear-gradient(118deg, transparent 0 30%, rgba(70,35,10,.16) 30% 32%, transparent 32% 62%, rgba(70,35,10,.14) 62% 64%, transparent 64% 100%),
+    radial-gradient(9% 5% at 18% 22%, rgba(40,50,20,.35), transparent 70%),
+    radial-gradient(6% 9% at 24% 30%, rgba(40,50,20,.3), transparent 70%),
+    linear-gradient(128deg, rgba(60,30,8,.30) 0 18%, transparent 30%);}
+.frame.nogobo::after{opacity:.45}
+.frame .tc{position:absolute; top:3cqw; right:3.5cqw; z-index:40; font-family:var(--mono); font-size:3cqw; color:rgba(255,255,255,.85); background:rgba(0,0,0,.28); padding:.4cqw 1.6cqw; border-radius:99px}
+
+.obj{position:absolute; z-index:5}
+.shadow{box-shadow: 1.2cqw 2.4cqw 3.2cqw rgba(60,28,6,.38), .3cqw .6cqw .8cqw rgba(60,28,6,.25)}
+/* tablet */
+.tab{background:var(--slate); border-radius:4cqw; padding:2.6cqw}
+.tab .scr{background:#f7f8f6; border-radius:1.6cqw; overflow:hidden; height:100%; display:flex; flex-direction:column}
+.tab .hd{background:var(--teal); color:#fff; font-family:var(--cap); font-weight:700; font-size:4.2cqw; padding:2.2cqw 3.4cqw; display:flex; justify-content:space-between; align-items:center}
+.tab .hd small{font-weight:500; font-size:2.6cqw; opacity:.85}
+.rows{padding:1.6cqw 3.4cqw; display:flex; flex-direction:column; gap:.4cqw; font-family:var(--cap); color:#2c3a40}
+.row{display:flex; justify-content:space-between; align-items:center; gap:2cqw; font-size:3.1cqw; padding:1.5cqw 0; border-bottom:.25cqw solid #e2e6e4}
+.row .amt{font-weight:600; white-space:nowrap}
+.row .pos{color:#4f7f1d}
+.tag{font-size:2.3cqw; font-weight:600; padding:.3cqw 1.4cqw; border-radius:99px; white-space:nowrap}
+.tag.u{background:#fbe6cc; color:#9a5a12}
+.tag.ok{background:#e1f0cf; color:#4a7a17}
+.sample{font-family:var(--cap); font-size:2.2cqw; font-weight:600; color:#9aa3a6; letter-spacing:.12em; text-transform:uppercase}
+/* paper */
+.paper{background:#fbfaf6; border-radius:.6cqw; padding:3cqw; font-family:var(--cap); color:#2c3a40}
+.paper .t{font-weight:800; font-size:4.6cqw; letter-spacing:.02em}
+.paper .l{height:.9cqw; background:#dcdcd6; border-radius:1cqw; margin:1.6cqw 0}
+.rcpt{background:#fffefa; width:20cqw; padding:2cqw; border-radius:.3cqw; clip-path:polygon(0 0,100% 0,100% 94%,90% 100%,80% 94%,70% 100%,60% 94%,50% 100%,40% 94%,30% 100%,20% 94%,10% 100%,0 94%)}
+.rcpt i{display:block; height:.7cqw; background:#d9d8d2; margin:1.2cqw 0; border-radius:1cqw}
+.rcpt b{display:block; font-family:var(--cap); font-size:2.4cqw; color:#55606a; font-weight:700}
+.sticky{width:19cqw; height:19cqw; background:#f4dc74; font-family:"Segoe Print","Comic Sans MS",cursive; font-size:2.8cqw; color:#5a4a10; padding:2cqw; line-height:1.25}
+.mug{width:17cqw; height:17cqw; border-radius:50%; background:radial-gradient(circle at 50% 50%, #3b2412 0 52%, #e9e4dc 54% 72%, #d8d1c6 74%)}
+.mug::after{content:""; position:absolute; right:-4.2cqw; top:5.5cqw; width:6cqw; height:6cqw; border:1.6cqw solid #e2dcd2; border-radius:50%}
+.coin{width:7cqw; height:7cqw; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff1b0, #e2b13a 45%, #b9861c 80%); box-shadow:.4cqw .8cqw 1cqw rgba(60,28,6,.4)}
+.plant{width:34cqw; height:34cqw; border-radius:50%; background:
+  radial-gradient(30% 14% at 30% 30%, #4f8a3a 60%, transparent 62%),
+  radial-gradient(14% 30% at 62% 26%, #5b9844 60%, transparent 62%),
+  radial-gradient(30% 13% at 70% 64%, #3f7a30 60%, transparent 62%),
+  radial-gradient(13% 30% at 34% 68%, #4c8838 60%, transparent 62%),
+  radial-gradient(22% 22% at 50% 50%, #6a4a2a 60%, transparent 62%)}
+.laptop{width:46cqw; height:32cqw; background:#c9cdd0; border-radius:2cqw; padding:2.4cqw}
+.laptop i{display:block; height:100%; border-radius:1cqw; background:repeating-linear-gradient(0deg,#3a4146 0 1.4cqw,#2e3438 1.4cqw 2.8cqw)}
+/* split-flap counter */
+.flap{display:flex; flex-direction:column; align-items:center; gap:.8cqw}
+.flap .lab{font-family:var(--cap); font-weight:700; font-size:2.6cqw; letter-spacing:.2em; color:#fff; background:var(--teal-d); padding:.4cqw 1.8cqw; border-radius:99px}
+.flap .d{position:relative; width:17cqw; height:21cqw; border-radius:1.6cqw; background:linear-gradient(#2f3b41 0 49.4%, #1e272b 49.4% 50.6%, #283338 50.6%); color:#f6f3ea; font-family:var(--cap); font-weight:800; font-size:15cqw; line-height:21cqw; text-align:center}
+.flap .d.mid::before{display:none;content:""; position:absolute; left:0; right:0; top:0; height:50%; background:linear-gradient(#3a474d,#2f3b41); border-radius:1.6cqw 1.6cqw 0 0; transform-origin:bottom; transform:perspective(40cqw) rotateX(-58deg); box-shadow:0 1cqw 1.4cqw rgba(0,0,0,.35)}
+/* captions */
+.caps{position:absolute; left:6cqw; right:6cqw; z-index:50; display:flex; flex-direction:column; align-items:center; gap:1.2cqw; text-align:center}
+.cap{font-family:var(--cap); font-weight:700; font-size:5.4cqw; line-height:1.15; padding:1.2cqw 3cqw; border-radius:1.6cqw; box-shadow:0 1cqw 2.4cqw rgba(40,20,5,.25)}
+.cap.t{background:var(--teal); color:#fff}
+.cap.w{background:#fbfaf6; color:#24323a}
+.cap.sm{font-size:4.2cqw; font-weight:600}
+.cap .hl{color:var(--teal)}
+.cap.t .hl{color:#d6f39e}
+/* calendar */
+.cal{display:grid; grid-template-columns:repeat(7,1fr); gap:.9cqw; padding:2cqw 3cqw 3cqw; font-family:var(--cap); font-size:3.2cqw; text-align:center; color:#2c3a40}
+.cal .dw{font-size:2.4cqw; font-weight:700; color:#8a9499}
+.cal .c{padding:1cqw 0; border-radius:1cqw}
+.cal .past{background:#f1dcc3; color:#9a5a12}
+.cal .now{background:var(--amber); color:#fff; font-weight:700}
+.cal .due{outline:.7cqw solid #c9472c; color:#c9472c; font-weight:800; border-radius:50%}
+.bars{display:flex; align-items:flex-end; gap:3cqw; height:22cqw; padding:0 4cqw}
+.bars i{flex:1; border-radius:1cqw 1cqw 0 0}
+.motion{position:absolute; z-index:45; pointer-events:none; border:.5cqw dashed rgba(255,255,255,.75); border-radius:2cqw}
+.arrow{position:absolute; z-index:45; font-family:var(--mono); font-size:2.6cqw; color:#fff; background:rgba(0,0,0,.35); padding:.4cqw 1.4cqw; border-radius:99px}
+/* ---- v2 additions ---- */
+.grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.det{margin:0; display:grid; grid-template-columns:auto 1fr; gap:4px 10px; font-size:13px; color:var(--muted); border-top:1px solid var(--rule); padding-top:8px}
+.det dt{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); padding-top:2px}
+.det dd{margin:0}
+.voices{display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:14px}
+.voice{background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:8px}
+.voice.pick{border-color:var(--go); box-shadow:0 0 0 2px rgba(95,143,34,.18)}
+.voice h3{margin:0; font-family:var(--display); font-size:17px; display:flex; justify-content:space-between; align-items:baseline}
+.voice h3 span{font-family:var(--mono); font-size:12px; color:var(--muted); font-weight:500}
+.voice p{margin:0; font-size:13px; color:var(--muted)}
+.voice audio{width:100%; height:36px}
+.badge{font-family:var(--mono); font-size:10px; color:#fff; background:var(--go); border-radius:99px; padding:1px 7px; vertical-align:2px}
+.acts{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px}
+.act{background:var(--paper); border:1px solid var(--rule); border-radius:10px; padding:12px 14px}
+.act b{font-family:var(--display); font-size:15px; display:block}
+.act span{font-family:var(--mono); font-size:11px; color:var(--accent)}
+.act p{margin:4px 0 0; font-size:13px; color:var(--muted)}
+/* new props */
+.card{width:22cqw; height:30cqw; border-radius:2cqw; background:linear-gradient(150deg,#348a82,#24645f); color:#fff; font-family:var(--cap); font-weight:800; font-size:12cqw; display:flex; align-items:center; justify-content:center; border:1cqw solid #f6f3ea}
+.tray{width:27cqw; height:34cqw; border-radius:2cqw; background:linear-gradient(#8a5a33,#6e4424); padding:2.2cqw; display:flex; flex-direction:column; gap:1.4cqw; align-items:center}
+.tray .in{flex:1; width:100%; border-radius:1.2cqw; background:linear-gradient(#5e3a1e,#7a4d2a); position:relative}
+.tray .lb{font-family:var(--cap); font-weight:700; font-size:3.4cqw; color:#fff; background:var(--teal); padding:.6cqw 2.4cqw; border-radius:99px}
+.phone{width:34cqw; height:62cqw; border-radius:5cqw; background:#1f2629; padding:1.8cqw}
+.phone .scr{height:100%; border-radius:3.6cqw; background:#f7f8f6; overflow:hidden; font-family:var(--cap)}
+.phone .hd{background:var(--teal); color:#fff; font-weight:700; font-size:3.2cqw; padding:3.4cqw 2.6cqw 1.8cqw}
+.mail{font-size:2.3cqw; padding:1.4cqw 2.6cqw; border-bottom:.25cqw solid #e2e6e4; color:#2c3a40}
+.mail b{display:block; font-size:2.5cqw}
+.keys{width:16cqw; height:9cqw; border-radius:4cqw 1cqw 1cqw 4cqw; background:linear-gradient(#3a3f42,#22272a)}
+.keys::after{content:""; position:absolute; left:14cqw; top:2.6cqw; width:10cqw; height:3.6cqw; background:linear-gradient(#e0e3e5,#a9b0b4); clip-path:polygon(0 0,100% 0,100% 40%,85% 40%,80% 100%,70% 40%,55% 100%,45% 40%,0 40%)}
+.box{width:44cqw; height:28cqw; background:linear-gradient(#c7a27a,#b08860); border-radius:1cqw}
+.folders{display:flex; flex-wrap:wrap; gap:1.6cqw; width:80cqw}
+.fold{width:18cqw; height:13cqw; border-radius:.8cqw; background:linear-gradient(#f0d9a6,#e4c78a); position:relative; font-family:var(--cap); font-weight:700; font-size:2.8cqw; color:#6a4e1c; display:flex; align-items:flex-end; justify-content:space-between; padding:1cqw 1.4cqw}
+.fold::before{content:""; position:absolute; left:1cqw; top:-2cqw; width:8cqw; height:2.4cqw; background:#f0d9a6; border-radius:.8cqw .8cqw 0 0}
+.fold i{font-style:normal; color:#4a7a17}
+.odo{display:flex; gap:.6cqw}
+.odo span{background:#1f2629; color:#f6f3ea; font-family:var(--mono); font-weight:500; font-size:5.6cqw; padding:.6cqw 1cqw; border-radius:.8cqw}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brandrow"><img src="clear-financials-logo.png" alt="Clear Financials logo"><span class="eyebrow">Clear Financials · Week 2 · Mon, Nov 23 · Bookkeeping · Storyboard v2</span></div>
+  <h1>3 Signs Your Books <em>Need Attention</em></h1>
+  <p class="lede">A one-minute reel in the same warm, sunlit 3D desk world as <b>Bill Reminders v2</b>: no people, a gliding camera, window-and-leaf shadows, teal tablets, paper and gold coins, and stacked teal-and-white caption pills. Each sign now gets three beats: the sign, why it happens, and what it means. One desk starts cluttered and ends organized, and a split-flap counter on the desk turns 1 → 2 → 3 as each sign arrives.</p>
+  <dl class="spec">
+    <div><dt>Format</dt><dd>Reel · 1080 × 1920</dd></div>
+    <div><dt>Length</dt><dd>~0:59 · 13 shots</dd></div>
+    <div><dt>Look</dt><dd>Bill Reminders v2 (Ref 2 desk)</dd></div>
+    <div><dt>VO</dt><dd>VO 16 · 141 words · 6 options</dd></div>
+    <div><dt>Music</dt><dd>MBG 1 or MBG 2 (your pick)</dd></div>
+    <div><dt>Mascot</dt><dd>None</dd></div>
+  </dl>
+</header>
+
+<section>
+  <h2>Voice options (VO 16)</h2>
+  <p class="notes" style="margin:0 0 12px">All six read the script word for word. Files are in <code>VO/VO 16 Voice Options/</code>. Shot timings below follow the Aria take (58.2 s + 0.3 s lead-in + ~1 s tail ≈ 0:59.5). With a vlogger voice (54–56 s), every cut moves earlier in the same order, and the reel lands at about 0:57.</p>
+  <div class="voices">
+    <div class="voice pick"><h3>Aria · narrator <span>58.2 s</span></h3><p><span class="badge">CLOSEST TO 1:00</span> Calm, clear, professional. You picked this voice for Mileage Tracking. Rate +6%.</p><audio controls preload="none" src="../../VO/VO%2016%20Voice%20Options/VO%2016%20-%20Aria%20narrator.mp3"></audio></div>
+    <div class="voice"><h3>Christopher · narrator <span>59.2 s</span></h3><p>A warm, steady male narrator. Rate +6%.</p><audio controls preload="none" src="../../VO/VO%2016%20Voice%20Options/VO%2016%20-%20Christopher%20narrator.mp3"></audio></div>
+    <div class="voice"><h3>Ava · vlogger <span>55.3 s</span></h3><p>The Payroll Frequency voice: friendly and upbeat, social-media style. Pitch +2 Hz.</p><audio controls preload="none" src="../../VO/VO%2016%20Voice%20Options/VO%2016%20-%20Ava%20vlogger.mp3"></audio></div>
+    <div class="voice"><h3>Emma · vlogger <span>54.1 s</span></h3><p>Bright and conversational. Rate −3%, pitch +2 Hz.</p><audio controls preload="none" src="../../VO/VO%2016%20Voice%20Options/VO%2016%20-%20Emma%20vlogger.mp3"></audio></div>
+    <div class="voice"><h3>Andrew · vlogger <span>56.2 s</span></h3><p>A relaxed, confident male vlogger. Pitch +2 Hz.</p><audio controls preload="none" src="../../VO/VO%2016%20Voice%20Options/VO%2016%20-%20Andrew%20vlogger.mp3"></audio></div>
+    <div class="voice"><h3>Brian · vlogger <span>55.9 s</span></h3><p>A casual, easy-going male vlogger. Pitch +2 Hz.</p><audio controls preload="none" src="../../VO/VO%2016%20Voice%20Options/VO%2016%20-%20Brian%20vlogger.mp3"></audio></div>
+  </div>
+</section>
+
+<section>
+  <h2>Script (VO 16 · 141 words)</h2>
+  <div class="script">
+    <p>Can't tell if you made money last month? That's a sign your books need attention. Here are three to watch for.</p>
+    <p>Sign one: transactions are piling up uncategorized. A category tells your books what each dollar is: a sale, an expense, or a loan. Without categories, your profit and loss report can't show what you actually earned.</p>
+    <p>Sign two: your bank balance doesn't match your records. One missed fee, or a double entry, and the numbers drift apart. Comparing the two each month is called reconciling. When they match, the difference is zero.</p>
+    <p>Sign three: you scramble every time taxes are due. Receipts are in the car, the inbox, and a shoebox, and the deadline is days away. Records kept as you go turn tax time into a quick check.</p>
+    <p>Sound familiar? Small fixes now save big headaches later.</p>
+    <p>Save this, and check your books this week.</p>
+    <p class="dir">Educational, not selling. Each sign gets three beats: the sign, why it happens, and what it means. Two terms are explained: category and reconciling. The last line is the brief's own CTA. Saved as <code>VO/VO 16 Script - Three Signs.txt</code>.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Structure</h2>
+  <div class="acts">
+    <div class="act"><span>0:00–0:08 · shots 1–2</span><b>Hook</b><p>A cluttered desk and a P&amp;L full of question marks. Three face-down cards set up the list.</p></div>
+    <div class="act"><span>0:08–0:23 · shots 3–5</span><b>Sign 1 · Uncategorized</b><p>The pile, what a category is (sale, expense or loan trays), and why profit goes blank.</p></div>
+    <div class="act"><span>0:23–0:38 · shots 6–8</span><b>Sign 2 · Doesn't match</b><p>$324 apart, the two causes, then reconciling down to $0.00.</p></div>
+    <div class="act"><span>0:38–0:51 · shots 9–11</span><b>Sign 3 · Tax scramble</b><p>A deadline closing in, receipts in three places, and the same desk with monthly folders.</p></div>
+    <div class="act"><span>0:51–0:59 · shots 12–13</span><b>Payoff + end</b><p>Shot 1's desk, organized, then a flat logo, the tagline and "Save this".</p></div>
+  </div>
+</section>
+
+<div class="timeline-bar">
+  <div class="timeline">
+    <a href="#s1" style="flex:5.9">01</a><a href="#s2" style="flex:2.2">02</a><a href="#s3" style="flex:4.2">03</a><a href="#s4" style="flex:5.5">04</a><a href="#s5" style="flex:5.4">05</a><a href="#s6" style="flex:3.8">06</a><a href="#s7" style="flex:4.3">07</a><a href="#s8" style="flex:6.2">08</a><a href="#s9" style="flex:3.8">09</a><a href="#s10" style="flex:5.4">10</a><a href="#s11" style="flex:3.8">11</a><a href="#s12" style="flex:5">12</a><a href="#s13" style="flex:4">13</a>
+  </div>
+  <small>0:00 → 0:59.5 · cuts sit in the pauses of the Aria take (found with silencedetect) · tap a block to jump to that shot</small>
+</div>
+
+<section class="grid">
+
+<!-- 01 HOOK -->
+<article class="shot" id="s1">
+  <div class="shot-top"><b>01 · Hook</b><span>0:00.0–0:05.9</span></div>
+  <div class="frame">
+    <span class="tc">0:00</span>
+    <div class="obj plant" style="left:-10cqw;top:-8cqw"></div>
+    <div class="obj laptop shadow" style="left:48cqw;top:9cqw;transform:rotate(-24deg)"><i></i></div>
+    <div class="obj rcpt shadow" style="left:8cqw;top:30cqw;transform:rotate(-18deg)"><b>RECEIPT</b><i></i><i></i><i style="width:60%"></i></div>
+    <div class="obj rcpt shadow" style="left:22cqw;top:38cqw;transform:rotate(14deg)"><b>RECEIPT</b><i></i><i style="width:70%"></i><i></i></div>
+    <div class="obj rcpt shadow" style="left:4cqw;top:52cqw;transform:rotate(6deg)"><b>INVOICE</b><i></i><i></i><i style="width:50%"></i></div>
+    <div class="obj paper shadow" style="left:38cqw;top:50cqw;width:34cqw;transform:rotate(-9deg)"><div class="t" style="font-size:3.4cqw">BANK STATEMENT</div><div class="l"></div><div class="l" style="width:70%"></div><div class="l"></div><div class="l" style="width:55%"></div></div>
+    <div class="obj sticky shadow" style="left:70cqw;top:46cqw;transform:rotate(8deg)">P&amp;L??<br>ask Sam</div>
+    <div class="obj mug shadow" style="left:72cqw;top:78cqw"></div>
+    <div class="obj tab shadow" style="left:20cqw;top:76cqw;width:44cqw;height:40cqw;transform:rotate(7deg)"><div class="scr"><div class="hd">October<small>P&amp;L</small></div><div class="rows"><div class="row">Income<span class="amt">?</span></div><div class="row">Expenses<span class="amt">?</span></div><div class="row"><b>Net income</b><span class="amt" style="color:var(--amber)">?</span></div></div></div></div>
+    <div class="obj flap" style="left:75cqw;top:100cqw;transform:rotate(-6deg) scale(.8)"><span class="lab">SIGN</span><span class="d shadow">0</span></div>
+    <div class="obj coin" style="left:62cqw;top:118cqw"></div><div class="obj coin" style="left:68cqw;top:122cqw"></div>
+    <div class="caps" style="top:128cqw"><span class="cap w">Made money</span><span class="cap t">last month?</span></div>
+  </div>
+  <p class="vo">"Can't tell if you <mark>made money last month</mark>? That's a sign your books <mark>need attention</mark>."</p>
+  <dl class="det">
+    <dt>Camera</dt><dd>Opens top-down over the cluttered desk, then drifts slowly with a 6° turn and a gentle push-in toward the tablet.</dd>
+    <dt>Motion</dt><dd>Sun through the window, and leaf shadows that sway a little. The tablet's P&amp;L shows "?" on all three lines, and the "?"s pulse once. A receipt slides off the pile.</dd>
+    <dt>Text</dt><dd>"Made money" and "last month?" pop up with a soft overshoot. On "need attention", both swap to "Your books" and "need attention".</dd>
+    <dt>SFX</dt><dd>Paper rustle, and a soft click when the "?"s pulse.</dd>
+  </dl>
+</article>
+
+<!-- 02 THREE TO WATCH -->
+<article class="shot" id="s2">
+  <div class="shot-top"><b>02 · Three to watch for</b><span>0:05.9–0:08.1</span></div>
+  <div class="frame close">
+    <span class="tc">0:06</span>
+    <div class="obj flap" style="left:40cqw;top:14cqw;transform:scale(.9)"><span class="lab">SIGN</span><span class="d shadow">0</span></div>
+    <div class="obj card shadow" style="left:6cqw;top:58cqw;transform:rotate(-8deg)">1</div>
+    <div class="obj card shadow" style="left:39cqw;top:54cqw">2</div>
+    <div class="obj card shadow" style="left:72cqw;top:58cqw;transform:rotate(8deg)">3</div>
+    <div class="obj coin" style="left:20cqw;top:96cqw"></div><div class="obj coin" style="left:70cqw;top:100cqw"></div>
+    <div class="caps" style="top:116cqw"><span class="cap t">3 signs</span><span class="cap w">to watch for</span></div>
+  </div>
+  <p class="vo">"Here are <mark>three</mark> to watch for."</p>
+  <dl class="det">
+    <dt>Transition</dt><dd>A ~0.8 s glide down and to the right, onto an open patch of desk.</dd>
+    <dt>Motion</dt><dd>Three teal cards slide in from off-frame, 0.15 s apart, and land with a small bounce. The split-flap counter sits above them on 0.</dd>
+    <dt>Text</dt><dd>"3 signs" and "to watch for".</dd>
+    <dt>SFX</dt><dd>Three soft card slaps.</dd>
+  </dl>
+</article>
+
+<!-- 03 SIGN ONE -->
+<article class="shot" id="s3">
+  <div class="shot-top"><b>03 · Sign one</b><span>0:08.1–0:12.3</span></div>
+  <div class="frame close">
+    <span class="tc">0:08</span>
+    <div class="obj flap" style="left:6cqw;top:10cqw;transform:rotate(-4deg)"><span class="lab">SIGN</span><span class="d mid shadow">1</span></div>
+    <div class="obj rcpt shadow" style="left:62cqw;top:6cqw;transform:rotate(16deg) scale(1.3)"><b>RECEIPT</b><i></i><i></i><i style="width:60%"></i></div>
+    <div class="obj tab shadow" style="left:7cqw;top:42cqw;width:86cqw;height:76cqw;transform:rotate(-3deg)"><div class="scr"><div class="hd">Transactions<small>27 to review</small></div><div class="rows">
+      <div class="row"><span>Stripe payout</span><span class="tag u">Uncategorized</span><span class="amt pos">+$1,240.00</span></div>
+      <div class="row"><span>Transfer from loan</span><span class="tag u">Uncategorized</span><span class="amt pos">+$5,000.00</span></div>
+      <div class="row"><span>Customer refund</span><span class="tag u">Uncategorized</span><span class="amt">−$86.00</span></div>
+      <div class="row"><span>Office supplies</span><span class="tag u">Uncategorized</span><span class="amt">−$64.18</span></div>
+      <div class="row" style="border:0"><span class="sample">Sample</span></div>
+    </div></div></div>
+    <div class="caps" style="top:128cqw"><span class="cap t">Uncategorized</span><span class="cap w">transactions piling up</span></div>
+  </div>
+  <p class="vo">"<mark>Sign one</mark>: transactions are piling up <mark>uncategorized</mark>."</p>
+  <dl class="det">
+    <dt>Transition</dt><dd>Card 1 slides toward the camera and fills the frame, opening into the transaction tablet.</dd>
+    <dt>Counter</dt><dd>Flips 0 → 1 in a single 0.6 s flap, top left.</dd>
+    <dt>Motion</dt><dd>The rows drop in one by one, and each orange "Uncategorized" tag stamps on with a small bounce. The count in the header ticks up: 4 … 12 … 27 to review.</dd>
+    <dt>SFX</dt><dd>A rubber-stamp thump on each tag, and the flap clack.</dd>
+  </dl>
+</article>
+
+<!-- 04 CATEGORY -->
+<article class="shot" id="s4">
+  <div class="shot-top"><b>04 · What a category is</b><span>0:12.3–0:17.8</span></div>
+  <div class="frame">
+    <span class="tc">0:12</span>
+    <div class="obj rcpt shadow" style="left:39cqw;top:6cqw;transform:rotate(-10deg)"><b>REFUND</b><i></i><i style="width:60%"></i></div>
+    <div class="obj coin" style="left:12cqw;top:20cqw"></div><div class="obj coin" style="left:18cqw;top:28cqw"></div>
+    <div class="obj paper shadow" style="left:66cqw;top:18cqw;width:24cqw;padding:2cqw;transform:rotate(9deg)"><div class="t" style="font-size:2.8cqw">LOAN</div><div style="font-weight:800;font-size:3.6cqw">$5,000</div></div>
+    <div class="obj tray shadow" style="left:4cqw;top:56cqw"><div class="in"><div class="coin" style="position:absolute;left:4cqw;top:6cqw"></div><div class="coin" style="position:absolute;left:11cqw;top:12cqw"></div></div><span class="lb">Sale</span></div>
+    <div class="obj tray shadow" style="left:36.5cqw;top:56cqw"><div class="in"><div class="rcpt" style="position:absolute;left:3cqw;top:3cqw;width:16cqw;transform:rotate(6deg)"><i></i><i></i></div></div><span class="lb">Expense</span></div>
+    <div class="obj tray shadow" style="left:69cqw;top:56cqw"><div class="in"></div><span class="lb">Loan</span></div>
+    <div class="caps" style="top:118cqw"><span class="cap t">Category</span><span class="cap w sm">tells your books what each dollar is</span></div>
+  </div>
+  <p class="vo">"A <mark>category</mark> tells your books what each dollar is: a <mark>sale</mark>, an <mark>expense</mark>, or a <mark>loan</mark>."</p>
+  <dl class="det">
+    <dt>Transition</dt><dd>Pull up and out to a wider top-down view of three wooden trays.</dd>
+    <dt>Motion</dt><dd>On "sale", gold coins drop into the Sale tray. On "expense", a receipt glides into Expense. On "loan", the $5,000 loan slip slides into Loan. Each tray's teal tab lights up as it fills.</dd>
+    <dt>Text</dt><dd>"Category" with "tells your books what each dollar is" (term explained). The three tab labels are the only other words on screen.</dd>
+    <dt>SFX</dt><dd>A coin jingle, a paper swish and a soft thunk, one per tray.</dd>
+  </dl>
+</article>
+
+<!-- 05 P&L -->
+<article class="shot" id="s5">
+  <div class="shot-top"><b>05 · Why profit goes blank</b><span>0:17.8–0:23.2</span></div>
+  <div class="frame close">
+    <span class="tc">0:18</span>
+    <div class="obj paper shadow" style="left:10cqw;top:16cqw;width:80cqw;height:92cqw;transform:rotate(2deg)">
+      <div class="t">PROFIT &amp; LOSS</div><div class="sample" style="margin-top:.6cqw">Sample · October</div>
+      <div class="row" style="margin-top:3cqw">Income<span class="amt" style="filter:blur(.8cqw)">$18,240</span></div>
+      <div class="row">Expenses<span class="amt" style="filter:blur(.8cqw)">$7,684</span></div>
+      <div class="row" style="border:0"><b>Net income</b><span class="amt" style="font-size:7cqw;color:var(--amber)">?</span></div>
+      <div style="margin-top:3cqw;background:#fbe6cc;color:#9a5a12;font-size:2.8cqw;font-weight:600;padding:1.6cqw 2.4cqw;border-radius:1.4cqw">A $5,000 loan counted as income</div>
+    </div>
+    <div class="obj coin" style="left:76cqw;top:104cqw"></div><div class="obj coin" style="left:82cqw;top:110cqw"></div>
+    <div class="caps" style="top:120cqw"><span class="cap t">Profit &amp; loss report</span><span class="cap w sm">can't show what you earned</span></div>
+  </div>
+  <p class="vo">"Without categories, your <mark>profit and loss report</mark> can't show what you actually earned."</p>
+  <dl class="det">
+    <dt>Transition</dt><dd>A sideways glide across the desk to a paper P&amp;L.</dd>
+    <dt>Motion</dt><dd>The income and expense numbers jitter in soft focus, and "Net income" resolves to an amber "?". The loan slip from shot 4 slides under the Income line, and the amber note "A $5,000 loan counted as income" appears.</dd>
+    <dt>Text</dt><dd>"Profit &amp; loss report" with "can't show what you earned".</dd>
+    <dt>SFX</dt><dd>A low "hmm" tone on the "?".</dd>
+  </dl>
+</article>
+
+<!-- 06 SIGN TWO -->
+<article class="shot" id="s6">
+  <div class="shot-top"><b>06 · Sign two</b><span>0:23.2–0:27.0</span></div>
+  <div class="frame">
+    <span class="tc">0:23</span>
+    <div class="obj flap" style="left:6cqw;top:8cqw;transform:rotate(-4deg)"><span class="lab">SIGN</span><span class="d mid shadow">2</span></div>
+    <div class="obj tab shadow" style="left:6cqw;top:42cqw;width:44cqw;height:54cqw;transform:rotate(-6deg)"><div class="scr"><div class="hd" style="font-size:3.4cqw">Bank</div><div class="rows"><span class="sample">Balance</span><b style="font-size:6.4cqw">$8,412.50</b><span class="sample">Sample</span></div></div></div>
+    <div class="obj paper shadow" style="left:52cqw;top:38cqw;width:42cqw;height:58cqw;transform:rotate(5deg)"><div class="t" style="font-size:3.6cqw">YOUR RECORDS</div><div class="l"></div><div class="l" style="width:70%"></div><div class="l"></div><div style="font-weight:800;font-size:6cqw;margin-top:4cqw">$8,736.50</div></div>
+    <div class="obj shadow" style="left:38cqw;top:62cqw;width:24cqw;height:24cqw;border-radius:50%;background:var(--amber);color:#fff;font-family:var(--cap);font-weight:800;font-size:13cqw;line-height:24cqw;text-align:center;z-index:8">≠</div>
+    <div class="caps" style="top:116cqw"><span class="cap w">Bank balance</span><span class="cap t">doesn't match</span><span class="cap w sm">$324.00 apart</span></div>
+  </div>
+  <p class="vo">"<mark>Sign two</mark>: your bank balance <mark>doesn't match</mark> your records."</p>
+  <dl class="det">
+    <dt>Transition</dt><dd>A glide back up to a mid-height view.</dd>
+    <dt>Counter</dt><dd>Flips 1 → 2.</dd>
+    <dt>Motion</dt><dd>The bank tablet and the records sheet slide in from opposite sides, and the amber ≠ badge drops between them. A small "$324.00 apart" readout rolls up on odometer drums.</dd>
+    <dt>SFX</dt><dd>The flap clack, and a short odometer whirr.</dd>
+  </dl>
+</article>
+
+<!-- 07 DRIFT -->
+<article class="shot" id="s7">
+  <div class="shot-top"><b>07 · Why they drift</b><span>0:27.0–0:31.3</span></div>
+  <div class="frame close">
+    <span class="tc">0:27</span>
+    <div class="obj paper shadow" style="left:8cqw;top:12cqw;width:84cqw;height:58cqw;transform:rotate(-2deg)"><div class="t" style="font-size:3.8cqw">BANK STATEMENT · OCT</div><div class="sample">Sample</div>
+      <div class="row" style="margin-top:2cqw">Oct 08 · Deposit<span class="amt">$300.00</span></div>
+      <div class="row" style="background:#fbe6cc;margin:0 -1.4cqw;padding-left:1.4cqw;padding-right:1.4cqw">Oct 31 · Service fee<span class="amt">−$24.00</span></div>
+      <div class="row">Oct 14 · Stripe payout<span class="amt">$1,240.00</span></div>
+    </div>
+    <div class="obj sticky shadow" style="left:6cqw;top:74cqw;width:36cqw;height:22cqw;transform:rotate(-5deg);font-size:3.2cqw">Bank fee $24<br><b>not recorded</b></div>
+    <div class="obj sticky shadow" style="left:54cqw;top:76cqw;width:38cqw;height:22cqw;transform:rotate(4deg);font-size:3.2cqw;background:#bfe3d8">Deposit $300<br><b>entered twice</b></div>
+    <div class="caps" style="top:120cqw"><span class="cap w">Missed fee</span><span class="cap t">+ double entry</span></div>
+  </div>
+  <p class="vo">"One <mark>missed fee</mark>, or a <mark>double entry</mark>, and the numbers drift apart."</p>
+  <dl class="det">
+    <dt>Transition</dt><dd>A push-in onto a paper bank statement.</dd>
+    <dt>Motion</dt><dd>A highlighter swipes the $24 service fee, and a yellow note "not recorded" sticks below it. A ghost copy of the $300 deposit peels off and duplicates onto a second note, "entered twice". The two totals from shot 6 slide further apart on the edges of the frame.</dd>
+    <dt>Text</dt><dd>"Missed fee" and "+ double entry". The math is $24 + $300 = $324.</dd>
+    <dt>SFX</dt><dd>A highlighter squeak, and two sticky-note pats.</dd>
+  </dl>
+</article>
+
+<!-- 08 RECONCILE -->
+<article class="shot" id="s8">
+  <div class="shot-top"><b>08 · Term: reconciling</b><span>0:31.3–0:37.5</span></div>
+  <div class="frame close">
+    <span class="tc">0:31</span>
+    <div class="obj tab shadow" style="left:7cqw;top:20cqw;width:86cqw;height:84cqw;transform:rotate(-2deg)"><div class="scr"><div class="hd">Reconcile · October<small>Sample</small></div><div class="rows">
+      <div class="row"><span>Bank fee not recorded</span><span class="amt">$24.00</span><span class="tag ok">✓ Added</span></div>
+      <div class="row"><span>Deposit entered twice</span><span class="amt">$300.00</span><span class="tag ok">✓ Removed</span></div>
+      <div class="row"><span>Bank</span><b>$8,412.50</b></div>
+      <div class="row"><span>Records</span><b>$8,412.50</b></div>
+      <div class="row" style="border:0;justify-content:center"><span style="background:var(--green);color:#fff;font-weight:700;padding:1cqw 4cqw;border-radius:99px;font-size:3.6cqw">Difference $0.00 ✓</span></div>
+    </div></div></div>
+    <div class="caps" style="top:116cqw"><span class="cap t">Reconciling</span><span class="cap w sm">matching your records to the bank, line by line</span></div>
+  </div>
+  <p class="vo">"Comparing the two each month is called <mark>reconciling</mark>. When they match, the <mark>difference is zero</mark>."</p>
+  <dl class="det">
+    <dt>Transition</dt><dd>The two sticky notes fly onto the tablet and become its first two rows.</dd>
+    <dt>Motion</dt><dd>A cursor works down the list, ticking each row green. The records total rolls down from $8,736.50 to $8,412.50. On "difference is zero", the green "$0.00 ✓" pill pops, and coins slide together into one neat stack.</dd>
+    <dt>Text</dt><dd>"Reconciling" with "matching your records to the bank, line by line" (term explained). It is a fact, not advice.</dd>
+    <dt>SFX</dt><dd>Soft ticks, then a bright chime on $0.00.</dd>
+  </dl>
+</article>
+
+<!-- 09 SIGN THREE -->
+<article class="shot" id="s9">
+  <div class="shot-top"><b>09 · Sign three</b><span>0:37.5–0:41.3</span></div>
+  <div class="frame">
+    <span class="tc">0:37</span>
+    <div class="obj flap" style="left:6cqw;top:3cqw;transform:rotate(-4deg) scale(.85);z-index:9"><span class="lab">SIGN</span><span class="d mid shadow">3</span></div>
+    <div class="obj tab shadow" style="left:8cqw;top:30cqw;width:84cqw;height:72cqw;transform:rotate(-3deg)"><div class="scr"><div class="hd">January 2027<small>Est. tax · Jan 15</small></div><div class="cal" id="cal"></div></div></div>
+    <div class="caps" style="top:120cqw"><span class="cap t">Scrambling</span><span class="cap w">every time taxes are due</span></div>
+  </div>
+  <p class="vo">"<mark>Sign three</mark>: you <mark>scramble</mark> every time taxes are due."</p>
+  <dl class="det">
+    <dt>Transition</dt><dd>A glide over to a tablet calendar.</dd>
+    <dt>Counter</dt><dd>Flips 2 → 3.</dd>
+    <dt>"Calendar rushing"</dt><dd>One still month, with no page flips. An amber highlight races across the days and speeds up toward the red-circled 15th, when Q4 estimated tax is due (Fri, Jan 15, 2027).</dd>
+    <dt>SFX</dt><dd>Fast ticking that gets quicker, like a clock.</dd>
+  </dl>
+</article>
+
+<!-- 10 RECEIPTS EVERYWHERE -->
+<article class="shot" id="s10">
+  <div class="shot-top"><b>10 · Receipts everywhere</b><span>0:41.3–0:46.7</span></div>
+  <div class="frame">
+    <span class="tc">0:41</span>
+    <div class="obj keys shadow" style="left:8cqw;top:12cqw;transform:rotate(-16deg)"></div>
+    <div class="obj rcpt shadow" style="left:10cqw;top:24cqw;transform:rotate(-22deg)"><b>GAS</b><i></i><i style="width:60%"></i></div>
+    <div class="obj phone shadow" style="left:58cqw;top:8cqw;transform:rotate(8deg)"><div class="scr"><div class="hd">Inbox</div>
+      <div class="mail"><b>Your receipt</b>Office Depot</div><div class="mail"><b>Payment received</b>Adobe</div><div class="mail"><b>Order receipt</b>Amazon</div><div class="mail"><b>Receipt #2041</b>Uber</div></div></div>
+    <div class="obj box shadow" style="left:10cqw;top:76cqw;transform:rotate(-4deg)"></div>
+    <div class="obj rcpt shadow" style="left:14cqw;top:66cqw;transform:rotate(-30deg)"><b>RECEIPT</b><i></i><i></i></div>
+    <div class="obj rcpt shadow" style="left:30cqw;top:62cqw;transform:rotate(12deg)"><b>RECEIPT</b><i></i><i style="width:60%"></i></div>
+    <div class="obj rcpt shadow" style="left:62cqw;top:84cqw;transform:rotate(-8deg)"><b>RECEIPT</b><i style="width:80%"></i><i></i></div>
+    <div class="obj shadow" style="left:60cqw;top:68cqw;background:#c9472c;color:#fff;font-family:var(--cap);font-weight:700;font-size:3.4cqw;padding:1.2cqw 2.6cqw;border-radius:99px;transform:rotate(-4deg)">Jan 15 · 3 days</div>
+    <div class="caps" style="top:120cqw"><span class="cap w">Car · inbox · shoebox</span><span class="cap t">deadline days away</span></div>
+  </div>
+  <p class="vo">"Receipts are in the <mark>car</mark>, the <mark>inbox</mark>, and a <mark>shoebox</mark>, and the deadline is <mark>days away</mark>."</p>
+  <dl class="det">
+    <dt>Transition</dt><dd>The calendar shrinks into a red "Jan 15 · 3 days" chip, and the camera pulls back over the desk.</dd>
+    <dt>Motion</dt><dd>Three beats that follow the VO. "Car": car keys drop onto the desk with a crumpled gas receipt. "Inbox": a phone lights up and receipt emails stack down the screen. "Shoebox": the lid pops off and receipts spill out and flutter. The red chip pulses once on "days away".</dd>
+    <dt>Text</dt><dd>"Car · inbox · shoebox", each word lighting as it is spoken, then "deadline days away".</dd>
+    <dt>SFX</dt><dd>Jingling keys, a phone buzz, a paper whoosh.</dd>
+  </dl>
+</article>
+
+<!-- 11 KEPT AS YOU GO -->
+<article class="shot" id="s11">
+  <div class="shot-top"><b>11 · Kept as you go</b><span>0:46.7–0:50.5</span></div>
+  <div class="frame close">
+    <span class="tc">0:47</span>
+    <div class="obj folders" style="left:10cqw;top:16cqw">
+      <span class="fold shadow">Jan<i>✓</i></span><span class="fold shadow">Feb<i>✓</i></span><span class="fold shadow">Mar<i>✓</i></span><span class="fold shadow">Apr<i>✓</i></span>
+      <span class="fold shadow">May<i>✓</i></span><span class="fold shadow">Jun<i>✓</i></span><span class="fold shadow">Jul<i>✓</i></span><span class="fold shadow">Aug<i>✓</i></span>
+      <span class="fold shadow">Sep<i>✓</i></span><span class="fold shadow">Oct<i>✓</i></span><span class="fold shadow">Nov<i>✓</i></span><span class="fold shadow">Dec<i>✓</i></span>
+    </div>
+    <div class="obj tab shadow" style="left:16cqw;top:72cqw;width:68cqw;height:36cqw;transform:rotate(-2deg)"><div class="scr"><div class="hd" style="font-size:3.6cqw">Tax summary · 2026<small>Sample</small></div><div class="rows"><div class="row">Receipts matched<span class="tag ok">✓ 412</span></div><div class="row" style="border:0">Ready to review<span class="tag ok">✓</span></div></div></div></div>
+    <div class="caps" style="top:120cqw"><span class="cap w">Records kept as you go</span><span class="cap t">tax time = a quick check</span></div>
+  </div>
+  <p class="vo">"<mark>Records kept as you go</mark> turn tax time into a <mark>quick check</mark>."</p>
+  <dl class="det">
+    <dt>Transition</dt><dd>The spilled receipts from shot 10 fly up and sort themselves into twelve month folders. It is the same desk, rearranged.</dd>
+    <dt>Motion</dt><dd>The month folders fill and tick green in a quick sweep from Jan to Dec. Then the tax summary card slides up with "Ready to review ✓".</dd>
+    <dt>Text</dt><dd>"Records kept as you go" and "tax time = a quick check".</dd>
+    <dt>SFX</dt><dd>A rapid paper shuffle that settles into a calm tone.</dd>
+  </dl>
+</article>
+
+<!-- 12 ORGANIZED -->
+<article class="shot" id="s12">
+  <div class="shot-top"><b>12 · Sound familiar? · Same desk, organized</b><span>0:50.5–0:55.5</span></div>
+  <div class="frame">
+    <span class="tc">0:51</span>
+    <div class="obj plant" style="left:-10cqw;top:-8cqw"></div>
+    <div class="obj laptop shadow" style="left:48cqw;top:9cqw;transform:rotate(-24deg)"><i style="background:linear-gradient(#f7f8f6,#e9efee)"></i></div>
+    <div class="obj paper shadow" style="left:8cqw;top:34cqw;width:26cqw;height:30cqw;transform:rotate(-2deg)"><div class="t" style="font-size:2.8cqw">RECEIPTS</div><div class="sample">October · filed</div><div class="l"></div><div class="l"></div></div>
+    <div class="obj mug shadow" style="left:74cqw;top:44cqw"></div>
+    <div class="obj tab shadow" style="left:12cqw;top:66cqw;width:76cqw;height:56cqw;transform:rotate(-1deg)"><div class="scr"><div class="hd">October<small>Sample</small></div><div class="rows">
+      <div class="row">Income<span class="amt">$12,480</span></div>
+      <div class="row">Expenses<span class="amt">$7,620</span></div>
+      <div class="row"><b>Net income</b><span class="amt pos" style="font-size:4.4cqw">$4,860</span></div>
+      <div style="display:flex;gap:1.2cqw;flex-wrap:wrap;margin-top:1cqw"><span class="tag ok">✓ Categorized</span><span class="tag ok">✓ Reconciled</span><span class="tag ok">✓ Receipts filed</span></div>
+    </div></div></div>
+    <div class="obj coin" style="left:6cqw;top:110cqw"></div><div class="obj coin" style="left:6cqw;top:107cqw"></div><div class="obj coin" style="left:6cqw;top:104cqw"></div>
+    <div class="caps" style="top:128cqw"><span class="cap w">Small fixes now</span><span class="cap t">save big headaches later</span></div>
+  </div>
+  <p class="vo">"Sound familiar? <mark>Small fixes now</mark> save <mark>big headaches later</mark>."</p>
+  <dl class="det">
+    <dt>Transition</dt><dd>The camera rises back to shot 1's exact angle, so the before-and-after reads at a glance.</dd>
+    <dt>Motion</dt><dd>On "Sound familiar?", the three cards from shot 2 flip over to show the signs ("Uncategorized", "Doesn't match", "Scramble"), then tick green one by one. The clutter sweeps itself into order: receipts stack, the sticky note lifts away and the statement slides under the pile. The tablet that showed "?" now shows the October numbers, with net income counting up to $4,860.</dd>
+    <dt>Text</dt><dd>"Small fixes now" and "save big headaches later".</dd>
+    <dt>SFX</dt><dd>Three ticks and a warm swell in the music.</dd>
+  </dl>
+</article>
+
+<!-- 13 END -->
+<article class="shot" id="s13">
+  <div class="shot-top"><b>13 · End card</b><span>0:55.5–0:59.5</span></div>
+  <div class="frame nogobo">
+    <span class="tc">0:56</span>
+    <div class="obj plant" style="left:66cqw;top:-10cqw"></div>
+    <div class="obj tab shadow" style="left:16cqw;top:34cqw;width:68cqw;height:68cqw"><div class="scr" style="align-items:center;justify-content:center;gap:2cqw"><img src="clear-financials-logo.png" alt="" style="width:30cqw"><div style="font-family:var(--cap);font-weight:800;font-size:5cqw;color:#2c3a40">Clear Financials</div><div style="font-family:var(--cap);font-weight:500;font-size:3.2cqw;color:#5f6b72">Clear finances. Better decisions.</div></div></div>
+    <div class="obj coin" style="left:12cqw;top:108cqw"></div><div class="obj coin" style="left:80cqw;top:104cqw"></div>
+    <div class="caps" style="top:120cqw"><span class="cap t">🔖 Save this</span><span class="cap w">and check your books this week</span></div>
+  </div>
+  <p class="vo">"<mark>Save this</mark>, and check your books this week."</p>
+  <dl class="det">
+    <dt>Transition</dt><dd>The dashboard card morphs into the flat logo on the same tablet, so there is no blank pause.</dd>
+    <dt>Motion</dt><dd>The camera floats gently upward, and the bookmark icon gives a small "save" bounce. About 1 s of tail after the VO, with the music fading out over 3 s.</dd>
+    <dt>End</dt><dd>A flat logo, the tagline and "Save this", with no website.</dd>
+  </dl>
+</article>
+
+</section>
+
+<section class="change">
+  <h2 style="margin:0">Before "go"</h2>
+  <ol class="todo">
+    <li><b>Voice:</b> pick one of the six above. Aria fits the minute best. With a vlogger voice the reel lands at about 0:57.</li>
+    <li><b>Script:</b> approve it or edit any line. File: <code>VO/VO 16 Script - Three Signs.txt</code>.</li>
+    <li><b>Tagline:</b> keep "Clear finances. Better decisions." or send me the official one.</li>
+    <li><b>Music:</b> MBG 1 or MBG 2?</li>
+    <li><b>Sound effects:</b> each shot lists optional SFX (paper, coins, flap clack, chime). Keep them, or use music and voice only like the earlier videos?</li>
+  </ol>
+  <p class="notes" style="margin-top:8px">The 30-second version is kept beside this file as <code>Storyboard - Three Signs v1 (30s).html</code>.</p>
+</section>
+
+</div>
+<script>
+// Jan 2027 starts on a Friday; the 15th (Fri) is the Q4 estimated-tax date.
+(function(){
+  const el=document.getElementById('cal'); if(!el) return;
+  'SMTWTFS'.split('').forEach(d=>{const s=document.createElement('span');s.className='dw';s.textContent=d;el.appendChild(s);});
+  const first=new Date(2027,0,1).getDay();
+  for(let i=0;i<first;i++) el.appendChild(document.createElement('span'));
+  for(let d=1;d<=31;d++){const s=document.createElement('span');s.className='c'+(d<12?' past':d===12?' now':d===15?' due':'');s.textContent=d;el.appendChild(s);}
+})();
+</script>
+</body>
+</html>

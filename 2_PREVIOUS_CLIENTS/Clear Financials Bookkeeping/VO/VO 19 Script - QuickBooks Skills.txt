@@ -1,0 +1,21 @@
+VO 19 Script - 3 QuickBooks Skills Every Business Owner Should Know (v3, 1 min, educational only)
+Week 3 · Fri, Dec 4 · Reel 1:00 · 183 words · lively creator delivery
+
+You don't have to be an accountant to understand your QuickBooks. You just need three skills. Let's go.
+
+Skill one: the bank feed. Once your bank is connected, transactions flow right into QuickBooks. Nothing gets typed in by hand. You review each one and give it a category. Printer paper? Office supplies. A client payment? Income. When every transaction has the right category, your reports tell the truth.
+
+Skill two: invoices. Create one with the customer, the work, and the due date. Send it straight from QuickBooks, and it tracks it for you. Paid, open, or overdue, all at a glance. So you always know who still owes you, and how much.
+
+Skill three: the profit and loss report. It shows money in, money out, and what's left. Pick a date range, and it's ready in a few clicks. Put this month next to last month, and you can see where your business is heading.
+
+Three skills. Bank feed, invoices, profit and loss. Once you know them, your numbers start making sense. Which one will you try first? Tell us in the comments.
+
+---
+Voice takes (VO 19 Voice Options/), edge-tts. Older takes: '36s version' and 'v2 program ending (rejected)' subfolders.
+Andrew lively   en-US-AndrewMultilingualNeural  +17% +1Hz  57.3 s  (storyboard timed to this one)
+Emma lively     en-US-EmmaMultilingualNeural    +13% +3Hz  57.1 s
+Brian lively    en-US-BrianMultilingualNeural   +22% +2Hz  57.1 s
+Ava lively      en-US-AvaMultilingualNeural     +24% +3Hz  57.7 s
+Aria narrator   en-US-AriaNeural                +36%       58.7 s
+Christopher     en-US-ChristopherNeural         +38%       59.0 s

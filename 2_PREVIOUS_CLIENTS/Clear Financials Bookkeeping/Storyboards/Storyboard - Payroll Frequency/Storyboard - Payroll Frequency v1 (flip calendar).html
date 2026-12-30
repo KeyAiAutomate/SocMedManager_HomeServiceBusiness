@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payroll Frequency Storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#EAEDF2; --paper:#F8F9FA; --ink:#344754; --muted:#5f6b72; --rule:#BCBEC0;
+  --accent:#2f6f6c; --accent-soft:#AFE2E3; --go:#5f8f22;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  /* footage palette: fixed, the video is always light */
+  --v-bg:#F4F7F8; --v-ink:#344754; --v-char:#424143; --v-aqua:#AFE2E3; --v-teal:#87C1BF; --v-green:#8CC040; --v-gray:#BCBEC0; --v-white:#ffffff;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d272e; --paper:#26333c; --ink:#EAEDF2; --muted:#a4b1b8; --rule:#3b4a54; --accent:#AFE2E3; --accent-soft:#2c4d52; --go:#8CC040; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d272e; --paper:#26333c; --ink:#EAEDF2; --muted:#a4b1b8; --rule:#3b4a54; --accent:#AFE2E3; --accent-soft:#2c4d52; --go:#8CC040; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:14px; line-height:1.5; padding:32px 16px 64px}
+.wrap{max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:40px}
+header{display:flex; flex-direction:column; gap:14px}
+.brandrow{display:flex; align-items:center; gap:12px}
+.brandrow img{width:60px; height:auto}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+h1{font-family:var(--display); font-weight:800; font-size:clamp(30px,5vw,50px); line-height:1.03; letter-spacing:-.02em; margin:0; text-wrap:balance}
+h1 em{font-style:normal; color:var(--go)}
+.lede{max-width:72ch; color:var(--muted); margin:0; font-size:15px}
+.spec{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border:1px solid var(--rule); border-radius:10px; background:var(--paper); overflow:hidden; margin:0}
+.spec div{padding:12px 14px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); margin:0 -1px -1px 0; min-width:0}
+.spec dt{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted)}
+.spec dd{margin:2px 0 0; font-weight:600}
+section > h2{font-family:var(--display); font-size:22px; font-weight:700; margin:0 0 10px; letter-spacing:-.01em}
+.script{background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:20px 22px; display:flex; flex-direction:column; gap:10px; max-width:74ch}
+.script p{margin:0; font-size:16px; line-height:1.65}
+.script .dir{font-size:13px; color:var(--muted); border-top:1px solid var(--rule); padding-top:10px}
+.timeline-bar{position:sticky; top:0; z-index:20; background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; box-shadow:0 6px 20px rgba(52,71,84,.12)}
+.timeline-bar small{color:var(--muted); font-size:12px}
+.timeline{display:flex; height:26px; border-radius:6px; overflow:hidden; background:var(--bg)}
+.timeline a{display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; border-right:1px solid var(--paper); background:var(--accent-soft); color:var(--ink); font-family:var(--mono); font-size:11px; text-decoration:none}
+.timeline a:nth-child(odd){filter:brightness(.94)}
+.timeline a:hover{background:var(--go); color:#fff}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:24px}
+.shot{display:flex; flex-direction:column; gap:10px; scroll-margin-top:90px}
+.shot-top{display:flex; justify-content:space-between; align-items:baseline; font-family:var(--mono); font-size:12px; color:var(--muted)}
+.shot-top b{font-family:var(--display); font-size:18px; color:var(--ink)}
+.vo{margin:0; font-size:14.5px; line-height:1.5}
+.vo mark{background:var(--accent-soft); color:inherit; padding:0 3px; border-radius:3px}
+.notes{margin:0; font-size:13px; color:var(--muted)}
+.notes b{color:var(--ink); font-weight:600}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{font-family:var(--mono); font-size:11px; border:1px solid var(--rule); border-radius:99px; padding:1px 8px; color:var(--muted); background:var(--paper)}
+.chip.fx{border-color:var(--accent); color:var(--accent)}
+.todo{background:var(--paper); border:1px solid var(--rule); border-left:4px solid var(--go); border-radius:10px; padding:16px 18px}
+.todo ol{margin:6px 0 0; padding-left:20px}
+.todo li{margin:4px 0}
+.legend{display:flex; flex-wrap:wrap; gap:14px; font-size:13px; color:var(--muted)}
+.legend i{display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:6px}
+
+/* ===== 9:16 frames (video footage, light look) ===== */
+.frame{position:relative; aspect-ratio:9/16; border-radius:12px; overflow:hidden; container-type:inline-size; background:var(--v-bg); color:var(--v-ink); font-family:var(--body); box-shadow:0 10px 30px rgba(52,71,84,.18)}
+.frame::before{content:""; position:absolute; inset:-20%; background:
+  radial-gradient(38% 26% at 18% 20%, #AFE2E3aa, transparent 70%),
+  radial-gradient(34% 24% at 85% 72%, #87C1BF88, transparent 70%),
+  radial-gradient(28% 20% at 70% 12%, #8CC04033, transparent 70%)}
+.frame::after{content:""; position:absolute; inset:0; background-image:radial-gradient(#34475422 .7px, transparent .9px); background-size:4.2cqw 4.2cqw; pointer-events:none}
+.frame > *{position:absolute; z-index:1}
+.safe{left:8%; right:8%; top:12%; bottom:11%; display:flex; flex-direction:column; gap:3cqw}
+.cap{font-family:var(--display); font-weight:800; font-size:9cqw; line-height:1.02; letter-spacing:-.02em; color:var(--v-ink); text-wrap:balance}
+.cap.sm{font-size:6.6cqw; line-height:1.1}
+.hl{background:var(--v-green); color:#fff; padding:0 1.4cqw; border-radius:1.2cqw; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+.hl.t{background:var(--v-teal)}
+.hl.a{background:var(--v-aqua); color:var(--v-ink)}
+.tag{font-family:var(--mono); font-size:3.4cqw; letter-spacing:.1em; text-transform:uppercase; color:#2f6f6c}
+.card{background:#ffffffd9; border:1px solid #ffffff; border-radius:3.5cqw; box-shadow:0 3cqw 8cqw #34475422; backdrop-filter:blur(6px)}
+.logo{width:9cqw; right:7%; top:5%; opacity:.9}
+
+/* 3D calendar */
+.stage{left:0; right:0; perspective:140cqw}
+.stack{position:relative; width:74cqw; margin:0 auto; transform-style:preserve-3d}
+.cal{width:74cqw; padding:3.4cqw 3.4cqw 4cqw; background:#fff; border-radius:3cqw; box-shadow:0 2.5cqw 7cqw #34475430; border-top:2.4cqw solid var(--v-ink); position:relative}
+.cal .mh{display:flex; justify-content:space-between; align-items:baseline; font-family:var(--display); font-weight:800; font-size:5.4cqw; color:var(--v-ink); margin-bottom:2cqw}
+.cal .mh small{font-family:var(--mono); font-weight:500; font-size:3cqw; color:#5f6b72}
+.cal .dow,.cal .days{display:grid; grid-template-columns:repeat(7,1fr); gap:1.1cqw}
+.cal .dow span{font-family:var(--mono); font-size:2.6cqw; text-align:center; color:#8a959b}
+.cal .days span{aspect-ratio:1; display:grid; place-items:center; font-family:var(--body); font-weight:500; font-size:3cqw; color:#5f6b72; border-radius:1.4cqw}
+.cal .days span.pay{color:#fff; font-weight:600; box-shadow:0 0 0 .6cqw #ffffff, 0 0 4cqw currentColor}
+.cal[data-c="g"] .pay{background:var(--v-green); color:#fff}
+.cal[data-c="t"] .pay{background:var(--v-teal)}
+.cal[data-c="s"] .pay{background:var(--v-ink)}
+.cal .days span.ghost{color:transparent}
+.cal .rings{position:absolute; top:-4.4cqw; left:14%; right:14%; display:flex; justify-content:space-between}
+.cal .rings i{width:2.2cqw; height:5.4cqw; border-radius:1.2cqw; background:linear-gradient(#c9d1d5,#8a959b)}
+.pg{position:absolute; inset:0; height:auto}
+.under1{transform:translate3d(1.5cqw,2cqw,-6cqw); opacity:.75}
+.under2{transform:translate3d(3cqw,4cqw,-12cqw); opacity:.5}
+.flip{transform-origin:top center; transform:rotateX(68deg); opacity:.92; filter:brightness(1.04)}
+.tilt{transform:rotateX(18deg) rotateY(-16deg) rotateZ(2deg)}
+.tilt2{transform:rotateX(14deg) rotateY(14deg) rotateZ(-2deg)}
+.counter{display:flex; align-items:baseline; gap:2cqw}
+.counter b{font-family:var(--display); font-weight:800; font-size:20cqw; line-height:.9; color:var(--v-ink); font-variant-numeric:tabular-nums}
+.counter span{font-family:var(--mono); font-size:3.6cqw; color:#5f6b72; text-transform:uppercase; letter-spacing:.08em}
+.strip{display:flex; gap:.8cqw; flex-wrap:wrap; width:84cqw}
+.strip i{width:4.2cqw; height:4.2cqw; border-radius:1cqw; background:#ffffff; border:1px solid #BCBEC0}
+.strip i.on{background:var(--v-green); border-color:var(--v-green)}
+.strip i.on.t{background:var(--v-teal); border-color:var(--v-teal)}
+.strip i.on.s{background:var(--v-ink); border-color:var(--v-ink)}
+.mini{display:flex; gap:2cqw; justify-content:center}
+.mini .m{width:18cqw; padding:1.6cqw; background:#fff; border-radius:1.8cqw; box-shadow:0 1.5cqw 4cqw #34475422; text-align:center}
+.mini .m b{display:block; font-family:var(--mono); font-size:2.6cqw; color:#5f6b72}
+.mini .m em{font-style:normal; display:flex; gap:.8cqw; justify-content:center; margin-top:1cqw}
+.mini .m em i{width:3.2cqw; height:3.2cqw; border-radius:50%; background:var(--v-teal)}
+.mini .m.three{outline:.8cqw solid var(--v-green); transform:translateY(-2cqw) scale(1.08)}
+.mini .m.three em i{background:var(--v-green)}
+.cols{display:grid; grid-template-columns:repeat(3,1fr); gap:3cqw; align-items:end; height:62cqw; perspective:120cqw}
+.col{display:flex; flex-direction:column; align-items:center; gap:1.6cqw}
+.col .bar{width:100%; border-radius:2cqw 2cqw .6cqw .6cqw; transform:rotateX(10deg); box-shadow:inset 0 2cqw 0 #ffffff55, 0 2cqw 5cqw #34475433; background-image:repeating-linear-gradient(0deg,transparent 0 1.6cqw,#ffffff55 1.6cqw 1.9cqw)}
+.col b{font-family:var(--display); font-weight:800; font-size:11cqw; line-height:1; color:var(--v-ink)}
+.col span{font-family:var(--mono); font-size:2.8cqw; text-transform:uppercase; letter-spacing:.06em; color:#5f6b72}
+.check{display:flex; flex-direction:column; gap:2.4cqw; padding:5cqw}
+.check p{margin:0; display:flex; gap:2.4cqw; align-items:center; font-size:4.2cqw; font-weight:500; color:var(--v-ink)}
+.check p i{flex:none; width:6cqw; height:6cqw; border-radius:50%; background:var(--v-green); display:grid; place-items:center; color:#fff; font-style:normal; font-size:3.6cqw; font-weight:700}
+.end{left:0; right:0; top:0; bottom:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5cqw; text-align:center; padding:0 10%}
+.end img{width:34cqw}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brandrow"><img src="clear-financials-logo.png" alt="Clear Financials logo"><span class="eyebrow">Clear Financials · Week 1 · Wed, Nov 18 · Payroll</span></div>
+  <h1>Weekly, Biweekly, or <em>Semi-Monthly</em> Payroll?</h1>
+  <p class="lede">A 35-second reel. A 3D wall calendar flips through a year while each schedule's paydays light up. The three counts then stand side by side. Light frosted look, keyword highlights instead of subtitles, flat logo, no mascot and no website. Frames are CSS mock-ups; the render will animate them.</p>
+  <dl class="spec">
+    <div><dt>Format</dt><dd>Reel 9:16 · 1080×1920</dd></div>
+    <div><dt>Length</dt><dd>~35 s · 9 shots</dd></div>
+    <div><dt>VO</dt><dd>VO 14 · 84 words, natural pace</dd></div>
+    <div><dt>Music</dt><dd>MBG 1 at 0.11 (TBC)</dd></div>
+    <div><dt>Look</dt><dd>Light frosted + 3D calendar</dd></div>
+    <div><dt>Logo</dt><dd>Flat, corner and end card</dd></div>
+  </dl>
+  <div class="legend"><span><i style="background:#8CC040"></i>Weekly paydays</span><span><i style="background:#87C1BF"></i>Biweekly paydays</span><span><i style="background:#344754"></i>Semi-monthly paydays</span></div>
+</header>
+
+<section>
+  <h2>Script (VO 14)</h2>
+  <div class="script">
+    <p>How often should you run payroll?</p>
+    <p>Weekly: every Friday. Fifty-two paydays a year.</p>
+    <p>Biweekly: every other Friday. Twenty-six.</p>
+    <p>Semi-monthly: twice a month, like the fifteenth and the last day. Twenty-four.</p>
+    <p>Side by side: fifty-two, twenty-six, twenty-four.</p>
+    <p>On biweekly, most years have two months with three paydays.</p>
+    <p>And 2027 has fifty-three Fridays, so weekly Friday payroll runs fifty-three times.</p>
+    <p>States have rules here too. Many set a minimum pay frequency, and it can differ by type of worker.</p>
+    <p>Got payroll questions? Send us a message.</p>
+    <p class="dir">Caption: Your pay schedule affects cash flow, payroll processing, and your team. Here's how the common options compare. #Payroll #SmallBusinessTips</p>
+  </div>
+</section>
+
+<div class="timeline-bar">
+  <div class="timeline">
+    <a href="#s1" style="flex:3.2">1</a><a href="#s2" style="flex:4.2">2</a><a href="#s3" style="flex:3.4">3</a><a href="#s4" style="flex:4.8">4</a><a href="#s5" style="flex:3">5</a><a href="#s6" style="flex:4.8">6</a><a href="#s7" style="flex:4.2">7</a><a href="#s8" style="flex:3.8">8</a><a href="#s9" style="flex:3.6">9</a>
+  </div>
+  <small>0:00 → 0:35 · the width of each block is its share of the runtime · tap a block to jump to that shot</small>
+</div>
+
+<section>
+<div class="grid">
+
+<!-- 1 -->
+<article class="shot" id="s1">
+  <div class="shot-top"><b>01 · Hook</b><span>0:00–0:03.2</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="stage" style="top:42%">
+      <div class="stack tilt">
+        <div class="pg under2"><div class="cal" data-m="2027-03" data-c="g" data-mode="none"></div></div>
+        <div class="pg under1"><div class="cal" data-m="2027-02" data-c="g" data-mode="none"></div></div>
+        <div class="cal" data-m="2027-01" data-c="g" data-mode="none"></div>
+      </div>
+    </div>
+    <div class="safe" style="bottom:auto">
+      <span class="tag">Payroll basics</span>
+      <div class="cap">How often should you run <span class="hl">payroll?</span></div>
+    </div>
+  </div>
+  <p class="vo">"How often should you run <mark>payroll</mark>?"</p>
+  <p class="notes"><b>Motion:</b> a blank 3D wall calendar swings in on its rings from top-right and settles at a slight tilt. The question builds word by word. "payroll?" gets a green highlight box that wipes left to right.</p>
+  <div class="chips"><span class="chip fx">Split chars rise</span><span class="chip fx">Marker highlight</span><span class="chip">Swing-in</span></div>
+</article>
+
+<!-- 2 -->
+<article class="shot" id="s2">
+  <div class="shot-top"><b>02 · Weekly</b><span>0:03.2–0:07.4</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="safe" style="bottom:auto">
+      <div class="cap"><span class="hl">Weekly</span></div>
+      <div class="cap sm">Every Friday</div>
+    </div>
+    <div class="stage" style="top:33%">
+      <div class="stack tilt">
+        <div class="pg under1"><div class="cal" data-m="2027-06" data-c="g" data-mode="weekly"></div></div>
+        <div class="cal" data-m="2027-05" data-c="g" data-mode="weekly"></div>
+      </div>
+    </div>
+    <div class="counter" style="left:8%; bottom:9%"><b>52</b><span>paydays<br>a year</span></div>
+  </div>
+  <p class="vo">"<mark>Weekly</mark>: every Friday. <mark>Fifty-two</mark> paydays a year."</p>
+  <p class="notes"><b>Motion:</b> the pages flip up and over the rings, Jan to Dec, in about 2.5 s, easing in and out. Every Friday pops green as its page lands. A counter rolls 0 → 52 in step with the flips.</p>
+  <div class="chips"><span class="chip">Calendar flip (3D)</span><span class="chip fx">Odometer roll</span></div>
+</article>
+
+<!-- 3 -->
+<article class="shot" id="s3">
+  <div class="shot-top"><b>03 · Biweekly</b><span>0:07.4–0:10.8</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="safe" style="bottom:auto">
+      <div class="cap"><span class="hl t">Biweekly</span></div>
+      <div class="cap sm">Every other Friday</div>
+    </div>
+    <div class="stage" style="top:33%">
+      <div class="stack tilt2">
+        <div class="pg under1"><div class="cal" data-m="2027-09" data-c="t" data-mode="biweekly"></div></div>
+        <div class="cal" data-m="2027-08" data-c="t" data-mode="biweekly"></div>
+      </div>
+    </div>
+    <div class="counter" style="right:8%; bottom:9%"><b>26</b><span>paydays<br>a year</span></div>
+  </div>
+  <p class="vo">"<mark>Biweekly</mark>: every other Friday. <mark>Twenty-six</mark>."</p>
+  <p class="notes"><b>Motion:</b> the camera orbits to the calendar's other side (the tilt mirrors), and the year resets to January. The flip repeats, now lighting alternate Fridays teal. The green weekly marks fade to faint outlines, so the "every other" gap shows. Counter rolls to 26.</p>
+  <div class="chips"><span class="chip">Orbit 30°</span><span class="chip">Calendar flip (3D)</span><span class="chip fx">Odometer roll</span></div>
+</article>
+
+<!-- 4 -->
+<article class="shot" id="s4">
+  <div class="shot-top"><b>04 · Semi-monthly</b><span>0:10.8–0:15.6</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="safe" style="bottom:auto">
+      <div class="cap"><span class="hl" style="background:#344754">Semi-monthly</span></div>
+      <div class="cap sm">The 15th + the last day</div>
+    </div>
+    <div class="stage" style="top:33%">
+      <div class="stack tilt">
+        <div class="pg under1"><div class="cal" data-m="2027-12" data-c="s" data-mode="semi"></div></div>
+        <div class="cal" data-m="2027-11" data-c="s" data-mode="semi"></div>
+      </div>
+    </div>
+    <div class="counter" style="left:8%; bottom:9%"><b>24</b><span>paydays<br>a year</span></div>
+  </div>
+  <p class="vo">"<mark>Semi-monthly</mark>: twice a month, like the <mark>fifteenth and the last day</mark>. <mark>Twenty-four</mark>."</p>
+  <p class="notes"><b>Motion:</b> a third pass. The paydays now fall on fixed dates, not weekdays. They land on different weekdays each month, and a small label "fixed dates, not Fridays" fades in under the counter. Counter rolls to 24.</p>
+  <div class="chips"><span class="chip">Calendar flip (3D)</span><span class="chip fx">Odometer roll</span><span class="chip fx">Blur in</span></div>
+</article>
+
+<!-- 5 -->
+<article class="shot" id="s5">
+  <div class="shot-top"><b>05 · Side by side</b><span>0:15.6–0:18.6</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="safe" style="bottom:auto">
+      <span class="tag">Paydays per year</span>
+      <div class="cap sm">Side by side</div>
+    </div>
+    <div style="left:8%; right:8%; top:30%">
+      <div class="cols">
+        <div class="col"><b>52</b><div class="bar" style="height:52cqw; background-color:#8CC040"></div><span>Weekly</span></div>
+        <div class="col"><b>26</b><div class="bar" style="height:26cqw; background-color:#87C1BF"></div><span>Biweekly</span></div>
+        <div class="col"><b>24</b><div class="bar" style="height:24cqw; background-color:#344754"></div><span>Semi-monthly</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="vo">"Side by side: <mark>fifty-two, twenty-six, twenty-four</mark>."</p>
+  <p class="notes"><b>Motion:</b> the payday squares peel off the calendar and stack into three 3D columns, one tile per payday, while the calendar shrinks away. Each count lands on top as it is spoken. This is the brief's side-by-side count, brought forward so the tips that follow have room.</p>
+  <div class="chips"><span class="chip">Tile peel → stack</span><span class="chip fx">Stroke to fill</span></div>
+</article>
+
+<!-- 6 -->
+<article class="shot" id="s6">
+  <div class="shot-top"><b>06 · Three-payday months</b><span>0:18.6–0:23.4</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="safe" style="bottom:auto">
+      <span class="tag">Biweekly · how it falls</span>
+      <div class="cap sm">Two months a year get <span class="hl">three paydays</span></div>
+    </div>
+    <div style="left:4%; right:4%; top:40%; display:flex; flex-direction:column; gap:3cqw">
+      <div class="mini">
+        <div class="m"><b>MAR</b><em><i></i><i></i></em></div>
+        <div class="m three"><b>APR</b><em><i></i><i></i><i></i></em></div>
+        <div class="m"><b>MAY</b><em><i></i><i></i></em></div>
+      </div>
+      <div class="mini">
+        <div class="m"><b>SEP</b><em><i></i><i></i></em></div>
+        <div class="m three"><b>OCT</b><em><i></i><i></i><i></i></em></div>
+        <div class="m"><b>NOV</b><em><i></i><i></i></em></div>
+      </div>
+    </div>
+    <div class="card" style="left:8%; right:8%; bottom:10%; padding:3.6cqw 4cqw"><div style="font-family:var(--mono); font-size:3cqw; color:#5f6b72; letter-spacing:.08em">2027 · FIRST PAYDAY JAN 8</div><div style="font-family:var(--display); font-weight:800; font-size:5.4cqw">April + October: 3 paydays</div></div>
+  </div>
+  <p class="vo">"On biweekly, most years have <mark>two months with three paydays</mark>."</p>
+  <p class="notes"><b>Motion:</b> the year collapses into a row of month tiles with two dots each. April and October (2027, first payday Jan 8) pop forward with a third green dot and a green ring. A frosted date card slides up naming the two months, and its title gets a shine sweep. Why it happens: 52 weeks split into 26 paydays leaves a little extra each month, which adds up to a third payday twice a year.</p>
+  <div class="chips"><span class="chip">Card grid collapse</span><span class="chip fx">Shine sweep</span></div>
+</article>
+
+<!-- 7 -->
+<article class="shot" id="s7">
+  <div class="shot-top"><b>07 · 53 Fridays</b><span>0:23.4–0:27.6</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="safe" style="bottom:auto">
+      <span class="tag">Did you know</span>
+      <div class="cap">2027 has <span class="hl">53</span> Fridays</div>
+    </div>
+    <div style="left:8%; top:42%">
+      <div class="strip" id="strip53"></div>
+    </div>
+    <div class="card" style="left:8%; right:8%; bottom:10%; padding:3.6cqw 4cqw">
+      <div style="font-family:var(--mono); font-size:3cqw; color:#5f6b72; letter-spacing:.08em">PAYDAY #53</div>
+      <div style="font-family:var(--display); font-weight:800; font-size:6cqw">Fri, Dec 31, 2027</div>
+    </div>
+  </div>
+  <p class="vo">"And <mark>2027 has fifty-three Fridays</mark>, so weekly Friday payroll runs <mark>fifty-three times</mark>."</p>
+  <p class="notes"><b>Motion:</b> 52 green tiles snap into a grid, then a 53rd drops in, glows and bounces. The date card stamps in below. Why: 2027 starts and ends on a Friday.</p>
+  <div class="chips"><span class="chip">Tile drop</span><span class="chip fx">Odometer roll</span><span class="chip">Glow pulse</span></div>
+</article>
+
+<!-- 8 -->
+<article class="shot" id="s8">
+  <div class="shot-top"><b>08 · State law</b><span>0:27.6–0:31.4</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="safe" style="bottom:auto">
+      <span class="tag">Pay frequency laws</span>
+      <div class="cap sm"><span class="hl">States</span> set rules too</div>
+    </div>
+    <div class="card check" style="left:8%; right:8%; top:40%">
+      <p><i>✓</i>Many set a minimum</p>
+      <p><i>✓</i>It can differ by worker type</p>
+      <p><i>✓</i>Rules vary state to state</p>
+    </div>
+  </div>
+  <p class="vo">"States have rules here too. Many set a <mark>minimum pay frequency</mark>, and it can differ by <mark>type of worker</mark>."</p>
+  <p class="notes"><b>Motion:</b> a frosted fact card rises. Each check draws on with a short green stroke as its line types in. No map and no named states, so it stays accurate everywhere in the US.</p>
+  <div class="chips"><span class="chip fx">Typewriter</span><span class="chip fx">Underline draw</span></div>
+</article>
+
+<!-- 9 -->
+<article class="shot" id="s9">
+  <div class="shot-top"><b>09 · End card</b><span>0:31.4–0:35.0</span></div>
+  <div class="frame">
+    <div class="end">
+      <img src="clear-financials-logo.png" alt="Clear Financials logo">
+      <div class="cap sm">Got <span class="hl">payroll questions?</span></div>
+      <div style="font-size:4.4cqw; color:#5f6b72">Send us a message.</div>
+    </div>
+  </div>
+  <p class="vo">"Got <mark>payroll questions</mark>? Send us a message."</p>
+  <p class="notes"><b>Motion:</b> the calendar folds flat into a single white card that becomes the flat logo (no 3D on the logo). The line fades up underneath. No website and no mascot. Music fades out over 3 s.</p>
+  <div class="chips"><span class="chip">Fold to logo</span><span class="chip fx">Fade-up lines</span></div>
+</article>
+
+</div>
+</section>
+
+<section class="todo">
+  <h2 style="margin:0">Before "go"</h2>
+  <ol>
+    <li>Approve the revised script. It now explains rather than advises: no "budget for them", "heads up" or "check your state". It still includes two facts beyond the brief, the three-payday months on biweekly and the 53 Fridays in 2027.</li>
+    <li>The brief's CTA "Send us a message with your payroll questions" is spoken as "Got payroll questions? Send us a message." It invites questions and doesn't pitch a service.</li>
+    <li>Record VO 14 from the script (about 35 s at a natural pace).</li>
+    <li>Music: MBG 1 or MBG 2?</li>
+  </ol>
+</section>
+
+</div>
+<script>
+// Build each month grid. Modes: weekly = every Friday; biweekly = Fridays every 14 days from Jan 8, 2027; semi = the 15th + the last day; none = blank.
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const BI0=Date.UTC(2027,0,8), DAY=864e5;
+document.querySelectorAll(".cal").forEach(c=>{
+  const [y,m]=c.dataset.m.split("-").map(Number), mode=c.dataset.mode;
+  const first=new Date(Date.UTC(y,m-1,1)).getUTCDay(), len=new Date(Date.UTC(y,m,0)).getUTCDate();
+  let html=`<div class="rings"><i></i><i></i><i></i><i></i></div><div class="mh">${MONTHS[m-1]}<small>${y}</small></div><div class="dow">${"SMTWTFS".split("").map(d=>`<span>${d}</span>`).join("")}</div><div class="days">`;
+  for(let i=0;i<first;i++) html+=`<span class="ghost">.</span>`;
+  for(let d=1;d<=len;d++){
+    const t=Date.UTC(y,m-1,d), wd=new Date(t).getUTCDay();
+    const pay = mode==="weekly" ? wd===5
+      : mode==="biweekly" ? (wd===5 && ((t-BI0)/DAY)%14===0)
+      : mode==="semi" ? (d===15 || d===len) : false;
+    html+=`<span class="${pay?"pay":""}">${d}</span>`;
+  }
+  c.innerHTML=html+"</div>";
+});
+const s=document.getElementById("strip53");
+for(let i=0;i<53;i++){const e=document.createElement("i"); e.className="on"; if(i===52){e.style.boxShadow="0 0 0 .8cqw #fff, 0 0 5cqw #8CC040"; e.style.transform="scale(1.25)";} s.appendChild(e);}
+</script>
+</body>
+</html>

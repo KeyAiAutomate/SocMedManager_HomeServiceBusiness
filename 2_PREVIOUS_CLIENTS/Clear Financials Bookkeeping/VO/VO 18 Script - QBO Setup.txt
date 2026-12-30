@@ -1,0 +1,18 @@
+VO 18 Script - QuickBooks Online Setup: 4 Things to Get Right From Day 1 (v2, 1:20)
+Week 3 · Mon, Nov 30 · Reel ~1:20 · 228 words · lively creator delivery
+
+Setting up QuickBooks Online? Here's the thing: day one decides how clean your books stay. Get these four right, and you won't be fixing them later.
+
+Picture this. You just opened a small bakery. New laptop, new QuickBooks account. Where do you start?
+
+Number one: a chart of accounts that fits your business. Sounds fancy? It's just the list of categories your money sorts into. Sales, rent, supplies. And a bakery's list won't match a plumber's. Flour and ovens on one. Pipes and van fuel on the other. When the categories match your business, your reports make sense.
+
+Number two: bank and credit card feeds. A feed is a live link from your accounts to QuickBooks. Once it's connected, transactions flow in on their own. No typing them in. You just review and sort.
+
+Number three: sales tax settings, if they apply. Not every business charges sales tax. It depends on what you sell, and where. If you do, each invoice gets the right rate, and QuickBooks tracks what you owe.
+
+Number four: correct opening balances. That's what's in each account on the day your books begin. If that number doesn't match your bank statement, every report after it is off.
+
+So: categories that fit, feeds connected, sales tax set, balances that match. Four checks. Clean books from day one.
+
+Questions about your setup? Send us a message.

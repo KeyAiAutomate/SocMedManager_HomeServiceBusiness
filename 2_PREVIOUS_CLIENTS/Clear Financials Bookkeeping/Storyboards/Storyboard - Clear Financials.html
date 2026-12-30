@@ -1,0 +1,652 @@
+<title>Clear Financials Reel Storyboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: production sheet. Brand header, spec strip, then acts, each a grid of 9:16 frames with shot notes underneath. */
+:root{
+  /* page tokens, built from the Clear Financials brand kit */
+  --bg:#EAEDF2; --paper:#F8F9FA; --ink:#344754; --muted:#5f6b72; --rule:#BCBEC0;
+  --accent:#2f6f6c; --accent-soft:#AFE2E3; --go:#5f8f22; --warn:#a55a1c;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+  /* video palette = brand kit (fixed: these depict the footage, not the page) */
+  --b-green:#8CC040; --b-bluegray:#344754; --b-aqua:#AFE2E3; --b-teal:#87C1BF;
+  --b-charcoal:#424143; --b-gray:#BCBEC0; --b-vlgray:#EAEDF2; --b-white:#F8F9FA;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1d272e; --paper:#26333c; --ink:#EAEDF2; --muted:#a4b1b8; --rule:#3b4a54;
+  --accent:#AFE2E3; --accent-soft:#2c4d52; --go:#8CC040; --warn:#e3a066; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1d272e; --paper:#26333c; --ink:#EAEDF2; --muted:#a4b1b8; --rule:#3b4a54;
+  --accent:#AFE2E3; --accent-soft:#2c4d52; --go:#8CC040; --warn:#e3a066; color-scheme:dark}
+
+body{background:var(--bg); color:var(--ink); font-family:var(--body); font-size:14px; line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:32px 64px}
+.wrap{max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:40px}
+
+header{display:flex; flex-direction:column; gap:14px}
+.brandrow{display:flex; align-items:center; gap:12px}
+.brandrow img{width:64px; height:auto}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+h1{font-family:var(--display); font-weight:800; font-size:clamp(30px,5vw,52px); line-height:1.02; letter-spacing:-.02em; margin:0; text-wrap:balance}
+h1 em{font-style:normal; color:var(--go)}
+.lede{max-width:68ch; color:var(--muted); margin:0; font-size:15px}
+
+.spec{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border:1px solid var(--rule); border-radius:10px; background:var(--paper); overflow:hidden}
+.spec div{padding:12px 14px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); margin:0 -1px -1px 0; min-width:0}
+.spec dt{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted)}
+.spec dd{margin:2px 0 0; font-weight:600; font-variant-numeric:tabular-nums}
+
+.look{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px 24px}
+.look section{display:flex; flex-direction:column; gap:8px; min-width:0}
+.look h3{font-family:var(--display); font-size:16px; margin:0}
+.look p{margin:0; color:var(--muted)}
+.swatches{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 12px}
+.sw{display:flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11px; color:var(--muted); min-width:0}
+.sw i{width:18px; height:18px; flex:none; border-radius:4px; border:1px solid var(--rule); display:block}
+
+.act{display:flex; flex-direction:column; gap:16px}
+.act-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; border-bottom:1px solid var(--rule); padding-bottom:8px}
+.act-head h2{font-family:var(--display); font-size:22px; font-weight:700; margin:0; letter-spacing:-.01em}
+.act-head span{font-family:var(--mono); font-size:12px; color:var(--muted)}
+.act-head p{flex-basis:100%; margin:0; color:var(--muted); max-width:70ch}
+
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:20px}
+.shot{display:flex; flex-direction:column; gap:10px; min-width:0}
+.shot-top{display:flex; justify-content:space-between; align-items:baseline; font-family:var(--mono); font-size:12px}
+.shot-top b{font-weight:500; color:var(--ink)}
+.shot-top span{color:var(--muted); font-variant-numeric:tabular-nums}
+
+/* ---------- the frame ---------- */
+.frame{position:relative; aspect-ratio:9/16; max-width:100%; border-radius:10px; overflow:hidden; background:var(--b-bluegray); isolation:isolate}
+.frame svg.sc{position:absolute; inset:0; width:100%; height:100%; z-index:0}
+.frame .safe{position:absolute; inset:12% 4% 20% 4%; border:1px dashed rgba(255,255,255,.25); border-radius:4px; z-index:2; pointer-events:none}
+.frame .ost{position:absolute; left:8%; right:8%; z-index:3; font-family:var(--display); font-weight:800; color:var(--b-white); line-height:1.02; letter-spacing:-.015em; text-wrap:balance; text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.frame .ost small{display:block; font-family:var(--body); font-weight:500; font-size:11px; letter-spacing:.08em; text-transform:uppercase; opacity:.9; margin-bottom:4px; text-shadow:none}
+.frame .tag{position:absolute; left:6px; bottom:6px; z-index:4; font-family:var(--mono); font-size:10px; color:#fff; background:rgba(0,0,0,.45); padding:2px 6px; border-radius:4px}
+.frame .bug{position:absolute; top:13%; right:6%; z-index:4; display:flex; align-items:center; gap:4px; background:var(--b-white); border-radius:999px; padding:2px 7px 2px 3px; font-family:var(--body); font-weight:600; font-size:8.5px; color:var(--b-bluegray)}
+.frame .bug img{width:22px; height:auto}
+.aqua{color:var(--b-aqua)} .green{color:var(--b-green)}
+.hl{background:linear-gradient(transparent 38%, rgba(140,192,64,.8) 38%); padding:0 .06em}
+.strike{position:relative; opacity:.6}
+.strike::after{content:""; position:absolute; left:-2%; right:-2%; top:55%; height:3px; background:var(--b-gray)}
+.ul{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 20 2, 30 13, 48 7 S 80 2, 96 8 S 112 9, 118 5' fill='none' stroke='%238CC040' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") bottom/100% .32em no-repeat; padding-bottom:.18em}
+.glass{position:absolute; z-index:3; background:rgba(248,249,250,.16); border:1px solid rgba(175,226,227,.55); border-radius:7px; color:var(--b-white); font-family:var(--body); font-size:10px; padding:5px 7px; backdrop-filter:blur(4px); line-height:1.25}
+.glass b{display:block; font-family:var(--display); font-size:14px; font-variant-numeric:tabular-nums}
+.glass b.green{color:var(--b-green)}
+.glass i{display:block; font-style:normal; font-size:8.5px; opacity:.85}
+
+/* ---------- notes ---------- */
+.notes{display:flex; flex-direction:column; gap:8px; margin:0}
+.notes div{display:grid; grid-template-columns:62px 1fr; gap:8px; min-width:0}
+.notes dt{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); padding-top:2px}
+.notes dd{margin:0; min-width:0}
+.notes .vo dd{font-style:italic}
+.notes .teach dd{color:var(--accent)}
+.chip{display:inline-block; font-family:var(--mono); font-size:11px; background:var(--accent-soft); color:var(--ink); padding:1px 7px; border-radius:999px; white-space:nowrap}
+.ref{font-family:var(--mono); font-size:11px; color:var(--muted)}
+
+.brief{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px}
+.brief div{background:var(--paper); border:1px solid var(--rule); border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:4px; min-width:0}
+.brief h4{margin:0; font-family:var(--display); font-size:15px}
+.brief p{margin:0; color:var(--muted)}
+
+.legend{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px 24px; margin:0; padding:0; list-style:none}
+.legend li{display:flex; justify-content:space-between; gap:12px; border-bottom:1px solid var(--rule); padding:6px 0; min-width:0}
+.legend li span:last-child{font-family:var(--mono); font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums}
+.todo{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; max-width:75ch}
+.todo b{color:var(--warn); font-weight:600}
+h2.sec{font-family:var(--display); font-size:22px; margin:0}
+
+/* ---------- VO player + sync ---------- */
+.player{position:sticky; top:env(safe-area-inset-top, 0px); z-index:20; background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:8px; box-shadow:0 6px 20px rgba(52,71,84,.12)}
+.player-row{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.player audio{flex:1 1 260px; min-width:0; height:36px}
+.now{display:flex; gap:10px; font-family:var(--mono); font-size:13px; font-variant-numeric:tabular-nums}
+.now span:first-child{font-weight:500; color:var(--accent)}
+.timeline{display:flex; height:26px; border-radius:6px; overflow:hidden; position:relative; background:var(--bg)}
+.timeline button{all:unset; box-sizing:border-box; cursor:pointer; height:100%; border-right:1px solid var(--paper); background:var(--accent-soft); color:var(--ink); font-family:var(--mono); font-size:10px; display:flex; align-items:center; justify-content:center; overflow:hidden; min-width:0}
+.timeline button.end{background:var(--rule)}
+.timeline button.live{background:var(--b-green); color:#1f2d16}
+.timeline button:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+.timeline .head{position:absolute; top:0; bottom:0; width:2px; background:var(--ink); left:0; pointer-events:none}
+.shot-top button.tc{all:unset; cursor:pointer; color:var(--muted); font-variant-numeric:tabular-nums; border-bottom:1px dotted currentColor}
+.shot-top button.tc:hover, .shot-top button.tc:focus-visible{color:var(--accent)}
+.shot.live .frame{outline:3px solid var(--b-green); outline-offset:3px}
+.shot.live .shot-top b{color:var(--go)}
+.notes .sync dd{font-family:var(--mono); font-size:12px; line-height:1.55; font-variant-numeric:tabular-nums}
+.notes .sync dd em{font-style:normal; color:var(--accent); font-weight:500}
+.cues{width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums}
+.cues th, .cues td{text-align:left; padding:6px 10px; border-bottom:1px solid var(--rule); vertical-align:top}
+.cues th{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); font-weight:500}
+.cues td:first-child{font-family:var(--mono); white-space:nowrap}
+.tablewrap{overflow-x:auto; background:var(--paper); border:1px solid var(--rule); border-radius:10px}
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="brandrow"><img src="clear-financials-logo.png" alt="Clear Financials Bookkeeping logo"><div class="eyebrow">Clear Financials Bookkeeping · Social reel · Storyboard v2</div></div>
+  <h1>Clear finances lead to <em>better business decisions.</em></h1>
+  <p class="lede">A 13-shot vertical reel built on the approved script. It teaches first: three real businesses each need different numbers tracked. Then it shows what a system that fits looks like, and only names Clear Financials in the last 12 seconds. Every timecode is taken from the recorded VO, with cuts placed in its natural pauses. Play the VO below to watch each shot light up as its line is spoken. Frames are layout sketches. The dashed box in each frame is the caption-safe zone, so on-screen text stays clear of the platform UI.</p>
+  <dl class="spec">
+    <div><dt>Format</dt><dd>9:16 · 1080 × 1920</dd></div>
+    <div><dt>Runtime</dt><dd>0:56.5 (VO + 4 s end card)</dd></div>
+    <div><dt>Voice-over</dt><dd>VO 1.mp3 · 0:52.98 · ~170 wpm</dd></div>
+    <div><dt>Platforms</dt><dd>Reels · TikTok · Shorts</dd></div>
+    <div><dt>Captions</dt><dd>Burned-in, word-by-word</dd></div>
+    <div><dt>Goal</dt><dd>Educate → discovery calls</dd></div>
+  </dl>
+</header>
+
+<div class="player" id="player">
+  <div class="player-row">
+    <audio id="vo" controls preload="metadata" src="VO/VO%201.mp3"></audio>
+    <div class="now" aria-live="polite"><span id="nowShot">Shot 01</span><span id="nowTime">0:00.0</span></div>
+  </div>
+  <div class="timeline" id="timeline" aria-label="Shot timeline"></div>
+</div>
+
+<div class="look">
+  <section>
+    <h3>Brand palette in the edit</h3>
+    <div class="swatches">
+      <span class="sw"><i style="background:#424143"></i>Charcoal · problem scenes</span>
+      <span class="sw"><i style="background:#344754"></i>Blue gray · base, text</span>
+      <span class="sw"><i style="background:#87C1BF"></i>Soft teal · solution scenes</span>
+      <span class="sw"><i style="background:#AFE2E3"></i>Light aqua · glass cards</span>
+      <span class="sw"><i style="background:#8CC040"></i>Green · growth, paid, key words</span>
+      <span class="sw"><i style="background:#F8F9FA"></i>White · captions</span>
+    </div>
+  </section>
+  <section>
+    <h3>Grade arc</h3>
+    <p>Act 1 sits in charcoal and light gray, the color of a generic template. On "good bookkeeping" the grade opens into soft teal and light aqua and stays there. Green is saved for growth, positive numbers and paid invoices, so it always means "good news".</p>
+  </section>
+  <section>
+    <h3>Reference reels used</h3>
+    <p><b>Ref A</b> (…1820) for cinematic office footage and frosted-glass dashboards. <b>Ref B</b> (…1823) for the clean light look, kinetic captions and URL end card. <b>Ref C</b> (…1825) for the cut from mess to tidy app.</p>
+  </section>
+  <section>
+    <h3>Sound</h3>
+    <p>Light, friendly pluck-and-piano bed at about 110 BPM. Keep it sparse under the VO. Add subtle UI ticks on card pops and one resolve chime on the logo.</p>
+  </section>
+</div>
+
+<!-- ===================== ACT 1 ===================== -->
+<section class="act">
+  <div class="act-head"><h2>Act 1 · Hook</h2><span>0:00.0 – 0:09.75</span>
+    <p>Name the one-size-fits-all problem in the first 3 seconds, using owners the audience recognizes as themselves.</p></div>
+  <div class="grid">
+
+    <article class="shot">
+      <div class="shot-top" data-in="0.0" data-out="1.85"><b>01</b><button class="tc" type="button" title="Play from here">0:00.0 – 0:01.9</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#424143"/>
+          <rect x="0" y="0" width="30" height="160" fill="#4d4c4e"/><rect x="60" y="0" width="30" height="160" fill="#3a393b"/>
+          <g fill="none" stroke="#F8F9FA" stroke-width="1.3" stroke-linejoin="round" opacity=".85">
+            <path d="M6 108 L15 99 L24 108 V122 H6 Z"/><rect x="12" y="113" width="6" height="9"/>
+            <rect x="35" y="104" width="20" height="13" rx="1"/><path d="M32 120 H58"/><circle cx="45" cy="96" r="4"/>
+            <path d="M65 106 H85 V122 H65 Z M65 106 L70 100 H80 L85 106 M75 100 V122"/>
+          </g>
+        </svg>
+        <div class="safe"></div>
+        <div class="ost" style="top:24%;font-size:27px">Your business is <span class="aqua">unique.</span></div>
+        <span class="tag">3 × 0.6s montage</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Your business is unique."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:00.0</em> “Your” — chars rise; montage cuts at 0:00.0 / 0:00.6 / 0:01.2<br><em>0:00.9</em> “unique” lands<br>Cut in the pause at <em>0:01.85</em></dd></div>
+        <div><dt>Visual</dt><dd>Fast montage, 0.6 s each: a realtor handing over keys, a freelance consultant at a home-office desk, an online seller taping a box. Each one freezes into a vertical strip.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Split chars rise</span></dd></div>
+        <div><dt>Cut</dt><dd>Whip-pan into 02</dd></div>
+        <div><dt>Ref</dt><dd class="ref">Ref C opening: bold line over a busy scene</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot">
+      <div class="shot-top" data-in="1.85" data-out="6.9"><b>02</b><button class="tc" type="button" title="Play from here">0:01.9 – 0:06.9</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#424143"/>
+          <rect x="0" y="0" width="30" height="160" fill="#4d4c4e"/><rect x="60" y="0" width="30" height="160" fill="#3a393b"/>
+          <g transform="rotate(-4 45 105)">
+            <rect x="12" y="82" width="66" height="46" rx="2" fill="#BCBEC0"/>
+            <g stroke="#8d9093" stroke-width=".6"><path d="M12 90 H78 M12 98 H78 M12 106 H78 M12 114 H78 M12 122 H78 M30 82 V128 M48 82 V128 M63 82 V128"/></g>
+            <text x="45" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="5" fill="#F8F9FA">TEMPLATE_v1.xlsx</text>
+          </g>
+        </svg>
+        <div class="safe"></div>
+        <div class="ost" style="top:22%;font-size:22px"><small>So why should your bookkeeping be</small><span class="hl">one-size-fits-all?</span></div>
+        <span class="tag">MS · stamp-down</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"So why should your bookkeeping follow a one-size-fits-all approach?"</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:01.8</em> “so why”<br><em>0:03.9</em> “one-size-fits-all”: template stamps down, marker sweeps to 0:05.1<br><em>0:05.9</em> line ends; hold the owners' reaction<br><em>0:06.6</em> template cracks · cut <em>0:06.9</em></dd></div>
+        <div><dt>Visual</dt><dd>One identical light-gray spreadsheet template stamps down across all three strips. The owners look at it, unimpressed.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Marker highlight</span> on "one-size-fits-all"</dd></div>
+        <div><dt>Cut</dt><dd>Template cracks into three pieces, leading into 03</dd></div>
+        <div><dt>Sound</dt><dd>Low stamp thud on impact</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot">
+      <div class="shot-top" data-in="6.9" data-out="9.75"><b>03</b><button class="tc" type="button" title="Play from here">0:06.9 – 0:09.8</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#344754"/>
+          <rect x="3" y="70" width="26" height="70" rx="3" fill="#87C1BF"/>
+          <rect x="32" y="70" width="26" height="70" rx="3" fill="#AFE2E3"/>
+          <rect x="61" y="70" width="26" height="70" rx="3" fill="#8CC040"/>
+          <g fill="#344754" font-family="IBM Plex Mono, monospace" font-size="4.2" font-weight="500" text-anchor="middle">
+            <text x="16" y="134">REAL ESTATE</text><text x="45" y="134">SERVICE</text><text x="74" y="134">ONLINE</text>
+          </g>
+        </svg>
+        <div class="safe"></div>
+        <div class="ost" style="top:20%;font-size:22px">Different businesses.<br>Different <span class="aqua">priorities.</span></div>
+        <span class="tag">GFX · 3-column split</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Every business has different financial priorities."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:07.0</em> “Every business”<br><em>0:07.8</em> “different”: columns split apart<br><em>0:08.5</em> “priorities”: word rotate starts<br>Cut in the pause at <em>0:09.75</em></dd></div>
+        <div><dt>Visual</dt><dd>The cracked template splits into three columns in soft teal, light aqua and green. Each column labels a business type shown in Act 2.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Word rotate</span> on the last word: priorities → numbers → needs</dd></div>
+        <div><dt>Cut</dt><dd>Push into the left column for 04</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===================== ACT 2 ===================== -->
+<section class="act">
+  <div class="act-head"><h2>Act 2 · Three businesses, three sets of numbers</h2><span>0:09.75 – 0:25.9</span>
+    <p>The teaching section. Each business gets one real-world scene with glass cards for the exact items named in the VO, plus a one-line plain-English explainer so no term goes undefined.</p></div>
+  <div class="grid">
+
+    <article class="shot">
+      <div class="shot-top" data-in="9.75" data-out="14.35"><b>04</b><button class="tc" type="button" title="Play from here">0:09.8 – 0:14.3</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AFE2E3"/><stop offset=".55" stop-color="#87C1BF"/><stop offset="1" stop-color="#344754"/></linearGradient></defs>
+          <rect width="90" height="160" fill="url(#g4)"/>
+          <path d="M14 150 V108 L45 84 L76 108 V150 Z" fill="#344754"/><path d="M14 108 L45 84 L76 108" fill="none" stroke="#F8F9FA" stroke-width="1" opacity=".6"/>
+          <rect x="24" y="116" width="12" height="10" fill="#EAEDF2" opacity=".8"/><rect x="54" y="116" width="12" height="10" fill="#EAEDF2" opacity=".8"/><rect x="40" y="130" width="10" height="20" fill="#253540"/>
+        </svg>
+        <div class="safe"></div>
+        <div class="ost" style="top:14%;font-size:13px;color:#344754;text-shadow:none"><small>Real estate</small></div>
+        <div class="glass" style="top:24%;left:8%;background:rgba(52,71,84,.55)">Property income<b>$4,250</b></div>
+        <div class="glass" style="top:35%;right:8%;background:rgba(52,71,84,.55)">Expenses<b>−$1,180</b></div>
+        <div class="glass" style="top:46%;left:14%;background:rgba(52,71,84,.55)">Cash flow<b class="green">+$3,070</b><i>what's left after the bills</i></div>
+        <span class="tag">WS · slow push-in</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Real estate businesses need to track property income, expenses, and cash flow."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:11.3</em> “property income” card<br><em>0:12.3</em> “expenses” card<br><em>0:13.1</em> “cash flow” card, odometer settles by 0:13.7<br>Cut in the pause at <em>0:14.35</em></dd></div>
+        <div><dt>Visual</dt><dd>Daylight push-in on a rental duplex. Three glass cards float in beside it, one per item, timed to each word.</dd></div>
+        <div class="teach"><dt>Teach</dt><dd>Cash flow card carries a small subline: "what's left after the bills".</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Odometer roll</span> on the figures. Cash flow lands in green.</dd></div>
+        <div><dt>Ref</dt><dd class="ref">Ref A glass dashboard cards</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot">
+      <div class="shot-top" data-in="14.35" data-out="19.45"><b>05</b><button class="tc" type="button" title="Play from here">0:14.3 – 0:19.4</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#87C1BF"/><stop offset="1" stop-color="#344754"/></linearGradient></defs>
+          <rect width="90" height="160" fill="url(#g5)"/>
+          <rect x="22" y="112" width="46" height="28" rx="2" fill="#253540"/><rect x="25" y="115" width="40" height="21" fill="#AFE2E3" opacity=".7"/><path d="M16 142 H74" stroke="#253540" stroke-width="3"/>
+          <circle cx="45" cy="100" r="7" fill="#253540"/>
+        </svg>
+        <div class="safe"></div>
+        <div class="ost" style="top:14%;font-size:13px"><small>Service business</small></div>
+        <div class="glass" style="top:24%;left:8%;right:22%">Invoice #1042 · $1,800<b class="green">PAID ✓</b></div>
+        <div class="glass" style="top:37%;left:22%;right:8%">Client payment received<b>$650</b></div>
+        <div class="glass" style="top:50%;left:8%;right:30%">Payroll run<b>Fri · 4 staff</b><i>taxes withheld ✓</i></div>
+        <span class="tag">MCU · over-shoulder</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Service businesses need to stay on top of invoices, client payments, and payroll."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:16.3</em> “invoices” card, PAID stamp at 0:16.8<br><em>0:17.3</em> “client payments” card<br><em>0:18.3</em> “payroll” card + progress bar<br>Cut in the pause at <em>0:19.45</em></dd></div>
+        <div><dt>Visual</dt><dd>A small-agency owner at a laptop. Invoices pop up as notifications and get stamped PAID, then a payroll progress bar fills and ticks green.</dd></div>
+        <div class="teach"><dt>Teach</dt><dd>Payroll card shows "taxes withheld ✓", a quiet nod to Clear Financials' Payroll Services.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">3D cube words</span> cycling Invoices / Client payments / Payroll as a header</dd></div>
+        <div><dt>Ref</dt><dd class="ref">Ref C notification flood</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot">
+      <div class="shot-top" data-in="19.45" data-out="25.9"><b>06</b><button class="tc" type="button" title="Play from here">0:19.4 – 0:25.9</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#344754"/>
+          <rect x="0" y="60" width="90" height="100" fill="#3d5361"/>
+          <g fill="#BCBEC0" stroke="#344754" stroke-width=".8"><rect x="10" y="100" width="24" height="20"/><rect x="36" y="94" width="28" height="26"/><rect x="18" y="80" width="18" height="18"/></g>
+          <rect x="62" y="74" width="18" height="34" rx="3" fill="#424143"/><rect x="64" y="78" width="14" height="26" fill="#F8F9FA"/>
+          <rect x="0" y="126" width="90" height="10" fill="rgba(0,0,0,.4)"/>
+          <text x="2" y="132.6" font-family="IBM Plex Mono, monospace" font-size="4" fill="#F8F9FA">New order +$48 · Fee −$3.12 · Refund −$22 · Stock 14</text>
+        </svg>
+        <div class="safe"></div>
+        <div class="ost" style="top:14%;font-size:13px"><small>Online business</small></div>
+        <div class="glass" style="top:23%;left:8%">Sales<b class="green">$12,480</b></div>
+        <div class="glass" style="top:23%;right:8%">Platform fees<b>−$812</b></div>
+        <div class="glass" style="top:34%;left:8%">Inventory<b>214 units</b></div>
+        <div class="glass" style="top:34%;right:8%">Refunds<b>−$390</b></div>
+        <span class="tag">Top-down · packing desk</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"And online businesses must monitor sales, platform fees, inventory, and refunds."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:19.5</em> ticker starts rolling<br><em>0:21.3</em> “sales” · <em>0:22.2</em> “platform fees”<br><em>0:23.5</em> “inventory” · <em>0:24.6</em> “refunds”<br>Cut at <em>0:25.9</em>, on “That's”</dd></div>
+        <div><dt>Visual</dt><dd>Overhead of a startup's packing station with boxes and a phone buzzing with orders. Four glass chips land in a 2 × 2 grid as each word is spoken.</dd></div>
+        <div class="teach"><dt>Teach</dt><dd>Fees and refunds show as minus figures next to sales, so viewers see that sales are not the same as profit.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Marquee ticker</span> of order notifications along the lower third</dd></div>
+        <div><dt>Cut</dt><dd>All three businesses shrink into one tablet screen in 07</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===================== ACT 3 ===================== -->
+<section class="act">
+  <div class="act-head"><h2>Act 3 · The right system</h2><span>0:25.9 – 0:40.7</span>
+    <p>The turn. The grade opens into soft teal and light aqua. Clutter from Act 2 becomes order, using Ref A's paper-to-dashboard transformation.</p></div>
+  <div class="grid">
+
+    <article class="shot">
+      <div class="shot-top" data-in="25.9" data-out="32.4"><b>07</b><button class="tc" type="button" title="Play from here">0:25.9 – 0:32.4</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <defs><linearGradient id="g7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#87C1BF"/><stop offset="1" stop-color="#344754"/></linearGradient></defs>
+          <rect width="90" height="160" fill="url(#g7)"/>
+          <circle cx="24" cy="104" r="7" fill="#253540"/><path d="M12 140 Q24 114 36 140" fill="#253540"/>
+          <circle cx="66" cy="104" r="7" fill="#253540"/><path d="M54 140 Q66 114 78 140" fill="#253540"/>
+          <rect x="33" y="118" width="24" height="16" rx="2" fill="#F8F9FA"/>
+          <rect x="35" y="120" width="6" height="12" fill="#87C1BF"/><rect x="42" y="120" width="6" height="12" fill="#AFE2E3"/><rect x="49" y="120" width="6" height="12" fill="#8CC040"/>
+        </svg>
+        <div class="safe"></div>
+        <div class="ost" style="top:20%;font-size:20px">Good bookkeeping starts with how your business <span class="ul">actually operates.</span></div>
+        <span class="tag">2-shot · table meeting</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"That's why good bookkeeping starts with understanding how your business actually operates."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:26.4</em> “good bookkeeping”: grade ramps to teal over 1.5 s<br><em>0:29.5–0:30.2</em> “actually operates”: underline draws<br><em>0:31.2–0:32.6</em> 1.4 s pause: columns land on the tablet, owner nods<br>Cut at <em>0:32.4</em></dd></div>
+        <div><dt>Visual</dt><dd>A Clear Financials bookkeeper sits with an owner over coffee, asking questions and sketching how money comes in and goes out on a tablet. The three columns from 03 shrink onto the screen.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Underline draw</span> under "actually operates", in green</dd></div>
+        <div><dt>Grade</dt><dd>Charcoal-to-teal shift begins on "good bookkeeping"</dd></div>
+        <div><dt>Ref</dt><dd class="ref">Ref B presenter with caption</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot">
+      <div class="shot-top" data-in="32.4" data-out="34.7"><b>08</b><button class="tc" type="button" title="Play from here">0:32.4 – 0:34.7</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <defs><radialGradient id="g8" cx=".5" cy=".7" r=".7"><stop offset="0" stop-color="#87C1BF"/><stop offset="1" stop-color="#344754"/></radialGradient></defs>
+          <rect width="90" height="160" fill="url(#g8)"/>
+          <g fill="#F8F9FA" opacity=".9"><rect x="14" y="64" width="12" height="15" transform="rotate(-18 20 71)"/><rect x="62" y="60" width="12" height="15" transform="rotate(14 68 67)"/><rect x="40" y="70" width="10" height="13" transform="rotate(-6 45 76)"/></g>
+          <g fill="#AFE2E3" stroke="#344754" stroke-width=".6"><path d="M8 110 h14 l3 3 h11 v24 h-28z"/><path d="M48 110 h14 l3 3 h11 v24 h-28z"/></g>
+          <g font-family="IBM Plex Mono, monospace" font-size="4.3" fill="#344754"><text x="12" y="128">INCOME</text><text x="50" y="128">EXPENSES</text></g>
+          <g fill="#AFE2E3" stroke="#344754" stroke-width=".6"><path d="M8 140 h14 l3 3 h11 v12 h-28z"/><path d="M48 140 h14 l3 3 h11 v12 h-28z"/></g>
+          <g font-family="IBM Plex Mono, monospace" font-size="4.3" fill="#344754"><text x="12" y="152">PAYROLL</text><text x="50" y="152">TAXES</text></g>
+        </svg>
+        <div class="safe"></div>
+        <div class="ost" style="top:20%;font-size:24px">Records,<br><span class="aqua">organized.</span></div>
+        <span class="tag">GFX · paper swirl</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"The right system keeps your records organized,"</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:32.4</em> “The right system”: papers lift and swirl<br><em>0:34.0</em> “organized”: stroke fills, folders close<br>Cut at <em>0:34.7</em></dd></div>
+        <div><dt>Visual</dt><dd>Receipts, invoices and statements from Act 2 swirl up and file themselves into labelled light-aqua folders: Income, Expenses, Payroll, Taxes.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Stroke to fill</span> on "organized"</dd></div>
+        <div><dt>Ref</dt><dd class="ref">Ref A flying papers into grid</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot">
+      <div class="shot-top" data-in="34.7" data-out="36.7"><b>09</b><button class="tc" type="button" title="Play from here">0:34.7 – 0:36.7</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#344754"/>
+          <rect x="10" y="70" width="70" height="72" rx="4" fill="rgba(175,226,227,.15)" stroke="rgba(175,226,227,.6)" stroke-width=".6"/>
+          <text x="15" y="80" font-family="IBM Plex Mono, monospace" font-size="4.4" fill="#AFE2E3">PROFIT &amp; LOSS · Q3</text>
+          <g fill="#AFE2E3" opacity=".55"><rect x="15" y="86" width="40" height="2"/><rect x="15" y="92" width="34" height="2"/><rect x="15" y="98" width="38" height="2"/></g>
+          <rect x="13" y="103" width="64" height="7" rx="1.5" fill="#8CC040"/>
+          <text x="16" y="108.2" font-family="IBM Plex Mono, monospace" font-size="4.2" fill="#344754">NET PROFIT   +12%</text>
+          <g fill="#87C1BF"><rect x="18" y="126" width="7" height="12"/><rect x="29" y="122" width="7" height="16"/><rect x="40" y="118" width="7" height="20"/><rect x="51" y="120" width="7" height="18"/></g><rect x="62" y="114" width="7" height="24" fill="#8CC040"/>
+        </svg>
+        <div class="safe"></div>
+        <div class="ost" style="top:20%;font-size:22px">Reports you actually <span class="aqua">understand.</span></div>
+        <span class="tag">GFX · glass report</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"helps you understand your financial reports,"</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:35.2</em> “understand”: spotlight sweep starts<br><em>0:36.1</em> “reports”: net-profit row lights green, plain-English note pops<br>Cut at <em>0:36.7</em>, on “and gives”</dd></div>
+        <div><dt>Visual</dt><dd>A frosted-glass Profit &amp; Loss report rises from a light pedestal. The net-profit line lights up green.</dd></div>
+        <div class="teach"><dt>Teach</dt><dd>A plain-English note pops beside the report: "Profit &amp; Loss = what you earned minus what you spent. You kept 12% more than last quarter."</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Spotlight reveal</span> as an automatic light sweep down the report (no cursor)</dd></div>
+        <div><dt>Ref</dt><dd class="ref">Ref A "Reporting" hologram</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot">
+      <div class="shot-top" data-in="36.7" data-out="40.7"><b>10</b><button class="tc" type="button" title="Play from here">0:36.7 – 0:40.7</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <defs><linearGradient id="g10" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8F9FA"/><stop offset=".5" stop-color="#AFE2E3"/><stop offset="1" stop-color="#87C1BF"/></linearGradient></defs>
+          <rect width="90" height="160" fill="url(#g10)"/>
+          <rect x="10" y="78" width="70" height="64" rx="5" fill="#F8F9FA" opacity=".9"/>
+          <path d="M16 128 L28 118 L38 122 L50 106 L62 110 L74 92" fill="none" stroke="#8CC040" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="74" cy="92" r="2.4" fill="#344754"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="4" fill="#344754"><text x="16" y="88">REVENUE</text><text x="54" y="88">MARGIN 31%</text></g>
+        </svg>
+        <div class="safe"></div>
+        <div class="ost" style="top:22%;font-size:26px;color:#344754;text-shadow:none">A clearer picture.</div>
+        <span class="tag">CU · rack focus</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"and gives you a clearer picture of your business performance."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:37.0–0:37.8</em> headline blurs in<br><em>0:37.3</em> “clearer”: rack focus hits sharp exactly here<br><em>0:39.6–0:40.9</em> 1.3 s pause: hold the sharp dashboard<br>Cut at <em>0:40.7</em></dd></div>
+        <div><dt>Visual</dt><dd>Rack focus from blurry to sharp on a bright performance dashboard with a green revenue trend and margin. The blur-to-sharp move plays on the "Clear" brand name.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Blur in</span> on the headline, synced to the rack focus</dd></div>
+        <div><dt>Cut</dt><dd>Dip to a charcoal frame for 11</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===================== ACT 4 ===================== -->
+<section class="act">
+  <div class="act-head"><h2>Act 4 · Call to action</h2><span>0:40.7 – 0:56.5</span>
+    <p>Name the brand once the value is delivered, flip the opening question into the answer, and invite a discovery call.</p></div>
+  <div class="grid">
+
+    <article class="shot">
+      <div class="shot-top" data-in="40.7" data-out="48.2"><b>11</b><button class="tc" type="button" title="Play from here">0:40.7 – 0:48.2</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#424143"/>
+          <rect x="45" y="0" width="45" height="160" fill="#87C1BF"/>
+          <circle cx="22" cy="100" r="7" fill="#2f2e30"/><path d="M10 140 Q22 114 34 140" fill="#2f2e30"/>
+          <rect x="8" y="128" width="24" height="12" fill="#BCBEC0"/><g stroke="#EAEDF2" stroke-width=".6"><path d="M11 126 l3 3 M16 125 l2 4 M22 125 l1 4"/></g>
+          <rect x="54" y="104" width="28" height="36" rx="3" fill="#344754"/><rect x="57" y="108" width="22" height="26" fill="#F8F9FA"/>
+          <path d="M60 116 l3 3 6 -6" fill="none" stroke="#8CC040" stroke-width="1.6"/>
+        </svg>
+        <div class="safe"></div>
+        <div class="ost" style="top:20%;font-size:19px"><span class="strike">One-size-fits-all</span><br><span class="green">Fits your business.</span></div>
+        <div class="bug"><img src="clear-financials-logo.png" alt="">Clear Financials</div>
+        <span class="tag">Split · before / after</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"If your current bookkeeping process isn't working for your business, Clear Financials is here to help you find a system that fits your needs,"</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:40.7</em> “If your current…”: owner in charcoal<br><em>0:42.5</em> “isn't working”: strike draws through<br><em>0:44.4</em> “Clear Financials”: logo badge pops + shine, wipe starts<br><em>0:47.0</em> “fits your needs”: “Fits your business.” replaces<br>Cut at <em>0:48.2</em></dd></div>
+        <div><dt>Visual</dt><dd>Wipe split. On the left, a frustrated owner with a shoebox of receipts in charcoal. On the right, the bookkeeper hands over a tailored QuickBooks Online setup on a tablet in soft teal. The wipe travels left as the VO goes on.</dd></div>
+        <div class="teach"><dt>Services</dt><dd>The tablet shows a QuickBooks Online dashboard to point to QBO Setup without saying it outright.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Strike and replace</span>: strike on "isn't working", replacement on "fits your needs". <span class="chip">Shine sweep</span> on the logo badge when "Clear Financials" is said.</dd></div>
+        <div><dt>Ref</dt><dd class="ref">Ref C mess-to-app cut</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot">
+      <div class="shot-top" data-in="48.2" data-out="52.5"><b>12</b><button class="tc" type="button" title="Play from here">0:48.2 – 0:52.5</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <defs><linearGradient id="g12" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AFE2E3"/><stop offset="1" stop-color="#87C1BF"/></linearGradient></defs>
+          <rect width="90" height="160" fill="url(#g12)"/>
+          <rect x="0" y="0" width="30" height="160" fill="rgba(52,71,84,.12)"/><rect x="60" y="0" width="30" height="160" fill="rgba(140,192,64,.18)"/>
+          <g fill="none" stroke="#344754" stroke-width="1.3" stroke-linejoin="round">
+            <path d="M6 118 L15 109 L24 118 V132 H6 Z"/><circle cx="40" cy="112" r="4"/><circle cx="50" cy="112" r="4"/><path d="M34 132 Q40 120 45 128 Q50 120 56 132"/>
+            <path d="M65 116 H85 V132 H65 Z M65 116 L70 110 H80 L85 116"/>
+          </g>
+        </svg>
+        <div class="safe"></div>
+        <div class="ost" style="top:20%;font-size:21px;color:#344754;text-shadow:none">Less time on numbers.<br>More time <span style="color:#5f8f22">growing.</span></div>
+        <span class="tag">Laptop close + 3 × 0.5s callback</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"so you can spend less time managing your numbers and more time growing your business."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:49.0</em> “less time”: laptop closes<br><em>0:51.0</em> “more time”: callback montage, 3 × 0.5 s<br><em>0:51.5</em> “growing”: word emphasis, turns green<br><em>0:52.5</em> VO ends → flare to end card</dd></div>
+        <div><dt>Visual</dt><dd>The owner closes the laptop and walks out. Then a callback to shot 01, now bright and teal: the realtor shows a home, the consultant greets a client, the seller hands a parcel to a courier.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Word emphasis</span> on "growing", turning green</dd></div>
+        <div><dt>Cut</dt><dd>Light flare into the end card</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot">
+      <div class="shot-top" data-in="52.5" data-out="56.5"><b>13</b><button class="tc" type="button" title="Play from here">0:52.5 – 0:56.5</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <defs><radialGradient id="g13" cx=".5" cy=".35" r=".85"><stop offset="0" stop-color="#F8F9FA"/><stop offset=".6" stop-color="#EAEDF2"/><stop offset="1" stop-color="#AFE2E3"/></radialGradient></defs>
+          <rect width="90" height="160" fill="url(#g13)"/>
+          <rect x="14" y="112" width="62" height="11" rx="5.5" fill="#F8F9FA" stroke="#87C1BF" stroke-width=".7"/>
+          <text x="20" y="119.4" font-family="IBM Plex Mono, monospace" font-size="4.4" fill="#424143">www.[clearfinancials].com</text>
+          <circle cx="70" cy="117.5" r="2" fill="none" stroke="#344754" stroke-width=".8"/>
+          <rect x="22" y="128" width="46" height="10" rx="5" fill="#8CC040"/>
+          <text x="45" y="134.4" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="4.4" fill="#F8F9FA">Book a discovery call</text>
+        </svg>
+        <img src="clear-financials-logo.png" alt="Clear Financials Bookkeeping logo" style="position:absolute;z-index:3;left:22%;width:56%;top:17%">
+        <div class="safe"></div>
+        <div class="ost" style="top:44%;font-size:19px;color:#344754;text-shadow:none;text-align:center">Clear Financials<small style="margin-top:2px;font-size:9px">Bookkeeping</small><small style="margin-top:6px;font-size:10.5px;letter-spacing:.02em;text-transform:none;font-weight:500">Clear finances. Better decisions.</small></div>
+        <span class="tag">End card · 4s hold</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>None. Music resolves.</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:52.5–0:54.0</em> logo builds (bars, ring, figures)<br><em>0:54.0</em> wordmark shine + tagline<br><em>0:54.5–0:55.5</em> URL types, button appears<br>Hold to <em>0:56.5</em>; music resolves</dd></div>
+        <div><dt>Visual</dt><dd>White-to-aqua end card. The logo builds in, followed by the wordmark, the tagline from the core message, the URL bar and a green "Book a discovery call" button.</dd></div>
+        <div><dt>Logo build</dt><dd>The bars rise left to right like a growth chart, the ring sweeps closed, then the two figures' arms lift in. It reads as "people + growth".</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Shine sweep</span> on the wordmark, then <span class="chip">Typewriter</span> in the URL bar</dd></div>
+        <div><dt>Ref</dt><dd class="ref">Ref B SecureVault end card</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<section class="act">
+  <div class="act-head"><h2>How this reel fits the brief</h2><span>Content rules from the client</span></div>
+  <div class="brief">
+    <div><h4>Education before selling</h4><p>The first 40 seconds teach what each type of business needs to track. The brand is first named at 0:44, and the only ask is a discovery call.</p></div>
+    <div><h4>Plain language</h4><p>The only finance terms on screen are explained right there: cash flow in 04, sales vs. profit in 06, Profit &amp; Loss in 09.</p></div>
+    <div><h4>Real-world scenarios</h4><p>A rental owner, a service agency, an online seller and a freelancer: all from the target audience list.</p></div>
+    <div><h4>Services shown, not pitched</h4><p>Bookkeeping in 07–08, Payroll Services in 05, QBO Setup in 11. The QBO Self-Study Program is left for its own reel.</p></div>
+    <div><h4>Core message</h4><p>"Clear finances. Better decisions." is the end-card tagline, and shot 12 lands the "focus on growing" half.</p></div>
+    <div><h4>Brand personality</h4><p>Friendly people on screen, calm teal grade, tidy grid of glass cards (organized), and a supportive meeting in 07 rather than a hard sell.</p></div>
+  </div>
+</section>
+
+<section class="act">
+  <div class="act-head"><h2>Motion library map</h2><span>From /Motion Graphics References</span>
+    <p>Each effect is used once so the reel doesn't feel repetitive. The web specs describe hover and scroll triggers. In the edit, drive them by VO timing, and set every accent color in those specs to brand green or light aqua.</p></div>
+  <ul class="legend">
+    <li><span>Split chars rise</span><span>01</span></li>
+    <li><span>Marker highlight</span><span>02</span></li>
+    <li><span>Word rotate</span><span>03</span></li>
+    <li><span>Odometer roll</span><span>04</span></li>
+    <li><span>3D cube words</span><span>05</span></li>
+    <li><span>Marquee ticker</span><span>06</span></li>
+    <li><span>Underline draw</span><span>07</span></li>
+    <li><span>Stroke to fill</span><span>08</span></li>
+    <li><span>Spotlight reveal</span><span>09</span></li>
+    <li><span>Blur in</span><span>10</span></li>
+    <li><span>Strike and replace</span><span>11</span></li>
+    <li><span>Word emphasis</span><span>12</span></li>
+    <li><span>Shine sweep · Typewriter</span><span>11, 13</span></li>
+  </ul>
+</section>
+
+<section class="act">
+  <h2 class="sec">Needed before production</h2>
+  <ul class="todo">
+    <li><b>Website URL</b> for the end card search bar.</li>
+    <li><b>Brand font:</b> the kit lists colors only. Captions here use a bold geometric sans as a stand-in.</li>
+    <li><b>Logo files:</b> an SVG or transparent PNG of the logo, plus the wordmark lockup if one exists. I cut the mark from the supplied image for these sketches.</li>
+    <li><b>Footage source:</b> stock, AI-generated (as in Refs A and C), or a shoot with the real team for shots 07 and 11.</li>
+    <li><b>Editor note:</b> lay VO 1.mp3 in at 0:00.0 with no offset. Every timecode on this page assumes that.</li>
+  </ul>
+</section>
+
+</div>
+
+<script>
+(() => {
+  const audio = document.getElementById('vo');
+  const tl = document.getElementById('timeline');
+  const nowShot = document.getElementById('nowShot');
+  const nowTime = document.getElementById('nowTime');
+  const TOTAL = 56.5;
+  const fmt = s => { const m = Math.floor(s / 60), x = s - m * 60; return m + ':' + (x < 10 ? '0' : '') + x.toFixed(1); };
+  const shots = [...document.querySelectorAll('.shot-top[data-in]')].map(el => ({
+    n: el.querySelector('b').textContent, a: +el.dataset.in, b: +el.dataset.out, card: el.closest('.shot'), tc: el.querySelector('.tc')
+  }));
+  const head = document.createElement('div'); head.className = 'head';
+  shots.forEach(s => {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.textContent = s.n; btn.title = 'Shot ' + s.n + ' · ' + fmt(s.a);
+    btn.style.flex = (s.b - s.a) + ' 0 0';
+    if (s.a >= 52.5) btn.classList.add('end');
+    btn.addEventListener('click', () => seek(s.a));
+    s.seg = btn; tl.appendChild(btn);
+    s.tc.addEventListener('click', () => seek(s.a));
+  });
+  tl.appendChild(head);
+  let endTimer = null, fakeT = null;
+  function seek(t) {
+    clearInterval(endTimer); fakeT = null;
+    const dur = audio.duration || 52.98;
+    if (t >= dur) { audio.pause(); runEnd(t); return; }
+    audio.currentTime = t;
+    const p = audio.play(); if (p && p.catch) p.catch(() => {});
+  }
+  // the end card has no VO, so keep the clock running past the audio
+  function runEnd(from) {
+    fakeT = from; const start = performance.now();
+    endTimer = setInterval(() => {
+      fakeT = from + (performance.now() - start) / 1000;
+      if (fakeT >= TOTAL) { clearInterval(endTimer); fakeT = TOTAL; }
+      paint(fakeT);
+    }, 100);
+  }
+  audio.addEventListener('ended', () => runEnd(audio.duration || 52.98));
+  audio.addEventListener('play', () => { clearInterval(endTimer); fakeT = null; });
+  let last = null;
+  function paint(t) {
+    nowTime.textContent = fmt(t);
+    head.style.left = Math.min(100, t / TOTAL * 100) + '%';
+    const cur = shots.find(s => t >= s.a && t < s.b) || shots[shots.length - 1];
+    if (cur !== last) {
+      shots.forEach(s => { s.card.classList.toggle('live', s === cur); s.seg.classList.toggle('live', s === cur); });
+      nowShot.textContent = 'Shot ' + cur.n;
+      last = cur;
+    }
+  }
+  audio.addEventListener('timeupdate', () => { if (fakeT === null) paint(audio.currentTime); });
+  audio.addEventListener('seeked', () => { if (fakeT === null) paint(audio.currentTime); });
+  paint(0);
+})();
+</script>

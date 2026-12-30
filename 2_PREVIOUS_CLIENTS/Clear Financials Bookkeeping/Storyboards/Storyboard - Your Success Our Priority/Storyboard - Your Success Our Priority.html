@@ -1,0 +1,336 @@
+<title>Your Success Storyboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: production sheet. Brand header, spec strip, script, copy changes, sticky timeline, then acts as grids of 9:16 frames with shot notes. */
+:root{
+  --bg:#EAEDF2; --paper:#F8F9FA; --ink:#344754; --muted:#5f6b72; --rule:#BCBEC0;
+  --accent:#2f6f6c; --accent-soft:#AFE2E3; --go:#5f8f22; --warn:#a55a1c;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  /* footage palette: fixed, because these depict the video rather than the page */
+  --v-teal:#2f6f6c; --v-deep:rgba(30,72,74,.86); --v-white:#F8F9FA; --v-ink:#344754; --v-green:#8CC040; --v-amber:#c9741f;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d272e; --paper:#26333c; --ink:#EAEDF2; --muted:#a4b1b8; --rule:#3b4a54; --accent:#AFE2E3; --accent-soft:#2c4d52; --go:#8CC040; --warn:#e3a066; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d272e; --paper:#26333c; --ink:#EAEDF2; --muted:#a4b1b8; --rule:#3b4a54; --accent:#AFE2E3; --accent-soft:#2c4d52; --go:#8CC040; --warn:#e3a066; color-scheme:dark}
+body{background:var(--bg); color:var(--ink); font-family:var(--body); font-size:14px; line-height:1.5; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); padding-block:32px 64px}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg)}
+a{color:var(--accent)}
+.wrap{max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:40px}
+header{display:flex; flex-direction:column; gap:14px}
+.brandrow{display:flex; align-items:center; gap:12px}
+.brandrow img{width:64px; height:auto}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+h1{font-family:var(--display); font-weight:800; font-size:clamp(30px,5vw,52px); line-height:1.02; letter-spacing:-.02em; margin:0; text-wrap:balance}
+h1 em{font-style:normal; color:var(--go)}
+.lede{max-width:70ch; color:var(--muted); margin:0; font-size:15px}
+.spec{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border:1px solid var(--rule); border-radius:10px; background:var(--paper); overflow:hidden; margin:0}
+.spec div{padding:12px 14px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); margin:0 -1px -1px 0; min-width:0}
+.spec dt{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted)}
+.spec dd{margin:2px 0 0; font-weight:600; font-variant-numeric:tabular-nums}
+.act{display:flex; flex-direction:column; gap:16px}
+.act-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; border-bottom:1px solid var(--rule); padding-bottom:8px}
+.act-head h2{font-family:var(--display); font-size:22px; font-weight:700; margin:0; letter-spacing:-.01em}
+.act-head span{font-family:var(--mono); font-size:12px; color:var(--muted)}
+.act-head p{flex-basis:100%; margin:0; color:var(--muted); max-width:70ch}
+.script{background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:20px 22px; display:flex; flex-direction:column; gap:12px; max-width:72ch}
+.script p{margin:0; font-size:16px; line-height:1.65}
+.script .dir{font-size:13px; color:var(--muted); border-top:1px solid var(--rule); padding-top:10px}
+.mapwrap{overflow-x:auto; border:1px solid var(--rule); border-radius:10px}
+.map{width:100%; border-collapse:collapse; background:var(--paper); font-size:14px}
+.map th{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); text-align:left; font-weight:500}
+.map th,.map td{padding:10px 14px; border-bottom:1px solid var(--rule); vertical-align:top; min-width:200px}
+.map tr:last-child td{border-bottom:0}
+.map .chg{color:var(--warn); font-weight:600}
+.timeline-bar{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; box-shadow:0 6px 20px rgba(52,71,84,.12)}
+.timeline-bar small{color:var(--muted); font-size:12px}
+.timeline{display:flex; height:26px; border-radius:6px; overflow:hidden; background:var(--bg)}
+.timeline button{all:unset; box-sizing:border-box; cursor:pointer; height:100%; min-width:0; overflow:hidden; border-right:1px solid var(--paper); background:var(--accent-soft); color:var(--ink); font-family:var(--mono); font-size:10px; display:flex; align-items:center; justify-content:center}
+.timeline button.alt{background:var(--rule)}
+.timeline button:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:20px}
+.shot{display:flex; flex-direction:column; gap:10px; min-width:0; scroll-margin-top:90px}
+.shot-top{display:flex; justify-content:space-between; align-items:baseline; font-family:var(--mono); font-size:12px; font-variant-numeric:tabular-nums}
+.shot-top b{font-weight:500}
+.shot-top .ph{font-size:10px; background:var(--accent-soft); border-radius:4px; padding:1px 5px; margin-left:6px}
+.notes{display:flex; flex-direction:column; gap:8px; margin:0}
+.notes div{display:grid; grid-template-columns:62px 1fr; gap:8px; min-width:0}
+.notes dt{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); padding-top:2px}
+.notes dd{margin:0; min-width:0}
+.notes .vo dd{font-style:italic}
+.chip{display:inline-block; font-family:var(--mono); font-size:11px; background:var(--accent-soft); color:var(--ink); padding:1px 7px; border-radius:10px}
+.todo{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; max-width:75ch}
+.todo b{color:var(--warn); font-weight:600}
+h2.sec{font-family:var(--display); font-size:22px; margin:0}
+.credits{margin:0; padding-left:18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:4px 24px; font-size:12px; color:var(--muted)}
+.credits li{min-width:0; overflow-wrap:anywhere}
+
+/* ---------- the frame: Ref 4 look, sized in container units so it scales with the card ---------- */
+.frame{position:relative; container-type:inline-size; aspect-ratio:9/16; max-width:100%; border-radius:10px; overflow:hidden; background:var(--v-white); isolation:isolate; font-family:var(--body); color:var(--v-ink)}
+.frame.aqua{background:radial-gradient(90% 55% at 15% 12%,#d9f1f1 0,transparent 70%),radial-gradient(80% 60% at 95% 85%,#87C1BF 0,transparent 75%),linear-gradient(160deg,#AFE2E3,#F8F9FA 55%,#AFE2E3)}
+.frame .bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; animation:kb 9s ease-in-out infinite alternate}
+.frame .scrim{position:absolute; inset:0; z-index:1; background:linear-gradient(180deg,rgba(20,34,38,.28),rgba(20,34,38,.12) 35%,rgba(20,34,38,.62) 100%)}
+.frame.light .scrim{background:none}
+.frame .safe{position:absolute; inset:13.5% 8.3% 18.75%; border:1px dashed rgba(52,71,84,.22); border-radius:4px; z-index:2; pointer-events:none}
+.frame.photo .safe{border-color:rgba(255,255,255,.28)}
+.frame .lbug{position:absolute; z-index:4; top:14.5%; left:10%; width:9cqw; height:auto}
+.frame .tag{position:absolute; left:6px; bottom:6px; z-index:4; font-family:var(--mono); font-size:10px; color:#fff; background:rgba(52,71,84,.78); padding:2px 6px; border-radius:4px}
+.kw{position:absolute; left:10%; right:10%; z-index:3; font-family:var(--display); font-weight:800; line-height:1.14; letter-spacing:-.01em; text-align:center; text-wrap:balance; color:var(--v-ink)}
+.frame.photo:not(.light) .kw{color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.65)}
+.hl{background:var(--v-teal); color:#fff; padding:0 .22em; border-radius:.14em; text-shadow:none; -webkit-box-decoration-break:clone; box-decoration-break:clone}
+.am{color:#ffc79a}
+.paper{position:absolute; z-index:3; left:12%; right:12%; background:#fff; color:var(--v-ink); padding:6cqw 6cqw 5cqw; box-shadow:0 5cqw 8cqw -3cqw rgba(30,50,55,.5); display:flex; flex-direction:column; gap:1.8cqw; font-size:4.2cqw; overflow:hidden}
+.paper b{font-family:var(--display); font-size:6.6cqw; letter-spacing:.02em}
+.paper small{font-size:3.6cqw; color:#5f6b72}
+.paper p{margin:0; display:flex; justify-content:space-between; gap:2cqw; border-bottom:1px solid #EAEDF2; padding-bottom:1.6cqw}
+.paper .fee{color:var(--v-amber); font-weight:600}
+.paper .tot{font-weight:600; border-bottom:0}
+.paper em{font-style:normal; font-weight:600; border-bottom:.7cqw solid var(--v-teal); align-self:flex-start}
+.paper .wm{position:absolute; top:3cqw; right:3cqw; font:500 3cqw var(--mono); color:#6d777d; border:1px solid #BCBEC0; border-radius:3px; padding:0 1.2cqw}
+.paper.check{gap:3.4cqw; font-size:5cqw}
+.paper.check p{justify-content:flex-start; align-items:center; gap:2.6cqw; font-weight:500}
+.paper.check p::before{content:""; flex:none; width:5cqw; height:5cqw; border:.5cqw solid #BCBEC0; border-radius:1cqw}
+.paper.check p.on::before{background:var(--v-green); border-color:var(--v-green); box-shadow:inset 0 0 0 .8cqw #fff}
+.glass,.frost{position:absolute; z-index:3; left:11%; right:11%; border-radius:4cqw; padding:5cqw; display:flex; flex-direction:column; gap:1.6cqw; backdrop-filter:blur(8px)}
+.glass{background:var(--v-deep); color:#fff; box-shadow:0 4cqw 8cqw -3cqw rgba(0,0,0,.6)}
+.frost{background:rgba(248,249,250,.9); color:var(--v-ink); box-shadow:0 4cqw 8cqw -3cqw rgba(0,0,0,.45); font-size:4cqw}
+.glass.def b{font-family:var(--display); font-size:8cqw; line-height:1.1}
+.glass.def span{font-size:5cqw; line-height:1.3}
+.glass.def ul{margin:1cqw 0 0; padding-left:5cqw; font-size:5cqw}
+.frost b{font-family:var(--display); font-size:5.2cqw}
+.frost p{margin:0; padding:1.3cqw 0; border-bottom:1px solid #dfe4e8}
+.frost p:last-child{border-bottom:0}
+.frost .dim{color:#a55a1c; font-weight:600}
+.frost .row2{display:flex; justify-content:space-between; gap:2cqw}
+.frost .tot{font-weight:600}
+.search{background:#fff; border:1px solid #BCBEC0; border-radius:6cqw; padding:1.6cqw 3cqw; font-size:4cqw}
+u{display:inline-block; width:.5cqw; height:1em; background:var(--v-teal); vertical-align:-.12em; margin-left:.5cqw; text-decoration:none; animation:blink 1s steps(2) infinite}
+.form label{display:flex; flex-direction:column; font-size:3.2cqw; color:#5f6b72}
+.form label span{font-size:4.6cqw; color:var(--v-ink); background:#fff; border:1px solid #BCBEC0; border-radius:1.4cqw; padding:1cqw 2cqw}
+.form label span.on{border-color:var(--v-teal); box-shadow:0 0 0 1px var(--v-teal)}
+.cal b{font-family:var(--display); font-size:5.4cqw}
+.days{display:grid; grid-template-columns:repeat(7,1fr); gap:1cqw; font-size:3.6cqw; text-align:center; font-variant-numeric:tabular-nums}
+.days span{padding:1cqw 0; border-radius:1cqw}
+.days .due{background:var(--v-amber); color:#fff; font-weight:600}
+.line{position:absolute; z-index:3; left:17%; right:17%; height:.8cqw; background:var(--v-teal)}
+.pt{position:absolute; top:-1.6cqw; width:4cqw; height:4cqw; margin-left:-2cqw; background:var(--v-teal); border-radius:50%; display:flex; flex-direction:column; align-items:center}
+.pt b{position:absolute; bottom:6cqw; font:800 6.4cqw var(--display); white-space:nowrap}
+.pt span{position:absolute; top:6cqw; width:17cqw; font-size:3.4cqw; line-height:1.2; text-align:center}
+.pt.due{background:var(--v-amber)}
+.pt.due b{color:#a55a1c}
+.endlogo{position:absolute; z-index:3; left:32%; width:36%; top:20%; height:auto}
+.invite{position:absolute; z-index:3; left:10%; right:10%; top:68%; text-align:center; font-size:5cqw; font-weight:500}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.frame *{animation:none !important}}
+/* additions for this storyboard */
+.rcpt{position:absolute; z-index:3; width:40%; background:#fff; color:var(--v-ink); padding:3.4cqw; font-size:3.4cqw; line-height:1.35; box-shadow:0 3cqw 6cqw -2cqw rgba(0,0,0,.55); display:flex; flex-direction:column; gap:.8cqw}
+.rcpt b{font-family:var(--mono); font-size:3.6cqw; letter-spacing:.06em}
+.rcpt span{display:flex; justify-content:space-between; border-top:1px dashed #BCBEC0; padding-top:.8cqw}
+.vs{position:absolute; z-index:3; left:10%; right:10%; display:grid; grid-template-columns:1fr 1fr; gap:4cqw}
+.vs .paper{position:static; padding:5cqw 4cqw; font-size:3.8cqw}
+.vs .paper b{font-size:6.4cqw; font-variant-numeric:tabular-nums; white-space:nowrap}
+.vs .paper.amb b{color:var(--v-amber)}
+.math{font-family:var(--display); font-weight:800; font-size:7.4cqw; text-align:center; font-variant-numeric:tabular-nums; margin-top:2cqw}
+.math i{font-style:normal; background:var(--v-green); color:#fff; padding:0 .25em; border-radius:.14em}
+.qs{display:grid; grid-template-columns:repeat(4,1fr); gap:1.6cqw; margin-top:2cqw}
+.qs span{background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); border-radius:2cqw; padding:1.6cqw 0; text-align:center; font-size:3.8cqw; font-weight:600}
+.small{font-size:3.2cqw !important; opacity:.8}
+.cmp{display:flex; flex-direction:column; gap:3.4cqw}
+.cmp div{display:flex; flex-direction:column; gap:1cqw}
+.cmp .row2{display:flex; justify-content:space-between; font-size:4cqw}
+.bar{height:3.4cqw; border-radius:2cqw; background:#dfe4e8; overflow:hidden}
+.bar i{display:block; height:100%; border-radius:2cqw}
+.cmp .res{font-size:3.6cqw; color:#5f6b72}
+.cmp .res b{font-size:4cqw; color:var(--v-ink)}
+.blank{display:inline-block; min-width:20cqw; border-bottom:.5cqw solid #BCBEC0; height:1em}
+.sign{position:absolute; z-index:3; left:10%; right:10%; top:76%; text-align:center; font-family:var(--display); font-weight:700; font-size:4.4cqw; color:var(--v-teal)}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="brandrow"><img src="clear-financials-logo.png" alt="Clear Financials Bookkeeping logo"><div class="eyebrow">Clear Financials Bookkeeping · Real Estate series · Storyboard · for approval</div></div>
+  <h1>Your success, our priority: <em>books that help you steer.</em></h1>
+  <p class="lede">An educational reel for real estate agents. It follows one commission check from sale price to what actually lands in the account, shows the two things agents most often lose track of (estimated taxes and mileage), then shows how current books answer a real decision: where to spend next year's marketing money. The look follows Ref 4: soft aqua backgrounds, real photos, realistic paper documents marked Sample, and glass cards.</p>
+  <dl class="spec">
+    <div><dt>Format</dt><dd>9:16 · 1080 × 1920</dd></div>
+    <div><dt>Runtime</dt><dd>About 1:23 (estimate)</dd></div>
+    <div><dt>Voice-over</dt><dd>204 words · VO 12, not recorded yet</dd></div>
+    <div><dt>Shots</dt><dd>19 (10 on photos)</dd></div>
+    <div><dt>Mascot</dt><dd>None</dd></div>
+    <div><dt>End card</dt><dd>Question + sign-off, no website</dd></div>
+  </dl>
+</header>
+
+<section class="act" id="script">
+  <div class="act-head"><h2>Video script (VO)</h2><span>Plain read · 204 words</span></div>
+  <div class="script"><p>You closed twelve deals this year. So why does tax season feel like a guessing game?</p><p>For a lot of agents, the books look like this. Receipts in the car. Miles nobody wrote down. And commission checks that never match the sale price.</p><p>Take one sale. A four-hundred-thousand-dollar home at three percent is twelve thousand dollars. That's your gross commission income, the total before anything comes out. After a seventy-thirty split and a three-hundred-ninety-five-dollar transaction fee, the check is about eight thousand. That's the number your books start with.</p><p>And nobody withholds tax from that check. Most agents are self-employed, so they pay estimated taxes four times a year.</p><p>Then there's mileage. Showings, open houses, inspections. A business mile you didn't log is a deduction you can't prove.</p><p>When the books are current, they help you steer. Say paid online leads cost you three thousand dollars and brought one closing. Client gifts cost four hundred and brought three referrals. Now you know where next year's budget goes.</p><p>That's what good books are for. Not paperwork. Direction.</p><p>This week, pull your last three commission statements. Write down the gross, the split, the fees, and what actually landed in your account. Which number surprised you?</p><p class="dir">Also saved for recording: VO/VO 12 Script - Your Success Our Priority.txt</p></div>
+</section>
+
+<section class="act">
+  <div class="act-head"><h2>How your copy was used</h2><p>The message stays, but it is taught through one agent's real numbers instead of said as a promise. One change needs your approval.</p></div>
+  <div class="mapwrap"><table class="map">
+    <thead><tr><th>Your copy</th><th>In the video</th></tr></thead>
+    <tbody>
+      <tr><td>"Your success, our priority."</td><td>Kept word for word as the small sign-off under the end-card question (shot 19), the same way the posting plan uses a sign-off line.</td></tr>
+      <tr><td>"…handle the books…"</td><td>Acts 2 to 4 show what "the books" actually are for an agent: the commission math, estimated taxes, and a mileage log.</td></tr>
+      <tr><td>"…so you can focus on steering your business towards new heights."</td><td>Act 5, shots 13 to 16. Current books answer a real steering question (which lead source paid off), ending on a road heading toward the hills: "Not paperwork. Direction."</td></tr>
+      <tr><td>"Let us handle the books"</td><td><span class="chg">Changed.</span> Said out loud, this is a service pitch, which breaks the no-selling rule for this client. The video teaches what good books do instead, and the brand line appears only as the sign-off.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<div class="timeline-bar"><div class="timeline" id="timeline"></div><small>Jump to a shot. Timecodes are estimated from the word count and will be retimed to the recorded VO.</small></div>
+
+<section class="act"><div class="act-head"><h2>Act 1 · Hook</h2><span>0:00.0 – 0:06.4</span><p>Busy and successful, yet unsure of the numbers. Most agents will recognize the feeling.</p></div><div class="grid">
+<article class="shot" id="s01" data-in="0.0" data-out="2.6" data-k="0">
+  <div class="shot-top"><b>01<span class="ph">AQUA</span></b><span>0:00.0 – 0:02.6</span></div>
+  <div class="frame aqua"><div class="kw" style="top:38%;font-size:10cqw">You closed <span class="hl">12 deals</span> this year</div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"You closed twelve deals this year."</dd></div><div><dt>Visual</dt><dd>Soft aqua frosted background. The line types on and "12 deals" lands in a teal box.</dd></div><div><dt>Motion</dt><dd><span class="chip">Typing with cursor, teal highlight box</span></dd></div><div><dt>Cut</dt><dd>Defocus into the photo of 02</dd></div></dl>
+</article>
+<article class="shot" id="s02" data-in="2.6" data-out="6.4" data-k="0">
+  <div class="shot-top"><b>02<span class="ph">PHOTO</span></b><span>0:02.6 – 0:06.4</span></div>
+  <div class="frame photo"><img class="bg" src="photos/house.jpg" alt="" style="object-position:50% 50%"><div class="scrim"></div><div class="kw" style="top:58%;font-size:8.4cqw">So why does tax season feel like a <span class="am">guessing game?</span></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div><span class="tag">Photo · white family home</span></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"So why does tax season feel like a guessing game?"</dd></div><div><dt>Visual</dt><dd>A sold-looking home, slow push-in. The question blurs in over it; "guessing game" in amber.</dd></div><div><dt>Motion</dt><dd><span class="chip">Words blur in</span></dd></div><div><dt>Cut</dt><dd>Whip-pan right</dd></div></dl>
+</article></div></section>
+
+<section class="act"><div class="act-head"><h2>Act 2 · The real problem</h2><span>0:06.4 – 0:17.0</span><p>Three everyday habits that make an agent's books unreliable.</p></div><div class="grid">
+<article class="shot" id="s03" data-in="6.4" data-out="9.8" data-k="1">
+  <div class="shot-top"><b>03<span class="ph">PHOTO</span></b><span>0:06.4 – 0:09.8</span></div>
+  <div class="frame photo"><img class="bg" src="photos/desk-flatlay.jpg" alt="" style="object-position:50% 50%"><div class="scrim"></div><div class="kw" style="top:40%;font-size:8.6cqw">For a lot of agents, the books look <span class="hl">like this</span></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div><span class="tag">Photo · busy desk flat-lay</span></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"For a lot of agents, the books look like this."</dd></div><div><dt>Visual</dt><dd>A busy desk from above. The camera drifts down as if looking for something.</dd></div><div><dt>Motion</dt><dd><span class="chip">Letter-by-letter blur reveal</span></dd></div><div><dt>Cut</dt><dd>Whip-pan down into the car</dd></div></dl>
+</article>
+<article class="shot" id="s04" data-in="9.8" data-out="11.6" data-k="1">
+  <div class="shot-top"><b>04<span class="ph">PHOTO</span></b><span>0:09.8 – 0:11.6</span></div>
+  <div class="frame photo"><img class="bg" src="photos/mileage.jpg" alt="" style="object-position:50% 50%"><div class="scrim"></div>
+    <div class="rcpt" style="left:12%;top:22%;transform:rotate(-7deg)"><b>RECEIPT</b><small>Sample</small><span><em>Sign posts</em><em>$64</em></span></div>
+    <div class="rcpt" style="left:46%;top:26%;transform:rotate(5deg)"><b>RECEIPT</b><small>Sample</small><span><em>Lockbox</em><em>$118</em></span></div>
+    <div class="rcpt" style="left:26%;top:38%;transform:rotate(-2deg)"><b>RECEIPT</b><small>Sample</small><span><em>Open house snacks</em><em>$42</em></span></div>
+    <div class="kw" style="top:64%;font-size:8.6cqw">Receipts <span class="hl">in the car</span></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div><span class="tag">Photo · hands on the wheel</span></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Receipts in the car."</dd></div><div><dt>Visual</dt><dd>Hands on a steering wheel. Crumpled paper receipts slide in and pile up at odd angles.</dd></div><div><dt>Motion</dt><dd><span class="chip">Paper drop and settle</span></dd></div><div><dt>Cut</dt><dd>Whip-pan right onto the road</dd></div></dl>
+</article>
+<article class="shot" id="s05" data-in="11.6" data-out="13.4" data-k="1">
+  <div class="shot-top"><b>05<span class="ph">PHOTO</span></b><span>0:11.6 – 0:13.4</span></div>
+  <div class="frame photo light"><img class="bg" src="photos/winding-road.jpg" alt="" style="object-position:22% 50%"><div class="scrim"></div><div class="frost list" style="top:22%"><b>Mileage log</b><p class="row2"><span>Mon</span><span class="dim">no entry</span></p><p class="row2"><span>Tue</span><span class="dim">no entry</span></p><p class="row2"><span>Wed</span><span class="dim">no entry</span></p></div><div class="kw" style="top:62%;font-size:8.6cqw">Miles nobody <span class="hl">wrote down</span></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div><span class="tag">Photo · winding country road</span></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Miles nobody wrote down."</dd></div><div><dt>Visual</dt><dd>A winding road under a clear sky. An empty mileage log fills with amber "no entry" rows.</dd></div><div><dt>Motion</dt><dd><span class="chip">List rows slide down</span></dd></div><div><dt>Cut</dt><dd>Defocus to aqua</dd></div></dl>
+</article>
+<article class="shot" id="s06" data-in="13.4" data-out="17.0" data-k="1">
+  <div class="shot-top"><b>06<span class="ph">AQUA</span></b><span>0:13.4 – 0:17.0</span></div>
+  <div class="frame aqua"><div class="vs" style="top:24%"><div class="paper" style="transform:rotate(-2deg)"><small>Sale price</small><b>$400,000</b></div><div class="paper amb" style="transform:rotate(2deg)"><small>Your check</small><b>$8,005</b></div></div><div class="kw" style="top:56%;font-size:8.2cqw">Checks that never <span class="hl">match the sale price</span></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"And commission checks that never match the sale price."</dd></div><div><dt>Visual</dt><dd>Two paper cards side by side: the sale price and the much smaller check, in amber.</dd></div><div><dt>Motion</dt><dd><span class="chip">Number roll on both cards</span></dd></div><div><dt>Cut</dt><dd>Zoom into the $400,000 card, which becomes the top line of 07</dd></div></dl>
+</article></div></section>
+
+<section class="act"><div class="act-head"><h2>Act 3 · Follow one commission</h2><span>0:17.0 – 0:36.2</span><p>The core lesson. One sale, worked line by line, with the term explained in plain words.</p></div><div class="grid">
+<article class="shot" id="s07" data-in="17.0" data-out="26.6" data-k="2">
+  <div class="shot-top"><b>07<span class="ph">AQUA</span></b><span>0:17.0 – 0:26.6</span></div>
+  <div class="frame aqua"><div class="math" style="position:absolute;z-index:3;left:8%;right:8%;top:22%;color:var(--v-ink)">$400,000 × 3% = <i>$12,000</i></div><div class="glass def" style="top:40%"><b>Gross commission income (GCI)</b><span>The total commission, before anything comes out</span></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Take one sale. A four-hundred-thousand-dollar home at three percent is twelve thousand dollars. That's your gross commission income, the total before anything comes out."</dd></div><div><dt>Visual</dt><dd>The equation builds term by term, then a dark teal card explains GCI.</dd></div><div><dt>Motion</dt><dd><span class="chip">Typing, icon morphs into card, letter blur</span></dd></div><div><dt>Cut</dt><dd>The $12,000 slides down and becomes the first line of the statement in 08</dd></div></dl>
+</article>
+<article class="shot" id="s08" data-in="26.6" data-out="33.6" data-k="2">
+  <div class="shot-top"><b>08<span class="ph">AQUA</span></b><span>0:26.6 – 0:33.6</span></div>
+  <div class="frame aqua"><div class="paper" style="top:21%;transform:rotate(-1.5deg)"><span class="wm">Sample</span><b>COMMISSION STATEMENT</b><small>123 Sample Lane · closed</small><p><span>Gross commission</span><span>$12,000</span></p><p class="fee"><span>Brokerage split (30%)</span><span>−$3,600</span></p><p class="fee"><span>Transaction fee</span><span>−$395</span></p><p class="tot"><span>Net to agent</span><span>$8,005</span></p><em>About $8,000</em></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"After a seventy-thirty split and a three-hundred-ninety-five-dollar transaction fee, the check is about eight thousand."</dd></div><div><dt>Visual</dt><dd>A realistic commission statement marked Sample. Each deduction appears in amber as the voice names it; the net total rolls down.</dd></div><div><dt>Motion</dt><dd><span class="chip">Line-by-line reveal, number roll, underline draw</span></dd></div><div><dt>Cut</dt><dd>Whip-pan left</dd></div></dl>
+</article>
+<article class="shot" id="s09" data-in="33.6" data-out="36.2" data-k="2">
+  <div class="shot-top"><b>09<span class="ph">PHOTO</span></b><span>0:33.6 – 0:36.2</span></div>
+  <div class="frame photo"><img class="bg" src="photos/calculator.jpg" alt="" style="object-position:42% 50%"><div class="scrim"></div><div class="kw" style="top:40%;font-size:8.6cqw">That's the number your books <span class="hl">start with</span></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div><span class="tag">Photo · desk with calculator and notebook</span></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"That's the number your books start with."</dd></div><div><dt>Visual</dt><dd>A calm, sunlit desk with a calculator and open notebook. Slow push-in.</dd></div><div><dt>Motion</dt><dd><span class="chip">Words blur in</span></dd></div><div><dt>Cut</dt><dd>Defocus</dd></div></dl>
+</article></div></section>
+
+<section class="act"><div class="act-head"><h2>Act 4 · What agents miss</h2><span>0:36.2 – 0:51.2</span><p>Two things nobody does for a self-employed agent: setting tax aside and logging miles.</p></div><div class="grid">
+<article class="shot" id="s10" data-in="36.2" data-out="39.0" data-k="3">
+  <div class="shot-top"><b>10<span class="ph">PHOTO</span></b><span>0:36.2 – 0:39.0</span></div>
+  <div class="frame photo"><img class="bg" src="photos/agent-cafe.jpg" alt="" style="object-position:55% 50%"><div class="scrim"></div><div class="kw" style="top:60%;font-size:8.6cqw">Nobody <span class="am">withholds tax</span> from that check</div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div><span class="tag">Photo · agent at café laptop</span></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"And nobody withholds tax from that check."</dd></div><div><dt>Visual</dt><dd>An agent working at a café laptop, unaware. "Withholds tax" in amber.</dd></div><div><dt>Motion</dt><dd><span class="chip">Words blur in</span></dd></div><div><dt>Cut</dt><dd>Icon morphs into the card in 11</dd></div></dl>
+</article>
+<article class="shot" id="s11" data-in="39.0" data-out="44.4" data-k="3">
+  <div class="shot-top"><b>11<span class="ph">PHOTO</span></b><span>0:39.0 – 0:44.4</span></div>
+  <div class="frame photo"><img class="bg" src="photos/planner.jpg" alt="" style="object-position:50% 50%"><div class="scrim"></div><div class="glass def" style="top:24%"><b>Estimated taxes</b><span>Tax you pay yourself during the year, because no one takes it out of your check</span><div class="qs"><span>Apr</span><span>Jun</span><span>Sep</span><span>Jan</span></div><span class="small">General info. Confirm with a tax professional.</span></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div><span class="tag">Photo · open monthly planner</span></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Most agents are self-employed, so they pay estimated taxes four times a year."</dd></div><div><dt>Visual</dt><dd>A dark teal card over a soft planner. The four usual federal due months pop on as chips. A small disclaimer line sits at the bottom.</dd></div><div><dt>Motion</dt><dd><span class="chip">Letter-by-letter blur, chips pop in</span></dd></div><div><dt>Cut</dt><dd>Whip-pan right</dd></div></dl>
+</article>
+<article class="shot" id="s12" data-in="44.4" data-out="51.2" data-k="3">
+  <div class="shot-top"><b>12<span class="ph">PHOTO</span></b><span>0:44.4 – 0:51.2</span></div>
+  <div class="frame photo"><img class="bg" src="photos/phone-hand.jpg" alt="" style="object-position:50% 50%"><div class="scrim"></div><div class="frost list" style="top:22%"><b>Mileage log · Sample</b><p class="row2"><span>Showing · Oak St</span><span>14 mi</span></p><p class="row2"><span>Open house · Elm Ave</span><span>22 mi</span></p><p class="row2"><span>Inspection · Pine Ct</span><span>9 mi</span></p></div><div class="kw" style="top:58%;font-size:7.6cqw">A mile you didn't log is a deduction <span class="hl">you can't prove</span></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div><span class="tag">Photo · hand holding a phone</span></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Then there's mileage. Showings, open houses, inspections. A business mile you didn't log is a deduction you can't prove."</dd></div><div><dt>Visual</dt><dd>The empty log from 05 returns, now filled: each trip types in as the voice names it.</dd></div><div><dt>Motion</dt><dd><span class="chip">Typing rows, teal highlight box</span></dd></div><div><dt>Cut</dt><dd>Zoom-out to the referral call in 13</dd></div></dl>
+</article></div></section>
+
+<section class="act"><div class="act-head"><h2>Act 5 · Books that help you steer</h2><span>0:51.2 – 1:09.8</span><p>The payoff of the slogan: current books answer a real business decision.</p></div><div class="grid">
+<article class="shot" id="s13" data-in="51.2" data-out="54.4" data-k="4">
+  <div class="shot-top"><b>13<span class="ph">PHOTO</span></b><span>0:51.2 – 0:54.4</span></div>
+  <div class="frame photo"><img class="bg" src="photos/referral-call.jpg" alt="" style="object-position:50% 50%"><div class="scrim"></div><div class="kw" style="top:58%;font-size:8.6cqw">Current books <span class="hl">help you steer</span></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div><span class="tag">Photo · smiling agent on a phone call</span></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"When the books are current, they help you steer."</dd></div><div><dt>Visual</dt><dd>The mood lifts: a smiling agent on a call. Slow push-in.</dd></div><div><dt>Motion</dt><dd><span class="chip">Words blur in</span></dd></div><div><dt>Cut</dt><dd>Defocus to aqua</dd></div></dl>
+</article>
+<article class="shot" id="s14" data-in="54.4" data-out="62.8" data-k="4">
+  <div class="shot-top"><b>14<span class="ph">AQUA</span></b><span>0:54.4 – 1:02.8</span></div>
+  <div class="frame aqua"><div class="frost cmp" style="top:22%"><b>Where did the leads come from? · Sample</b>
+    <div><p class="row2" style="margin:0;border:0;padding:0"><span>Paid online leads</span><span>$3,000</span></p><div class="bar"><i style="width:100%;background:#c9741f"></i></div><span class="res">Result: <b>1 closing</b></span></div>
+    <div><p class="row2" style="margin:0;border:0;padding:0"><span>Client gifts</span><span>$400</span></p><div class="bar"><i style="width:13.3%;background:#2f6f6c"></i></div><span class="res">Result: <b>3 referrals</b></span></div>
+  </div><div class="kw" style="top:66%;font-size:7.6cqw">Same year. <span class="hl">Very different return.</span></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Say paid online leads cost you three thousand dollars and brought one closing. Client gifts cost four hundred and brought three referrals."</dd></div><div><dt>Visual</dt><dd>Two cost bars drawn to scale ($3,000 vs $400), each with its result ticking on. Only possible when expenses are sorted by category.</dd></div><div><dt>Motion</dt><dd><span class="chip">Bars grow, results blur in</span></dd></div><div><dt>Cut</dt><dd>Card slides up, whip-pan to 15</dd></div></dl>
+</article>
+<article class="shot" id="s15" data-in="62.8" data-out="65.8" data-k="4">
+  <div class="shot-top"><b>15<span class="ph">PHOTO</span></b><span>0:62.8 – 1:05.8</span></div>
+  <div class="frame photo"><img class="bg" src="photos/agent-action.jpg" alt="" style="object-position:60% 50%"><div class="scrim"></div><div class="kw" style="top:58%;font-size:8.4cqw">Now you know where next year's <span class="hl">budget goes</span></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div><span class="tag">Photo · agent planning at her laptop</span></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Now you know where next year's budget goes."</dd></div><div><dt>Visual</dt><dd>An agent planning at a laptop, pen in hand. Confident, not stressed.</dd></div><div><dt>Motion</dt><dd><span class="chip">Words blur in</span></dd></div><div><dt>Cut</dt><dd>Slow zoom-through the laptop screen onto the road</dd></div></dl>
+</article>
+<article class="shot" id="s16" data-in="65.8" data-out="69.8" data-k="4">
+  <div class="shot-top"><b>16<span class="ph">PHOTO</span></b><span>1:05.8 – 1:09.8</span></div>
+  <div class="frame photo"><img class="bg" src="photos/road-mountains.jpg" alt="" style="object-position:53% 50%"><div class="scrim"></div><div class="kw" style="top:30%;font-size:9cqw">Not paperwork. <span class="hl">Direction.</span></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div><span class="tag">Photo · straight road toward the hills</span></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"That's what good books are for. Not paperwork. Direction."</dd></div><div><dt>Visual</dt><dd>A straight road toward the hills, the "new heights" image. Camera glides forward along the yellow line.</dd></div><div><dt>Motion</dt><dd><span class="chip">Forward dolly, letter-by-letter blur</span></dd></div><div><dt>Cut</dt><dd>Light defocus to aqua</dd></div></dl>
+</article></div></section>
+
+<section class="act"><div class="act-head"><h2>Act 6 · This week's action</h2><span>1:09.8 – 1:23.0</span><p>One 15-minute job anyone can do, then a question that invites comments.</p></div><div class="grid">
+<article class="shot" id="s17" data-in="69.8" data-out="73.0" data-k="5">
+  <div class="shot-top"><b>17<span class="ph">AQUA</span></b><span>1:09.8 – 1:13.0</span></div>
+  <div class="frame aqua"><div class="paper check" style="top:26%"><b>This week</b><p class="on">Pull your last 3 commission statements</p></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"This week, pull your last three commission statements."</dd></div><div><dt>Visual</dt><dd>A paper checklist. The item ticks on as the voice says it.</dd></div><div><dt>Motion</dt><dd><span class="chip">Tick draw</span></dd></div><div><dt>Cut</dt><dd>Checklist slides up and becomes the worksheet header in 18</dd></div></dl>
+</article>
+<article class="shot" id="s18" data-in="73.0" data-out="78.6" data-k="5">
+  <div class="shot-top"><b>18<span class="ph">AQUA</span></b><span>1:13.0 – 1:18.6</span></div>
+  <div class="frame aqua"><div class="paper" style="top:22%"><b>For each sale</b><p><span>Gross</span><span class="blank"></span></p><p><span>Split</span><span class="blank"></span></p><p><span>Fees</span><span class="blank"></span></p><p class="tot"><span>Landed in your account</span><span class="blank"></span></p></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Write down the gross, the split, the fees, and what actually landed in your account."</dd></div><div><dt>Visual</dt><dd>A blank worksheet with four lines. Each label highlights as it's spoken, so viewers can screenshot it.</dd></div><div><dt>Motion</dt><dd><span class="chip">Line-by-line reveal, underline draw</span></dd></div><div><dt>Cut</dt><dd>Soft zoom-out into the end card</dd></div></dl>
+</article>
+<article class="shot" id="s19" data-in="78.6" data-out="83.0" data-k="5">
+  <div class="shot-top"><b>19<span class="ph">AQUA</span></b><span>1:18.6 – 1:23.0</span></div>
+  <div class="frame aqua"><img class="endlogo" src="clear-financials-logo.png" alt="Clear Financials logo"><div class="kw" style="top:48%;font-size:8.8cqw">Which number <span class="hl">surprised you?</span></div><div class="invite">Tell us in the comments</div><div class="sign">Your success, our priority.</div><div class="safe"></div></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Which number surprised you?"</dd></div><div><dt>Visual</dt><dd>End card with the logo, the question and the client's line as a quiet sign-off. Held 3 seconds. No website and no offer.</dd></div><div><dt>Motion</dt><dd><span class="chip">Words blur in, logo settles</span></dd></div><div><dt>Cut</dt><dd>Music fades out</dd></div></dl>
+</article></div></section>
+
+<section class="act">
+  <div class="act-head"><h2>Photo sources</h2><span>All CC0 from Wikimedia Commons (Unsplash uploads), free for commercial use</span></div>
+  <ul class="credits"><li>house.jpg: Cozy white house (Unsplash)</li><li>desk-flatlay.jpg: Morning routine (Unsplash)</li><li>mileage.jpg: Woman hand steering wheel (Unsplash)</li><li>winding-road.jpg: <a href="https://commons.wikimedia.org/wiki/File:Winding_road_(Unsplash).jpg">Winding road (Unsplash)</a></li><li>calculator.jpg: <a href="https://commons.wikimedia.org/wiki/File:Desktop_with_laptop_and_calculator_(Unsplash).jpg">Desktop with laptop and calculator (Unsplash)</a></li><li>agent-cafe.jpg: Tattooed woman with laptop (Unsplash)</li><li>planner.jpg: <a href="https://commons.wikimedia.org/wiki/File:Monthly_schedule_(Unsplash).jpg">Monthly schedule (Unsplash)</a></li><li>phone-hand.jpg: <a href="https://commons.wikimedia.org/wiki/File:Smartphone_in_Hand_(Unsplash).jpg">Smartphone in Hand (Unsplash)</a></li><li>referral-call.jpg: Smiling businessman on a phone (Unsplash)</li><li>agent-action.jpg: from the Chart of Accounts reel</li><li>road-mountains.jpg: <a href="https://commons.wikimedia.org/wiki/File:Road_to_mountains_(Unsplash).jpg">Road to mountains (Unsplash)</a></li></ul>
+</section>
+
+<section class="act">
+  <h2 class="sec">Before I render</h2>
+  <ul class="todo">
+    <li><b>Your line:</b> "Let us handle the books" isn't spoken, because it reads as a pitch. "Your success, our priority." appears as the end-card sign-off. Tell me if the client wants more of the original copy in.</li>
+    <li><b>Facts to know:</b> the tax and mileage points are general U.S. federal rules (most agents are self-employed; estimated taxes are usually due in April, June, September and January; deductions need records). Shot 11 carries a short "confirm with a tax professional" line.</li>
+    <li><b>Sample figures:</b> the $400,000 sale, 3% rate, 70/30 split, $395 fee and the lead-source numbers are made up for illustration. Splits and fees vary by brokerage.</li>
+    <li><b>Voice-over:</b> please record the script and add it to the VO folder as VO 12. I'll retime every cut to the recording at its natural pace.</li>
+    <li>Type <b>"go"</b> when you're happy and I'll build and render it.</li>
+  </ul>
+</section>
+</div>
+
+<script>
+(() => {
+  const tl = document.getElementById('timeline');
+  const shots = [...document.querySelectorAll('article.shot')];
+  const total = Math.max(...shots.map(s => +s.dataset.out));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  shots.forEach(s => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.style.flex = String((s.dataset.out - s.dataset.in) / total);
+    if (s.dataset.k % 2) b.className = 'alt';
+    b.textContent = s.id.slice(1);
+    b.title = 'Go to shot ' + s.id.slice(1);
+    b.addEventListener('click', () => s.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'}));
+    tl.appendChild(b);
+  });
+})();
+</script>

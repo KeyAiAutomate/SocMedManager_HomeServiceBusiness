@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clear Financials Real Estate Planner</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a ledger-style plan. Strategy band up top, then one row per week with four post "slips" on the Tue/Wed/Thu/Sat rhythm. */
+:root{
+  --bg:#F3F5F8; --surface:#FFFFFF; --ink:#26343E; --muted:#5D6B74; --line:#D9DEE5;
+  --navy:#344754; --green:#5E9A1F; --green-soft:#EAF4DC; --teal:#3E8D8A; --teal-soft:#DDF1F1;
+  --chip:#EAEDF2; --band:#344754; --band-ink:#F8F9FA; --band-muted:#AFC4CC; --done:#8CC040;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Figtree", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#161D22; --surface:#1F282F; --ink:#E6ECEF; --muted:#9AAAB3; --line:#33414B;
+  --navy:#AFE2E3; --green:#A6D663; --green-soft:#2A3A1C; --teal:#87C1BF; --teal-soft:#1D3534; --chip:#2A353D;
+  --band:#0F1519; --band-ink:#EAEDF2; --band-muted:#87A3AE; --done:#8CC040; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#161D22; --surface:#1F282F; --ink:#E6ECEF; --muted:#9AAAB3; --line:#33414B;
+  --navy:#AFE2E3; --green:#A6D663; --green-soft:#2A3A1C; --teal:#87C1BF; --teal-soft:#1D3534; --chip:#2A353D;
+  --band:#0F1519; --band-ink:#EAEDF2; --band-muted:#87A3AE; --done:#8CC040; color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+.band{background:var(--band);color:var(--band-ink)}
+.band .wrap{padding-block:40px 32px;display:grid;gap:28px}
+.band .eyebrow{color:var(--band-muted)}
+.band h1{font-size:clamp(28px,4.4vw,46px);font-weight:700;max-width:22ch}
+.band h1 em{font-style:normal;color:#8CC040}
+.band p.lede{max-width:64ch;color:var(--band-muted);margin:10px 0 0;font-size:16px}
+.rhythm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);border-radius:10px;overflow:hidden}
+.rhythm div{background:var(--band);padding:14px 16px;display:grid;gap:2px}
+.rhythm b{font-family:var(--display);font-size:20px}
+.rhythm span{font-size:13px;color:var(--band-muted)}
+.rhythm .k{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.rhythm .g{color:#8CC040}.rhythm .v{color:#AFE2E3}
+
+section{padding-block:36px 8px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.sec-head h2{font-size:26px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.panel h3{font-size:17px;margin-bottom:6px}
+.panel p,.panel li{color:var(--muted);font-size:14px;margin:0}
+.panel ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
+.panel .tag{font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:6px}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.ladder div{padding:14px 18px;border-right:1px solid var(--line);min-width:0}
+.ladder div:last-child{border-right:0}
+.ladder b{display:block;font-family:var(--display);font-size:16px}
+.ladder small{color:var(--muted);font-size:13.5px;display:block}
+.ladder .pct{font-family:var(--mono);font-size:12px;color:var(--green)}
+
+.toolbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:28px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.toolbar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-block:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--muted);font:500 13px var(--body);padding:7px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--surface)}
+select{font:500 13px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+.progress{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.bar{width:120px;height:6px;background:var(--chip);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--done);width:0;transition:width .3s}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+.week{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;padding-block:26px;border-bottom:1px solid var(--line)}
+.week-meta h3{font-size:20px;margin:4px 0 6px}
+.week-meta p{color:var(--muted);font-size:13.5px;margin:0}
+.week-meta .month{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:4px;background:var(--chip);color:var(--muted)}
+.posts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.post{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:0;display:flex;flex-direction:column}
+.post.is-done{opacity:.62}
+.post-top{padding:12px 14px 10px;display:grid;gap:8px}
+.post-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.date{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.type{font:600 11px var(--body);letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:4px}
+.type.graphic{background:var(--green-soft);color:var(--green)}
+.type.video{background:var(--teal-soft);color:var(--teal)}
+.pillar{font-size:12px;color:var(--muted)}
+.post h4{font-family:var(--display);font-size:16px;font-weight:700;margin:0;line-height:1.25}
+.hook{font-size:13.5px;color:var(--ink);margin:0;border-left:2px solid var(--line);padding-left:10px}
+.lesson{font-size:12.5px;color:var(--muted);margin:0}
+.lesson b{color:var(--green);font-weight:600}
+.who{display:flex;flex-wrap:wrap;gap:4px}
+.who span{font-size:11px;background:var(--chip);color:var(--muted);padding:2px 7px;border-radius:999px}
+details{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:9px 14px;font-size:13px;font-weight:600;color:var(--teal);display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono)}
+details[open] summary::after{content:"–"}
+.full{padding:0 14px 14px;display:grid;gap:10px;font-size:13.5px;margin:0}
+.full dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.full dd{margin:2px 0 0;white-space:pre-line;overflow-wrap:anywhere}
+.full ul{margin:4px 0 0;padding-left:18px;display:grid;gap:4px}
+.full .term{background:var(--teal-soft);border-radius:6px;padding:8px 10px}
+.full .term b{color:var(--teal)}
+.full .tags{color:var(--teal)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:600 12px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
+.btn:hover{border-color:var(--teal)}
+.check{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);cursor:pointer;margin-top:auto;padding:9px 14px;border-top:1px solid var(--line)}
+.check input{accent-color:#8CC040;width:15px;height:15px}
+.post.hide,.week.hide{display:none}
+
+footer{padding-block:36px 48px;color:var(--muted);font-size:13px}
+footer p{max-width:70ch;margin:0 0 8px}
+
+@media (max-width:1020px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}.week{grid-template-columns:1fr;gap:12px}.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.posts,.grid-4,.grid-3,.ladder,.rhythm,.rules{grid-template-columns:1fr}.ladder div{border-right:0;border-bottom:1px solid var(--line)}.progress{margin-left:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Clear Financials Bookkeeping · Education series · Nov 3 – Dec 26, 2026</div>
+      <h1>Money lessons for people who sell, rent and manage <em>property</em>.</h1>
+      <p class="lede">Eight weeks of teaching posts for real estate agents, brokerages, property managers and rental investors. Every post explains one idea, defines one term and gives one step the viewer can take this week. None of them pitch a service. The weekly rhythm follows the client's posting guide: two graphics and two videos.</p>
+    </div>
+    <div class="rhythm" aria-label="Weekly posting rhythm">
+      <div><span class="k g">Tue · Graphic</span><b>Bookkeeping</b><span>One habit or record-keeping rule</span></div>
+      <div><span class="k v">Wed · Video</span><b>QuickBooks Online</b><span>45–60s how-to: one feature, step by step</span></div>
+      <div><span class="k g">Thu · Graphic</span><b>Payroll & teams</b><span>One rule about paying people correctly</span></div>
+      <div><span class="k v">Sat · Video</span><b>Reading your numbers</b><span>45–60s on one report or metric</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="wrap" aria-labelledby="aud">
+  <div class="sec-head"><h2 id="aud">Who this series teaches</h2><span class="eyebrow">Real estate audience segments</span></div>
+  <div class="grid-4">
+    <div class="panel"><span class="tag">Agents</span><h3>Solo agents & Realtors</h3><p>Paid on commission, usually self-employed, with heavy mileage and marketing costs. They need to learn about irregular income, estimated taxes and record-keeping.</p></div>
+    <div class="panel"><span class="tag">Brokerages</span><h3>Team leads & brokers</h3><p>They manage commission splits, admin staff and a mix of contractors and employees. They need to learn about worker classification, payroll rules and year-end forms.</p></div>
+    <div class="panel"><span class="tag">Property mgmt</span><h3>Property managers</h3><p>They handle many owners, deposits and vendors. They need to learn about deposit accounting, vendor records and per-property tracking.</p></div>
+    <div class="panel"><span class="tag">Investors</span><h3>Rental investors</h3><p>Landlords with one to twenty doors. They need to learn about repairs versus improvements, per-property profit, NOI and what records taxes require.</p></div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="rules">
+  <div class="sec-head"><h2 id="rules">How every post is written</h2><span class="eyebrow">Education-first rules</span></div>
+  <div class="rules">
+    <div class="panel"><span class="tag">Each post includes</span>
+      <ul>
+        <li><b>One idea.</b> A single lesson the viewer can repeat to a friend.</li>
+        <li><b>One term explained.</b> Jargon like NOI, liability or reconciliation defined in plain words.</li>
+        <li><b>A real scenario.</b> A showing, a closing, a lease, a contractor invoice.</li>
+        <li><b>One action for this week.</b> Something small the viewer can do without help.</li>
+      </ul></div>
+    <div class="panel"><span class="tag">Each post avoids</span>
+      <ul>
+        <li>Pitches, offers, prices, "book a call" or "we can do this for you".</li>
+        <li>Promising tax savings or giving personal tax advice. Tax topics point to "your tax professional".</li>
+        <li>Exact figures that change yearly (mileage rates, form thresholds) unless verified that week.</li>
+        <li>Fear-based hooks. The tone is calm, helpful and organized.</li>
+      </ul></div>
+  </div>
+  <div style="height:14px"></div>
+  <div class="ladder" aria-label="Engagement goals">
+    <div><span class="pct">Most posts</span><b>Save</b><small>Checklists and how-tos people keep for later. Saves are the best sign the lesson was useful.</small></div>
+    <div><span class="pct">Many posts</span><b>Share</b><small>"Send this to an agent who just got licensed." Lessons worth passing on.</small></div>
+    <div><span class="pct">Some posts</span><b>Discuss</b><small>An open question in the comments. Answers are more teaching, never a pitch.</small></div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="arc">
+  <div class="sec-head"><h2 id="arc">The two-month arc</h2><span class="eyebrow">Why this order</span></div>
+  <div class="grid-3">
+    <div class="panel"><span class="tag">November · Weeks 1–4</span><h3>Build the foundation</h3><p>Separate accounts, a real estate chart of accounts, mileage records, worker classification, commission cash flow and deposits. These basics come first because everything later depends on them.</p></div>
+    <div class="panel"><span class="tag">December · Weeks 5–8</span><h3>Close the year well</h3><p>Repairs versus improvements, receipts, W-9s and 1099s, W-2 prep, reconciliation, and what a tax preparer asks for. The calendar makes these lessons urgent and useful.</p></div>
+    <div class="panel"><span class="tag">January follow-on</span><h3>Topics to continue</h3><p>January 31 form deadlines, the January 15 estimated tax payment, building a 2027 budget, and setting a QuickBooks closing date.</p></div>
+  </div>
+</section>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Filter by format">
+      <button type="button" id="f-all" data-f="all" aria-pressed="true">All</button>
+      <button type="button" id="f-graphic" data-f="graphic" aria-pressed="false">Graphics</button>
+      <button type="button" id="f-video" data-f="video" aria-pressed="false">Videos</button>
+    </div>
+    <label for="aud-filter" style="font-size:13px;color:var(--muted)">Audience</label>
+    <select id="aud-filter">
+      <option value="all">Everyone</option>
+      <option value="Agents">Agents</option>
+      <option value="Brokerages">Brokerages</option>
+      <option value="Property managers">Property managers</option>
+      <option value="Investors">Investors</option>
+    </select>
+    <button type="button" class="btn" id="expand-all">Expand all</button>
+    <div class="progress"><span id="prog-text">0 of 32 posted</span><span class="bar"><i id="prog-bar"></i></span></div>
+  </div>
+</div>
+
+<div class="wrap" id="weeks"></div>
+
+<footer class="wrap">
+  <p><b>Posting times</b> are a starting point: Tue 11:00 AM, Wed 12:00 PM, Thu 11:00 AM, Sat 9:00 AM local time. Adjust after four weeks using the page's own insights.</p>
+  <p><b>Track weekly:</b> saves, shares, comments that ask follow-up questions, and follower growth from real estate accounts. These show whether the teaching lands.</p>
+  <p><b>Accuracy check:</b> the tax and payroll lessons are general education for US businesses, not advice for any one person. Before each post goes live, confirm any deadline, form name or threshold with a current IRS source or the client's tax professional. Rules on security deposits and trust accounts vary by state.</p>
+  <p><b>Video defaults</b> from earlier Clear Financials reels: highlighted key words instead of running subtitles, the mascot only where it helps, and an ending that repeats the lesson with no website. "Posted" ticks are saved in this browser only.</p>
+</footer>
+</main>
+
+<script>
+const T = "#ClearFinancials #Bookkeeping #RealEstate";
+const P = [
+// ---------- WEEK 1 ----------
+{w:1,date:"Tue Nov 3",type:"graphic",pillar:"Bookkeeping",aud:["Agents","Investors"],
+ title:"Why business money needs its own account",
+ hook:"“Your commission check deserves its own home.”",
+ lesson:"Mixing personal and business money makes every transaction a guessing game at tax time.",
+ term:"Commingling: mixing personal and business funds in the same account.",
+ learn:["A separate account gives you a clean record: every deposit is business income and every charge is a business cost.","If you operate as an LLC or corporation, keeping funds separate helps show the business is a real, separate entity.","A dedicated business credit card works the same way and makes receipts easier to match.","If a personal purchase lands on the business card, record it as an owner draw rather than an expense."],
+ body:"Graphic copy: Behind every clear year-end is one simple habit: business money in a business account. Deposit every commission there. Pay every business cost from there.",
+ visual:"Two clean bank cards side by side, one labelled Business and one Personal, with a small house icon on the business card. Brand green on white.",
+ caption:"Paying for listing photos with your personal card and groceries with your business card? It happens to many agents, and it has a name: commingling.\n\nWhy it matters:\n• Your bank statement becomes your best record, but only if it holds business activity alone.\n• At tax time, every mixed transaction has to be explained one by one.\n• For LLCs, keeping money separate supports the business being treated as its own entity.\n\nThis week's step: list the personal charges that went through your business account this year, and the business charges on your personal card. That list is what you'll need to sort out before December 31.",
+ cta:"Save",tags:T+" #RealtorLife #RealEstateAgent #SmallBusinessTips",
+ footer:"Clear Financials – Your Partner in Financial Clarity."},
+{w:1,date:"Wed Nov 4",type:"video",pillar:"QBO Setup",aud:["Agents","Brokerages"],
+ title:"A chart of accounts that fits real estate",
+ hook:"“Is your QuickBooks set up for selling homes, or for selling shoes?”",
+ lesson:"Your categories decide what your reports can tell you.",
+ term:"Chart of accounts: the list of categories every transaction is sorted into.",
+ learn:["The default QuickBooks Online list is generic. Real estate needs categories that match how agents earn and spend.","Useful income lines: commission income, referral fee income, and rental income for investors.","Useful expense lines: brokerage fees and splits, MLS and board dues, licensing and continuing education, listing marketing, staging, photography, mileage or vehicle costs.","Rename or add categories rather than lumping everything into 'Advertising' or 'Other'. You can't analyze what you didn't separate."],
+ body:"VO: When you open QuickBooks Online, you get a generic list of categories. That list decides what your reports can show you. Real estate earns money through commissions and referral fees, and spends on MLS dues, listing marketing, staging and mileage. Give each one its own category, and your profit and loss starts telling you how your business actually works. This week, open your chart of accounts and check: is there a line for each way you earn and spend?",
+ visual:"Reel 9:16, about 55s. A generic category list scrolls past, gets crossed out, and is replaced line by line with real estate categories. Key words highlighted: commission, MLS dues, staging, mileage.",
+ caption:"QuickBooks Online starts with generic categories. They're called your chart of accounts, and they shape every report you'll ever run.\n\nFor real estate, consider separate lines for:\nIncome: commissions, referral fees, rent\nExpenses: brokerage splits and fees, MLS and board dues, licensing and education, listing marketing, staging, photography, vehicle or mileage\n\nWhen categories match your business, your P&L can answer real questions, like how much your listings cost you to market.\n\nWhich category do you never know where to put? Ask below and we'll explain.",
+ cta:"Save + Discuss",tags:T+" #QuickBooksOnline #QBO #RealEstateAgent",
+ footer:"Clear Financials – Making QBO simple and stress-free."},
+{w:1,date:"Thu Nov 5",type:"graphic",pillar:"Payroll",aud:["Brokerages","Agents"],
+ title:"Why most agents aren't on payroll",
+ hook:"“Same office, same deals, different tax rules.”",
+ lesson:"Licensed agents can be ‘statutory nonemployees’, which is why they're usually paid without payroll withholding.",
+ term:"Statutory nonemployee: a worker the tax code treats as self-employed when specific conditions are met.",
+ learn:["Under federal tax rules, licensed real estate agents are treated as self-employed if three things are true: they're licensed, most of their pay is tied to sales rather than hours, and a written contract says they won't be treated as employees for tax purposes.","If all three hold, the brokerage doesn't withhold income tax or pay payroll taxes on their commissions.","Office staff, assistants and coordinators paid by the hour or by salary usually are employees and belong on payroll.","State rules can differ, so brokerages should confirm their setup with a tax or employment professional."],
+ body:"Graphic copy: Agents and office staff can work side by side and still be paid under different rules. Licensed agents paid on sales, with a written contract, are usually treated as self-employed. Staff paid by the hour usually are employees.",
+ visual:"A split card. Left side: an agent with a sold sign, labelled ‘Licensed + paid on sales + written contract = self-employed’. Right side: an office desk, labelled ‘Hourly or salaried staff = usually employee’.",
+ caption:"Ever wondered why your brokerage doesn't run your commissions through payroll?\n\nFederal tax rules have a special category for licensed real estate agents: the statutory nonemployee. An agent is treated as self-employed when:\n1. They hold a real estate license\n2. Substantially all of their pay is based on sales, not hours worked\n3. A written contract says they won't be treated as an employee for tax purposes\n\nThat's why agents usually receive the full commission and handle their own taxes, while the office coordinator gets a regular paycheck with withholding.\n\nState rules can be stricter, so brokerages should confirm their setup with a professional. Share this with a newly licensed agent.",
+ cta:"Share",tags:T+" #Payroll #RealEstateBroker #NewAgent",
+ footer:"Clear Financials – Reliable payroll you can count on."},
+{w:1,date:"Sat Nov 7",type:"video",pillar:"Statements / Self-Study",aud:["Agents"],
+ title:"Gross commission vs. what you keep",
+ hook:"“You closed 14 deals this year. Do you know what you actually kept?”",
+ lesson:"Your profit and loss statement shows the journey from gross commission to take-home profit.",
+ term:"Profit and loss (P&L): a report showing income minus expenses over a period of time.",
+ learn:["Gross commission income (GCI) is the total commission before anything comes out.","Splits and brokerage fees come off first, then your operating costs: marketing, dues, vehicle, phone and software.","What's left is net profit. Self-employed agents still owe income tax and self-employment tax on it.","Dividing net profit by the number of closings tells you what each deal is really worth to you."],
+ body:"VO: Fourteen closings sounds like a great year. But your P&L tells the full story. Start with gross commission income. Take off splits and brokerage fees. Then marketing, MLS dues, your car, your phone. What's left is net profit, and taxes still come out of that. Divide it by your closings and you'll know what each deal is truly worth. That one number helps you decide which deals and which marketing are worth your time.",
+ visual:"Reel 9:16, about 55s. Fourteen tiny house icons turn into a P&L. Lines subtract one by one (splits, fees, marketing, vehicle) down to Net Profit, then ‘÷ 14 = per deal’. Example figures labelled as an example. Mascot appears once in the ‘idea’ pose.",
+ caption:"A big commission year isn't always a big profit year.\n\nHow to read the path on your P&L:\nGross commission income\n− Splits and brokerage fees\n− Operating costs (marketing, dues, vehicle, phone, software)\n= Net profit (before income and self-employment tax)\n\nThen try this: net profit ÷ number of closings = what one deal is really worth to you.\n\nOnce you know that number, it's easier to judge a discount on commission or an expensive marketing idea. Save this and run the math on your own year.",
+ cta:"Save",tags:T+" #ProfitAndLoss #RealtorLife #FinancialLiteracy",
+ footer:"Clear Financials – Turning numbers into knowledge."},
+
+// ---------- WEEK 2 ----------
+{w:2,date:"Tue Nov 10",type:"graphic",pillar:"Bookkeeping",aud:["Agents","Property managers"],
+ title:"What a mileage log must include",
+ hook:"“Every showing has a mileage number. Are you writing it down?”",
+ lesson:"A mileage deduction is only as strong as the log behind it.",
+ term:"Contemporaneous record: a record made at or near the time of the trip, not rebuilt months later.",
+ learn:["For each business trip, record the date, where you went, the business purpose and the miles driven.","Showings, listing appointments, inspections, closings and client meetings are typical business trips.","Driving from home to a regular office is usually commuting, which isn't deductible. Your tax professional can explain how a home office changes this.","There are two methods, the standard mileage rate or actual vehicle costs. Your tax preparer can help you choose, and both need a log."],
+ body:"Graphic copy: Four things on every trip: the date, the destination, the purpose and the miles. Log them weekly so you aren't rebuilding the year from memory in April.",
+ visual:"A map route connecting three houses, with a simple log card listing Date · Destination · Purpose · Miles.",
+ caption:"Agents can drive thousands of miles a year for showings, open houses and closings. The log is what turns those miles into a documented record.\n\nEach entry needs:\n✔ Date\n✔ Destination\n✔ Business purpose (for example, ‘Showing, 14 Oak St, buyer Smith’)\n✔ Miles driven\n\nGood to know: driving from home to your regular office is generally treated as commuting. Ask your tax professional how that applies to you.\n\nThis week's step: pick a method, an app or a notebook in the glovebox, and log every trip for seven days.",
+ cta:"Save",tags:T+" #RealEstateAgent #MileageLog #TaxTips",
+ footer:"Clear Financials – Your Partner in Financial Clarity."},
+{w:2,date:"Wed Nov 11",type:"video",pillar:"QBO Setup",aud:["Agents","Property managers"],
+ title:"How bank rules work in QuickBooks",
+ hook:"“Stop categorizing the same gas station 40 times a month.”",
+ lesson:"Bank rules let QuickBooks sort repeat transactions for you, but they need a check-in.",
+ term:"Bank rule: an instruction that tells QuickBooks how to categorize transactions that match certain conditions.",
+ learn:["In QuickBooks Online, go to Transactions, then Bank transactions, then Rules, and create a new rule.","Set conditions (for example, the description contains ‘SHELL’) and choose the category, and the payee if you like.","Rules can suggest a category for you to confirm, or add the transaction automatically. Start with ‘suggest’ until you trust the rule.","Review your rules every few months. One broad rule can quietly mis-file transactions."],
+ body:"VO: If you click ‘Fuel’ on the same gas station every week, QuickBooks can learn that for you. It's called a bank rule. Go to Transactions, Bank transactions, Rules, then New rule. Tell it what to look for, like the word Shell, and where it belongs, like Vehicle: Fuel. Start by letting the rule suggest, then confirm. Once you trust it, let it auto-add. Check your rules every quarter so nothing gets mis-filed.",
+ visual:"Reel 9:16, about 55s. Screen-style mockup of the rule setup steps, then a stack of identical transactions dropping into the right folders. Key words highlighted: Rules, conditions, suggest, review.",
+ caption:"Repeat transactions eat up bookkeeping time: gas, MLS dues, your phone bill, your sign company.\n\nQuickBooks Online bank rules handle them:\n1. Transactions → Bank transactions → Rules → New rule\n2. Set the condition (for example, description contains ‘SHELL’)\n3. Choose the category and payee\n4. Start with suggestions, then switch to auto-add once you trust the rule\n\nTip: one broad rule like ‘contains AMAZON’ can mis-file business and personal purchases. Keep rules specific.\n\nWhat's one transaction you categorize every single week?",
+ cta:"Save + Discuss",tags:T+" #QuickBooksOnline #BankRules #RealEstateBusiness",
+ footer:"Clear Financials – Making QBO simple and stress-free."},
+{w:2,date:"Thu Nov 12",type:"graphic",pillar:"Payroll",aud:["Brokerages","Property managers"],
+ title:"Three questions for classifying a worker",
+ hook:"“Employee or contractor? It's not your choice. It's the facts.”",
+ lesson:"Worker classification depends on how the work is actually done, not on what the paperwork says.",
+ term:"Worker classification: deciding if someone is an employee or an independent contractor for tax and payroll purposes.",
+ learn:["The IRS looks at three areas. Behavioral: do you control how and when the work is done?","Financial: who pays for tools and expenses, and can the worker make or lose money?","Relationship: is there a contract, benefits, and is the work ongoing and central to your business?","A leasing assistant who keeps set hours at your office is likely an employee. A handyman with their own business and many clients is likely a contractor."],
+ body:"Graphic copy: Three questions decide it. Who controls how the work is done? Who carries the costs and risk? Is the relationship ongoing and central to your business?",
+ visual:"Three stacked tiles, Behavioral · Financial · Relationship, each with one plain-language question. Teal icons.",
+ caption:"Property managers and brokerages hire many kinds of help: leasing assistants, maintenance techs, cleaners, coordinators.\n\nCalling someone a contractor doesn't make them one. The IRS looks at the real working relationship:\n🔹 Behavioral: do you control how, when and where the work is done?\n🔹 Financial: do they use their own tools, set their own prices and serve other clients?\n🔹 Relationship: is the work ongoing, with benefits, and central to what your business does?\n\nThe more ‘you control it’ answers, the more likely the person is an employee. When it's unclear, the IRS offers Form SS-8 for a formal determination, and an employment professional can help.\n\nSave this for your next hire.",
+ cta:"Save",tags:T+" #Payroll #PropertyManagement #SmallBusinessOwner",
+ footer:"Clear Financials – Reliable payroll you can count on."},
+{w:2,date:"Sat Nov 14",type:"video",pillar:"Statements / Self-Study",aud:["Agents","Brokerages"],
+ title:"Measuring which marketing worked",
+ hook:"“Postcards, ads, open-house cookies. Which one brought you a client?”",
+ lesson:"Track cost per lead and cost per closing for each marketing channel.",
+ term:"Cost per closing: what you spent on a marketing channel divided by the deals it produced.",
+ learn:["Give each marketing channel its own sub-category: mailers, online ads, open houses, sponsorships, sphere events.","Ask every new client how they found you and write it down.","Divide the spend on each channel by the closings it produced to get cost per closing.","Compare that with your average net profit per deal. A channel that costs more than a deal earns needs a rethink."],
+ body:"VO: Marketing is one of the biggest costs in real estate, and one of the least measured. Here's a simple system. Give each channel its own category in your books. Ask every client how they found you. At year-end, divide each channel's spend by the deals it brought in. That's your cost per closing. Compare it with what one deal earns you, and you'll know where to spend next year.",
+ visual:"Reel 9:16, about 55s. Three marketing items (postcard, phone ad, cookie tray) each get a cost tag, then a simple bar chart compares cost per closing. Example numbers labelled.",
+ caption:"Which of your marketing actually paid for itself this year?\n\nA simple way to find out:\n1. Give each channel its own expense category (mailers, online ads, open houses, events)\n2. Record how each client found you\n3. Channel spend ÷ closings from that channel = cost per closing\n4. Compare with your average net profit per deal\n\nExample: $3,000 on mailers that led to 2 closings is $1,500 per closing.\n\nWhat's been your best channel this year? Share it below so other agents can learn from it.",
+ cta:"Save + Discuss",tags:T+" #RealEstateMarketing #MarketingROI #RealtorTips",
+ footer:"Clear Financials – Turning numbers into knowledge."},
+
+// ---------- WEEK 3 ----------
+{w:3,date:"Tue Nov 17",type:"graphic",pillar:"Bookkeeping",aud:["Agents"],
+ title:"The three-account method for commission income",
+ hook:"“Commissions come in waves. Your bills don't.”",
+ lesson:"Splitting each commission into taxes, operating costs and owner pay smooths uneven income.",
+ term:"Owner's draw: money a sole proprietor or single-member LLC owner takes out of the business for personal use. It's not a business expense.",
+ learn:["When a commission lands, move a set percentage into a separate tax savings account right away.","Keep enough in the business account to cover a few months of operating costs.","Pay yourself a fixed amount each month as an owner's draw, even in months with no closings.","Your tax professional can help you choose a savings percentage that covers both income tax and self-employment tax."],
+ body:"Graphic copy: One commission, three destinations: tax savings, business costs, your monthly pay. Steady pay from uneven income.",
+ visual:"A commission check splitting into three jars labelled Taxes, Business, Me. A wavy income line beside a flat, calm pay line.",
+ caption:"Three closings in May, none in January. That's real estate.\n\nThe three-account method many self-employed people use:\n1️⃣ Tax savings: set aside a percentage of every commission the day it arrives\n2️⃣ Business operating: covers dues, marketing and car costs for the next few months\n3️⃣ Owner pay: a fixed monthly draw you can count on\n\nWhy it works: your personal budget runs on a steady number, and tax payments aren't a surprise.\n\nGood to know: self-employed agents usually owe self-employment tax (Social Security and Medicare) on top of income tax. Ask your tax professional what percentage to set aside.",
+ cta:"Save + Share",tags:T+" #RealEstateAgent #CashFlow #SelfEmployed",
+ footer:"Clear Financials – Your Partner in Financial Clarity."},
+{w:3,date:"Wed Nov 18",type:"video",pillar:"QBO Setup",aud:["Investors","Property managers"],
+ title:"Tracking each property in QuickBooks",
+ hook:"“Three rentals, one QuickBooks file. Which property is actually making money?”",
+ lesson:"Classes, locations or projects in QuickBooks give each property its own profit and loss.",
+ term:"Class tracking: a QuickBooks feature that tags transactions so you can report on them separately.",
+ learn:["Class and location tracking are available in QuickBooks Online Plus and Advanced, not in Simple Start or Essentials.","Turn them on under Settings, then Account and settings, then Advanced.","Create one class per property address, then tag every rent payment, repair and bill to it.","Run Profit and Loss by Class to see each property side by side. Untagged transactions show up as ‘Not specified’, a quick way to spot gaps."],
+ body:"VO: If you own several rentals, one combined total can hide a property that's losing money. QuickBooks Online Plus can tag every transaction to a property using classes. Turn it on in Advanced settings, create one class per address, and tag every rent payment and repair. Then run Profit and Loss by Class. Each property gets its own column, and anything in ‘Not specified’ still needs a tag.",
+ visual:"Reel 9:16, about 55s. Three house cards fill with income and expense chips, then the report appears with three columns and a ‘Not specified’ column highlighted. Key words highlighted: classes, each address, by Class.",
+ caption:"Owning several rentals and looking at one combined total hides the full picture.\n\nHow to see each property on its own in QuickBooks Online:\n1. Check your plan: class tracking needs Plus or Advanced\n2. Settings → Account and settings → Advanced → turn on class tracking\n3. Create one class per property address\n4. Tag every rent payment, repair and bill\n5. Run Profit and Loss by Class\n\nTip: a ‘Not specified’ column means some transactions are missing a tag.\n\nSave this for your next bookkeeping session.",
+ cta:"Save",tags:T+" #RealEstateInvesting #Landlord #QuickBooksOnline",
+ footer:"Clear Financials – Making QBO simple and stress-free."},
+{w:3,date:"Thu Nov 19",type:"graphic",pillar:"Payroll",aud:["Brokerages"],
+ title:"Bonuses are wages too",
+ hook:"“Bonus per closing? Payroll needs to know about it.”",
+ lesson:"Bonuses paid to employees are supplemental wages and need normal payroll withholding.",
+ term:"Supplemental wages: pay outside regular wages, such as bonuses, commissions and awards.",
+ learn:["A per-closing bonus for a transaction coordinator or ISA who is an employee counts as wages.","It should go through payroll with withholding, not as a separate check or app transfer.","Federal rules let employers withhold on supplemental wages using a flat rate or by combining them with regular pay. Your payroll system handles the math.","Paying bonuses outside payroll leads to wrong W-2s and payroll tax problems."],
+ body:"Graphic copy: Closing bonuses, holiday bonuses and spiffs for employees are supplemental wages. Run them through payroll so taxes and W-2s stay correct.",
+ visual:"A pay stub with a highlighted line ‘Supplemental wages: closing bonus’ and a sold sign in the corner.",
+ caption:"Rewarding your coordinator or ISA with a bonus per closing? Great way to say thanks.\n\nThe rule: if they're an employee, that bonus is a supplemental wage. It belongs in payroll, with withholding, like any other pay.\n\nWhat goes wrong when it's paid outside payroll:\n• Income and payroll taxes aren't withheld\n• Their W-2 understates what they earned\n• Corrections later take time and paperwork\n\nThis week's step: check that every bonus paid this year went through payroll. Questions about bonuses? Ask below.",
+ cta:"Save + Discuss",tags:T+" #Payroll #RealEstateTeam #Brokerage",
+ footer:"Clear Financials – Reliable payroll you can count on."},
+{w:3,date:"Sat Nov 21",type:"video",pillar:"Statements / Self-Study",aud:["Agents","Investors"],
+ title:"Why profit and cash don't match",
+ hook:"“You made a profit this year. So why is your account empty?”",
+ lesson:"Some money leaves your account without ever showing on your P&L, and some arrives without being income.",
+ term:"Cash flow statement: a report showing where cash came from and where it went over a period.",
+ learn:["Loan principal payments reduce cash but aren't expenses. Only the interest shows on your P&L.","Owner draws reduce cash but aren't business expenses.","Equipment or a vehicle you buy may be expensed over several years, while the cash leaves today.","Security deposits increase cash but aren't income, because you may have to return them."],
+ body:"VO: Profitable on paper, but the bank account says otherwise? Here's why. Loan principal leaves your account but never appears on your P&L. Owner draws leave your account too, and they aren't expenses. A deposit you're holding for a tenant comes in, but it isn't income. The statement of cash flows lines all of this up so you can see exactly where the money went.",
+ visual:"Reel 9:16, about 55s. A full jar labelled Profit next to a near-empty jar labelled Cash, with four labelled arrows draining the cash jar: loan principal, owner draws, equipment, deposits. Mascot in the ‘tip’ pose for the last line.",
+ caption:"Profitable on paper but short on cash? Four common reasons:\n\n1. Loan principal: the payment leaves your account, but only the interest is an expense\n2. Owner draws: money you paid yourself isn't a business expense\n3. Big purchases: a car or equipment may be expensed over years while the cash leaves now\n4. Timing: income earned but not yet received, or bills paid in advance\n\nAnd the reverse: a tenant's security deposit adds cash but usually isn't income.\n\nYour Statement of Cash Flows report connects profit to the bank balance. Save this for the next time your balance surprises you.",
+ cta:"Save",tags:T+" #CashFlow #FinancialLiteracy #RealEstateInvestor",
+ footer:"Clear Financials – Turning numbers into knowledge."},
+
+// ---------- WEEK 4 (Thanksgiving) ----------
+{w:4,date:"Tue Nov 24",type:"graphic",pillar:"Bookkeeping",aud:["Agents","Brokerages","Property managers","Investors"],
+ title:"How long to keep your records",
+ hook:"“Before you toss that shoebox, read this.”",
+ lesson:"Different records have different keep-until dates.",
+ term:"Period of limitations: the time the IRS has to review a tax return, generally three years from filing.",
+ learn:["Keep records that support a tax return for at least three years after filing. Some situations call for longer.","Keep employment tax records for at least four years.","Keep property records (purchase documents, improvements, closing statements) until the period of limitations runs out for the year you sell the property.","Digital copies are acceptable if they are clear, complete and backed up."],
+ body:"Graphic copy: Tax return records: at least 3 years. Payroll records: at least 4 years. Property purchase and improvement records: until 3+ years after you sell. Scan, back up, then declutter.",
+ visual:"Three file boxes with labels: 3+ yrs · Tax returns, 4+ yrs · Payroll, Until you sell + 3 · Property. Warm autumn tones within the brand palette.",
+ caption:"A quieter holiday week is a good time to clear out the filing cabinet. Here's how long to keep things:\n\n📁 Records supporting your tax return: at least 3 years after filing\n📁 Employment and payroll records: at least 4 years\n📁 Property records (purchase, closing statement, improvements): until 3+ years after the year you sell\n\nWhy property records last longest: improvements can change your gain when you sell, sometimes decades later.\n\nScanned copies count if they're readable and backed up. Some situations call for longer, so check with your tax professional before shredding.",
+ cta:"Save + Share",tags:T+" #RecordKeeping #RealEstate #SmallBusiness",
+ footer:"Clear Financials – Your Partner in Financial Clarity."},
+{w:4,date:"Wed Nov 25",type:"video",pillar:"QBO Setup",aud:["Investors","Property managers"],
+ title:"Security deposits vs. advance rent",
+ hook:"“That tenant deposit in your account isn't yours yet.”",
+ lesson:"A refundable deposit is a liability. Advance rent is income when you receive it.",
+ term:"Liability: money your business owes to someone else.",
+ learn:["A security deposit you plan to return is generally not income. Record it in a liability account such as ‘Tenant Security Deposits’.","If you keep part of it for damage or unpaid rent, that part becomes income when you keep it.","Last month's rent collected upfront is advance rent. It's generally income in the year you receive it, even if it covers a future month.","Many states require deposits to be held in a separate account, and some require interest. Check your state's rules."],
+ body:"VO: When a tenant signs a lease, you might collect two things: a security deposit and last month's rent. They look alike, but they're recorded differently. A refundable deposit is a liability: money you're holding and may give back. Last month's rent is advance rent, generally income when you receive it. In QuickBooks, create a liability account for deposits so they never land in your income.",
+ visual:"Reel 9:16, about 55s. A key and two envelopes slide in. The ‘Deposit’ envelope goes to a ‘Held for tenant’ box, and the ‘Last month's rent’ envelope goes to ‘Income’. Key words highlighted: liability, advance rent, income when received.",
+ caption:"Lease signed. You collected a security deposit and last month's rent. Are they both income?\n\nGenerally:\n🔑 Security deposit you plan to return → a liability, not income. Record it in a ‘Tenant Security Deposits’ liability account.\n🔑 Part of the deposit kept for damage or unpaid rent → income when you keep it.\n🔑 Last month's rent paid upfront → advance rent, income in the year you receive it.\n\nMany states have rules about where deposits are held and whether interest is owed, so check yours.\n\nSave this for your next lease signing.",
+ cta:"Save",tags:T+" #Landlord #PropertyManagement #QuickBooksOnline",
+ footer:"Clear Financials – Making QBO simple and stress-free."},
+{w:4,date:"Thu Nov 26",type:"graphic",pillar:"Payroll",aud:["Brokerages","Property managers"],
+ title:"Thanksgiving gifts and taxes",
+ hook:"“A turkey is a thank-you. A gift card is a paycheck.”",
+ lesson:"Small, occasional gifts can be tax-free. Cash and gift cards are always taxable wages.",
+ term:"De minimis fringe benefit: a small, occasional perk so low in value that tracking it isn't practical, so it isn't taxed.",
+ learn:["A holiday turkey, ham or gift basket of modest value is usually a de minimis benefit and not taxable.","Cash and cash equivalents, including gift cards, are taxable wages no matter how small.","Taxable gifts to employees should run through payroll.","Gifts to independent contractors follow different rules. Ask your tax professional."],
+ body:"Graphic copy: Happy Thanksgiving from Clear Financials. A quick lesson for team leaders: a holiday turkey is usually a tax-free thank-you, while a gift card counts as taxable wages.",
+ visual:"Holiday card in brand colors: a turkey icon labelled ‘usually not taxable’ next to a gift card icon labelled ‘taxable wages’. A friendly greeting at the top.",
+ caption:"Happy Thanksgiving from all of us at Clear Financials. 🧡\n\nA quick lesson for anyone thanking their team this season:\n🦃 Turkey, ham or a modest gift basket → usually a de minimis fringe benefit, not taxable\n💳 Cash or a gift card, even $25 → taxable wages that belong in payroll\n\nIt's all about cash versus a small, occasional item.\n\nWe hope your team gets a real day off.",
+ cta:"Share",tags:T+" #HappyThanksgiving #Payroll #RealEstateTeam",
+ footer:"Clear Financials – Reliable payroll you can count on."},
+{w:4,date:"Sat Nov 28",type:"video",pillar:"Statements / Self-Study",aud:["Agents","Investors"],
+ title:"A five-minute year-to-date review",
+ hook:"“Before December gets busy, check these three numbers.”",
+ lesson:"Comparing this year to date with last year shows trends while there's still time to act.",
+ term:"Year-to-date (YTD): from January 1 through today.",
+ learn:["Run a Profit and Loss report for January 1 to today.","Use the comparison option to add the same period last year beside it.","Look at three lines: total income, total expenses and net profit. Then find the single biggest change.","Big jumps often point to a mis-categorized transaction, so check those first."],
+ body:"VO: Five minutes, three numbers. Run your Profit and Loss from January first to today. Add last year's same period beside it. Look at total income, total expenses and net profit. Then find the one line that changed the most. Often that's real news about your business. Sometimes it's a transaction in the wrong category. Either way, you'll know with a month left to fix it.",
+ visual:"Reel 9:16, about 45s. A stopwatch counts down from 5:00 while three number tiles flip over, then a comparison column slides in and one row glows. Counter roll for the numbers, with example data labelled.",
+ caption:"Three numbers, five minutes, one month left in the year.\n\n1. Run Profit and Loss, January 1 to today\n2. Add a comparison column for the same period last year\n3. Check total income, total expenses and net profit\n4. Find the single biggest change, and ask why\n\nA big swing is either real news (a new channel, a vacancy) or a sign something's in the wrong category. December is the time to find out, not April.\n\nSave this and do it this weekend.",
+ cta:"Save",tags:T+" #YearEnd #RealtorLife #FinancialPlanning",
+ footer:"Clear Financials – Turning numbers into knowledge."},
+
+// ---------- WEEK 5 ----------
+{w:5,date:"Tue Dec 1",type:"graphic",pillar:"Bookkeeping",aud:["Investors","Property managers"],
+ title:"Repair or improvement?",
+ hook:"“Fixing the roof and replacing the roof aren't the same on paper.”",
+ lesson:"Repairs keep a property in working order. Improvements make it better, restore it or adapt it to a new use.",
+ term:"Depreciation: spreading the cost of a long-lasting asset over its useful life instead of deducting it all at once.",
+ learn:["Repairs (patching a leak, fixing a broken window) are generally deducted in the year paid.","Improvements fall into three groups, often called BAR: Betterment, Adaptation or Restoration. They are generally capitalized and depreciated.","Residential rental buildings are generally depreciated over 27.5 years. Land is never depreciated.","Some small purchases may qualify for a de minimis safe harbor election. Your tax professional decides how each item is treated, so keep detailed invoices."],
+ body:"Graphic copy: Repair: keeps it working (patch the roof). Improvement: makes it Better, Adapts it to a new use, or Restores it (replace the roof). Keep the invoice for both.",
+ visual:"Two roofs side by side: one with a small patch labelled Repair, one brand new labelled Improvement. A small ‘B · A · R’ legend below.",
+ caption:"Patching a leak and replacing the whole roof both cost money. They're usually treated differently at tax time.\n\n🔧 Repair: keeps the property in normal working condition → generally deducted in the year paid\n🏗️ Improvement: Betterment, Adaptation or Restoration → generally capitalized and depreciated over time\n\nFor residential rentals, buildings are generally depreciated over 27.5 years, and land isn't depreciated at all.\n\nYour part: keep invoices that say what was done, at which property, and when. Your tax preparer makes the call. Save this for your next contractor invoice.",
+ cta:"Save",tags:T+" #RealEstateInvesting #Landlord #Depreciation",
+ footer:"Clear Financials – Your Partner in Financial Clarity."},
+{w:5,date:"Wed Dec 2",type:"video",pillar:"QBO Setup",aud:["Investors","Property managers","Agents"],
+ title:"Attach receipts with the QuickBooks app",
+ hook:"“Where's the receipt for that $1,800 repair? Find it in two clicks.”",
+ lesson:"A receipt attached to its transaction is a record you can find in seconds.",
+ term:"Audit trail: the chain of records that proves what a transaction was and why it happened.",
+ learn:["In the QuickBooks Online mobile app, open Receipts and snap a photo. QuickBooks reads the vendor, date and amount.","Review the match it suggests, choose the category and property class, and confirm.","You can also forward receipts by email to your QuickBooks receipt address.","A good receipt shows the vendor, date, amount and what was bought. Add a note with the property address and the business purpose."],
+ body:"VO: A shoebox of receipts is not a system. In the QuickBooks mobile app, open Receipts and take a photo. QuickBooks reads the vendor, date and amount, then suggests the matching bank transaction. Confirm it, add the category and the property, and you're done. Add a short note on why you bought it. Next April, the proof is attached to the transaction, two clicks away.",
+ visual:"Reel 9:16, about 50s. A phone camera captures a crumpled receipt, which flattens and lands inside a transaction record with a note ‘Water heater, 22 Elm St’. Phone-screen fill transition.",
+ caption:"A shoebox full of receipts is not a system.\n\nHow to build an audit trail in QuickBooks Online:\n📱 Mobile app → Receipts → snap a photo\n🔍 QuickBooks reads the vendor, date and amount and suggests a match\n✅ Confirm it, choose the category and property, add a note on the business purpose\n📧 Or forward email receipts to your QuickBooks receipt address\n\nA good receipt shows: vendor, date, amount, what was bought. Your note adds the why.\n\nThis week's step: photograph every receipt sitting in your car.",
+ cta:"Save",tags:T+" #QuickBooksOnline #Receipts #PropertyManagement",
+ footer:"Clear Financials – Making QBO simple and stress-free."},
+{w:5,date:"Thu Dec 3",type:"graphic",pillar:"Payroll",aud:["Brokerages","Property managers"],
+ title:"Year-end payroll checklist",
+ hook:"“Five payroll checks before the last payday of the year.”",
+ lesson:"Fixing payroll errors before December 31 is far easier than correcting W-2s after.",
+ term:"W-2: the form showing an employee's yearly wages and the taxes withheld.",
+ learn:["Compare each employee's year-to-date wages with your records.","Make sure bonuses, gift cards and taxable fringe benefits were included in wages.","Confirm that taxable benefits (such as personal use of a company vehicle) are reported.","Check for missing or incorrect Social Security numbers and names, and confirm the date of your final payroll of the year."],
+ body:"Graphic copy: Before your last 2026 payroll: ✔ YTD wages match ✔ bonuses and gift cards included ✔ taxable benefits reported ✔ names and SSNs correct ✔ final pay date set.",
+ visual:"Checklist card with five green checkboxes and a small calendar icon showing Dec 31.",
+ caption:"The last payroll of the year is your last easy chance to fix mistakes. After that, it's corrected forms.\n\nYear-end payroll checklist:\n✔ Year-to-date wages for each employee match your records\n✔ Bonuses, gift cards and other cash awards were run through payroll\n✔ Taxable benefits (like personal use of a company car) are included\n✔ Names and Social Security numbers match their cards\n✔ Your final 2026 pay date is confirmed with your payroll provider\n\nSave this and work through it before mid-December.",
+ cta:"Save",tags:T+" #Payroll #YearEnd #SmallBusinessOwner",
+ footer:"Clear Financials – Reliable payroll you can count on."},
+{w:5,date:"Sat Dec 5",type:"video",pillar:"Statements / Self-Study",aud:["Investors"],
+ title:"NOI: the number that compares rentals",
+ hook:"“Your best-looking property might be your worst investment.”",
+ lesson:"Net operating income shows how a property performs on its own, before financing.",
+ term:"Net Operating Income (NOI): rental income minus operating expenses, before mortgage payments and income taxes.",
+ learn:["Start with rent collected, plus other income like laundry or late fees.","Subtract operating expenses: property tax, insurance, repairs, management, utilities you pay, and vacancy losses.","Don't subtract mortgage payments or depreciation. NOI measures the property, not the loan.","Then compare cash-on-cash return: yearly cash flow after the mortgage, divided by the cash you invested."],
+ body:"VO: Highest rent doesn't mean best property. Compare them with NOI, net operating income. Take rent and other income, then subtract operating costs: taxes, insurance, repairs, management, vacancy. Leave out the mortgage, because NOI judges the property, not the loan. Run it for each rental, and you may find your favorite is your weakest performer.",
+ visual:"Reel 9:16, about 55s. Three property cards ranked by rent, then the NOI formula builds on screen and the cards re-rank by NOI. The order flips. Example data labelled.",
+ caption:"The house with the highest rent isn't always your best investment.\n\nMeet NOI, net operating income:\nRent + other income\n− Property tax, insurance, repairs, management, utilities, vacancy\n= NOI\n\nWhat NOI leaves out: mortgage payments and depreciation. It measures the property itself, so you can compare properties fairly.\n\nNext step: cash-on-cash return = yearly cash flow after the mortgage ÷ cash you put in.\n\nRun NOI for each rental this weekend. Did the ranking surprise you?",
+ cta:"Save + Discuss",tags:T+" #RealEstateInvestor #RentalProperty #NOI",
+ footer:"Clear Financials – Turning numbers into knowledge."},
+
+// ---------- WEEK 6 ----------
+{w:6,date:"Tue Dec 8",type:"graphic",pillar:"Bookkeeping",aud:["Agents","Brokerages","Property managers","Investors"],
+ title:"W-9s now, 1099s in January",
+ hook:"“January 1099s start with December W-9s.”",
+ lesson:"Collect each contractor's W-9 before year-end so their January forms are quick and correct.",
+ term:"Form W-9: a form a contractor gives you with their legal name, address and taxpayer ID number.",
+ learn:["Businesses generally file Form 1099-NEC for nonemployees, such as stagers, photographers and handymen, paid above the reporting threshold during the year.","1099-NEC is generally due to both the contractor and the IRS by January 31.","Payments to most corporations are usually exempt, but payments to attorneys aren't.","Payments made by credit card or through payment apps are generally reported by the processor on Form 1099-K, not by you. The reporting threshold changed for payments made in 2026, so confirm the current figure."],
+ body:"Graphic copy: Paid a stager, photographer or handyman this year? Ask for their W-9 now. 1099-NEC forms are generally due January 31.",
+ visual:"A checklist clipboard: Photographer ✓, Stager ✓, Handyman ✓, Cleaner ☐. A W-9 form peeks from behind, with ‘Due Jan 31’ on a calendar tab.",
+ caption:"Paid contractors this year? Listing photographers, stagers, handymen, cleaners, inspectors.\n\nHow year-end contractor forms generally work:\n📄 W-9: the contractor gives you their legal name, address and tax ID. Collect it now.\n📄 1099-NEC: you send it to qualifying contractors and the IRS, generally by January 31.\n\nGood to know:\n• Payments to most corporations are usually exempt, but attorneys are an exception.\n• Card and payment-app payments are usually reported by the processor (Form 1099-K), not you.\n• The reporting threshold changed for 2026 payments, so confirm the current amount with your tax professional.\n\nThis week's step: list every contractor you paid in 2026 and check you have a W-9 for each.",
+ cta:"Save + Share",tags:T+" #1099 #W9 #RealEstateBusiness",
+ footer:"Clear Financials – Your Partner in Financial Clarity."},
+{w:6,date:"Wed Dec 9",type:"video",pillar:"QBO Setup",aud:["Brokerages","Property managers","Investors"],
+ title:"Tracking 1099 contractors in QuickBooks",
+ hook:"“Let QuickBooks tell you who needs a 1099.”",
+ lesson:"Flag contractors and map their categories in QuickBooks so year-end totals add themselves up.",
+ term:"1099 vendor: a supplier you've marked in QuickBooks for 1099 tracking.",
+ learn:["Open the vendor's profile and tick ‘Track payments for 1099’. Enter their details from the W-9.","In the 1099 setup, map the expense categories you use for contractors (like ‘Contract labor’ or ‘Repairs’) to the right 1099 box.","QuickBooks only counts payments made by cash, check or bank transfer. Card payments are excluded automatically because they're reported on 1099-K.","Run the 1099 Contractor Summary report in December to spot missing details early."],
+ body:"VO: Instead of combing through bank statements in January, flag your contractors now. Open each vendor's profile in QuickBooks Online and tick ‘Track payments for 1099’. Add their details from the W-9. Then map the categories you use for them, like Contract labor, to the right 1099 box. Card payments are left out automatically. Run the contractor summary report this month and fix any gaps.",
+ visual:"Reel 9:16, about 55s. A vendor list where a toggle flips on for each contractor, then a summary report builds itself with one row flagged ‘missing tax ID’. Key words highlighted: Track payments for 1099, map categories, summary report.",
+ caption:"Instead of combing through bank statements in January, set up 1099 tracking in QuickBooks Online now.\n\n1. Vendor profile → tick ‘Track payments for 1099’\n2. Enter their legal name, address and tax ID from the W-9\n3. In 1099 setup, map your contractor categories to the right box\n4. Run the 1099 Contractor Summary report\n\nGood to know: QuickBooks leaves out card payments, because those are usually reported by the card processor.\n\nA missing tax ID in December takes one email to fix. In late January it's a scramble. Save this for your next bookkeeping session.",
+ cta:"Save",tags:T+" #QuickBooksOnline #1099 #PropertyManagement",
+ footer:"Clear Financials – Making QBO simple and stress-free."},
+{w:6,date:"Thu Dec 10",type:"graphic",pillar:"Payroll",aud:["Brokerages","Property managers"],
+ title:"W-2 deadlines and W-4 updates",
+ hook:"“A wrong address in December is a returned W-2 in February.”",
+ lesson:"W-2s are due by January 31, and correct employee details make them land right the first time.",
+ term:"Form W-4: the form employees use to tell you how much federal income tax to withhold.",
+ learn:["W-2s are generally due to employees and to the Social Security Administration by January 31.","Ask employees to confirm their mailing address and legal name before year-end.","Remind them they can submit a new W-4 any time their situation changes: marriage, a new baby, a second job.","Employees who moved states may need new state withholding forms too."],
+ body:"Graphic copy: Before year-end, ask your team to confirm their address and legal name, and remind them they can update their W-4. W-2s are generally due January 31.",
+ visual:"An envelope labelled W-2 with a green check on the address line, and a small ‘Jan 31’ calendar tab.",
+ caption:"A five-minute December task that saves corrected forms later.\n\nAsk every employee to confirm:\n✔ Mailing address\n✔ Legal name, matching their Social Security card\n✔ Whether their W-4 still fits their situation (marriage, new baby, second job, a move)\n\nWhy now: W-2s are generally due to employees and the Social Security Administration by January 31. Wrong details mean returned mail and corrections.\n\nSave this and send the reminder to your team this week.",
+ cta:"Save",tags:T+" #Payroll #W2 #RealEstateBroker",
+ footer:"Clear Financials – Reliable payroll you can count on."},
+{w:6,date:"Sat Dec 12",type:"video",pillar:"Statements / Self-Study",aud:["Agents","Brokerages","Investors"],
+ title:"Reading your balance sheet",
+ hook:"“Your P&L shows your year. Your balance sheet shows where you stand today.”",
+ lesson:"Assets = liabilities + equity. The balance sheet is a snapshot of one day.",
+ term:"Equity: what's left for the owner after everything the business owes is paid.",
+ learn:["Assets: what the business owns, such as cash, money owed to it, equipment, vehicles and rental properties.","Liabilities: what it owes, such as credit cards, loans, mortgages and tenant deposits held.","Equity: assets minus liabilities. It includes money you invested and profits kept in the business, minus your draws.","Watch for red flags: negative cash, a credit card balance that doesn't match your statement, or a deposit account that doesn't match your lease records."],
+ body:"VO: Your profit and loss covers a period. Your balance sheet is a snapshot of one day. On one side, assets: cash, equipment, properties. On the other, liabilities: cards, loans, deposits you're holding. The difference is equity, what belongs to you. The two sides must always balance. If your cash shows negative or your credit card doesn't match the statement, something needs fixing before year-end.",
+ visual:"Reel 9:16, about 55s. A balance scale: Assets on one side, Liabilities + Equity on the other, settling level. Mascot in the ‘idea’ pose explains equity.",
+ caption:"Most business owners know their P&L. Fewer read their balance sheet.\n\nThe formula: Assets = Liabilities + Equity\n🏠 Assets: cash, equipment, vehicles, rental properties\n💳 Liabilities: credit cards, loans, mortgages, tenant deposits\n📈 Equity: what's left for you\n\nP&L = a movie of the year. Balance sheet = a photo of today.\n\nYear-end check: does the cash match your bank? Does each card match its statement? Do deposits held match your leases? Save this and look at yours before December 31.",
+ cta:"Save",tags:T+" #BalanceSheet #FinancialLiteracy #RealtorLife",
+ footer:"Clear Financials – Turning numbers into knowledge."},
+
+// ---------- WEEK 7 ----------
+{w:7,date:"Tue Dec 15",type:"graphic",pillar:"Bookkeeping",aud:["Agents","Brokerages","Property managers","Investors"],
+ title:"Year-end close checklist",
+ hook:"“Close your books before you close the year.”",
+ lesson:"Six steps that turn a year of transactions into books you can rely on.",
+ term:"Closing the books: finishing and checking every entry for a period so the numbers can be finalized.",
+ learn:["Reconcile every bank, credit card and loan account through December 31.","Clear the ‘Uncategorized’ and ‘Ask my accountant’ accounts.","Match every commission or rent deposit to its deal or property, and every big expense to a receipt.","List all contractors and confirm their W-9s, review the balance sheet, then set a closing date in QuickBooks to protect the finished year."],
+ body:"Graphic copy: 1. Reconcile all accounts. 2. Empty ‘Uncategorized’. 3. Match income to deals or properties. 4. Attach receipts. 5. List contractors. 6. Set a closing date.",
+ visual:"Carousel-friendly checklist card with six green checkboxes. Each step can become its own slide.",
+ caption:"Closing the books just means finishing and checking a year of entries. Here's a six-step checklist:\n\n1. Reconcile every bank, card and loan account through Dec 31\n2. Empty ‘Uncategorized income’ and ‘Uncategorized expense’\n3. Match each commission or rent deposit to a deal or property\n4. Attach receipts for larger expenses\n5. List every contractor and confirm you have their W-9\n6. Set a closing date (in QuickBooks: Settings → Advanced → Close the books) so finished months can't change by accident\n\nOne step a week through January works. Save this.",
+ cta:"Save + Share",tags:T+" #YearEnd #RealEstate #TaxPrep",
+ footer:"Clear Financials – Your Partner in Financial Clarity."},
+{w:7,date:"Wed Dec 16",type:"video",pillar:"QBO Setup",aud:["Agents","Investors","Property managers"],
+ title:"How to reconcile in QuickBooks",
+ hook:"“If your QuickBooks and your bank disagree, your bank is right.”",
+ lesson:"Reconciling proves your books match reality, one statement at a time.",
+ term:"Reconciliation: checking each transaction in your books against the bank statement until the difference is zero.",
+ learn:["In QuickBooks Online: Transactions, then Reconcile. Choose the account and enter the statement's ending date and balance.","Tick each transaction that appears on the statement. The goal is a difference of $0.00.","If it doesn't balance, look for duplicates, missing transactions, or amounts entered backwards (deposit vs. payment).","Don't edit or delete transactions that are already reconciled. It throws off past months."],
+ body:"VO: Reconciling sounds technical. It's really just matching. Open Transactions, then Reconcile. Pick the account, enter the ending balance from your statement, and tick each line that matches. When the difference is zero, you're done. Not zero? Look for duplicates, something missing, or an amount entered backwards. And never edit a transaction that's already reconciled. Do this every month, and year-end is easy.",
+ visual:"Reel 9:16, about 55s. A bank statement and a QuickBooks register slide together, lines tick off in pairs, and the difference rolls down to $0.00. Odometer roll on the difference.",
+ caption:"Reconciling sounds technical. It's really just matching.\n\nIn QuickBooks Online:\n1. Transactions → Reconcile\n2. Pick the account, enter the statement ending date and balance\n3. Tick each transaction that's on the statement\n4. Aim for a difference of $0.00\n\nNot balancing? The usual suspects:\n🔎 Duplicate transactions\n🔎 Missing transactions\n🔎 An amount entered as a deposit instead of a payment\n\nAnd one rule: never edit a transaction that's already reconciled.\n\nSave this for your December statements.",
+ cta:"Save",tags:T+" #QuickBooksOnline #Reconciliation #YearEnd",
+ footer:"Clear Financials – Making QBO simple and stress-free."},
+{w:7,date:"Thu Dec 17",type:"graphic",pillar:"Payroll",aud:["Brokerages","Property managers"],
+ title:"Holiday weeks and payday",
+ hook:"“Holidays move bank days. Don't let them move payday.”",
+ lesson:"Direct deposit runs on banking days, so holidays push the submission deadline earlier.",
+ term:"Banking day: a day the banks process transfers. Weekends and federal holidays don't count.",
+ learn:["This year Christmas Day falls on Friday, December 25 and New Year's Day on Friday, January 1. Both are bank holidays.","Many payroll providers need payroll submitted one to two banking days before payday for direct deposit.","If payday falls on a holiday, plan to pay on the banking day before.","Check your state's rules on pay timing, and tell your team the adjusted payday."],
+ body:"Graphic copy: Christmas (Fri Dec 25) and New Year's Day (Fri Jan 1) are bank holidays. Check your payroll provider's deadline and submit early so your team is paid on time.",
+ visual:"A December–January calendar with Dec 25 and Jan 1 circled, and an arrow moving ‘Submit payroll’ two banking days earlier.",
+ caption:"Christmas Day and New Year's Day both land on Fridays this year, a common payday.\n\nWhat that means for direct deposit:\n📅 Banks don't process transfers on federal holidays\n📅 Many payroll providers need your submission 1–2 banking days before payday\n📅 If payday is a holiday, the usual practice is to pay on the banking day before\n\nThis week's step: check your provider's holiday cutoff dates, set a reminder, and tell your team the adjusted payday.\n\nSave and share with whoever runs payroll in your office.",
+ cta:"Save + Share",tags:T+" #Payroll #HolidaySeason #SmallBusinessOwner",
+ footer:"Clear Financials – Reliable payroll you can count on."},
+{w:7,date:"Sat Dec 19",type:"video",pillar:"Statements / Self-Study",aud:["Agents","Investors"],
+ title:"What a tax preparer usually asks for",
+ hook:"“Hand your CPA a clean report, not a box of receipts.”",
+ lesson:"Gathering these documents in December makes tax season faster and clearer.",
+ term:"Settlement statement: the closing document listing every cost and credit in a property purchase or sale.",
+ learn:["From your books: a year-end profit and loss, a balance sheet and a list of contractor payments.","From others: 1099s you receive (including 1099-K), Form 1098 for mortgage interest, and property tax statements.","For property: the settlement statement for anything bought or sold this year, plus invoices for improvements.","For agents: your mileage log, home office details, and receipts for any large purchases."],
+ body:"VO: Tax season goes faster when you show up organized. From your books: profit and loss, balance sheet, and contractor payments. From the mail: 1099s you received, your 1098 mortgage interest form, property tax bills. If you bought or sold property: the settlement statement. Agents: bring your mileage log. Make one folder now, and drop each piece in as it arrives in January.",
+ visual:"Reel 9:16, about 55s. A messy receipt box turns into a folder labelled ‘2026 Taxes’, with four tabs filling in: From my books, From the mail, Property, Vehicle & home office.",
+ caption:"Tax season goes faster when your documents are in one place. A typical list for real estate:\n\n📊 From your books: profit and loss, balance sheet, contractor payment list\n📬 From the mail: 1099s you received (including 1099-K), 1098 mortgage interest, property tax statements\n🏠 Property: settlement statements for any purchase or sale, invoices for improvements\n🚗 Agents: mileage log and home office details\n\nEvery situation is different, so your preparer may ask for more.\n\nThis week's step: create one folder named ‘2026 Taxes’ and add each document as it arrives.",
+ cta:"Save + Share",tags:T+" #TaxSeason #TaxPrep #RealEstateInvestor",
+ footer:"Clear Financials – Turning numbers into knowledge."},
+
+// ---------- WEEK 8 (Christmas) ----------
+{w:8,date:"Tue Dec 22",type:"graphic",pillar:"Bookkeeping",aud:["Agents","Brokerages","Property managers","Investors"],
+ title:"The 15-minute Friday habit",
+ hook:"“One habit for 2027: 15 minutes with your books every Friday.”",
+ lesson:"Small weekly bookkeeping beats a weekend of catch-up.",
+ term:"Bookkeeping cadence: how often you update and review your records.",
+ learn:["Minutes 1–5: categorize the week's bank and card transactions.","Minutes 6–10: photograph and attach receipts, and log the week's mileage.","Minutes 11–15: check one number, such as cash in the bank, income this month or overdue rent.","Once a month, reconcile. Once a quarter, review your P&L and set aside estimated taxes."],
+ body:"Graphic copy: Every Friday, 15 minutes. 5 to categorize. 5 for receipts and mileage. 5 to check one number. Monthly: reconcile. Quarterly: review and set aside taxes.",
+ visual:"A clean 2027 calendar with every Friday marked by a small green dot, and a 15-minute timer split into three colored segments.",
+ caption:"Forget big resolutions. Try one small habit for 2027.\n\nThe 15-minute Friday:\n⏱️ 5 min: categorize this week's transactions\n⏱️ 5 min: attach receipts and log mileage\n⏱️ 5 min: check one number (cash, income this month, or overdue rent)\n\nAdd these:\n📅 Monthly: reconcile your accounts\n📅 Quarterly: review your P&L and set aside estimated taxes\n\nThat's under an hour a month, and year-end stops being a crisis. Who's starting in January? Comment FRIDAY.",
+ cta:"Save + Discuss",tags:T+" #NewYearGoals #RealEstate #Bookkeeping",
+ footer:"Clear Financials – Your Partner in Financial Clarity."},
+{w:8,date:"Wed Dec 23",type:"video",pillar:"QBO Setup",aud:["Agents","Brokerages","Investors"],
+ title:"Five QuickBooks settings for a fresh start",
+ hook:"“A clean setup in January saves countless hours all year.”",
+ lesson:"Five settings to check before the new year's transactions start flowing in.",
+ term:"Closing date: a date in QuickBooks before which transactions can't be changed without a password.",
+ learn:["Set a closing date of December 31, 2026 to protect last year's finished books.","Review your chart of accounts: merge duplicates and make inactive any categories you never use.","Review bank rules and turn off any that mis-filed transactions this year.","Confirm class or location tracking is on if you report by property, and check that 1099 vendors are flagged for the new year."],
+ body:"VO: New year, clean start. Five QuickBooks settings to check. One: set a closing date of December 31 so last year stays locked. Two: tidy your chart of accounts by merging duplicates and hiding unused ones. Three: review your bank rules. Four: confirm property tracking is on. Five: check your 1099 vendors. Ten minutes now, and 2027 starts organized.",
+ visual:"Reel 9:16, about 50s. A calendar flips from 2026 to 2027 as five settings tick on one by one on a clean dashboard. Ends on a takeaway card: ‘Five settings. Ten minutes. A clearer 2027.’",
+ caption:"Before 2027's transactions start flowing in, check these five QuickBooks Online settings:\n\n1️⃣ Closing date → Dec 31, 2026, so finished books can't change by accident\n2️⃣ Chart of accounts → merge duplicates, make unused categories inactive\n3️⃣ Bank rules → turn off any that mis-filed transactions\n4️⃣ Class or location tracking → on, if you report by property\n5️⃣ 1099 vendors → flagged, with W-9 details on file\n\nTen minutes now saves hours later. Save this for your first bookkeeping session of the year.",
+ cta:"Save",tags:T+" #QuickBooksOnline #NewYear #RealEstateBusiness",
+ footer:"Clear Financials – Making QBO simple and stress-free."},
+{w:8,date:"Thu Dec 24",type:"graphic",pillar:"Payroll",aud:["Agents","Brokerages","Property managers","Investors"],
+ title:"Merry Christmas + January dates to know",
+ hook:"“Wishing every home, and every team, a peaceful Christmas.”",
+ lesson:"Two January dates matter to almost every real estate business.",
+ term:"Estimated tax: tax paid during the year by people without enough withholding, such as self-employed agents.",
+ learn:["January 15, 2027: the fourth-quarter federal estimated tax payment for 2026 is generally due.","February 1, 2027: W-2s and 1099-NEC forms are generally due, moved from January 31 because it falls on a Sunday.","Confirm both dates with the IRS or your tax professional, as they can shift.","Then rest. These dates are for January."],
+ body:"Graphic copy: Merry Christmas from Clear Financials. Two dates for after the holidays: Jan 15 for the Q4 estimated tax payment, and Feb 1 for W-2s and 1099-NECs (Jan 31 is a Sunday).",
+ visual:"A simple holiday card: a house with warm lit windows and the brand mark, with a small tear-off note at the bottom listing the two January dates.",
+ caption:"Merry Christmas from Clear Financials. 🎄\n\nThank you to every agent, broker, landlord and team who learned along with us this year.\n\nFor after the holidays, two dates to note:\n📌 Jan 15, 2027: Q4 federal estimated tax payment, generally due for self-employed agents\n📌 Feb 1, 2027: W-2s and 1099-NECs, generally due (Jan 31 falls on a Sunday)\n\nConfirm them with your tax professional. Now rest. The books can wait until next week.",
+ cta:"Save",tags:T+" #MerryChristmas #RealEstate #TaxDeadlines",
+ footer:"Clear Financials – Your Partner in Financial Clarity."},
+{w:8,date:"Sat Dec 26",type:"video",pillar:"Statements / Self-Study",aud:["Agents","Investors"],
+ title:"Build a 2027 budget from your 2026 numbers",
+ hook:"“Your best 2027 plan is hiding in your 2026 reports.”",
+ lesson:"A realistic budget starts with last year's actual numbers, month by month.",
+ term:"Budget vs. actual: a report comparing what you planned with what really happened.",
+ learn:["Run your 2026 profit and loss by month to see slow and busy seasons.","Average your fixed monthly costs (dues, software, insurance, phone) to find your baseline.","Plan income conservatively, using your slowest months as the guide, and build a reserve for slow months.","Enter the budget in QuickBooks (Plus and above) and run Budget vs. Actuals each month."],
+ body:"VO: The best 2027 budget starts with 2026. Run last year's profit and loss by month. Spot your slow months and busy months. Average your fixed costs, like dues, software and insurance. That's your baseline. Plan income on the cautious side and save a reserve for the slow season. Then enter it in QuickBooks and compare budget against actual every month.",
+ visual:"Reel 9:16, about 55s. Last year's monthly P&L tiles slide forward and turn into a 2027 budget grid, with slow months shaded. Mascot in the ‘call’ pose for the closing line: ‘Plan with real numbers.’",
+ caption:"A good budget starts with what really happened, not with hopes.\n\nBuild your 2027 budget in four steps:\n1. Run your 2026 Profit and Loss by month\n2. Mark your slow and busy months\n3. Average fixed monthly costs (dues, software, insurance, phone) to get your baseline\n4. Plan income from your slower months, and build a reserve for the gaps\n\nThen in QuickBooks (Plus and above), enter the budget and check Budget vs. Actuals monthly.\n\nSave this for your planning session. What's one number you want to improve in 2027?",
+ cta:"Save + Discuss",tags:T+" #Budget2027 #FinancialPlanning #RealtorLife",
+ footer:"Clear Financials – Turning numbers into knowledge."}
+];
+
+const WEEKS = {
+ 1:{name:"Foundations",range:"Nov 3 – 7",note:"Separate accounts, a real estate chart of accounts, why agents aren't on payroll, and reading GCI vs. net profit.",month:"November"},
+ 2:{name:"Records that hold up",range:"Nov 10 – 14",note:"Mileage logs, bank rules, worker classification, and cost per closing.",month:"November"},
+ 3:{name:"Commission cash flow",range:"Nov 17 – 21",note:"The three-account method, per-property tracking, bonus wages, and profit vs. cash.",month:"November"},
+ 4:{name:"Thanksgiving week",range:"Nov 24 – 28",note:"Record retention, deposits vs. advance rent, gift tax rules, and a five-minute YTD review.",month:"November"},
+ 5:{name:"Rental records",range:"Dec 1 – 5",note:"Repairs vs. improvements, receipt capture, a year-end payroll check, and NOI.",month:"December"},
+ 6:{name:"Year-end forms",range:"Dec 8 – 12",note:"W-9s and 1099s, 1099 tracking in QuickBooks, W-2 prep, and the balance sheet.",month:"December"},
+ 7:{name:"Closing the books",range:"Dec 15 – 19",note:"Close checklist, reconciliation, holiday payroll timing, and the tax-prep folder.",month:"December"},
+ 8:{name:"Christmas & 2027",range:"Dec 22 – 26",note:"A weekly habit, fresh-start settings, January dates, and a budget from real numbers.",month:"December"}
+};
+
+const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let done = {};
+try{ done = JSON.parse(localStorage.getItem("cf-re-done")||"{}") }catch(e){ done = {} }
+const save = () => { try{ localStorage.setItem("cf-re-done",JSON.stringify(done)) }catch(e){} };
+
+const root = document.getElementById("weeks");
+root.innerHTML = Object.keys(WEEKS).map(n=>{
+  const wk = WEEKS[n];
+  const cards = P.map((p,i)=>({p,i})).filter(x=>x.p.w==n).map(({p,i})=>`
+   <article class="post${done[i]?" is-done":""}" data-i="${i}" data-type="${p.type}" data-aud="${p.aud.join("|")}">
+    <div class="post-top">
+      <div class="post-row"><span class="date">${p.date}</span><span class="type ${p.type}">${p.type}</span></div>
+      <span class="pillar">${p.pillar}</span>
+      <h4>${esc(p.title)}</h4>
+      <p class="hook">${esc(p.hook)}</p>
+      <p class="lesson"><b>Lesson:</b> ${esc(p.lesson)}</p>
+      <div class="who">${p.aud.length===4?"<span>All segments</span>":p.aud.map(a=>`<span>${a}</span>`).join("")}</div>
+    </div>
+    <details id="d-${i}">
+      <summary>Full brief</summary>
+      <dl class="full">
+        <div class="term"><dt>Term explained</dt><dd>${esc(p.term)}</dd></div>
+        <div><dt>What viewers learn</dt><dd><ul>${p.learn.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></dd></div>
+        <div><dt>${p.type==="video"?"Script / voiceover":"Graphic copy"}</dt><dd>${esc(p.body)}</dd></div>
+        <div><dt>Visual direction</dt><dd>${esc(p.visual)}</dd></div>
+        <div><dt>Caption</dt><dd id="cap-${i}">${esc(p.caption)}</dd></div>
+        <div><dt>Hashtags</dt><dd class="tags">${esc(p.tags)}</dd></div>
+        <div><dt>Sign-off</dt><dd>${esc(p.footer)}</dd></div>
+        <div><dt>Engagement goal</dt><dd>${esc(p.cta)}</dd></div>
+        <div class="actions"><button type="button" class="btn" data-copy="${i}">Copy caption + hashtags</button></div>
+      </dl>
+    </details>
+    <label class="check"><input type="checkbox" id="done-${i}" data-done="${i}"${done[i]?" checked":""}> Posted</label>
+   </article>`).join("");
+  return `<div class="week" data-week="${n}">
+    <div class="week-meta"><span class="eyebrow">Week ${n} · ${wk.range}</span><h3>${wk.name}</h3><p>${wk.note}</p><span class="month">${wk.month}</span></div>
+    <div class="posts">${cards}</div></div>`;
+}).join("");
+
+function progress(){
+  const n = Object.values(done).filter(Boolean).length;
+  document.getElementById("prog-text").textContent = `${n} of ${P.length} posted`;
+  document.getElementById("prog-bar").style.width = (n/P.length*100)+"%";
+}
+progress();
+
+let fType="all", fAud="all";
+function applyFilters(){
+  document.querySelectorAll(".post").forEach(el=>{
+    const ok = (fType==="all"||el.dataset.type===fType) && (fAud==="all"||el.dataset.aud.split("|").includes(fAud));
+    el.classList.toggle("hide",!ok);
+  });
+  document.querySelectorAll(".week").forEach(w=>w.classList.toggle("hide",!w.querySelector(".post:not(.hide)")));
+}
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{
+  fType=b.dataset.f;
+  document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  applyFilters();
+}));
+document.getElementById("aud-filter").addEventListener("change",e=>{fAud=e.target.value;applyFilters()});
+
+let allOpen=false;
+document.getElementById("expand-all").addEventListener("click",e=>{
+  allOpen=!allOpen;
+  document.querySelectorAll(".post:not(.hide) details").forEach(d=>d.open=allOpen);
+  e.target.textContent = allOpen?"Collapse all":"Expand all";
+});
+
+root.addEventListener("change",e=>{
+  const i=e.target.dataset.done; if(i===undefined) return;
+  done[i]=e.target.checked; save(); progress();
+  e.target.closest(".post").classList.toggle("is-done",e.target.checked);
+});
+root.addEventListener("click",e=>{
+  const i=e.target.dataset.copy; if(i===undefined) return;
+  const text = P[i].caption+"\n\n"+P[i].tags;
+  const btn=e.target, reset=()=>setTimeout(()=>btn.textContent="Copy caption + hashtags",1600);
+  const fallback=()=>{
+    const r=document.createRange(); r.selectNodeContents(document.getElementById("cap-"+i));
+    const s=getSelection(); s.removeAllRanges(); s.addRange(r);
+    btn.textContent="Selected, press Ctrl+C"; reset();
+  };
+  try{ navigator.clipboard.writeText(text).then(()=>{btn.textContent="Copied";reset()},fallback) }catch(err){ fallback() }
+});
+</script>
+
+</body></html>

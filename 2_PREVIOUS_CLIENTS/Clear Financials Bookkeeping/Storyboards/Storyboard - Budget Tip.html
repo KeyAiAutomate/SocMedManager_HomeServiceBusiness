@@ -1,0 +1,810 @@
+<title>Budget Tip Reel Storyboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: production sheet. Brand header, spec strip, synced VO + music player, then acts, each a grid of 9:16 frames with shot notes underneath. */
+:root{
+  /* page tokens, built from the Clear Financials brand kit */
+  --bg:#EAEDF2; --paper:#F8F9FA; --ink:#344754; --muted:#5f6b72; --rule:#BCBEC0;
+  --accent:#2f6f6c; --accent-soft:#AFE2E3; --go:#5f8f22; --warn:#a55a1c;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+  /* video palette = brand kit (fixed: these depict the footage, not the page) */
+  --b-green:#8CC040; --b-bluegray:#344754; --b-aqua:#AFE2E3; --b-teal:#87C1BF;
+  --b-charcoal:#424143; --b-gray:#BCBEC0; --b-vlgray:#EAEDF2; --b-white:#F8F9FA;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1d272e; --paper:#26333c; --ink:#EAEDF2; --muted:#a4b1b8; --rule:#3b4a54;
+  --accent:#AFE2E3; --accent-soft:#2c4d52; --go:#8CC040; --warn:#e3a066; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1d272e; --paper:#26333c; --ink:#EAEDF2; --muted:#a4b1b8; --rule:#3b4a54;
+  --accent:#AFE2E3; --accent-soft:#2c4d52; --go:#8CC040; --warn:#e3a066; color-scheme:dark}
+
+body{background:var(--bg); color:var(--ink); font-family:var(--body); font-size:14px; line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:32px 64px}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--bg)}
+.wrap{max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:40px}
+
+header{display:flex; flex-direction:column; gap:14px}
+.brandrow{display:flex; align-items:center; gap:12px}
+.brandrow img{width:64px; height:auto}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+h1{font-family:var(--display); font-weight:800; font-size:clamp(30px,5vw,52px); line-height:1.02; letter-spacing:-.02em; margin:0; text-wrap:balance}
+h1 em{font-style:normal; color:var(--go)}
+.lede{max-width:70ch; color:var(--muted); margin:0; font-size:15px}
+
+.spec{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border:1px solid var(--rule); border-radius:10px; background:var(--paper); overflow:hidden; margin:0}
+.spec div{padding:12px 14px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); margin:0 -1px -1px 0; min-width:0}
+.spec dt{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted)}
+.spec dd{margin:2px 0 0; font-weight:600; font-variant-numeric:tabular-nums}
+
+.look{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px 24px}
+.look section{display:flex; flex-direction:column; gap:8px; min-width:0}
+.look h3{font-family:var(--display); font-size:16px; margin:0}
+.look p{margin:0; color:var(--muted)}
+.swatches{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 12px}
+.sw{display:flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11px; color:var(--muted); min-width:0}
+.sw i{width:18px; height:18px; flex:none; border-radius:4px; border:1px solid var(--rule); display:block}
+.poses{display:flex; gap:10px; flex-wrap:wrap}
+.poses figure{margin:0; display:flex; flex-direction:column; gap:4px; align-items:center; font-family:var(--mono); font-size:10.5px; color:var(--muted)}
+.poses img{height:96px; width:auto; border-radius:8px; border:1px solid var(--rule); background:#fff}
+
+.act{display:flex; flex-direction:column; gap:16px}
+.act-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; border-bottom:1px solid var(--rule); padding-bottom:8px}
+.act-head h2{font-family:var(--display); font-size:22px; font-weight:700; margin:0; letter-spacing:-.01em}
+.act-head span{font-family:var(--mono); font-size:12px; color:var(--muted)}
+.act-head p{flex-basis:100%; margin:0; color:var(--muted); max-width:70ch}
+
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:20px}
+.shot{display:flex; flex-direction:column; gap:10px; min-width:0}
+.shot-top{display:flex; justify-content:space-between; align-items:baseline; font-family:var(--mono); font-size:12px}
+.shot-top b{font-weight:500; color:var(--ink)}
+.shot-top b .mz{color:var(--accent); font-weight:500}
+
+/* ---------- the frame: Ref3-style flat explainer on white ---------- */
+.frame{position:relative; aspect-ratio:9/16; max-width:100%; border-radius:10px; overflow:hidden; background:var(--b-white); isolation:isolate; border:1px solid var(--rule)}
+.frame svg.sc{position:absolute; inset:0; width:100%; height:100%; z-index:0}
+.frame .safe{position:absolute; inset:12% 4% 20% 4%; border:1px dashed rgba(52,71,84,.22); border-radius:4px; z-index:2; pointer-events:none}
+.frame .lbug{position:absolute; z-index:4; top:13%; left:7%; width:13%; height:auto}
+.frame .ost{position:absolute; left:8%; right:8%; z-index:3; font-family:var(--display); font-weight:800; color:var(--b-bluegray); line-height:1.04; letter-spacing:-.015em; text-wrap:balance; text-align:center}
+.frame .sub{position:absolute; left:8%; right:8%; bottom:22%; z-index:3; font-family:var(--body); font-weight:500; font-size:10px; line-height:1.3; color:var(--b-charcoal); text-align:center; text-wrap:balance}
+.frame .tag{position:absolute; left:6px; bottom:6px; z-index:4; font-family:var(--mono); font-size:10px; color:#fff; background:rgba(52,71,84,.75); padding:2px 6px; border-radius:4px}
+.frame .badge{position:absolute; z-index:3; border-radius:50%; object-fit:cover; object-position:50% 20%; border:3px solid var(--b-white); box-shadow:0 0 0 2px var(--b-teal)}
+.frame .cut{position:absolute; z-index:3; height:auto}
+.frame.dark{background:var(--b-bluegray); border-color:var(--b-bluegray)}
+.frame.dark .safe{border-color:rgba(255,255,255,.25)}
+.dgreen{color:#5f8f22} .amber{color:#c9741f}
+
+/* ---------- notes ---------- */
+.notes{display:flex; flex-direction:column; gap:8px; margin:0}
+.notes div{display:grid; grid-template-columns:62px 1fr; gap:8px; min-width:0}
+.notes dt{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); padding-top:2px}
+.notes dd{margin:0; min-width:0}
+.notes .vo dd{font-style:italic}
+.notes .teach dd{color:var(--accent)}
+.notes .sync dd{font-family:var(--mono); font-size:12px; line-height:1.55; font-variant-numeric:tabular-nums}
+.notes .sync dd em{font-style:normal; color:var(--accent); font-weight:500}
+.chip{display:inline-block; font-family:var(--mono); font-size:11px; background:var(--accent-soft); color:var(--ink); padding:1px 7px; border-radius:999px; white-space:nowrap}
+
+.brief{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px}
+.brief div{background:var(--paper); border:1px solid var(--rule); border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:4px; min-width:0}
+.brief h4{margin:0; font-family:var(--display); font-size:15px}
+.brief p{margin:0; color:var(--muted)}
+.legend{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px 24px; margin:0; padding:0; list-style:none}
+.legend li{display:flex; justify-content:space-between; gap:12px; border-bottom:1px solid var(--rule); padding:6px 0; min-width:0}
+.legend li span:last-child{font-family:var(--mono); font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap}
+.todo{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; max-width:75ch}
+.todo b{color:var(--warn); font-weight:600}
+h2.sec{font-family:var(--display); font-size:22px; margin:0}
+
+/* ---------- synced VO + music player ---------- */
+.player{position:sticky; top:env(safe-area-inset-top, 0px); z-index:20; background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:8px; box-shadow:0 6px 20px rgba(52,71,84,.12)}
+.player-row{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.player .play{font:600 13px var(--body); color:#1f2d16; background:var(--b-green); border:0; border-radius:999px; padding:7px 16px; cursor:pointer}
+.player .play:focus-visible, .player label:focus-within{outline:2px solid var(--accent); outline-offset:2px}
+.player label{display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); cursor:pointer}
+.player .cap{flex:1 1 220px; min-width:0; font-size:13px; font-style:italic; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.now{display:flex; gap:10px; font-family:var(--mono); font-size:13px; font-variant-numeric:tabular-nums}
+.now span:first-child{font-weight:500; color:var(--accent)}
+.timeline{display:flex; height:26px; border-radius:6px; overflow:hidden; position:relative; background:var(--bg)}
+.timeline button{all:unset; box-sizing:border-box; cursor:pointer; height:100%; border-right:1px solid var(--paper); background:var(--accent-soft); color:var(--ink); font-family:var(--mono); font-size:10px; display:flex; align-items:center; justify-content:center; overflow:hidden; min-width:0}
+.timeline button.mz{background:#cfe5b0}
+.timeline button.end{background:var(--rule)}
+.timeline button.live{background:var(--b-green); color:#1f2d16}
+.timeline button:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+.timeline .head{position:absolute; top:0; bottom:0; width:2px; background:var(--ink); left:0; pointer-events:none}
+.shot-top button.tc{all:unset; cursor:pointer; color:var(--muted); font-variant-numeric:tabular-nums; border-bottom:1px dotted currentColor}
+.shot-top button.tc:hover, .shot-top button.tc:focus-visible{color:var(--accent)}
+.shot.live .frame{outline:3px solid var(--b-green); outline-offset:3px}
+.shot.live .shot-top b{color:var(--go)}
+.key{display:flex; gap:14px; flex-wrap:wrap; font-size:11px; color:var(--muted)}
+.key i{display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:-1px}
+</style>
+
+<!-- shared flat props, Ref3 style -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="lap" viewBox="0 0 60 40">
+    <rect x="6" y="0" width="48" height="32" rx="2" fill="#344754"/><rect x="8.5" y="2.5" width="43" height="27" fill="#F8F9FA"/>
+    <path d="M0 33 H60 L57 37 H3 Z" fill="#BCBEC0"/><rect x="25" y="33" width="10" height="1.4" rx=".7" fill="#87C1BF"/>
+  </symbol>
+  <symbol id="rl" viewBox="0 0 30 2"><rect width="30" height="1" rx=".5" fill="#87C1BF"/></symbol>
+</svg>
+
+<div class="wrap">
+
+<header>
+  <div class="brandrow"><img src="clear-financials-logo.png" alt="Clear Financials Bookkeeping logo"><div class="eyebrow">Clear Financials Bookkeeping · Tip of the day · Storyboard v3 · for approval</div></div>
+  <h1>Create a budget <em>and stick to it.</em></h1>
+  <p class="lede">An 18-shot, 1:20 vertical reel cut to the recorded VO 6 with MBG 1 underneath. The look follows Ref3: a clean white stage with one flat illustration at a time, a thin teal rule with a one-word label under it, and a short subtitle. Props pop, bounce and morph into the next idea rather than hard-cutting. The mascot appears only three times, when a human touch matters: to open the tip, to offer help, and to invite contact. Every other shot lets the illustrations teach. The end card is an invitation with no website. Press Play to hear VO and music together and watch each shot light up.</p>
+  <dl class="spec">
+    <div><dt>Format</dt><dd>9:16 · 1080 × 1920</dd></div>
+    <div><dt>Runtime</dt><dd>1:20.0</dd></div>
+    <div><dt>Voice-over</dt><dd>VO 6.mp3 · 1:11.7 · from 0:00</dd></div>
+    <div><dt>Music</dt><dd>MBG 1.mp3 · 0:00–1:20, fade out</dd></div>
+    <div><dt>Mascot on screen</dt><dd>3 shots · ~9 s total</dd></div>
+    <div><dt>Style reference</dt><dd>Ref3 (flat 2D explainer)</dd></div>
+  </dl>
+</header>
+
+<div class="player" id="player">
+  <div class="player-row">
+    <button class="play" id="play" type="button">▶ Play</button>
+    <label for="musicOn"><input type="checkbox" id="musicOn" checked> Music</label>
+    <span class="cap" id="cap" aria-live="polite">"Here's your tip of the day…"</span>
+    <div class="now"><span id="nowShot">Shot 01</span><span id="nowTime">0:00.0</span></div>
+  </div>
+  <div class="timeline" id="timeline" aria-label="Shot timeline"></div>
+  <div class="key"><span><i style="background:var(--accent-soft)"></i>Illustration shot</span><span><i style="background:#cfe5b0"></i>Mascot on screen</span><span><i style="background:var(--rule)"></i>End card, music only</span></div>
+</div>
+
+<div class="look">
+  <section>
+    <h3>What I'm taking from Ref3</h3>
+    <p>The white stage, one centered object at a time, the teal rule and label under each object, small subtitles, a character in a circle badge, the logo bug top left, and the phone-screen ending. I'm not copying its exact props or its bouncy 3D wobble. Moves are flat scale-pops, slides along the rule and object morphs, kept calm to suit the brand.</p>
+  </section>
+  <section>
+    <h3>Brand palette in the edit</h3>
+    <div class="swatches">
+      <span class="sw"><i style="background:#F8F9FA"></i>White · the stage</span>
+      <span class="sw"><i style="background:#344754"></i>Blue gray · outlines, text</span>
+      <span class="sw"><i style="background:#87C1BF"></i>Soft teal · rule, plan bars</span>
+      <span class="sw"><i style="background:#AFE2E3"></i>Light aqua · screens, fills</span>
+      <span class="sw"><i style="background:#8CC040"></i>Green · income, on budget</span>
+      <span class="sw"><i style="background:#e39a5c"></i>Soft amber · over budget only</span>
+    </div>
+  </section>
+  <section>
+    <h3>Mascot, only where needed</h3>
+    <div class="poses">
+      <figure><img src="Mascot%20Sheet/Poses/m-tip.jpg" alt="Mascot, Giving a Tip pose">01 Giving a Tip</figure>
+      <figure><img src="Mascot%20Sheet/Poses/m-idea.jpg" alt="Mascot, Idea pose with lightbulb">14 Idea</figure>
+      <figure><img src="Mascot%20Sheet/Poses/m-call.jpg" alt="Mascot, On a Call pose">16 On a Call</figure>
+    </div>
+    <p>Cropped from the character sheet. She opens the tip, comes back when the VO turns to "Need help?", and answers the phone on "Contact us". She isn't in the end card, so the logo and the invitation get the last word.</p>
+  </section>
+  <section>
+    <h3>Sound</h3>
+    <p>MBG 1 from 0:00 at about −18 dB under the VO. It rises to full level at 1:11.7 when the VO ends, then fades out from 1:18.5 to 1:20. Ref3-style soft pops on each prop entrance, a coin clink in 06, a register tick in 10, pen ticks in 13 and a chime on the logo.</p>
+  </section>
+</div>
+
+<!-- ===================== ACT 1 ===================== -->
+<section class="act">
+  <div class="act-head"><h2>Act 1 · The tip</h2><span>0:00.0 – 0:10.4</span>
+    <p>A face for one beat, then a problem every owner knows, then the tip as the answer.</p></div>
+  <div class="grid">
+
+    <article class="shot">
+      <div class="shot-top" data-in="0" data-out="1.45" data-m="1"><b>01 <span class="mz">· mascot</span></b><button class="tc" type="button" title="Play from here">0:00.0 – 0:01.5</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <rect x="44" y="64" width="38" height="13" rx="6.5" fill="#AFE2E3"/><path d="M50 77 l-4 5 l9 -5 Z" fill="#AFE2E3"/>
+          <text x="63" y="72.4" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="4.4" fill="#344754">📊 Tip of the day</text>
+          <use href="#rl" x="30" y="128" width="30" height="2"/>
+        </svg>
+        <img class="cut" src="Mascot%20Sheet/Poses/m-tip.jpg" alt="" style="left:12%;top:34%;width:30%;mix-blend-mode:multiply">
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="sub">Here's your tip of the day.</div>
+        <span class="tag">WS · mascot "Giving a Tip"</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Here's your tip of the day,"</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:00.0</em> she pops up from the rule<br><em>0:00.5</em> "tip": speech pill pops<br>Cut in the pause at <em>0:01.45</em></dd></div>
+        <div><dt>Visual</dt><dd>The mascot, full body, on the white stage with a finger raised. A light-aqua speech pill reads "📊 Tip of the day". She stands on the teal rule, which becomes the "floor" for every prop after her.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Shimmering label</span> on the pill</dd></div>
+        <div><dt>Cut</dt><dd>She slides off left. The pill shrinks into the "?" of 02.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot">
+      <div class="shot-top" data-in="1.45" data-out="4.75"><b>02</b><button class="tc" type="button" title="Play from here">0:01.5 – 0:04.8</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <rect x="22" y="84" width="30" height="30" rx="3" fill="#F8F9FA" stroke="#344754" stroke-width="1.2"/><rect x="22" y="84" width="30" height="8" rx="2" fill="#87C1BF"/>
+          <text x="37" y="108" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="13" fill="#344754">31</text>
+          <rect x="52" y="98" width="20" height="14" rx="2.5" fill="#344754"/><rect x="66" y="102" width="7" height="6" rx="1.5" fill="#87C1BF"/>
+          <g fill="#8CC040"><rect x="56" y="88" width="9" height="5" rx="1" transform="rotate(-15 60 90)"/><rect x="64" y="78" width="9" height="5" rx="1" transform="rotate(20 68 80)"/><rect x="54" y="70" width="9" height="5" rx="1" opacity=".5" transform="rotate(-30 58 72)"/></g>
+          <circle cx="45" cy="70" r="7" fill="#e39a5c" stroke="#344754" stroke-width="1"/><text x="45" y="73.5" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="9" fill="#F8F9FA">?</text>
+          <use href="#rl" x="30" y="122" width="30" height="2"/>
+          <text x="45" y="130" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="5" fill="#344754">end of the month</text>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="sub">Ever wonder where all the money went?</div>
+        <span class="tag">GFX · calendar + wallet</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"ever reach the end of the month and wonder where all the money went?"</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:02.2</em> "end of the month": calendar pops, page "31"<br><em>0:03.4</em> "where all the money": bills float out of the wallet<br><em>0:04.1</em> "went?": "?" coin bounces<br>Cut at <em>0:04.75</em></dd></div>
+        <div><dt>Visual</dt><dd>A flat calendar on 31 and a wallet. Green bills drift up and out, and a "?" coin bounces above them. It's light and relatable, the same tone as Ref3's opening question mark.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Blur in</span> on the subtitle while the bills blur out</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot">
+      <div class="shot-top" data-in="4.75" data-out="7.85"><b>03</b><button class="tc" type="button" title="Play from here">0:04.8 – 0:07.9</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <g stroke-width=".7" stroke-dasharray="1.5 1.2"><path d="M45 96 L22 78" stroke="#87C1BF"/><path d="M45 96 L68 76" stroke="#8CC040"/><path d="M45 96 L72 104" stroke="#344754"/><path d="M45 96 L20 108" stroke="#e39a5c"/><path d="M45 96 L50 70" stroke="#AFE2E3"/></g>
+          <circle cx="45" cy="96" r="9" fill="#F8F9FA" stroke="#344754" stroke-width="1.2"/><circle cx="45" cy="94" r="3.4" fill="#344754"/><path d="M39 101 Q45 96 51 101" fill="#344754"/>
+          <g><circle cx="22" cy="78" r="5.5" fill="#87C1BF"/><circle cx="68" cy="76" r="5.5" fill="#8CC040"/><circle cx="72" cy="104" r="5.5" fill="#344754"/><circle cx="20" cy="108" r="5.5" fill="#e39a5c"/><circle cx="50" cy="70" r="5" fill="#AFE2E3"/></g>
+          <g fill="#F8F9FA"><circle cx="22" cy="77" r="2"/><circle cx="68" cy="75" r="2"/><circle cx="72" cy="103" r="2"/><circle cx="20" cy="107" r="2"/><circle cx="50" cy="69" r="1.8"/></g>
+          <use href="#rl" x="30" y="122" width="30" height="2"/>
+          <text x="45" y="130" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="5" fill="#344754">you're not alone</text>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="sub">And there's a simple fix.</div>
+        <span class="tag">GFX · owner network</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"You're not alone. And there's a simple fix."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:05.0</em> "You're not alone": center owner, then five owners pop out on dotted links<br><em>0:06.9</em> "simple fix": links turn solid teal<br>Cut at <em>0:07.85</em></dd></div>
+        <div><dt>Visual</dt><dd>Ref3's network of people: one owner in the center, linked to five other owners in brand-colored circles. It says "lots of business owners feel this" without words.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Fade-up lines</span> on the subtitle</dd></div>
+        <div><dt>Cut</dt><dd>The circles fly into the center and become the budget ring of 04</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot">
+      <div class="shot-top" data-in="7.85" data-out="10.4"><b>04</b><button class="tc" type="button" title="Play from here">0:07.9 – 0:10.4</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <g transform="translate(45 96)">
+            <path d="M0 0 L0 -20 A20 20 0 0 1 19 -6.2 Z" fill="#87C1BF"/>
+            <path d="M0 0 L19 -6.2 A20 20 0 0 1 6.2 19 Z" fill="#AFE2E3"/>
+            <path d="M0 0 L6.2 19 A20 20 0 0 1 -17.3 10 Z" fill="#344754"/>
+            <path d="M0 0 L-17.3 10 A20 20 0 0 1 0 -20 Z" fill="#8CC040"/>
+            <circle r="8.5" fill="#F8F9FA"/><text y="3" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="8" fill="#344754">$</text>
+          </g>
+          <use href="#rl" x="30" y="122" width="30" height="2"/>
+          <text x="45" y="130" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="5" fill="#344754">budget</text>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="ost" style="top:24%;font-size:23px">Create a <span class="dgreen">budget.</span><br><span style="font-size:17px">And stick to it.</span></div>
+        <span class="tag">GFX · budget ring</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Create a budget and stick to it."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:08.1</em> "Create": ring sweeps on clockwise<br><em>0:08.5</em> "budget" fills green<br><em>0:09.1</em> "stick to it": line snaps into place, soft thud<br>Cut at <em>0:10.4</em></dd></div>
+        <div><dt>Visual</dt><dd>The one big headline of the reel, set above a four-slice budget ring with a "$" in the middle.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Text mask fill</span> on "budget" + <span class="chip">Stacked echo</span> on "stick to it"</dd></div>
+        <div><dt>Cut</dt><dd>Pie-slice wipe: the ring's "$" grows into the coin of 05</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===================== ACT 2 ===================== -->
+<section class="act">
+  <div class="act-head"><h2>Act 2 · Build the budget</h2><span>0:10.4 – 0:30.5</span>
+    <p>The how-to in three steps. A laptop enters in 06 and stays as the "home" object, the way Ref3 keeps its laptop on stage while the screen changes.</p></div>
+  <div class="grid">
+
+    <article class="shot">
+      <div class="shot-top" data-in="10.4" data-out="13.8"><b>05</b><button class="tc" type="button" title="Play from here">0:10.4 – 0:13.8</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <circle cx="45" cy="92" r="16" fill="#8CC040" stroke="#344754" stroke-width="1.2"/><circle cx="45" cy="92" r="11.5" fill="none" stroke="#F8F9FA" stroke-width=".8"/>
+          <text x="45" y="97.5" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#F8F9FA">$</text>
+          <g stroke="#87C1BF" stroke-width="1" fill="none" stroke-linecap="round"><path d="M28 80 l-8 -6 M62 80 l8 -6 M28 104 l-8 6 M62 104 l8 6"/></g>
+          <g font-family="IBM Plex Mono, monospace" font-size="3.6" fill="#344754" text-anchor="middle"><text x="16" y="71">RENT</text><text x="74" y="71">PAYROLL</text><text x="15" y="116">TAXES</text><text x="75" y="116">SAVINGS</text></g>
+          <use href="#rl" x="30" y="122" width="30" height="2"/>
+          <text x="45" y="130" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="5" fill="#344754">a plan for every dollar</text>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="sub">A budget is simply your plan for every dollar.</div>
+        <span class="tag">GFX · coin + jobs</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"A budget is simply your plan for every dollar."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:10.6</em> "budget": coin drops onto the rule<br><em>0:11.7</em> "plan": four arrows shoot out<br><em>0:12.3–12.7</em> "every dollar": four job labels pop<br>Cut at <em>0:13.8</em></dd></div>
+        <div><dt>Visual</dt><dd>One green dollar coin with arrows to four "jobs": rent, payroll, taxes, savings. It's the plain-English definition drawn as a picture.</dd></div>
+        <div class="teach"><dt>Teach</dt><dd>This is the one definition in the reel. The label under the rule repeats it.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Split chars rise</span> on the label</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot">
+      <div class="shot-top" data-in="13.8" data-out="18.9"><b>06</b><button class="tc" type="button" title="Play from here">0:13.8 – 0:18.9</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <use href="#lap" x="15" y="78" width="60" height="40"/>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="3.6" fill="#344754"><text x="26" y="88">Sales</text><text x="26" y="95">Clients</text><text x="26" y="102">Projects</text></g>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="3.6" fill="#5f8f22" text-anchor="end"><text x="64" y="88">+$4,800</text><text x="64" y="95">+$2,400</text><text x="64" y="102">+$800</text></g>
+          <rect x="24" y="104.5" width="42" height="0.5" fill="#87C1BF"/>
+          <text x="64" y="110" text-anchor="end" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="5" fill="#5f8f22">$8,000</text>
+          <g fill="#8CC040" stroke="#344754" stroke-width=".5"><circle cx="20" cy="68" r="3.5"/><circle cx="45" cy="62" r="3.5"/><circle cx="70" cy="68" r="3.5"/></g>
+          <g stroke="#8CC040" stroke-width=".7" stroke-dasharray="1 1"><path d="M22 71 L30 80 M45 66 V78 M68 71 L60 80"/></g>
+          <use href="#rl" x="30" y="122" width="30" height="2"/>
+          <text x="45" y="130" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="5" fill="#344754">money in</text>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="sub">Your income from sales, clients or projects.</div>
+        <span class="tag">GFX · laptop enters</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"It starts with what comes in. Your income from sales, clients, or projects."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:14.2</em> laptop pops up from the rule<br><em>0:16.7</em> "sales" · <em>0:17.3</em> "clients" · <em>0:17.9</em> "projects": a coin drops in per word, clink<br>Total rolls to $8,000 · cut <em>0:18.9</em></dd></div>
+        <div><dt>Visual</dt><dd>A flat laptop like Ref3's. Coins fall into the screen and each one becomes an income line.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Odometer roll</span> on the $8,000 total</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot">
+      <div class="shot-top" data-in="18.9" data-out="25.85"><b>07</b><button class="tc" type="button" title="Play from here">0:18.9 – 0:25.9</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <use href="#lap" x="27" y="88" width="36" height="24"/>
+          <g fill="none" stroke-width="1.3"><circle cx="17" cy="84" r="7" stroke="#87C1BF"/><circle cx="45" cy="70" r="7" stroke="#8CC040"/><circle cx="73" cy="84" r="7" stroke="#344754"/><circle cx="20" cy="108" r="6" stroke="#AFE2E3"/><circle cx="70" cy="108" r="6" stroke="#e39a5c"/></g>
+          <g fill="#344754"><path d="M13 86 l4 -4 4 4 v3 h-8 z"/><circle cx="43" cy="69" r="1.6"/><circle cx="47" cy="69" r="1.6"/><path d="M40.5 74 q2.5 -3 5 0 M44.5 74 q2.5 -3 5 0"/><rect x="69.5" y="81" width="7" height="5" rx="1"/><rect x="17" y="105.5" width="6" height="5"/><path d="M67 106 l5 -2 v8 l-5 -2 z"/></g>
+          <g font-family="IBM Plex Mono, monospace" font-size="3.2" fill="#344754" text-anchor="middle"><text x="17" y="95">RENT</text><text x="45" y="81">PAYROLL</text><text x="73" y="95">SOFTWARE</text><text x="20" y="118">SUPPLIES</text><text x="70" y="118">MARKETING</text></g>
+          <use href="#rl" x="30" y="122" width="30" height="2"/>
+          <text x="45" y="130" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="5" fill="#344754">money out</text>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="sub">Rent, payroll, software, supplies and marketing.</div>
+        <span class="tag">GFX · orbit icons</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Then what goes out? Rent, payroll, software, supplies, and marketing."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:19.1</em> laptop shrinks to center<br><em>0:20.7</em> rent · <em>0:21.4</em> payroll · <em>0:22.2</em> software · <em>0:23.2</em> supplies · <em>0:24.4</em> marketing, one ring per word<br>Cut at <em>0:25.85</em></dd></div>
+        <div><dt>Visual</dt><dd>Ref3's "bank A / B / C" layout: five icon rings orbit the laptop, each in a brand color, each joined by a thin dotted line.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Text on a circle</span>: each ring's label rides around its icon once, then settles</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot">
+      <div class="shot-top" data-in="25.85" data-out="30.5"><b>08</b><button class="tc" type="button" title="Play from here">0:25.9 – 0:30.5</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="3.4" fill="#344754"><text x="10" y="78">RENT</text><text x="10" y="86">PAYROLL</text><text x="10" y="94">SOFTWARE</text><text x="10" y="102">MARKETING</text></g>
+          <g fill="#87C1BF"><rect x="32" y="75" width="14" height="4" rx="2"/><rect x="32" y="83" width="26" height="4" rx="2"/><rect x="32" y="91" width="6" height="4" rx="2"/><rect x="32" y="99" width="9" height="4" rx="2"/></g>
+          <g stroke="#344754" stroke-width=".6"><path d="M46 73.5 v7 M58 81.5 v7 M38 89.5 v7 M41 97.5 v7"/></g>
+          <path d="M62 92 h10 v18 a2 2 0 0 1 -2 2 h-6 a2 2 0 0 1 -2 -2 z" fill="#AFE2E3" stroke="#344754" stroke-width=".8"/><rect x="62" y="100" width="10" height="12" rx="1.5" fill="#344754"/>
+          <path d="M75 92 h10 v18 a2 2 0 0 1 -2 2 h-6 a2 2 0 0 1 -2 -2 z" fill="#AFE2E3" stroke="#344754" stroke-width=".8"/><rect x="75" y="98" width="10" height="14" rx="1.5" fill="#8CC040"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="3" fill="#344754" text-anchor="middle"><text x="67" y="89">TAXES</text><text x="80" y="89">SAVINGS</text></g>
+          <use href="#rl" x="30" y="122" width="30" height="2"/>
+          <text x="45" y="130" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="5" fill="#344754">set targets</text>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="sub">Give every expense a target, and set some aside for taxes and savings.</div>
+        <span class="tag">GFX · target bars + jars</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Give every expense a target and set some aside for taxes and savings."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:26.2</em> orbit icons fall into a list, bars grow to their marks<br><em>0:28.8</em> "taxes" jar fills blue gray<br><em>0:29.5</em> "savings" jar fills green<br>Cut at <em>0:30.5</em></dd></div>
+        <div><dt>Visual</dt><dd>Each expense becomes a bar with a target tick. Two jars fill beside them, Taxes and Savings.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Underline draw</span> under "taxes and savings" in the subtitle</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===================== ACT 3 ===================== -->
+<section class="act">
+  <div class="act-head"><h2>Act 3 · Track it and stick to it</h2><span>0:30.5 – 1:00.6</span>
+    <p>The heart of the post: tracking leads to informed decisions. One real overspend carries the act, then three habits make it last.</p></div>
+  <div class="grid">
+
+    <article class="shot">
+      <div class="shot-top" data-in="30.5" data-out="36.6"><b>09</b><button class="tc" type="button" title="Play from here">0:30.5 – 0:36.6</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <use href="#lap" x="9" y="76" width="72" height="48"/>
+          <rect x="21" y="81" width="22" height="5" rx="1" fill="#8CC040"/><rect x="46" y="81" width="22" height="5" rx="1" fill="#87C1BF"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="3.2" fill="#F8F9FA" text-anchor="middle"><text x="32" y="84.6">PLAN</text><text x="57" y="84.6">ACTUAL</text></g>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="3.3" fill="#344754"><text x="21" y="93">Rent $1,500</text><text x="21" y="100">Payroll $3,200</text><text x="21" y="107">Mktg $500</text><text x="46" y="93">$1,500</text><text x="46" y="100">$3,150</text><text x="46" y="107" fill="#c9741f">$620</text></g>
+          <g fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M60 91 l1.5 1.5 3 -3.5 M60 98 l1.5 1.5 3 -3.5" stroke="#5f8f22"/><path d="M61 104.5 l3 3 M64 104.5 l-3 3" stroke="#c9741f"/></g>
+          <use href="#rl" x="30" y="128" width="30" height="2"/>
+          <text x="45" y="136" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="5" fill="#344754">track it monthly</text>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="ost" style="top:24%;font-size:16px">A budget only works if you <span class="dgreen">track it.</span></div>
+        <span class="tag">GFX · plan vs actual screen</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"But a budget only works if you track it. Once a month, compare your plan with what you actually spent."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:30.7</em> laptop returns and zooms in<br><em>0:32.1</em> "track it": headline<br><em>0:34.5</em> "plan" column · <em>0:35.2</em> "actually spent" column decodes, ticks land<br>Cut at <em>0:36.6</em></dd></div>
+        <div><dt>Visual</dt><dd>Like Ref3's MUTASI / PENCATATAN screen: two labelled columns, Plan and Actual, with a green tick on each row that matches and an amber cross on Marketing.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Scramble decode</span> on the Actual figures</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot">
+      <div class="shot-top" data-in="36.6" data-out="40.6"><b>10</b><button class="tc" type="button" title="Play from here">0:36.6 – 0:40.6</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <text x="14" y="88" font-family="IBM Plex Mono, monospace" font-size="3.8" fill="#344754">MARKETING</text>
+          <rect x="14" y="92" width="62" height="8" rx="4" fill="#EAEDF2" stroke="#BCBEC0" stroke-width=".4"/>
+          <rect x="14" y="92" width="48" height="8" rx="4" fill="#8CC040"/><rect x="58" y="92" width="12" height="8" fill="#e39a5c"/><path d="M70 92 h0 a4 4 0 0 1 0 8 z" fill="#e39a5c"/>
+          <path d="M60 88 V104" stroke="#344754" stroke-width=".8" stroke-dasharray="1.5 1"/>
+          <g font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="4" fill="#344754"><text x="49" y="110">plan $500</text><text x="64" y="86" fill="#c9741f">$620</text></g>
+          <circle cx="66" cy="96" r="10" fill="none" stroke="#344754" stroke-width="1.8"/><path d="M73 103 L80 110" stroke="#344754" stroke-width="2.6" stroke-linecap="round"/>
+          <use href="#rl" x="30" y="122" width="30" height="2"/>
+          <text x="45" y="130" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="5" fill="#344754">over by $120</text>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="sub">Planned $500 for marketing, but spent $620.</div>
+        <span class="tag">CU · magnifier</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Say you planned $500 for marketing but spent $620."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:37.5</em> "$500": bar fills to the plan line<br><em>0:39.3</em> "spent $620": bar overflows amber, register tick<br>Magnifier slides over · cut <em>0:40.6</em></dd></div>
+        <div><dt>Visual</dt><dd>The Marketing row grows out of the laptop into one big bar. A magnifier glides to the point where spending passes the plan line, like Ref3's magnifier over the receipts.</dd></div>
+        <div class="teach"><dt>Teach</dt><dd>A real-world scenario: a small $120 overspend on ads, the kind every business has.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Stroke to fill</span> on "$620", outline first, then amber fill</dd></div>
+        <div><dt>Cut</dt><dd>Lens match cut: the magnifier lens grows and opens onto 11</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot">
+      <div class="shot-top" data-in="40.6" data-out="47.1"><b>11</b><button class="tc" type="button" title="Play from here">0:40.6 – 0:47.1</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <circle cx="45" cy="108" r="5" fill="#e39a5c"/><text x="45" y="110" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="4" fill="#F8F9FA">$120</text>
+          <path d="M45 103 V96 Q45 92 40 92 H25 M45 96 Q45 92 50 92 H65" fill="none" stroke="#87C1BF" stroke-width="1.2"/>
+          <rect x="8" y="72" width="34" height="18" rx="3" fill="#AFE2E3" stroke="#344754" stroke-width=".7"/><rect x="48" y="72" width="34" height="18" rx="3" fill="#F8F9FA" stroke="#344754" stroke-width=".7"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="3" fill="#344754" text-anchor="middle"><text x="25" y="77">OPTION A</text><text x="65" y="77">OPTION B</text></g>
+          <g font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="3.8" fill="#344754" text-anchor="middle"><text x="25" y="83">Trim next</text><text x="25" y="87.5">month's ads</text><text x="65" y="83">Move money from</text><text x="65" y="87.5">supplies</text></g>
+          <use href="#rl" x="30" y="122" width="30" height="2"/>
+          <text x="45" y="130" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="5" fill="#344754">you decide</text>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="sub">Now that you can see it, you can decide.</div>
+        <span class="tag">GFX · decision fork</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Now that you can see it, you can decide. Trim next month's ads or move money from another category."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:41.6</em> "see it": the $120 shrinks to a coin<br><em>0:42.3</em> "decide": the path forks<br><em>0:43.4</em> "Trim" → option A · <em>0:44.9</em> "move money" → option B<br>Cut at <em>0:47.1</em></dd></div>
+        <div><dt>Visual</dt><dd>The overspend becomes a small amber coin at a fork in a teal path, with an option card at each end. Neither is marked as right. The point is that you now get to choose.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Word rotate</span> on the label: you decide → you adjust → you plan ahead</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot">
+      <div class="shot-top" data-in="47.1" data-out="53.4"><b>12</b><button class="tc" type="button" title="Play from here">0:47.1 – 0:53.4</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <rect x="28" y="76" width="34" height="34" rx="3" fill="#F8F9FA" stroke="#344754" stroke-width="1.2"/><rect x="28" y="76" width="34" height="9" rx="2" fill="#87C1BF"/>
+          <text x="45" y="82.6" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="3.6" fill="#344754">TAX TIME</text>
+          <circle cx="45" cy="98" r="8" fill="#8CC040"/><path d="M41 98 l3 3 5 -6" fill="none" stroke="#F8F9FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <g stroke="#AFE2E3" stroke-width="1" stroke-linecap="round"><path d="M22 80 l-4 -3 M68 80 l4 -3 M22 104 l-4 2 M68 104 l4 2"/></g>
+          <use href="#rl" x="30" y="122" width="30" height="2"/>
+          <text x="45" y="130" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="5" fill="#344754">no surprises</text>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="ost" style="top:22%;font-size:18px"><span class="dgreen">Informed</span> financial decisions.</div>
+        <div class="sub">No guessing, and no surprises at tax time.</div>
+        <span class="tag">GFX · tax calendar ✓</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"That's what informed financial decisions look like. No guessing and no surprises at tax time."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:47.8</em> "informed": weight swells to extra bold<br><em>0:50.6</em> "no guessing"<br><em>0:52.2</em> "tax time": calendar pops, green tick stamps<br>Cut at <em>0:53.4</em></dd></div>
+        <div><dt>Visual</dt><dd>The payoff line of the source post. A "Tax time" calendar gets a calm green tick.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Weight morph</span> on "Informed" + <span class="chip">Marker highlight</span> on "no surprises"</dd></div>
+        <div><dt>Cut</dt><dd>Calendar flip: the page flips over and becomes the clipboard of 13</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot">
+      <div class="shot-top" data-in="53.4" data-out="60.6"><b>13</b><button class="tc" type="button" title="Play from here">0:53.4 – 1:00.6</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <rect x="22" y="70" width="46" height="48" rx="3" fill="#F8F9FA" stroke="#344754" stroke-width="1.2"/><rect x="36" y="67" width="18" height="6" rx="2" fill="#87C1BF"/>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="4" fill="#344754"><text x="34" y="85">Monthly check-in</text><text x="34" y="97">Receipts organized</text><text x="34" y="109">Adjust as you grow</text></g>
+          <g fill="none" stroke="#8CC040" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M27 83 l2.5 2.5 4 -5 M27 95 l2.5 2.5 4 -5 M27 107 l2.5 2.5 4 -5"/></g>
+          <use href="#rl" x="30" y="124" width="30" height="2"/>
+          <text x="45" y="132" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="5" fill="#344754">make it a habit</text>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="sub">Sticking to it gets easier with a habit.</div>
+        <span class="tag">GFX · checklist</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Sticking to it gets easier with a habit. Set a monthly check-in, keep receipts organized, and adjust as your business grows."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:55.1</em> "habit": clipboard lands<br><em>0:56.2</em> tick 1 · <em>0:57.3</em> tick 2 · <em>0:58.5</em> tick 3, pen tick on each<br>Cut at <em>1:00.6</em>, before "Need help"</dd></div>
+        <div><dt>Visual</dt><dd>A flat clipboard with three habits that tick off as each is spoken.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Typewriter</span> on each checklist line as it appears</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===================== ACT 4 ===================== -->
+<section class="act">
+  <div class="act-head"><h2>Act 4 · Offer help and invite</h2><span>1:00.6 – 1:20.0</span>
+    <p>The post's 💡 line. The mascot returns for the human part, Clear Financials is named once, and the reel ends on an invitation with no web address.</p></div>
+  <div class="grid">
+
+    <article class="shot">
+      <div class="shot-top" data-in="60.6" data-out="62.6" data-m="1"><b>14 <span class="mz">· mascot</span></b><button class="tc" type="button" title="Play from here">1:00.6 – 1:02.6</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <use href="#rl" x="30" y="122" width="30" height="2"/>
+          <text x="45" y="130" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="5" fill="#344754">need help?</text>
+        </svg>
+        <img class="badge" src="Mascot%20Sheet/Poses/m-idea.jpg" alt="" style="left:27%;top:40%;width:46%;aspect-ratio:1">
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="ost" style="top:24%;font-size:20px">💡 Need help getting <span class="dgreen">started?</span></div>
+        <span class="tag">Badge · mascot "Idea"</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Need help getting started?"</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>1:00.6</em> clipboard shrinks into a circle badge<br><em>1:00.9</em> the mascot appears inside it with her lightbulb<br><em>1:01.3</em> "getting started?" letters wave in<br>Cut at <em>1:02.6</em></dd></div>
+        <div><dt>Visual</dt><dd>Ref3's character badge: the mascot ("Idea / Solution" pose) inside a white circle with a teal ring, sitting on the rule.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Letter wave</span> on "started?"</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot">
+      <div class="shot-top" data-in="62.6" data-out="68.8"><b>15</b><button class="tc" type="button" title="Play from here">1:02.6 – 1:08.8</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <use href="#lap" x="15" y="84" width="60" height="40"/>
+          <g><rect x="25" y="88" width="10" height="21" rx="1" fill="#87C1BF"/><rect x="37" y="88" width="10" height="21" rx="1" fill="#AFE2E3"/><rect x="49" y="88" width="16" height="10" rx="1" fill="#8CC040"/><rect x="49" y="100" width="16" height="9" rx="1" fill="#EAEDF2"/></g>
+          <g fill="none" stroke="#5f8f22" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M51 105 l2 -2 3 2 5 -5"/></g>
+          <path d="M18 80 a30 30 0 0 1 54 0" fill="none" stroke="#AFE2E3" stroke-width="1" stroke-dasharray="2 1.5"/>
+          <use href="#rl" x="30" y="128" width="30" height="2"/>
+          <text x="45" y="136" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="5" fill="#344754">always ready</text>
+        </svg>
+        <img class="cut" src="clear-financials-logo.png" alt="" style="left:38%;top:31%;width:24%">
+        <div class="safe"></div>
+        <div class="sub">Clear Financials can set up your budget and bookkeeping.</div>
+        <span class="tag">GFX · logo over tidy laptop</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Clear Financials can set up your budget and bookkeeping so your numbers are always ready when you need them."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>1:02.7</em> "Clear Financials": logo drops above the laptop, shine<br><em>1:04.0</em> "budget": screen fills with the budget layout<br><em>1:06.3</em> "always ready": green tick, dotted arc closes<br>Cut at <em>1:08.8</em></dd></div>
+        <div><dt>Visual</dt><dd>The laptop from Acts 2–3 returns, now tidy. The Clear Financials logo sits above it, like the Jurnal mark over Ref3's laptop. The logo bug top-left hides here so the logo shows only once.</dd></div>
+        <div><dt>Services</dt><dd>Bookkeeping and budget setup are named in the VO. The screen layout hints at a QuickBooks Online setup without naming it.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Shine sweep</span> on the logo</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot">
+      <div class="shot-top" data-in="68.8" data-out="71.7" data-m="1"><b>16 <span class="mz">· mascot</span></b><button class="tc" type="button" title="Play from here">1:08.8 – 1:11.7</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <rect x="62" y="70" width="20" height="9" rx="4.5" fill="#AFE2E3"/><rect x="8" y="104" width="22" height="9" rx="4.5" fill="#8CC040"/>
+          <g fill="#344754"><circle cx="68" cy="74.5" r="1"/><circle cx="72" cy="74.5" r="1"/><circle cx="76" cy="74.5" r="1"/></g>
+          <g fill="#F8F9FA"><circle cx="14" cy="108.5" r="1"/><circle cx="19" cy="108.5" r="1"/><circle cx="24" cy="108.5" r="1"/></g>
+          <use href="#rl" x="30" y="122" width="30" height="2"/>
+          <text x="45" y="130" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="5" fill="#344754">expert guidance</text>
+        </svg>
+        <img class="badge" src="Mascot%20Sheet/Poses/m-call.jpg" alt="" style="left:27%;top:40%;width:46%;aspect-ratio:1">
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="ost" style="top:24%;font-size:21px">Contact us <span class="dgreen">today.</span></div>
+        <span class="tag">Badge · mascot "On a Call"</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Contact us today for expert guidance."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>1:08.9</em> badge returns, she's on the phone<br><em>1:09.5</em> "today": word pops and scales<br><em>1:10.1</em> chat bubbles pop either side<br>VO ends <em>1:11.0</em> · cut <em>1:11.7</em></dd></div>
+        <div><dt>Visual</dt><dd>The same circle badge, now with the "On a Call" pose and two chat bubbles. It shows what reaching out feels like: friendly and personal.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Word emphasis</span> on "today"</dd></div>
+        <div><dt>Cut</dt><dd>The badge flies into the phone screen of 17 (Ref3's phone ending)</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot">
+      <div class="shot-top" data-in="71.7" data-out="77"><b>17</b><button class="tc" type="button" title="Play from here">1:11.7 – 1:17.0</button></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <rect x="24" y="44" width="42" height="80" rx="6" fill="#F8F9FA" stroke="#344754" stroke-width="1.6"/><rect x="27" y="51" width="36" height="64" rx="1.5" fill="#344754"/>
+          <circle cx="45" cy="119.5" r="2" fill="none" stroke="#344754" stroke-width=".8"/><rect x="41" y="47" width="8" height="1.2" rx=".6" fill="#BCBEC0"/>
+          <rect x="30" y="72" width="28" height="12" rx="3" fill="#AFE2E3"/><rect x="34" y="88" width="26" height="12" rx="3" fill="#8CC040"/>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="3.3" fill="#344754"><text x="32.5" y="77">Hi! Ready to plan</text><text x="32.5" y="81.5">your budget? 👋</text></g>
+          <g font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="3.3" fill="#F8F9FA"><text x="36.5" y="93">Yes, let's talk!</text><text x="36.5" y="97.5">Send us a message</text></g>
+          <rect x="31" y="104" width="28" height="7" rx="3.5" fill="#F8F9FA"/><text x="45" y="108.7" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="3.4" fill="#344754">Message us 💬</text>
+        </svg>
+        <img class="cut" src="clear-financials-logo.png" alt="" style="left:41%;top:34%;width:18%">
+        <div class="safe"></div>
+        <div class="ost" style="top:79%;font-size:12px">Let's plan your budget together.</div>
+        <span class="tag">Phone · invitation</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>None. Music rises to full.</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>1:11.7</em> phone tilts up into frame<br><em>1:12.4</em> logo on screen<br><em>1:13.0</em> first bubble · <em>1:14.0</em> reply bubble<br><em>1:15.0</em> "Message us" button pulses once<br>Cut at <em>1:17.0</em></dd></div>
+        <div><dt>Visual</dt><dd>Ref3's phone ending, but in place of a website and phone number the screen shows a short, friendly chat: an invitation to message Clear Financials. Caption below: "Let's plan your budget together."</dd></div>
+        <div><dt>No website</dt><dd>As requested, no URL appears. Viewers act through the platform's own Message / DM button, which the "Message us 💬" pill points to.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Quote reveal</span> on the chat bubbles</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot">
+      <div class="shot-top" data-in="77" data-out="80"><b>18</b><button class="tc" type="button" title="Play from here">1:17.0 – 1:20.0</button></div>
+      <div class="frame dark">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true"><rect width="90" height="160" fill="#344754"/></svg>
+        <img class="cut" src="clear-financials-logo.png" alt="Clear Financials Bookkeeping logo" style="left:30%;top:34%;width:40%">
+        <div class="safe"></div>
+        <div class="ost" style="top:58%;font-size:18px;color:#F8F9FA">Clear Financials<small style="display:block;margin-top:4px;font-family:var(--body);font-weight:500;font-size:10px;letter-spacing:.02em;color:#AFE2E3">Clear finances. Better decisions.</small></div>
+        <span class="tag">Logo sting · 3 s</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>None. Music fades out from 1:18.5.</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>1:17.0</em> the phone screen fills the frame in blue gray<br><em>1:17.4</em> logo builds: bars rise, ring closes<br><em>1:18.2</em> wordmark + tagline<br>Hold to <em>1:20.0</em>, chime</dd></div>
+        <div><dt>Visual</dt><dd>Same ending as Ref3: the logo alone on the dark brand color, with the core-message tagline.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Tracking breathe</span> on the tagline</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<section class="act">
+  <div class="act-head"><h2>How this reel fits the brief</h2><span>Content rules from the client</span></div>
+  <div class="brief">
+    <div><h4>Education before selling</h4><p>The first 60 seconds are a complete how-to. Clear Financials is named once, at 1:02.7, and the ending is an invitation, not a sales pitch.</p></div>
+    <div><h4>Plain language</h4><p>"Budget" is drawn as a picture in 05. "Plan vs. actual" is shown as two columns. No term goes unexplained.</p></div>
+    <div><h4>Real-world scenario</h4><p>An $8,000-a-month business with rent, payroll and a $120 marketing overspend, plus two realistic fixes.</p></div>
+    <div><h4>Mascot used with care</h4><p>On screen for about 9 seconds across three shots, where a person helps most: the welcome, the offer and the call.</p></div>
+    <div><h4>Faithful to the post</h4><p>Every line of the source post is kept: the tip (04), tracking against a budget (09), informed decisions (12), and the 💡 offer of guidance (14–16).</p></div>
+    <div><h4>Works muted</h4><p>Every VO line also appears as a subtitle, the way Ref3 runs a caption under each scene.</p></div>
+  </div>
+</section>
+
+<section class="act">
+  <div class="act-head"><h2>Motion map</h2><span>Text effects from /Motion Graphics References + transitions</span>
+    <p>All 26 reference effects have already been used in earlier videos, so none is new. Here they're kept small and flat to match Ref3. The main motion language is the prop pop and the object morph between shots.</p></div>
+  <ul class="legend">
+    <li><span>Shimmering label</span><span>01</span></li>
+    <li><span>Blur in</span><span>02</span></li>
+    <li><span>Fade-up lines</span><span>03</span></li>
+    <li><span>Text mask fill · Stacked echo</span><span>04</span></li>
+    <li><span>Split chars rise</span><span>05</span></li>
+    <li><span>Odometer roll</span><span>06</span></li>
+    <li><span>Text on a circle</span><span>07</span></li>
+    <li><span>Underline draw</span><span>08</span></li>
+    <li><span>Scramble decode</span><span>09</span></li>
+    <li><span>Stroke to fill</span><span>10</span></li>
+    <li><span>Word rotate</span><span>11</span></li>
+    <li><span>Weight morph · Marker highlight</span><span>12</span></li>
+    <li><span>Typewriter</span><span>13</span></li>
+    <li><span>Letter wave</span><span>14</span></li>
+    <li><span>Shine sweep</span><span>15</span></li>
+    <li><span>Word emphasis</span><span>16</span></li>
+    <li><span>Quote reveal</span><span>17</span></li>
+    <li><span>Tracking breathe</span><span>18</span></li>
+    <li><span>Object morph (Ref3 style)</span><span>01→02, 03→04, 05→06, 08→09, 13→14</span></li>
+    <li><span>Pie-slice wipe</span><span>04 → 05</span></li>
+    <li><span>Lens match cut</span><span>10 → 11</span></li>
+    <li><span>Calendar flip</span><span>12 → 13</span></li>
+    <li><span>Badge into phone · screen fill</span><span>16 → 17 → 18</span></li>
+  </ul>
+</section>
+
+<section class="act">
+  <h2 class="sec">Before I render</h2>
+  <ul class="todo">
+    <li><b>Format:</b> I kept 9:16 vertical to match your other reels. Ref3 is 16:9. Tell me if you want a landscape version too.</li>
+    <li><b>Example figures</b> in 06–11 are made up for illustration.</li>
+    <li><b>Mascot image quality:</b> the poses are cropped from the character sheet, so they are small. They work in the circle badges, but higher-resolution renders of the three poses would look sharper in the full-body shot 01.</li>
+  </ul>
+</section>
+
+</div>
+
+<script>
+(() => {
+  const VO_SRC = 'VO/VO%206.mp3', MUSIC_SRC = 'Music%20BG/MBG%201.mp3';
+  const TOTAL = 80.0, MUSIC_VOL = 0.16, FADE_AT = 78.5;
+  const vo = new Audio(VO_SRC), mu = new Audio(MUSIC_SRC);
+  vo.preload = mu.preload = 'auto';
+  const tl = document.getElementById('timeline');
+  const nowShot = document.getElementById('nowShot');
+  const nowTime = document.getElementById('nowTime');
+  const cap = document.getElementById('cap');
+  const playBtn = document.getElementById('play');
+  const musicOn = document.getElementById('musicOn');
+  const fmt = s => { const m = Math.floor(s / 60), x = s - m * 60; return m + ':' + (x < 10 ? '0' : '') + x.toFixed(1); };
+  const shots = [...document.querySelectorAll('.shot-top[data-in]')].map(el => ({
+    n: el.querySelector('b').firstChild.textContent.trim(), a: +el.dataset.in, b: +el.dataset.out, m: !!el.dataset.m,
+    card: el.closest('.shot'), tc: el.querySelector('.tc'), vo: el.closest('.shot').querySelector('.vo dd').textContent
+  }));
+  const head = document.createElement('div'); head.className = 'head';
+  shots.forEach(s => {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.textContent = s.n; btn.title = 'Shot ' + s.n + ' · ' + fmt(s.a);
+    btn.style.flex = (s.b - s.a) + ' 0 0';
+    if (s.a >= 71.7) btn.classList.add('end'); else if (s.m) btn.classList.add('mz');
+    btn.addEventListener('click', () => start(s.a));
+    s.seg = btn; tl.appendChild(btn);
+    s.tc.addEventListener('click', () => start(s.a));
+  });
+  tl.appendChild(head);
+
+  // own clock drives the page; VO and music follow it (VO is shorter than the reel)
+  let t = 0, t0 = 0, from = 0, raf = null;
+  const safePlay = a => { const p = a.play(); if (p && p.catch) p.catch(() => {}); };
+  function start(at) {
+    stop(); from = at; t0 = performance.now();
+    if (at < (vo.duration || 71.7)) { vo.currentTime = at; safePlay(vo); }
+    mu.currentTime = at; mu.volume = MUSIC_VOL; mu.muted = !musicOn.checked; safePlay(mu);
+    playBtn.textContent = '❚❚ Pause';
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() { cancelAnimationFrame(raf); raf = null; vo.pause(); mu.pause(); playBtn.textContent = '▶ Play'; }
+  function tick() {
+    t = from + (performance.now() - t0) / 1000;
+    if (t >= TOTAL) { t = TOTAL; paint(t); stop(); return; }
+    // music: full level once the VO ends, then fade out
+    let v = t >= 71.7 ? 0.55 : MUSIC_VOL;
+    if (t >= FADE_AT) v *= Math.max(0, (TOTAL - t) / (TOTAL - FADE_AT));
+    mu.volume = v;
+    if (!vo.paused && Math.abs(vo.currentTime - t) > 0.25 && t < (vo.duration || 71.7)) vo.currentTime = t;
+    paint(t);
+    raf = requestAnimationFrame(tick);
+  }
+  playBtn.addEventListener('click', () => { if (raf) { t = from + (performance.now() - t0) / 1000; stop(); } else start(t >= TOTAL ? 0 : t); });
+  musicOn.addEventListener('change', () => { mu.muted = !musicOn.checked; });
+  let last = null;
+  function paint(x) {
+    nowTime.textContent = fmt(x);
+    head.style.left = Math.min(100, x / TOTAL * 100) + '%';
+    const cur = shots.find(s => x >= s.a && x < s.b) || shots[shots.length - 1];
+    if (cur !== last) {
+      shots.forEach(s => { s.card.classList.toggle('live', s === cur); s.seg.classList.toggle('live', s === cur); });
+      nowShot.textContent = 'Shot ' + cur.n;
+      cap.textContent = cur.vo;
+      last = cur;
+    }
+  }
+  paint(0);
+})();
+</script>

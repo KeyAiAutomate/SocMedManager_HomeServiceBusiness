@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Separate Business Bank Account Storyboard v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Poppins:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#EAEDF2; --paper:#F8F9FA; --ink:#344754; --muted:#5f6b72; --rule:#BCBEC0;
+  --accent:#2f6f6c; --accent-soft:#AFE2E3; --go:#5f8f22;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root{--bg:#1d272e; --paper:#26333c; --ink:#EAEDF2; --muted:#a4b1b8; --rule:#3b4a54; --accent:#AFE2E3; --accent-soft:#2c4d52; --go:#8CC040; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:14px; line-height:1.5; padding:32px 16px 64px}
+.wrap{max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:40px}
+header{display:flex; flex-direction:column; gap:14px}
+.brandrow{display:flex; align-items:center; gap:12px}
+.brandrow img{width:60px; height:auto}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+h1{font-family:var(--display); font-weight:800; font-size:clamp(30px,5vw,50px); line-height:1.03; letter-spacing:-.02em; margin:0; text-wrap:balance}
+h1 em{font-style:normal; color:var(--go)}
+.lede{max-width:78ch; color:var(--muted); margin:0; font-size:15px}
+.spec{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border:1px solid var(--rule); border-radius:10px; background:var(--paper); overflow:hidden; margin:0}
+.spec div{padding:12px 14px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); margin:0 -1px -1px 0; min-width:0}
+.spec dt{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted)}
+.spec dd{margin:2px 0 0; font-weight:600}
+section > h2{font-family:var(--display); font-size:22px; font-weight:700; margin:0 0 6px; letter-spacing:-.01em}
+section > p.sub{margin:0 0 14px; color:var(--muted); max-width:78ch}
+.change{background:var(--paper); border:1px solid var(--rule); border-left:4px solid var(--go); border-radius:10px; padding:14px 18px; max-width:86ch}
+.change ul{margin:6px 0 0; padding-left:20px}
+.change li{margin:3px 0}
+.two{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:24px; align-items:start}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.script{background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:20px 22px; display:flex; flex-direction:column; gap:10px}
+.script p{margin:0; font-size:16px; line-height:1.65}
+.script p span{font-family:var(--mono); font-size:11px; color:var(--accent); margin-right:6px}
+.script .dir{font-size:13px; color:var(--muted); border-top:1px solid var(--rule); padding-top:10px}
+.script b{color:var(--go)}
+.why{background:var(--paper); border:1px solid var(--rule); border-left:4px solid var(--accent); border-radius:10px; padding:16px 18px}
+.why h3{margin:0 0 6px; font-family:var(--display); font-size:16px}
+.why table{width:100%; border-collapse:collapse; font-size:13px}
+.why th{text-align:left; font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); padding:4px 6px}
+.why td{padding:6px 6px; border-top:1px solid var(--rule); vertical-align:top}
+.why td:first-child{color:var(--muted); width:36%}
+.voices{display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:12px}
+.voice{background:var(--paper); border:1px solid var(--rule); border-radius:10px; padding:12px 14px; display:flex; flex-direction:column; gap:6px}
+.voice.pick{border-color:var(--go); box-shadow:0 0 0 1px var(--go)}
+.voice header{flex-direction:row; justify-content:space-between; align-items:baseline; gap:8px}
+.voice b{font-family:var(--display); font-size:16px}
+.voice small{font-family:var(--mono); font-size:11px; color:var(--muted)}
+.voice p{margin:0; font-size:13px; color:var(--muted)}
+.voice audio{width:100%; height:34px}
+.tag{font-family:var(--mono); font-size:10px; color:#fff; background:var(--go); border-radius:99px; padding:1px 8px}
+.refbox{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px}
+.refbox div{background:var(--paper); border:1px solid var(--rule); border-radius:10px; padding:12px 14px; font-size:13px}
+.refbox b{display:block; font-family:var(--display); font-size:15px; margin-bottom:2px}
+.layout{display:grid; grid-template-columns:200px 1fr; gap:20px; align-items:center; background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:16px}
+@media (max-width:640px){.layout{grid-template-columns:1fr}}
+.layout .frame{max-width:200px}
+.layout ul{margin:0; padding-left:18px; font-size:13.5px}
+.layout li{margin:4px 0}
+.timeline-bar{position:sticky; top:0; z-index:20; background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; box-shadow:0 6px 20px rgba(52,71,84,.12)}
+.timeline-bar small{color:var(--muted); font-size:12px}
+.timeline{display:flex; height:26px; border-radius:6px; overflow:hidden; background:var(--bg)}
+.timeline a{display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; border-right:1px solid var(--paper); background:var(--accent-soft); color:var(--ink); font-family:var(--mono); font-size:11px; text-decoration:none}
+.timeline a:nth-child(odd){filter:brightness(.94)}
+.timeline a.r{background:#cfe6a8}
+.timeline a:hover{background:var(--go); color:#fff}
+.acts{display:flex; gap:6px; font-family:var(--mono); font-size:10.5px; color:var(--muted)}
+.acts span{flex:1; border-top:2px solid var(--rule); padding-top:2px; text-align:center; white-space:nowrap; overflow:hidden}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:28px 26px}
+.shot{display:flex; flex-direction:column; gap:10px; scroll-margin-top:110px}
+.shot-top{min-height:44px; display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-family:var(--mono); font-size:12px; color:var(--muted)}
+.shot-top span{white-space:nowrap}
+.shot-top b{font-family:var(--display); font-size:17px; color:var(--ink); line-height:1.2}
+.frame{aspect-ratio:9/16; width:100%; border-radius:14px; overflow:hidden; background:#fff; border:1px solid var(--rule); box-shadow:0 10px 26px rgba(52,71,84,.14)}
+.frame svg{display:block; width:100%; height:100%}
+.vo{margin:0; font-size:14.5px; line-height:1.5; font-style:italic}
+.vo mark{background:var(--accent-soft); color:inherit; padding:0 3px; border-radius:3px; font-style:normal}
+.notes{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:5px; font-size:13px; color:var(--muted)}
+.notes li b{color:var(--ink); font-weight:600; font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; margin-right:5px}
+.post{background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:16px 20px; max-width:78ch}
+.post p{margin:0 0 6px}
+footer{color:var(--muted); font-size:13px; border-top:1px solid var(--rule); padding-top:16px}
+.t{font-family:Poppins,"Segoe UI",sans-serif}
+.t:not([fill]){fill:#344754}
+.m{font-family:"IBM Plex Mono",Consolas,monospace}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brandrow"><img src="clear-financials-logo.png" alt="Clear Financials logo"><span class="eyebrow">Clear Financials · Week 2 · Fri, Nov 27 · Bookkeeping · Storyboard v2 (1 min)</span></div>
+  <h1>Why You Need a <em>Separate</em> Business Bank Account</h1>
+  <p class="lede">A one-minute reel in the Ref3 style: a clean white stage with flat, outlined drawings. It follows one simple story. A small cleaning business has one bank account for everything. At month-end the statement is 120 lines of guessing. The account splits into Personal and Business, and then four reasons land one after another. Each reason gets two shots: <b>what it means</b> and <b>what it looks like</b>. A progress bar at the top (Tracking · Taxes · Trust · Time) shows the viewer where they are. Logo flat, no mascot, no subtitles (only key words pop), and it ends on a "Save this" bookmark.</p>
+  <dl class="spec">
+    <div><dt>Format</dt><dd>Reel 9:16 · 1080×1920</dd></div>
+    <div><dt>Length</dt><dd>~59 s · 15 shots</dd></div>
+    <div><dt>VO</dt><dd>VO 17 · 164 words · 7 takes</dd></div>
+    <div><dt>Music</dt><dd>MBG 1 at 0.11 (upbeat)</dd></div>
+    <div><dt>Look</dt><dd>Ref3 flat white stage, CF colors</dd></div>
+    <div><dt>Pace</dt><dd>0.4 s pops, 0.5 s soft cuts</dd></div>
+  </dl>
+</header>
+
+<div class="change">
+  <b>What changed from v1 (30 s)</b>
+  <ul>
+    <li>Doubled to about a minute: 9 shots became 15, and the script went from 88 to 164 words.</li>
+    <li>Easier to follow: one example business runs through the whole video, each reason is announced ("Reason one…"), and a top progress bar shows 1 of 4, 2 of 4, and so on.</li>
+    <li>Each reason now shows a concrete picture: money in vs money out, the business costs pulled out for taxes, a lender reading the statement, an invoice paid to the business, and statements piling up then disappearing.</li>
+    <li>Every frame follows one layout grid (below), so labels, cards and pills never overlap or touch the edges.</li>
+    <li>v1 is kept beside this file as <code>Storyboard - Separate Bank Account v1 (30s).html</code>, and its takes are in <code>VO 17 Voice Options/30s version/</code>.</li>
+  </ul>
+</div>
+
+<section>
+  <h2>VO script</h2>
+  <p class="sub">It's written the way a person talks to camera: short questions, quick answers, contractions and a casual opener. "Picture this" adds a real example so the idea makes sense right away. The pauses are the voice's own, with nothing padded.</p>
+  <div class="two">
+    <div class="script">
+      <p><span>HOOK</span>Okay, real talk. Coffee, groceries, printer ink, a client payment... all in <b>one account</b>? Yeah. That's where the <b>mess</b> starts.</p>
+      <p><span>EXAMPLE</span>Picture this. You run a small cleaning business. The month ends, and your statement has <b>a hundred and twenty lines</b>. Which ones were business? Now you're <b>guessing</b>.</p>
+      <p><span>FIX</span>Here's the fix. A <b>separate business bank account</b>. One account for your life. One account just for the business.</p>
+      <p><span>1</span>Reason one. <b>Tracking gets easy.</b> Every sale and every expense lands in its own lane, so you can see what <b>came in</b> and what <b>went out</b>.</p>
+      <p><span>2</span>Reason two. <b>Tax time is cleaner.</b> Your business records are already sorted, so you're not digging through personal charges to find <b>what counts</b>.</p>
+      <p><span>3</span>Reason three. <b>You look more professional.</b> Lenders can see your business income on its own. And clients pay <b>your business</b>, not you personally.</p>
+      <p><span>4</span>Reason four. <b>You get hours back.</b> No more going through old statements, line by line.</p>
+      <p><span>END</span>One account. <b>Huge difference.</b> Save this for your next bank visit!</p>
+      <p class="dir">Saved as <code>VO/VO 17 Script - Separate Bank Account.txt</code>. Bold = the words that pop on screen. Other opening lines you could swap in: "Quick question: is your coffee on your business statement?" or "Raise your hand if your groceries and your printer ink live in the same account."</p>
+    </div>
+    <div class="why">
+      <h3>Calendar points → what the viewer hears</h3>
+      <table>
+        <tr><th>Calendar row</th><th>Spoken line and picture</th></tr>
+        <tr><td>Hook: one account, gets messy</td><td>Real items in one statement, then "120 lines… now you're guessing."</td></tr>
+        <tr><td>1) Easier to track income and expenses</td><td>Transactions sort into two lanes, then a Money in / Money out view.</td></tr>
+        <tr><td>2) Cleaner records at tax time</td><td>Business folder already sorted; business costs found, personal ones crossed out.</td></tr>
+        <tr><td>3) More professional to lenders and clients</td><td>Lender reads clear business income; invoice paid to the business name.</td></tr>
+        <tr><td>4) Saves hours of sorting</td><td>A pile of highlighted statements vanishes as the clock rewinds.</td></tr>
+        <tr><td>CTA: Save this for your next bank visit</td><td>Spoken and shown on the end card with a bookmark.</td></tr>
+      </table>
+      <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">It stays educational, with no service pitch. "Sparkle Clean Co." and every dollar amount are made-up sample values, and every document on screen is marked SAMPLE.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Voice options (VO 17, 1-minute script)</h2>
+  <p class="sub">All seven read the new script. Files are in <code>VO/VO 17 Voice Options/</code>. The Multilingual voices are pushed a little faster and brighter so they sound like a creator talking. Aria and Christopher needed a much higher speed to fit a minute.</p>
+  <div class="voices" id="voices"></div>
+</section>
+
+<section>
+  <h2>Layout grid (every frame)</h2>
+  <div class="layout">
+    <div class="frame" id="gridframe"></div>
+    <ul>
+      <li><b>Safe area</b> x 24–336 on a 360-wide stage (= 72–1008 px at 1080). Nothing crosses it.</li>
+      <li><b>Logo</b> top-left, y 18–52, on every shot.</li>
+      <li><b>Progress bar</b> y 70–96: four equal pills (Tracking · Taxes · Trust · Time). Shown only during the reasons; the current one is green, finished ones are aqua.</li>
+      <li><b>Stage</b> y 116–448: the one illustration for the shot, centered.</li>
+      <li><b>Ground line</b> y 468 with the short green dash, as in Ref3. Objects open up out of it.</li>
+      <li><b>Key-word pill</b> y 488–528, centered. One per shot.</li>
+      <li>The grey note at the bottom of each frame is a storyboard note only. It doesn't appear in the video.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Ref3 traits carried over</h2>
+  <div class="refbox">
+    <div><b>Open out of a line</b>Every object starts as the ground line with a green dash and unfolds upward, as Ref3's laptop and spreadsheet do.</div>
+    <div><b>Circle frames</b>Icons sit inside thin circles that draw on (the business, the lender), as Ref3 frames its accountant and banks.</div>
+    <div><b>Wavy and dashed connectors</b>Money travels along dashed paths, and the "mess" is a scribbled line, like Ref3's data-transfer squiggle.</div>
+    <div><b>Label ripple</b>Card titles ("PERSONAL", "BUSINESS") ripple in letter by letter.</div>
+    <div><b>Small logo, always</b>A flat logo stays top-left the whole time, the way Ref3 keeps its brand bug.</div>
+    <div><b>Energy upgrade</b>It moves faster than Ref3: overshoot pops (0→1.08→1), quick slides with soft trails, a 2% camera nudge on each key word and light SFX ticks.</div>
+  </div>
+</section>
+
+<div class="timeline-bar">
+  <div class="timeline" id="tl"></div>
+  <div class="acts"><span style="flex:8.7">Hook</span><span style="flex:8.9">Example</span><span style="flex:8">Fix</span><span style="flex:8.8">1 Tracking</span><span style="flex:8.9">2 Taxes</span><span style="flex:6.9">3 Trust</span><span style="flex:2.7">4</span><span style="flex:5.9">End</span></div>
+  <small>Times follow the pauses of the "Andrew energetic" take (56.9 s + 0.3 s lead-in + ~1.6 s tail = ~58.8 s). If you pick another take, the cuts move to its pauses.</small>
+</div>
+
+<section>
+  <h2>Shots</h2>
+  <div class="grid" id="shots"></div>
+</section>
+
+<section>
+  <h2>Post copy (from the calendar)</h2>
+  <div class="post">
+    <p><b>Hook:</b> Using one account for everything? Here's why it gets messy.</p>
+    <p><b>Caption:</b> Mixing personal and business money makes bookkeeping harder than it needs to be. One simple change makes a big difference. #SmallBusinessTips #Bookkeeping</p>
+    <p style="margin:0"><b>CTA:</b> Save this for your next bank visit</p>
+  </div>
+</section>
+
+<footer>Next: pick a voice (and an opening line if you want to swap it), tell me any changes, then type <b>"go"</b> and I'll render it.</footer>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="i-coffee" fill="none" stroke="#344754" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M-8 -4h13v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z" fill="#F8F9FA"/><path d="M5 -1h2a3 3 0 0 1 0 6h-2"/><path d="M-4 -11c-1 2 1 3 0 5M0 -11c-1 2 1 3 0 5"/></g>
+    <g id="i-cart" fill="none" stroke="#344754" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M-11 -8h4l3 12h12l3-9h-16"/><circle cx="-2" cy="8" r="2" fill="#344754"/><circle cx="7" cy="8" r="2" fill="#344754"/></g>
+    <g id="i-print" fill="none" stroke="#344754" stroke-width="2" stroke-linejoin="round"><rect x="-6" y="-11" width="12" height="7" fill="#F8F9FA"/><rect x="-11" y="-4" width="22" height="10" rx="2" fill="#AFE2E3"/><rect x="-6" y="2" width="12" height="9" fill="#F8F9FA"/></g>
+    <g id="i-cash" fill="none" stroke="#344754" stroke-width="2" stroke-linejoin="round"><rect x="-11" y="-7" width="22" height="14" rx="2" fill="#8CC040"/><circle r="4" fill="#F8F9FA"/></g>
+    <g id="i-gas" fill="none" stroke="#344754" stroke-width="2" stroke-linejoin="round"><rect x="-9" y="-10" width="12" height="20" rx="2" fill="#F8F9FA"/><rect x="-6" y="-7" width="6" height="5" fill="#AFE2E3"/><path d="M3 -4h3l2 3v8a2 2 0 0 0 4 0v-9l-3-3"/></g>
+    <g id="i-spray" fill="none" stroke="#344754" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M-6 -2h12l2 13h-16z" fill="#87C1BF"/><rect x="-3" y="-8" width="6" height="6" fill="#F8F9FA"/><path d="M-3 -8h-6v3M3 -6h6"/><path d="M12 -10l3-2M12 -6h4M12 -2l3 2" stroke="#8CC040"/></g>
+    <g id="i-soft" fill="none" stroke="#344754" stroke-width="2" stroke-linejoin="round"><rect x="-11" y="-8" width="22" height="15" rx="2" fill="#AFE2E3"/><path d="M-5 11h10M0 7v4"/></g>
+    <g id="i-bank" fill="none" stroke="#344754" stroke-width="2" stroke-linejoin="round"><path d="M-12 -4l12-8 12 8z" fill="#87C1BF"/><path d="M-8 -2v9M-3 -2v9M3 -2v9M8 -2v9"/><path d="M-12 9h24"/></g>
+    <g id="i-person" fill="none" stroke="#344754" stroke-width="2"><circle cy="-5" r="5" fill="#F8F9FA"/><path d="M-10 11a10 9 0 0 1 20 0z" fill="#87C1BF"/></g>
+    <g id="i-check"><circle r="9" fill="#8CC040"/><path d="M-4 0l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-x"><circle r="9" fill="#BCBEC0"/><path d="M-3.5 -3.5l7 7M3.5 -3.5l-7 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>
+    <g id="i-q"><circle r="9" fill="#fff" stroke="#E8A33D" stroke-width="2"/><text y="5" text-anchor="middle" font-family="Poppins,sans-serif" font-size="13" font-weight="700" fill="#E8A33D">?</text></g>
+    <g id="logo"><image href="clear-financials-logo.png" x="0" y="0" width="34" height="34"/><text x="40" y="15" class="t" font-size="9.5" font-weight="700">Clear Financials</text><text x="40" y="26" class="t" font-size="7" fill="#87C1BF">Bookkeeping</text></g>
+    <g id="ground"><line x1="70" x2="290" y1="0" y2="0" stroke="#BCBEC0" stroke-width="2" stroke-linecap="round"/><line x1="166" x2="194" y1="0" y2="0" stroke="#8CC040" stroke-width="3" stroke-linecap="round"/></g>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#87C1BF"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8CC040"/></marker>
+    <linearGradient id="fadeDown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
+  </defs>
+</svg>
+
+<script>
+const VO_DIR = "../../VO/VO 17 Voice Options/";
+const voices = [
+  ["Andrew energetic","56.9 s","Warm, confident creator. Natural on the questions. The storyboard is timed to this take.",true],
+  ["Andrew hype","54.5 s","Same voice, faster and brighter. Runs ~55 s total.",false],
+  ["Brian energetic","60.0 s","Casual and friendly, like he's talking to one viewer.",false],
+  ["Emma energetic","59.1 s","Bright, upbeat female creator. Crisp on 'Reason one…'.",false],
+  ["Ava energetic","59.9 s","Expressive female creator, the most smile in the voice.",false],
+  ["Aria upbeat","60.1 s","The voice you chose for Mileage Tracking, sped up. Polished, a bit more 'narrator'.",false],
+  ["Christopher upbeat","60.1 s","Deeper male narrator, sped up. More announcer than creator.",false],
+];
+document.getElementById("voices").innerHTML = voices.map(([n,d,p,pick])=>`
+  <div class="voice${pick?' pick':''}"><header><b>${n}</b><small>${d}${pick?' <span class="tag">my pick</span>':''}</small></header>
+  <p>${p}</p><audio controls preload="none" src="${VO_DIR}VO 17 - ${n}.mp3"></audio></div>`).join("");
+
+/* ---------- frame helpers: 360x640 stage, safe x 24-336 ---------- */
+const W = s => `<svg viewBox="0 0 360 640" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="640" fill="#fff"/><use href="#logo" transform="translate(24 18)"/>${s}</svg>`;
+const txtW = (s,fs) => s.length*fs*0.62;
+const pill = (txt,fill="#AFE2E3",col="#344754",fs=21) => { const w = Math.min(312, txtW(txt,fs)+32); const x = 180-w/2; return `<g transform="translate(${x} 488)"><rect width="${w}" height="40" rx="9" fill="${fill}"/><text x="${w/2}" y="27" text-anchor="middle" class="t" font-size="${fs}" font-weight="700" fill="${col}">${txt}</text></g>`; };
+const ground = `<use href="#ground" transform="translate(0 468)"/>`;
+const ann = txt => `<text x="180" y="606" class="m" font-size="9.5" fill="#9aa5ab" text-anchor="middle">${txt}</text>`;
+const tracker = act => { const L=["Tracking","Taxes","Trust","Time"]; return L.map((l,i)=>{const x=24+i*80, on=i===act, done=i<act; return `<g transform="translate(${x} 70)"><rect width="72" height="26" rx="13" fill="${on?'#8CC040':done?'#AFE2E3':'#fff'}" stroke="${on?'#8CC040':done?'#AFE2E3':'#BCBEC0'}" stroke-width="1.5"/><text x="36" y="17" text-anchor="middle" class="t" font-size="10" font-weight="${on?700:600}" fill="${on?'#fff':done?'#344754':'#9aa5ab'}">${i+1} ${l}</text></g>`}).join(""); };
+const row = (x,y,icon,label,amt,o={}) => { const w=o.w||200, fs=o.fs||12, col=o.col||"#344754", h=o.h||34; const ix = fs<12?16:20, sc = fs<12?.6:.75; return `<g transform="translate(${x} ${y})" opacity="${o.op??1}"><rect width="${w}" height="${h}" rx="6" fill="${o.bg||'#F8F9FA'}" stroke="${o.stroke||'#EAEDF2'}"/><use href="#${icon}" transform="translate(${ix} ${h/2}) scale(${sc})"/><text x="${ix+16}" y="${h/2+fs*0.36}" class="t" font-size="${fs}" font-weight="500" ${o.strike?'text-decoration="line-through"':''}>${label}</text><text x="${w-10}" y="${h/2+fs*0.36}" text-anchor="end" class="t" font-size="${fs}" font-weight="700" fill="${col}">${amt}</text></g>`; };
+const card = (x,y,w,h,title,fill,body="",tfs=13) => `<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="12" fill="#fff" stroke="#344754" stroke-width="2"/><path d="M0 12a12 12 0 0 1 12-12h${w-24}a12 12 0 0 1 12 12v22h-${w}z" fill="${fill}"/><text x="${w/2}" y="${17+tfs*0.36}" text-anchor="middle" class="t" font-size="${tfs}" font-weight="700" fill="#fff">${title}</text>${body}</g>`;
+const sample = (x,y) => `<text x="${x}" y="${y}" class="m" font-size="8" fill="#9aa5ab" text-anchor="end">SAMPLE</text>`;
+
+const statement = (rot=0,messy=false) => `
+<g transform="rotate(${rot} 180 290)">
+  ${card(70,142,220,296,"CHECKING ••4821","#87C1BF",`
+    ${row(10,48,"i-coffee","Coffee shop","-$4.50")}
+    ${row(10,90,"i-cart","Groceries","-$86.20")}
+    ${row(10,132,"i-print","Printer ink","-$42.99")}
+    ${row(10,174,"i-cash","Client payment","+$1,200",{col:"#5f8f22"})}
+    ${row(10,216,"i-gas","Gas","-$61.75")}
+    ${sample(210,284)}
+    ${messy?`<path d="M18 66c40-34 64 62 104 12s44 92 80 38-76 62-124 22 18 100 92 78" fill="none" stroke="#424143" stroke-width="2.2" opacity=".75" stroke-linecap="round"/>`:""}`)}
+</g>`;
+
+const shots = [
+ { t:[0,6.5], n:"Hook: one account for everything",
+   vo:`Okay, real talk. Coffee, groceries, printer ink, a client payment... all in <mark>one account</mark>?`,
+   svg: W(`${statement(0)}${ground}${pill("ONE account?")}${ann("rows drop in as each item is named")}`),
+   cam:"The ground line draws, then the statement unfolds up out of it (0.5 s, overshoot). Slow push-in 100→105%.",
+   motion:"Each row slides in from the right exactly when its item is spoken: Coffee, Groceries, Printer ink, Client payment, then Gas. On 'one account?' the pill pops with a bounce.",
+   text:"ONE account?", sfx:"Soft 'tick' per row, bubbly pop on the pill." },
+ { t:[6.5,8.7], n:"The mess starts",
+   vo:`Yeah. That's where the <mark>mess</mark> starts.`,
+   svg: W(`${statement(-5,true)}<g transform="translate(300 150)"><circle r="22" fill="#fff" stroke="#344754" stroke-width="2"/><text y="9" text-anchor="middle" class="t" font-size="24" font-weight="700" fill="#E8A33D">?</text></g>${ground}${pill("MESSY","#344754","#fff")}${ann("scribble draws on · statement tilts 5°")}`),
+   cam:"Quick 5° tilt plus a tiny shake on 'Yeah.' (0.3 s).",
+   motion:"A dark scribble draws across the rows (Ref3's wavy line). The '?' circle draws on at the top-right corner.",
+   text:"MESSY (dark pill)", sfx:"Pencil scribble." },
+ { t:[8.7,15.3], n:"Example: a small cleaning business",
+   vo:`Picture this. You run a small cleaning business. The month ends, and your statement has <mark>a hundred and twenty lines</mark>.`,
+   svg: W(`<g transform="translate(180 168)"><circle r="44" fill="#fff" stroke="#344754" stroke-width="2"/><use href="#i-spray" transform="scale(2.2)"/></g>
+     <text x="180" y="236" text-anchor="middle" class="t" font-size="13" font-weight="700">Sparkle Clean Co.</text>
+     <text x="180" y="252" text-anchor="middle" class="t" font-size="10" fill="#87C1BF">small cleaning business</text>
+     ${card(60,266,240,176,"NOVEMBER STATEMENT","#87C1BF",`
+       ${[0,1,2,3,4].map(i=>`<rect x="14" y="${46+i*24}" width="${120+(i*37)%70}" height="10" rx="4" fill="#EAEDF2"/><rect x="${196}" y="${46+i*24}" width="30" height="10" rx="4" fill="#EAEDF2"/>`).join("")}
+       <rect x="2" y="104" width="236" height="70" fill="url(#fadeDown)"/>`,11)}
+     <g transform="translate(136 398)"><rect width="88" height="28" rx="14" fill="#344754"/><text x="44" y="19" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#fff">120 lines</text></g>
+     ${ground}${pill("120 lines a month")}${ann("circle draws on · counter rolls 0 → 120")}`),
+   cam:"Hard cut with a white flash (2 frames). The camera eases down from the business circle to the statement.",
+   motion:"The business circle draws on and the name ripples in. On 'month ends' the statement unfolds and its rows scroll up fast. The badge counter rolls 0 → 120 like an odometer.",
+   text:"120 lines a month", sfx:"Quick scroll whir, counter clicks." },
+ { t:[15.3,17.6], n:"Which ones were business?",
+   vo:`Which ones were business? Now you're <mark>guessing</mark>.`,
+   svg: W(`${card(40,130,280,300,"BUSINESS OR PERSONAL?","#344754",`
+       ${row(12,46,"i-coffee","Coffee shop","-$4.50",{w:220})}<use href="#i-q" transform="translate(256 63)"/>
+       ${row(12,88,"i-cart","Warehouse club","-$212.40",{w:220})}<use href="#i-q" transform="translate(256 105)"/>
+       ${row(12,130,"i-gas","Gas","-$61.75",{w:220})}<use href="#i-q" transform="translate(256 147)"/>
+       ${row(12,172,"i-soft","Phone bill","-$85.00",{w:220})}<use href="#i-q" transform="translate(256 189)"/>
+       ${row(12,214,"i-print","Online order","-$39.99",{w:220})}<use href="#i-q" transform="translate(256 231)"/>
+       ${sample(268,288)}`,12)}
+     ${ground}${pill("Guessing…","#344754","#fff")}${ann("'?' tags pop on one row after another")}`),
+   cam:"Steady, slight drift right.",
+   motion:"Orange '?' tags pop beside each row in quick succession (0.12 s apart). The rows chosen are the honestly confusing ones: warehouse club, gas, phone bill, online order.",
+   text:"Guessing…", sfx:"Five quick 'boop' pops." },
+ { t:[17.6,21.9], n:"The fix: a separate account",
+   vo:`Here's the fix. A <mark>separate business bank account</mark>.`,
+   svg: W(`<g transform="translate(180 150)"><circle r="34" fill="#fff" stroke="#344754" stroke-width="2"/><use href="#i-bank" transform="scale(1.7)"/></g>
+     <path d="M156 176 L95 236 M204 176 L265 236" stroke="#87C1BF" stroke-width="2" stroke-dasharray="5 6" fill="none"/>
+     ${card(22,236,146,196,"PERSONAL","#344754",`<use href="#i-person" transform="translate(73 104) scale(2)"/>`)}
+     ${card(192,236,146,196,"BUSINESS","#8CC040",`<use href="#i-spray" transform="translate(73 104) scale(2)"/>`)}
+     ${ground}${pill("SEPARATE","#8CC040","#fff")}${ann("one statement splits into two cards")}`),
+   cam:"Match cut: the guessing card snaps flat and centered, then splits down the middle.",
+   motion:"The two halves slide apart into a Personal card (slate) and a Business card (green). The bank circle draws on above, dashed lines draw to each card, and the titles ripple in letter by letter.",
+   text:"SEPARATE", sfx:"Paper tear, then a clean 'whoosh'." },
+ { t:[21.9,25.6], n:"One for life, one for business",
+   vo:`One account for your life. One account <mark>just for the business</mark>.`,
+   svg: W(`${card(22,130,146,302,"PERSONAL","#344754",`
+       ${row(8,48,"i-coffee","Coffee","",{w:130,fs:10.5})}${row(8,90,"i-cart","Groceries","",{w:130,fs:10.5})}${row(8,132,"i-gas","Gas","",{w:130,fs:10.5})}
+       <text x="73" y="272" text-anchor="middle" class="t" font-size="11" fill="#5f6b72">your life</text>`)}
+     ${card(192,130,146,302,"BUSINESS","#8CC040",`
+       ${row(8,48,"i-cash","Client pay","",{w:130,fs:10.5})}${row(8,90,"i-print","Printer ink","",{w:130,fs:10.5})}${row(8,132,"i-spray","Supplies","",{w:130,fs:10.5})}
+       <text x="73" y="272" text-anchor="middle" class="t" font-size="11" fill="#5f8f22" font-weight="600">just the business</text>`)}
+     ${ground}${pill("One for each")}${ann("left card lights on 'your life', right on 'business'")}`),
+   cam:"Push in 100→104%, a gentle pan left then right to follow the VO.",
+   motion:"On 'your life' the Personal card lifts and its three examples drop in. On 'just for the business' the Business card lifts and fills.",
+   text:"One for each", sfx:"Two soft card 'lifts'." },
+ { t:[25.6,31.7], n:"Reason 1: tracking gets easy",
+   vo:`Reason one. <mark>Tracking gets easy.</mark> Every sale and every expense lands in its own lane,`,
+   svg: W(`${tracker(0)}
+     ${card(22,116,146,316,"PERSONAL","#344754",`
+       ${row(8,48,"i-coffee","Coffee","-4.50",{w:130,fs:10})}${row(8,90,"i-cart","Groceries","-86.20",{w:130,fs:10})}${row(8,132,"i-gas","Gas","-61.75",{w:130,fs:10})}`)}
+     ${card(192,116,146,316,"BUSINESS","#8CC040",`
+       ${row(8,48,"i-cash","Client pay","+1,200",{w:130,fs:10,col:"#5f8f22"})}${row(8,90,"i-print","Printer ink","-42.99",{w:130,fs:10})}`)}
+     ${row(196,372,"i-spray","Supplies","-18.40",{w:130,fs:10,op:.6,bg:"#fff",stroke:"#BCBEC0"})}
+     <path d="M261 368 C 262 340, 262 300, 261 262" stroke="#8CC040" stroke-width="2" stroke-dasharray="5 5" fill="none" marker-end="url(#ahg)"/>
+     ${ground}${pill("Tracking gets easy")}${ann("each item slides up its lane into the right card")}`),
+   cam:"The progress bar drops in on 'Reason one'. Then steady.",
+   motion:"New transactions pop up under each card and glide up a dashed lane into place, Business ones in green, Personal ones in slate. In the frame, 'Supplies' is mid-slide.",
+   text:"Progress: 1 Tracking · pill: Tracking gets easy", sfx:"Ding as the progress bar lands, soft 'tick' per item." },
+ { t:[31.7,34.4], n:"Reason 1: in vs out, at a glance",
+   vo:`so you can see what <mark>came in</mark> and what <mark>went out</mark>.`,
+   svg: W(`${tracker(0)}
+     ${card(40,120,280,312,"BUSINESS · NOVEMBER","#8CC040",`
+       <text x="20" y="66" class="t" font-size="12" font-weight="600">Money in</text><text x="260" y="66" text-anchor="end" class="t" font-size="14" font-weight="700" fill="#5f8f22">+$3,450</text>
+       <rect x="20" y="76" width="240" height="18" rx="9" fill="#8CC040"/>
+       <text x="20" y="132" class="t" font-size="12" font-weight="600">Money out</text><text x="260" y="132" text-anchor="end" class="t" font-size="14" font-weight="700">-$1,180</text>
+       <rect x="20" y="142" width="240" height="18" rx="9" fill="#EAEDF2"/><rect x="20" y="142" width="82" height="18" rx="9" fill="#87C1BF"/>
+       <line x1="20" y1="186" x2="260" y2="186" stroke="#BCBEC0" stroke-dasharray="4 5"/>
+       <text x="20" y="220" class="t" font-size="12" font-weight="600" fill="#5f6b72">Left in the business</text>
+       <text x="20" y="256" class="t" font-size="28" font-weight="700">$2,270</text>
+       ${sample(266,298)}`,12)}
+     ${ground}${pill("In vs out")}${ann("bars grow · total counts up")}`),
+   cam:"Zoom-through into the Business card from the last shot.",
+   motion:"The 'Money in' bar grows on 'came in', the 'Money out' bar on 'went out', then 'Left in the business' counts up to $2,270. No personal charges in the way.",
+   text:"In vs out", sfx:"Two rising swooshes, a soft cash-register tick." },
+ { t:[34.4,39.7], n:"Reason 2: tax time is cleaner",
+   vo:`Reason two. <mark>Tax time is cleaner.</mark> Your business records are already sorted,`,
+   svg: W(`${tracker(1)}
+     <g transform="translate(70 126)">
+       <path d="M0 30h72l14-16h134v290H0z" fill="#AFE2E3" stroke="#344754" stroke-width="2" stroke-linejoin="round"/>
+       <rect x="16" y="48" width="188" height="238" rx="6" fill="#fff" stroke="#344754" stroke-width="2"/>
+       <text x="110" y="76" text-anchor="middle" class="t" font-size="12" font-weight="700">BUSINESS RECORDS · 2026</text>
+       ${["Income","Supplies","Equipment","Phone","Vehicle"].map((l,i)=>`<text x="32" y="${112+i*36}" class="t" font-size="11.5" font-weight="500">${l}</text><use href="#i-check" transform="translate(180 ${108+i*36}) scale(.8)"/>`).join("")}
+     </g>
+     ${ground}${pill("Already sorted")}${ann("folder opens · checks tick down")}`),
+   cam:"Progress bar slides to '2 Taxes'. Gentle zoom 100→104%.",
+   motion:"The folder opens up out of the ground line. Category checks tick down one by one (0.15 s apart) on 'already sorted'.",
+   text:"Progress: 2 Taxes · pill: Already sorted", sfx:"Ding, then a quick run of ticks." },
+ { t:[39.7,43.3], n:"Reason 2: finding what counts",
+   vo:`so you're not digging through personal charges to find <mark>what counts</mark>.`,
+   svg: W(`${tracker(1)}
+     ${card(40,120,280,312,"BUSINESS COSTS","#344754",`
+       ${row(12,48,"i-print","Printer ink","-$42.99",{w:216})}<use href="#i-check" transform="translate(252 65)"/>
+       ${row(12,90,"i-coffee","Coffee","-$4.50",{w:216,op:.45,strike:true})}<use href="#i-x" transform="translate(252 107)"/>
+       ${row(12,132,"i-spray","Cleaning supplies","-$18.40",{w:216})}<use href="#i-check" transform="translate(252 149)"/>
+       ${row(12,174,"i-cart","Groceries","-$86.20",{w:216,op:.45,strike:true})}<use href="#i-x" transform="translate(252 191)"/>
+       ${row(12,216,"i-soft","Booking software","-$29.00",{w:216})}<use href="#i-check" transform="translate(252 233)"/>
+       ${sample(266,298)}`,12)}
+     ${ground}${pill("What counts")}${ann("personal rows grey out and slide away")}`),
+   cam:"Slow pan down the list.",
+   motion:"This shows what happens in a mixed account at tax time. Personal rows grey out, strike through and slide off left. Business costs get a green check and stay.",
+   text:"What counts", sfx:"Soft 'swipe' per removed row." },
+ { t:[43.3,47.6], n:"Reason 3: lenders see clear income",
+   vo:`Reason three. <mark>You look more professional.</mark> Lenders can see your business income on its own.`,
+   svg: W(`${tracker(2)}
+     ${card(28,170,150,212,"BUSINESS","#8CC040",`
+       <text x="14" y="58" class="t" font-size="10" font-weight="600" fill="#5f6b72">Monthly income</text>
+       ${[46,58,52,70,78].map((h,i)=>`<rect x="${18+i*24}" y="${170-h}" width="16" height="${h}" rx="3" fill="${i===4?'#8CC040':'#AFE2E3'}"/>`).join("")}
+       <line x1="12" y1="171" x2="138" y2="171" stroke="#BCBEC0"/>
+       ${sample(140,200)}`,12)}
+     <path d="M184 276 L 206 276" stroke="#87C1BF" stroke-width="2" stroke-dasharray="4 5" marker-end="url(#ah)"/>
+     <g transform="translate(268 276)"><circle r="54" fill="#fff" stroke="#344754" stroke-width="2"/><use href="#i-bank" transform="translate(0 -8) scale(2)"/><text y="32" text-anchor="middle" class="t" font-size="12" font-weight="700">Lender</text></g>
+     <use href="#i-check" transform="translate(308 236) scale(1.2)"/>
+     ${ground}${pill("Looks professional")}${ann("bars rise · dashed line to lender · check")}`),
+   cam:"Progress bar slides to '3 Trust'. Slight pull-back as the lender circle draws on.",
+   motion:"The income bars rise left to right. A dashed line draws from the card to the Lender circle, and a green check bounces on it.",
+   text:"Progress: 3 Trust · pill: Looks professional", sfx:"Ding, bar 'blips', check pop." },
+ { t:[47.6,50.2], n:"Reason 3: clients pay the business",
+   vo:`And clients pay <mark>your business</mark>, not you personally.`,
+   svg: W(`${tracker(2)}
+     ${card(50,120,260,312,"INVOICE #1042","#344754",`
+       <text x="18" y="60" class="t" font-size="10" fill="#5f6b72">From</text>
+       <text x="18" y="76" class="t" font-size="13" font-weight="700">Sparkle Clean Co.</text>
+       <text x="18" y="106" class="t" font-size="10" fill="#5f6b72">Deep clean, 3 bedrooms</text>
+       <text x="242" y="106" text-anchor="end" class="t" font-size="13" font-weight="700">$240.00</text>
+       <line x1="18" y1="122" x2="242" y2="122" stroke="#EAEDF2" stroke-width="2"/>
+       <text x="18" y="148" class="t" font-size="10" fill="#5f6b72">Pay to</text>
+       <text x="18" y="172" class="t" font-size="12" fill="#9aa5ab" text-decoration="line-through">Your personal account</text>
+       <rect x="14" y="186" width="232" height="44" rx="8" fill="#eef6e2" stroke="#8CC040" stroke-width="1.5"/>
+       <text x="28" y="205" class="t" font-size="11.5" font-weight="700">Sparkle Clean Co.</text>
+       <text x="28" y="221" class="t" font-size="10" fill="#5f8f22">Business checking ••7730</text>
+       <use href="#i-check" transform="translate(226 208)"/>
+       ${sample(246,298)}`,12)}
+     ${ground}${pill("Pay the business")}${ann("personal line strikes out · business box slides in")}`),
+   cam:"Card flips in from the lender circle (0.5 s).",
+   motion:"'Your personal account' gets a strike-through, and the green business payment box slides in under it with a check.",
+   text:"Pay the business", sfx:"Pen strike, soft 'ding'." },
+ { t:[50.2,52.9], n:"Reason 4: hours back",
+   vo:`Reason four. <mark>You get hours back.</mark> No more going through old statements, line by line.`,
+   svg: W(`${tracker(3)}
+     <g transform="translate(120 262)"><circle r="78" fill="#fff" stroke="#344754" stroke-width="3"/>
+       ${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<line x1="${(Math.sin(a)*64).toFixed(1)}" y1="${(-Math.cos(a)*64).toFixed(1)}" x2="${(Math.sin(a)*71).toFixed(1)}" y2="${(-Math.cos(a)*71).toFixed(1)}" stroke="#344754" stroke-width="2"/>`}).join("")}
+       <path d="M0 0 L0 -50" stroke="#344754" stroke-width="4" stroke-linecap="round"/><path d="M0 0 L-36 -18" stroke="#8CC040" stroke-width="4" stroke-linecap="round"/><circle r="5" fill="#344754"/>
+       <path d="M38 -86 A94 94 0 0 0 -70 -62" fill="none" stroke="#8CC040" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#ahg)"/>
+     </g>
+     <g transform="translate(234 300)" opacity=".55">
+       ${[0,1,2].map(i=>`<g transform="translate(${i*6} ${-i*14})"><rect width="76" height="96" rx="5" fill="#fff" stroke="#BCBEC0" stroke-width="1.5"/>${[0,1,2,3].map(j=>`<rect x="10" y="${16+j*18}" width="56" height="7" rx="3" fill="${j===1?'#f5e48b':'#EAEDF2'}"/>`).join("")}</g>`).join("")}
+     </g>
+     ${ground}${pill("Hours back")}${ann("stack fades out · clock rewinds")}`),
+   cam:"Progress bar slides to '4 Time'. Slight push-in on the clock.",
+   motion:"On 'old statements, line by line' a stack of highlighted statements builds up beside the clock as the hands whirl forward. Then the stack fades away and the hands rewind along the green arrow.",
+   text:"Progress: 4 Time · pill: Hours back", sfx:"Ding, fast ticking, rewind whoosh." },
+ { t:[52.9,55.2], n:"Recap: before vs after",
+   vo:`One account. <mark>Huge difference.</mark>`,
+   svg: W(`<line x1="180" y1="120" x2="180" y2="432" stroke="#BCBEC0" stroke-width="2" stroke-dasharray="4 6"/>
+     <g transform="rotate(-4 98 270)" opacity=".8">${card(28,160,140,200,"ONE ACCOUNT","#BCBEC0",`${[0,1,2,3,4].map(i=>`<rect x="14" y="${48+i*26}" width="${70+(i%3)*18}" height="10" rx="4" fill="#EAEDF2"/>`).join("")}<path d="M14 60c26-20 36 46 62 10s28 64 48 28-56 38-92 8" fill="none" stroke="#424143" stroke-width="2" opacity=".7"/>`,11)}</g>
+     ${card(192,150,140,100,"PERSONAL","#344754",`${[0,1].map(i=>`<rect x="14" y="${48+i*22}" width="90" height="10" rx="4" fill="#EAEDF2"/>`).join("")}`,11)}
+     ${card(192,266,140,100,"BUSINESS","#8CC040",`${[0,1].map(i=>`<rect x="14" y="${48+i*22}" width="90" height="10" rx="4" fill="#EAEDF2"/>`).join("")}`,11)}
+     <text x="98" y="412" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#5f6b72">before</text>
+     <text x="262" y="412" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#5f8f22">after</text>
+     <use href="#i-check" transform="translate(320 150)"/><use href="#i-check" transform="translate(320 266)"/>
+     ${ground}${pill("Huge difference","#8CC040","#fff")}${ann("wipe along the divider")}`),
+   cam:"The progress bar slides away. Wipe left-to-right along the dashed divider (0.5 s).",
+   motion:"The brief's split screen: the tangled single account on the left (dims on 'One account.'), two clean accounts on the right (light up with checks on 'Huge difference').",
+   text:"Huge difference", sfx:"Whoosh, bright chime." },
+ { t:[55.2,58.8], n:"End card: save it",
+   vo:`Save this for your next <mark>bank visit</mark>!`,
+   svg: `<svg viewBox="0 0 360 640" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="640" fill="#fff"/>
+     <image href="clear-financials-logo.png" x="120" y="166" width="120" height="120"/>
+     <text x="180" y="318" text-anchor="middle" class="t" font-size="22" font-weight="700">Clear Financials</text>
+     <line x1="150" x2="210" y1="334" y2="334" stroke="#8CC040" stroke-width="3" stroke-linecap="round"/>
+     <path d="M164 384h32v52l-16-12-16 12z" fill="#8CC040"/>
+     <text x="180" y="470" text-anchor="middle" class="t" font-size="17" font-weight="600">Save this for your</text>
+     <text x="180" y="494" text-anchor="middle" class="t" font-size="17" font-weight="700" fill="#5f8f22">next bank visit</text>
+     ${ann("logo flat · bookmark drops and bounces")}</svg>`,
+   cam:"The Business card shrinks into the logo circle (morph, no blank frame). Gentle float for the ~1.6 s tail.",
+   motion:"The logo settles flat and the name ripples in. A green bookmark drops and bounces once on 'Save this'. No website, no pitch.",
+   text:"Save this for your next bank visit", sfx:"Soft 'pop' on the bookmark; music fades over 3 s." },
+];
+
+/* layout-grid diagram */
+document.getElementById("gridframe").innerHTML = W(`${tracker(1)}
+  <rect x="24" y="116" width="312" height="332" rx="6" fill="#f2f8f8" stroke="#87C1BF" stroke-dasharray="4 4"/>
+  <text x="180" y="286" text-anchor="middle" class="m" font-size="13" fill="#87C1BF">STAGE</text>
+  <line x1="24" x2="24" y1="0" y2="640" stroke="#E8A33D" stroke-dasharray="3 4"/><line x1="336" x2="336" y1="0" y2="640" stroke="#E8A33D" stroke-dasharray="3 4"/>
+  ${ground}${pill("Key word")}
+  <text x="180" y="580" text-anchor="middle" class="m" font-size="10" fill="#E8A33D">safe area 24–336</text>`);
+
+const fmt = n => n.toFixed(1);
+document.getElementById("tl").innerHTML = shots.map((s,i)=>`<a href="#s${i+1}" class="${i>=6&&i<=12?'r':''}" style="flex:${s.t[1]-s.t[0]}" title="${s.n}">${i+1}</a>`).join("");
+document.getElementById("shots").innerHTML = shots.map((s,i)=>`
+  <article class="shot" id="s${i+1}">
+    <div class="shot-top"><b>${i+1}. ${s.n}</b><span>${fmt(s.t[0])}–${fmt(s.t[1])} s</span></div>
+    <div class="frame">${s.svg}</div>
+    <p class="vo">"${s.vo}"</p>
+    <ul class="notes"><li><b>Camera</b>${s.cam}</li><li><b>Motion</b>${s.motion}</li><li><b>On screen</b>${s.text}</li><li><b>SFX</b>${s.sfx}</li></ul>
+  </article>`).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<title>Bill Reminders Storyboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: production sheet. Brand header, spec strip, script, copy changes, sticky timeline, then acts as grids of 9:16 frames with shot notes. */
+:root{
+  --bg:#EAEDF2; --paper:#F8F9FA; --ink:#344754; --muted:#5f6b72; --rule:#BCBEC0;
+  --accent:#2f6f6c; --accent-soft:#AFE2E3; --go:#5f8f22; --warn:#a55a1c;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  /* footage palette: fixed, because these depict the video rather than the page */
+  --v-teal:#2f6f6c; --v-deep:rgba(30,72,74,.86); --v-white:#F8F9FA; --v-ink:#344754; --v-green:#8CC040; --v-amber:#c9741f;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d272e; --paper:#26333c; --ink:#EAEDF2; --muted:#a4b1b8; --rule:#3b4a54; --accent:#AFE2E3; --accent-soft:#2c4d52; --go:#8CC040; --warn:#e3a066; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d272e; --paper:#26333c; --ink:#EAEDF2; --muted:#a4b1b8; --rule:#3b4a54; --accent:#AFE2E3; --accent-soft:#2c4d52; --go:#8CC040; --warn:#e3a066; color-scheme:dark}
+body{background:var(--bg); color:var(--ink); font-family:var(--body); font-size:14px; line-height:1.5; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); padding-block:32px 64px}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg)}
+a{color:var(--accent)}
+.wrap{max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:40px}
+header{display:flex; flex-direction:column; gap:14px}
+.brandrow{display:flex; align-items:center; gap:12px}
+.brandrow img{width:64px; height:auto}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+h1{font-family:var(--display); font-weight:800; font-size:clamp(30px,5vw,52px); line-height:1.02; letter-spacing:-.02em; margin:0; text-wrap:balance}
+h1 em{font-style:normal; color:var(--go)}
+.lede{max-width:70ch; color:var(--muted); margin:0; font-size:15px}
+.spec{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border:1px solid var(--rule); border-radius:10px; background:var(--paper); overflow:hidden; margin:0}
+.spec div{padding:12px 14px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); margin:0 -1px -1px 0; min-width:0}
+.spec dt{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted)}
+.spec dd{margin:2px 0 0; font-weight:600; font-variant-numeric:tabular-nums}
+.act{display:flex; flex-direction:column; gap:16px}
+.act-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; border-bottom:1px solid var(--rule); padding-bottom:8px}
+.act-head h2{font-family:var(--display); font-size:22px; font-weight:700; margin:0; letter-spacing:-.01em}
+.act-head span{font-family:var(--mono); font-size:12px; color:var(--muted)}
+.act-head p{flex-basis:100%; margin:0; color:var(--muted); max-width:70ch}
+.script{background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:20px 22px; display:flex; flex-direction:column; gap:12px; max-width:72ch}
+.script p{margin:0; font-size:16px; line-height:1.65}
+.script .dir{font-size:13px; color:var(--muted); border-top:1px solid var(--rule); padding-top:10px}
+.mapwrap{overflow-x:auto; border:1px solid var(--rule); border-radius:10px}
+.map{width:100%; border-collapse:collapse; background:var(--paper); font-size:14px}
+.map th{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); text-align:left; font-weight:500}
+.map th,.map td{padding:10px 14px; border-bottom:1px solid var(--rule); vertical-align:top; min-width:200px}
+.map tr:last-child td{border-bottom:0}
+.map .chg{color:var(--warn); font-weight:600}
+.timeline-bar{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; box-shadow:0 6px 20px rgba(52,71,84,.12)}
+.timeline-bar small{color:var(--muted); font-size:12px}
+.timeline{display:flex; height:26px; border-radius:6px; overflow:hidden; background:var(--bg)}
+.timeline button{all:unset; box-sizing:border-box; cursor:pointer; height:100%; min-width:0; overflow:hidden; border-right:1px solid var(--paper); background:var(--accent-soft); color:var(--ink); font-family:var(--mono); font-size:10px; display:flex; align-items:center; justify-content:center}
+.timeline button.alt{background:var(--rule)}
+.timeline button:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:20px}
+.shot{display:flex; flex-direction:column; gap:10px; min-width:0; scroll-margin-top:90px}
+.shot-top{display:flex; justify-content:space-between; align-items:baseline; font-family:var(--mono); font-size:12px; font-variant-numeric:tabular-nums}
+.shot-top b{font-weight:500}
+.shot-top .ph{font-size:10px; background:var(--accent-soft); border-radius:4px; padding:1px 5px; margin-left:6px}
+.notes{display:flex; flex-direction:column; gap:8px; margin:0}
+.notes div{display:grid; grid-template-columns:62px 1fr; gap:8px; min-width:0}
+.notes dt{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); padding-top:2px}
+.notes dd{margin:0; min-width:0}
+.notes .vo dd{font-style:italic}
+.chip{display:inline-block; font-family:var(--mono); font-size:11px; background:var(--accent-soft); color:var(--ink); padding:1px 7px; border-radius:10px}
+.todo{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; max-width:75ch}
+.todo b{color:var(--warn); font-weight:600}
+h2.sec{font-family:var(--display); font-size:22px; margin:0}
+.credits{margin:0; padding-left:18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:4px 24px; font-size:12px; color:var(--muted)}
+.credits li{min-width:0; overflow-wrap:anywhere}
+
+/* ---------- the frame: Ref 4 look, sized in container units so it scales with the card ---------- */
+.frame{position:relative; container-type:inline-size; aspect-ratio:9/16; max-width:100%; border-radius:10px; overflow:hidden; background:var(--v-white); isolation:isolate; font-family:var(--body); color:var(--v-ink)}
+.frame.aqua{background:radial-gradient(90% 55% at 15% 12%,#d9f1f1 0,transparent 70%),radial-gradient(80% 60% at 95% 85%,#87C1BF 0,transparent 75%),linear-gradient(160deg,#AFE2E3,#F8F9FA 55%,#AFE2E3)}
+.frame .bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; animation:kb 9s ease-in-out infinite alternate}
+.frame .scrim{position:absolute; inset:0; z-index:1; background:linear-gradient(180deg,rgba(20,34,38,.28),rgba(20,34,38,.12) 35%,rgba(20,34,38,.62) 100%)}
+.frame.light .scrim{background:none}
+.frame .safe{position:absolute; inset:13.5% 8.3% 18.75%; border:1px dashed rgba(52,71,84,.22); border-radius:4px; z-index:2; pointer-events:none}
+.frame.photo .safe{border-color:rgba(255,255,255,.28)}
+.frame .lbug{position:absolute; z-index:4; top:14.5%; left:10%; width:9cqw; height:auto}
+.frame .tag{position:absolute; left:6px; bottom:6px; z-index:4; font-family:var(--mono); font-size:10px; color:#fff; background:rgba(52,71,84,.78); padding:2px 6px; border-radius:4px}
+.kw{position:absolute; left:10%; right:10%; z-index:3; font-family:var(--display); font-weight:800; line-height:1.14; letter-spacing:-.01em; text-align:center; text-wrap:balance; color:var(--v-ink)}
+.frame.photo:not(.light) .kw{color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.65)}
+.hl{background:var(--v-teal); color:#fff; padding:0 .22em; border-radius:.14em; text-shadow:none; -webkit-box-decoration-break:clone; box-decoration-break:clone}
+.am{color:#ffc79a}
+.paper{position:absolute; z-index:3; left:12%; right:12%; background:#fff; color:var(--v-ink); padding:6cqw 6cqw 5cqw; box-shadow:0 5cqw 8cqw -3cqw rgba(30,50,55,.5); display:flex; flex-direction:column; gap:1.8cqw; font-size:4.2cqw; overflow:hidden}
+.paper b{font-family:var(--display); font-size:6.6cqw; letter-spacing:.02em}
+.paper small{font-size:3.6cqw; color:#5f6b72}
+.paper p{margin:0; display:flex; justify-content:space-between; gap:2cqw; border-bottom:1px solid #EAEDF2; padding-bottom:1.6cqw}
+.paper .fee{color:var(--v-amber); font-weight:600}
+.paper .tot{font-weight:600; border-bottom:0}
+.paper em{font-style:normal; font-weight:600; border-bottom:.7cqw solid var(--v-teal); align-self:flex-start}
+.paper .wm{position:absolute; top:3cqw; right:3cqw; font:500 3cqw var(--mono); color:#6d777d; border:1px solid #BCBEC0; border-radius:3px; padding:0 1.2cqw}
+.paper.check{gap:3.4cqw; font-size:5cqw}
+.paper.check p{justify-content:flex-start; align-items:center; gap:2.6cqw; font-weight:500}
+.paper.check p::before{content:""; flex:none; width:5cqw; height:5cqw; border:.5cqw solid #BCBEC0; border-radius:1cqw}
+.paper.check p.on::before{background:var(--v-green); border-color:var(--v-green); box-shadow:inset 0 0 0 .8cqw #fff}
+.glass,.frost{position:absolute; z-index:3; left:11%; right:11%; border-radius:4cqw; padding:5cqw; display:flex; flex-direction:column; gap:1.6cqw; backdrop-filter:blur(8px)}
+.glass{background:var(--v-deep); color:#fff; box-shadow:0 4cqw 8cqw -3cqw rgba(0,0,0,.6)}
+.frost{background:rgba(248,249,250,.9); color:var(--v-ink); box-shadow:0 4cqw 8cqw -3cqw rgba(0,0,0,.45); font-size:4cqw}
+.glass.def b{font-family:var(--display); font-size:8cqw; line-height:1.1}
+.glass.def span{font-size:5cqw; line-height:1.3}
+.glass.def ul{margin:1cqw 0 0; padding-left:5cqw; font-size:5cqw}
+.frost b{font-family:var(--display); font-size:5.2cqw}
+.frost p{margin:0; padding:1.3cqw 0; border-bottom:1px solid #dfe4e8}
+.frost p:last-child{border-bottom:0}
+.frost .dim{color:#a55a1c; font-weight:600}
+.frost .row2{display:flex; justify-content:space-between; gap:2cqw}
+.frost .tot{font-weight:600}
+.search{background:#fff; border:1px solid #BCBEC0; border-radius:6cqw; padding:1.6cqw 3cqw; font-size:4cqw}
+u{display:inline-block; width:.5cqw; height:1em; background:var(--v-teal); vertical-align:-.12em; margin-left:.5cqw; text-decoration:none; animation:blink 1s steps(2) infinite}
+.form label{display:flex; flex-direction:column; font-size:3.2cqw; color:#5f6b72}
+.form label span{font-size:4.6cqw; color:var(--v-ink); background:#fff; border:1px solid #BCBEC0; border-radius:1.4cqw; padding:1cqw 2cqw}
+.form label span.on{border-color:var(--v-teal); box-shadow:0 0 0 1px var(--v-teal)}
+.cal b{font-family:var(--display); font-size:5.4cqw}
+.days{display:grid; grid-template-columns:repeat(7,1fr); gap:1cqw; font-size:3.6cqw; text-align:center; font-variant-numeric:tabular-nums}
+.days span{padding:1cqw 0; border-radius:1cqw}
+.days .due{background:var(--v-amber); color:#fff; font-weight:600}
+.line{position:absolute; z-index:3; left:17%; right:17%; height:.8cqw; background:var(--v-teal)}
+.pt{position:absolute; top:-1.6cqw; width:4cqw; height:4cqw; margin-left:-2cqw; background:var(--v-teal); border-radius:50%; display:flex; flex-direction:column; align-items:center}
+.pt b{position:absolute; bottom:6cqw; font:800 6.4cqw var(--display); white-space:nowrap}
+.pt span{position:absolute; top:6cqw; width:17cqw; font-size:3.4cqw; line-height:1.2; text-align:center}
+.pt.due{background:var(--v-amber)}
+.pt.due b{color:#a55a1c}
+.endlogo{position:absolute; z-index:3; left:32%; width:36%; top:20%; height:auto}
+.invite{position:absolute; z-index:3; left:10%; right:10%; top:68%; text-align:center; font-size:5cqw; font-weight:500}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.frame *{animation:none !important}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="brandrow"><img src="clear-financials-logo.png" alt="Clear Financials Bookkeeping logo"><div class="eyebrow">Clear Financials Bookkeeping · Storyboard · for approval</div></div>
+  <h1>Automate your <em>bill reminders.</em></h1>
+  <p class="lede">An educational reel for small business owners. It shows how one forgotten bill turns into a late fee and a strained vendor relationship, then gives a simple reminder routine anyone can set up this week. The look follows Ref 4: soft aqua backgrounds, real photos, realistic paper documents and glass cards.</p>
+  <dl class="spec">
+    <div><dt>Format</dt><dd>9:16 · 1080 × 1920</dd></div>
+    <div><dt>Runtime</dt><dd>About 1:19 (estimate)</dd></div>
+    <div><dt>Voice-over</dt><dd>184 words · VO 9, not recorded yet</dd></div>
+    <div><dt>Shots</dt><dd>19 (10 on photos)</dd></div>
+    <div><dt>Mascot</dt><dd>None</dd></div>
+    <div><dt>End card</dt><dd>Question only, no website</dd></div>
+  </dl>
+</header>
+
+<section class="act" id="script">
+  <div class="act-head"><h2>Video script (VO)</h2><span>Plain read · 184 words</span></div>
+  <div class="script"><p>A lot of late fees have nothing to do with money. The bill just slipped your mind.</p><p>Picture this. A supplier's invoice is due on the fifteenth. It's buried in your inbox. By the time you find it, there's a late fee on top. And the cost isn't only the fee. Vendors, the businesses you buy from, notice who pays on time. A good record makes it easier to ask for a rush order or extra time.</p><p>So take the job away from your memory. Many accounting programs can track your bills and alert you before they're due. A calendar or scheduling app works too. Enter each bill with its due date. Then set two reminders: one a week ahead, and one two days ahead.</p><p>That first reminder also shows you what's leaving next week. That's cash flow: the money moving in and out of your business. And you can't plan for a bill you forgot was coming.</p><p>So this week, list every bill you pay regularly. Add the due dates. And set your first reminder today. Which bill always sneaks up on you?</p><p class="dir">Also saved for recording: VO/VO 9 Script - Bill Reminders.txt</p></div>
+</section>
+
+<section class="act">
+  <div class="act-head"><h2>How your copy was used</h2><p>The first paragraph is all in the video. The closing call to action is the one change to approve.</p></div>
+  <div class="mapwrap"><table class="map">
+    <thead><tr><th>Your copy</th><th>In the video</th></tr></thead>
+    <tbody>
+      <tr><td>Avoid late fees and maintain good vendor relationships</td><td>Act 2, shots 03 to 08, told through one invoice</td></tr>
+      <tr><td>Use accounting software or scheduling tools to set up reminders</td><td>Act 3, shots 09 to 13, with two reminder dates to copy</td></tr>
+      <tr><td>Ensuring timely payments and better cash flow management</td><td>Act 4, shots 14 to 16, with cash flow explained in plain words</td></tr>
+      <tr><td>"Ready to streamline your bill payment process? Let's discuss how automated reminders can enhance your financial workflows and prevent missed payments!"</td><td><span class="chg">Changed.</span> This reads as a service pitch, so Act 5 ends with a three-step action and the question "Which bill always sneaks up on you?"</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<div class="timeline-bar"><div class="timeline" id="timeline"></div><small>Jump to a shot. Timecodes are estimated from the word count and will be retimed to the recorded VO.</small></div>
+
+<section class="act"><div class="act-head"><h2>Act 1 · Hook</h2><span>0:00.0 – 0:07.4</span><p>The problem is memory, so the first two shots say that straight away.</p></div><div class="grid"><article class="shot" id="s01" data-in="0.0" data-out="4.9" data-k="0">
+  <div class="shot-top"><b>01<span class="ph">AQUA</span></b><span>0:00.0 – 0:04.9</span></div>
+  <div class="frame aqua"><div class="kw" style="top:36%;font-size:9.4cqw">A lot of late fees have <span class="hl">nothing to do with money</span></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"A lot of late fees have nothing to do with money."</dd></div><div><dt>Visual</dt><dd>Soft aqua frosted background. The line types on, then the last words land in a teal box.</dd></div><div><dt>Motion</dt><dd><span class="chip">Typing with cursor, teal highlight box</span></dd></div><div><dt>Cut</dt><dd>Defocus into the photo of 02</dd></div></dl>
+</article><article class="shot" id="s02" data-in="4.9" data-out="7.4" data-k="0">
+  <div class="shot-top"><b>02<span class="ph">PHOTO</span></b><span>0:04.9 – 0:07.4</span></div>
+  <div class="frame photo"><img class="bg" src="photos/owner-cafe.jpg" alt="" style="object-position:62% 50%"><div class="scrim"></div><div class="kw" style="top:62%;font-size:8.6cqw">The bill just <span class="hl">slipped your mind</span></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div><span class="tag">Photo · owner at a café laptop</span></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"The bill just slipped your mind."</dd></div><div><dt>Visual</dt><dd>A small business owner working happily, with no idea a bill is due. Slow push-in.</dd></div><div><dt>Motion</dt><dd><span class="chip">Words blur in</span></dd></div><div><dt>Cut</dt><dd>Whip-pan right</dd></div></dl>
+</article></div></section>
+<section class="act"><div class="act-head"><h2>Act 2 · The real cost</h2><span>0:07.4 – 0:32.4</span><p>One real scenario, then the two costs: the fee and the vendor relationship.</p></div><div class="grid"><article class="shot" id="s03" data-in="7.4" data-out="11.6" data-k="1">
+  <div class="shot-top"><b>03<span class="ph">AQUA</span></b><span>0:07.4 – 0:11.6</span></div>
+  <div class="frame aqua"><div class="paper" style="top:23%;transform:rotate(-2deg)"><span class="wm">Sample</span><b>INVOICE</b><small>Sample Supplier Co.</small><p><span>Packaging, 200 units</span><span>$480.00</span></p><p class="tot"><span>Total</span><span>$480.00</span></p><em>Due: the 15th</em></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Picture this. A supplier's invoice is due on the fifteenth."</dd></div><div><dt>Visual</dt><dd>A realistic paper invoice marked Sample drifts in. The due date gets a teal underline.</dd></div><div><dt>Motion</dt><dd><span class="chip">Paper settle, underline draw</span></dd></div><div><dt>Cut</dt><dd>Invoice shrinks into a row of the inbox in 04</dd></div></dl>
+</article><article class="shot" id="s04" data-in="11.6" data-out="13.8" data-k="1">
+  <div class="shot-top"><b>04<span class="ph">PHOTO</span></b><span>0:11.6 – 0:13.8</span></div>
+  <div class="frame photo"><img class="bg" src="photos/man-laptop.jpg" alt="" style="object-position:70% 50%"><div class="scrim"></div><div class="frost list" style="top:23%"><b>Inbox</b><p>Team lunch on Friday</p><p>Your order has shipped</p><p>Newsletter: 5 quick tips</p><p>Client question</p><p class="dim">Invoice due the 15th</p></div><div class="kw" style="top:66%;font-size:8cqw"><span class="hl">Buried</span> in your inbox</div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div><span class="tag">Photo · man at a laptop</span></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"It's buried in your inbox."</dd></div><div><dt>Visual</dt><dd>A frosted inbox window over the photo. New mail stacks on top and pushes the invoice to the bottom.</dd></div><div><dt>Motion</dt><dd><span class="chip">List rows slide down</span></dd></div><div><dt>Cut</dt><dd>Zoom through the invoice row</dd></div></dl>
+</article><article class="shot" id="s05" data-in="13.8" data-out="18.7" data-k="1">
+  <div class="shot-top"><b>05<span class="ph">AQUA</span></b><span>0:13.8 – 0:18.7</span></div>
+  <div class="frame aqua"><div class="paper" style="top:23%;transform:rotate(1.5deg)"><span class="wm">Sample</span><b>INVOICE</b><small>Sample Supplier Co.</small><p><span>Packaging, 200 units</span><span>$480.00</span></p><p class="fee"><span>Late fee</span><span>+$35.00</span></p><p class="tot"><span>Total</span><span>$515.00</span></p><em>Due: the 15th</em></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"By the time you find it, there's a late fee on top."</dd></div><div><dt>Visual</dt><dd>The same invoice returns with a new amber line, and the total rolls up from $480 to $515.</dd></div><div><dt>Motion</dt><dd><span class="chip">Number roll on the total</span></dd></div><div><dt>Cut</dt><dd>Whip-pan left</dd></div></dl>
+</article><article class="shot" id="s06" data-in="18.7" data-out="21.6" data-k="1">
+  <div class="shot-top"><b>06<span class="ph">PHOTO</span></b><span>0:18.7 – 0:21.6</span></div>
+  <div class="frame photo"><img class="bg" src="photos/phone-call.jpg" alt="" style="object-position:38% 50%"><div class="scrim"></div><div class="kw" style="top:62%;font-size:8.6cqw">The cost isn't <span class="am">only the fee</span></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div><span class="tag">Photo · concerned phone call</span></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"And the cost isn't only the fee."</dd></div><div><dt>Visual</dt><dd>A worried owner on the phone with a supplier. Slow push-in.</dd></div><div><dt>Motion</dt><dd><span class="chip">Words blur in</span></dd></div><div><dt>Cut</dt><dd>Defocus</dd></div></dl>
+</article><article class="shot" id="s07" data-in="21.6" data-out="26.2" data-k="1">
+  <div class="shot-top"><b>07<span class="ph">PHOTO</span></b><span>0:21.6 – 0:26.2</span></div>
+  <div class="frame photo"><img class="bg" src="photos/cafe-counter.jpg" alt="" style="object-position:50% 50%"><div class="scrim"></div><div class="glass def" style="top:24%"><b>Vendor</b><span>A business you buy from</span></div><div class="kw" style="top:62%;font-size:8cqw">They notice who <span class="hl">pays on time</span></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div><span class="tag">Photo · two men at a shop counter</span></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Vendors, the businesses you buy from, notice who pays on time."</dd></div><div><dt>Visual</dt><dd>Two people at a counter, like a supplier and a customer. A dark teal card explains the word vendor.</dd></div><div><dt>Motion</dt><dd><span class="chip">Icon morphs into the card, letter blur reveal</span></dd></div><div><dt>Cut</dt><dd>Card slides up and becomes the card in 08</dd></div></dl>
+</article><article class="shot" id="s08" data-in="26.2" data-out="32.4" data-k="1">
+  <div class="shot-top"><b>08<span class="ph">PHOTO</span></b><span>0:26.2 – 0:32.4</span></div>
+  <div class="frame photo"><img class="bg" src="photos/signing.jpg" alt="" style="object-position:50% 50%"><div class="scrim"></div><div class="glass def" style="top:24%"><b>A good record helps you ask for</b><ul><li>A rush order</li><li>Extra time to pay</li></ul></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div><span class="tag">Photo · signing paperwork</span></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"A good record makes it easier to ask for a rush order or extra time."</dd></div><div><dt>Visual</dt><dd>Hands signing paperwork behind the card. Each benefit ticks on as the voice names it.</dd></div><div><dt>Motion</dt><dd><span class="chip">Line-by-line reveal with ticks</span></dd></div><div><dt>Cut</dt><dd>Whip-pan right</dd></div></dl>
+</article></div></section>
+<section class="act"><div class="act-head"><h2>Act 3 · The fix</h2><span>0:32.4 – 0:52.3</span><p>Move the job from memory to a tool, with steps anyone can copy.</p></div><div class="grid"><article class="shot" id="s09" data-in="32.4" data-out="35.7" data-k="2">
+  <div class="shot-top"><b>09<span class="ph">PHOTO</span></b><span>0:32.4 – 0:35.7</span></div>
+  <div class="frame photo"><img class="bg" src="photos/phone-hand.jpg" alt="" style="object-position:50% 50%"><div class="scrim"></div><div class="frost" style="top:26%"><b>Bill due in 7 days</b><span>Supplier invoice · $480.00</span></div><div class="kw" style="top:60%;font-size:8cqw">Take the job away from <span class="hl">your memory</span></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div><span class="tag">Photo · hand holding a phone</span></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"So take the job away from your memory."</dd></div><div><dt>Visual</dt><dd>A phone on a clean blue-gray background, close to the Ref 4 look. A reminder drops in over the screen.</dd></div><div><dt>Motion</dt><dd><span class="chip">Notification drop, words blur in</span></dd></div><div><dt>Cut</dt><dd>Zoom into the notification, out onto the laptop in 10</dd></div></dl>
+</article><article class="shot" id="s10" data-in="35.7" data-out="41.1" data-k="2">
+  <div class="shot-top"><b>10<span class="ph">PHOTO</span></b><span>0:35.7 – 0:41.1</span></div>
+  <div class="frame photo"><img class="bg" src="photos/notes-laptop.jpg" alt="" style="object-position:30% 50%"><div class="scrim"></div><div class="frost list" style="top:23%"><div class="search">Bills due this month<u></u></div><p class="row2"><span>Supplier invoice</span><span>15th</span></p><p class="row2"><span>Rent</span><span>20th</span></p><p class="row2"><span>Software plan</span><span>22nd</span></p></div><div class="kw" style="top:62%;font-size:7.6cqw">Your <span class="hl">accounting software</span> can alert you</div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div><span class="tag">Photo · working at a laptop</span></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Many accounting programs can track your bills and alert you before they're due."</dd></div><div><dt>Visual</dt><dd>A generic bills list with no real product shown. The search bar types and the rows appear.</dd></div><div><dt>Motion</dt><dd><span class="chip">Search bar typing</span></dd></div><div><dt>Cut</dt><dd>Whip-pan left</dd></div></dl>
+</article><article class="shot" id="s11" data-in="41.1" data-out="44.0" data-k="2">
+  <div class="shot-top"><b>11<span class="ph">PHOTO</span></b><span>0:41.1 – 0:44.0</span></div>
+  <div class="frame photo"><img class="bg" src="photos/planner.jpg" alt="" style="object-position:50% 50%"><div class="scrim"></div><div class="glass cal" style="top:23%"><b>Bills calendar</b><div class="days"><span class="">1</span><span class="">2</span><span class="">3</span><span class="">4</span><span class="">5</span><span class="">6</span><span class="">7</span><span class="">8</span><span class="">9</span><span class="">10</span><span class="">11</span><span class="">12</span><span class="">13</span><span class="">14</span><span class="due">15</span><span class="">16</span><span class="">17</span><span class="">18</span><span class="">19</span><span class="">20</span><span class="">21</span><span class="">22</span><span class="">23</span><span class="">24</span><span class="">25</span><span class="">26</span><span class="">27</span><span class="">28</span><span class="">29</span><span class="">30</span></div></div><div class="kw" style="top:66%;font-size:8cqw">A <span class="hl">calendar app</span> works too</div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div><span class="tag">Photo · open monthly planner</span></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"A calendar or scheduling app works too."</dd></div><div><dt>Visual</dt><dd>A paper planner defocuses behind a glass calendar. The 15th is marked as the due date.</dd></div><div><dt>Motion</dt><dd><span class="chip">Calendar grid fills in</span></dd></div><div><dt>Cut</dt><dd>Defocus to aqua</dd></div></dl>
+</article><article class="shot" id="s12" data-in="44.0" data-out="47.0" data-k="2">
+  <div class="shot-top"><b>12<span class="ph">AQUA</span></b><span>0:44.0 – 0:47.0</span></div>
+  <div class="frame aqua"><div class="frost form" style="top:23%"><b>New bill</b><label>Vendor<span>Sample Supplier Co.</span></label><label>Amount<span>$480.00</span></label><label>Due date<span class="on">the 15th<u></u></span></label></div><div class="kw" style="top:66%;font-size:7.8cqw">Step 1: <span class="hl">add the due date</span></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Enter each bill with its due date."</dd></div><div><dt>Visual</dt><dd>A simple bill form on the aqua background. Each field types in order.</dd></div><div><dt>Motion</dt><dd><span class="chip">Typing with cursor</span></dd></div><div><dt>Cut</dt><dd>The due date field slides right and becomes the end of the timeline in 13</dd></div></dl>
+</article><article class="shot" id="s13" data-in="47.0" data-out="52.3" data-k="2">
+  <div class="shot-top"><b>13<span class="ph">AQUA</span></b><span>0:47.0 – 0:52.3</span></div>
+  <div class="frame aqua"><div class="line" style="top:36%"><div class="pt" style="left:0"><b>8th</b><span>7 days before</span></div><div class="pt" style="left:71.4%"><b>13th</b><span>2 days before</span></div><div class="pt due" style="left:100%"><b>15th</b><span>Due</span></div></div><div class="kw" style="top:58%;font-size:7.8cqw">Step 2: <span class="hl">set two reminders</span></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Then set two reminders: one a week ahead, and one two days ahead."</dd></div><div><dt>Visual</dt><dd>A date line drawn to scale, from the 8th to the 15th. Reminder markers pop on as the voice names them.</dd></div><div><dt>Motion</dt><dd><span class="chip">Line draw, markers pop in</span></dd></div><div><dt>Cut</dt><dd>Zoom into the 8th marker, out onto the phone in 14</dd></div></dl>
+</article></div></section>
+<section class="act"><div class="act-head"><h2>Act 4 · The cash flow payoff</h2><span>0:52.3 – 1:06.0</span><p>The early reminder also shows what is about to leave the account.</p></div><div class="grid"><article class="shot" id="s14" data-in="52.3" data-out="56.5" data-k="3">
+  <div class="shot-top"><b>14<span class="ph">PHOTO</span></b><span>0:52.3 – 0:56.5</span></div>
+  <div class="frame photo"><img class="bg" src="photos/phone-table.jpg" alt="" style="object-position:50% 50%"><div class="scrim"></div><div class="frost list" style="top:24%"><b>Going out next week</b><p class="row2"><span>Supplier invoice</span><span>$480</span></p><p class="row2"><span>Rent</span><span>$1,200</span></p><p class="row2"><span>Software plan</span><span>$60</span></p><p class="row2 tot"><span>Total · Sample</span><span>$1,740</span></p></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div><span class="tag">Photo · phone and coffee on a table</span></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"That first reminder also shows you what's leaving next week."</dd></div><div><dt>Visual</dt><dd>Someone checks a phone over coffee. A frosted card adds up the week's bills.</dd></div><div><dt>Motion</dt><dd><span class="chip">Rows stack, total rolls up</span></dd></div><div><dt>Cut</dt><dd>Icon morphs into the card in 15</dd></div></dl>
+</article><article class="shot" id="s15" data-in="56.5" data-out="61.4" data-k="3">
+  <div class="shot-top"><b>15<span class="ph">PHOTO</span></b><span>0:56.5 – 1:01.4</span></div>
+  <div class="frame photo"><img class="bg" src="photos/clipboard-calendar.jpg" alt="" style="object-position:50% 50%"><div class="scrim"></div><div class="glass def" style="top:30%"><b>Cash flow</b><span>The money moving in and out of your business</span></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div><span class="tag">Photo · person holding a calendar</span></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"That's cash flow: the money moving in and out of your business."</dd></div><div><dt>Visual</dt><dd>A dark teal card gives the plain meaning of the term over a soft photo plate.</dd></div><div><dt>Motion</dt><dd><span class="chip">Letter-by-letter blur reveal</span></dd></div><div><dt>Cut</dt><dd>Defocus</dd></div></dl>
+</article><article class="shot" id="s16" data-in="61.4" data-out="66.0" data-k="3">
+  <div class="shot-top"><b>16<span class="ph">AQUA</span></b><span>1:01.4 – 1:06.0</span></div>
+  <div class="frame aqua"><div class="kw" style="top:34%;font-size:9.4cqw">You can't plan for a bill you <span class="hl">forgot was coming</span></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"And you can't plan for a bill you forgot was coming."</dd></div><div><dt>Visual</dt><dd>The key line sits alone on the aqua background. A beat of quiet before the action.</dd></div><div><dt>Motion</dt><dd><span class="chip">Letter-by-letter blur reveal</span></dd></div><div><dt>Cut</dt><dd>Whip-pan left</dd></div></dl>
+</article></div></section>
+<section class="act"><div class="act-head"><h2>Act 5 · This week's action</h2><span>1:06.0 – 1:19.8</span><p>One small job, then a question that invites comments.</p></div><div class="grid"><article class="shot" id="s17" data-in="66.0" data-out="69.7" data-k="4">
+  <div class="shot-top"><b>17<span class="ph">AQUA</span></b><span>1:06.0 – 1:09.7</span></div>
+  <div class="frame aqua"><div class="paper check" style="top:26%"><b>This week</b><p class="on">List your regular bills</p><p>Add the due dates</p><p>Set your first reminder</p></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"So this week, list every bill you pay regularly."</dd></div><div><dt>Visual</dt><dd>A paper checklist. The first item ticks on as the voice says it.</dd></div><div><dt>Motion</dt><dd><span class="chip">Tick draw</span></dd></div><div><dt>Cut</dt><dd>Stay on the checklist, slow push-in</dd></div></dl>
+</article><article class="shot" id="s18" data-in="69.7" data-out="73.9" data-k="4">
+  <div class="shot-top"><b>18<span class="ph">AQUA</span></b><span>1:09.7 – 1:13.9</span></div>
+  <div class="frame aqua"><div class="paper check" style="top:26%"><b>This week</b><p class="on">List your regular bills</p><p class="on">Add the due dates</p><p class="on">Set your first reminder</p></div><img class="lbug" src="clear-financials-logo.png" alt=""><div class="safe"></div></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Add the due dates. And set your first reminder today."</dd></div><div><dt>Visual</dt><dd>The other two items tick on as the voice names them.</dd></div><div><dt>Motion</dt><dd><span class="chip">Tick draw</span></dd></div><div><dt>Cut</dt><dd>Soft zoom-out into the end card</dd></div></dl>
+</article><article class="shot" id="s19" data-in="73.9" data-out="79.8" data-k="4">
+  <div class="shot-top"><b>19<span class="ph">AQUA</span></b><span>1:13.9 – 1:19.8</span></div>
+  <div class="frame aqua"><img class="endlogo" src="clear-financials-logo.png" alt="Clear Financials logo"><div class="kw" style="top:48%;font-size:8.8cqw">Which bill always <span class="hl">sneaks up on you?</span></div><div class="invite">Tell us in the comments</div><div class="safe"></div></div>
+  <dl class="notes"><div class="vo"><dt>VO</dt><dd>"Which bill always sneaks up on you?"</dd></div><div><dt>Visual</dt><dd>End card with the logo and the question, held for 3 seconds. No website and no offer.</dd></div><div><dt>Motion</dt><dd><span class="chip">Words blur in, logo settles</span></dd></div><div><dt>Cut</dt><dd>Music fades out</dd></div></dl>
+</article></div></section>
+
+<section class="act">
+  <div class="act-head"><h2>Photo sources</h2><span>All CC0, free for commercial use</span></div>
+  <ul class="credits"><li>owner-cafe.jpg: <a href="https://commons.wikimedia.org/wiki/File:Tattooed_woman_with_laptop_(Unsplash).jpg">Tattooed woman with laptop (Unsplash)</a> (CC0)</li><li>phone-table.jpg: <a href="https://commons.wikimedia.org/wiki/File:Smartphone_and_coffee_(Unsplash).jpg">Smartphone and coffee (Unsplash)</a> (CC0)</li><li>phone-hand.jpg: <a href="https://commons.wikimedia.org/wiki/File:Smartphone_in_Hand_(Unsplash).jpg">Smartphone in Hand (Unsplash)</a> (CC0)</li><li>phone-call.jpg: <a href="https://commons.wikimedia.org/wiki/File:Concerned_Phone_Call_(Unsplash).jpg">Concerned Phone Call (Unsplash)</a> (CC0)</li><li>cafe-counter.jpg: <a href="https://commons.wikimedia.org/wiki/File:Two_men_at_coffee_shop_counter_(Unsplash).jpg">Two men at coffee shop counter (Unsplash)</a> (CC0)</li><li>signing.jpg: <a href="https://commons.wikimedia.org/wiki/File:Man_writing_on_paper_(Unsplash).jpg">Man writing on paper (Unsplash)</a> (CC0)</li><li>man-laptop.jpg: <a href="https://commons.wikimedia.org/wiki/File:Man_at_a_laptop_in_an_office_(Unsplash).jpg">Man at a laptop in an office (Unsplash)</a> (CC0)</li><li>planner.jpg: <a href="https://commons.wikimedia.org/wiki/File:Monthly_schedule_(Unsplash).jpg">Monthly schedule (Unsplash)</a> (CC0)</li><li>notes-laptop.jpg: <a href="https://commons.wikimedia.org/wiki/File:Businessman_working_and_writing_notes_in_office_(Unsplash).jpg">Businessman working and writing notes in office (Unsplash)</a> (CC0)</li><li>clipboard-calendar.jpg: <a href="https://commons.wikimedia.org/wiki/File:Calendar_Year_(Unsplash).jpg">Calendar Year (Unsplash)</a> (CC0)</li></ul>
+</section>
+
+<section class="act">
+  <h2 class="sec">Before I render</h2>
+  <ul class="todo">
+    <li><b>Closing line:</b> please approve the new ending, or tell me if the client wants the original "Let's discuss" line back.</li>
+    <li><b>Voice-over:</b> please record the script and add it to the VO folder as VO 9. I'll retime every cut to the recording.</li>
+    <li><b>Music:</b> MBG 2 is proposed, as on the last reel. Tell me if you'd rather use MBG 1.</li>
+    <li><b>Sample figures:</b> the invoice, the $35 late fee and the weekly bills are made up for illustration. The two reminder dates are a suggested routine, not a rule.</li>
+    <li>Type <b>"go"</b> when you're happy and I'll build and render it.</li>
+  </ul>
+</section>
+</div>
+
+<script>
+(() => {
+  const tl = document.getElementById('timeline');
+  const shots = [...document.querySelectorAll('article.shot')];
+  const total = Math.max(...shots.map(s => +s.dataset.out));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  shots.forEach(s => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.style.flex = String((s.dataset.out - s.dataset.in) / total);
+    if (s.dataset.k % 2) b.className = 'alt';
+    b.textContent = s.id.slice(1);
+    b.title = 'Go to shot ' + s.id.slice(1);
+    b.addEventListener('click', () => s.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'}));
+    tl.appendChild(b);
+  });
+})();
+</script>

@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mileage Tracking Storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#EAEDF2; --paper:#F8F9FA; --ink:#344754; --muted:#5f6b72; --rule:#BCBEC0;
+  --accent:#2f6f6c; --accent-soft:#AFE2E3; --go:#5f8f22;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --v-bg:#F4F7F8; --v-ink:#344754; --v-aqua:#AFE2E3; --v-teal:#87C1BF; --v-green:#8CC040;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d272e; --paper:#26333c; --ink:#EAEDF2; --muted:#a4b1b8; --rule:#3b4a54; --accent:#AFE2E3; --accent-soft:#2c4d52; --go:#8CC040; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d272e; --paper:#26333c; --ink:#EAEDF2; --muted:#a4b1b8; --rule:#3b4a54; --accent:#AFE2E3; --accent-soft:#2c4d52; --go:#8CC040; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:14px; line-height:1.5; padding:32px 16px 64px}
+.wrap{max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:40px}
+header{display:flex; flex-direction:column; gap:14px}
+.brandrow{display:flex; align-items:center; gap:12px}
+.brandrow img{width:60px; height:auto}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+h1{font-family:var(--display); font-weight:800; font-size:clamp(30px,5vw,50px); line-height:1.03; letter-spacing:-.02em; margin:0; text-wrap:balance}
+h1 em{font-style:normal; color:var(--go)}
+.lede{max-width:74ch; color:var(--muted); margin:0; font-size:15px}
+.spec{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border:1px solid var(--rule); border-radius:10px; background:var(--paper); overflow:hidden; margin:0}
+.spec div{padding:12px 14px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); margin:0 -1px -1px 0; min-width:0}
+.spec dt{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted)}
+.spec dd{margin:2px 0 0; font-weight:600}
+section > h2{font-family:var(--display); font-size:22px; font-weight:700; margin:0 0 10px; letter-spacing:-.01em}
+.change{background:var(--paper); border:1px solid var(--rule); border-left:4px solid var(--accent); border-radius:10px; padding:16px 18px; max-width:80ch}
+.change ul{margin:6px 0 0; padding-left:20px}
+.change li{margin:4px 0}
+.script{background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:20px 22px; display:flex; flex-direction:column; gap:10px; max-width:74ch}
+.script p{margin:0; font-size:16px; line-height:1.65}
+.script p.opt{color:var(--muted)}
+.script p.opt::before{content:"OPTIONAL · "; font-family:var(--mono); font-size:11px; letter-spacing:.06em; color:var(--accent)}
+.script .dir{font-size:13px; color:var(--muted); border-top:1px solid var(--rule); padding-top:10px}
+.timeline-bar{position:sticky; top:0; z-index:20; background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; box-shadow:0 6px 20px rgba(52,71,84,.12)}
+.timeline-bar small{color:var(--muted); font-size:12px}
+.timeline{display:flex; height:26px; border-radius:6px; overflow:hidden; background:var(--bg)}
+.timeline a{display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; border-right:1px solid var(--paper); background:var(--accent-soft); color:var(--ink); font-family:var(--mono); font-size:11px; text-decoration:none}
+.timeline a:nth-child(odd){filter:brightness(.94)}
+.timeline a.o{background:repeating-linear-gradient(135deg,var(--accent-soft) 0 6px,var(--paper) 6px 10px)}
+.timeline a:hover{background:var(--go); color:#fff}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:24px}
+.shot{display:flex; flex-direction:column; gap:10px; scroll-margin-top:90px}
+.shot-top{display:flex; justify-content:space-between; align-items:baseline; font-family:var(--mono); font-size:12px; color:var(--muted)}
+.shot-top b{font-family:var(--display); font-size:18px; color:var(--ink)}
+.shot-top b i{font-style:normal; font-family:var(--mono); font-size:10px; font-weight:500; color:#fff; background:var(--go); border-radius:99px; padding:1px 7px; margin-left:6px; vertical-align:3px}
+.shot-top b i.op{background:var(--muted)}
+.vo{margin:0; font-size:14.5px; line-height:1.5}
+.vo mark{background:var(--accent-soft); color:inherit; padding:0 3px; border-radius:3px}
+.notes{margin:0; font-size:13px; color:var(--muted)}
+.notes b{color:var(--ink); font-weight:600}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{font-family:var(--mono); font-size:11px; border:1px solid var(--rule); border-radius:99px; padding:1px 8px; color:var(--muted); background:var(--paper)}
+.chip.fx{border-color:var(--accent); color:var(--accent)}
+.todo{background:var(--paper); border:1px solid var(--rule); border-left:4px solid var(--go); border-radius:10px; padding:16px 18px}
+.todo ol{margin:6px 0 0; padding-left:20px}
+.todo li{margin:4px 0}
+
+/* ===== 9:16 frames (video footage, light look) ===== */
+.frame{position:relative; aspect-ratio:9/16; border-radius:12px; overflow:hidden; container-type:inline-size; background:var(--v-bg); color:var(--v-ink); font-family:var(--body); box-shadow:0 10px 30px rgba(52,71,84,.18)}
+.frame::before{content:""; position:absolute; inset:-20%; background:
+  radial-gradient(38% 26% at 18% 20%, #AFE2E3aa, transparent 70%),
+  radial-gradient(34% 24% at 85% 72%, #87C1BF88, transparent 70%),
+  radial-gradient(28% 20% at 70% 12%, #8CC04033, transparent 70%)}
+.frame::after{content:""; position:absolute; inset:0; background-image:radial-gradient(#34475422 .7px, transparent .9px); background-size:4.2cqw 4.2cqw; pointer-events:none}
+.frame > *{position:absolute; z-index:1}
+.safe{left:8%; right:8%; top:12%; display:flex; flex-direction:column; gap:2.4cqw}
+.cap{font-family:var(--display); font-weight:800; font-size:9cqw; line-height:1.04; letter-spacing:-.02em; color:var(--v-ink); text-wrap:balance}
+.cap.sm{font-size:6.6cqw; line-height:1.1}
+.sub{font-family:var(--display); font-weight:700; font-size:5.2cqw; color:var(--v-ink)}
+.hl{background:var(--v-green); color:#fff; padding:0 1.4cqw; border-radius:1.2cqw; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+.hl.t{background:var(--v-teal)}
+.hl.s{background:var(--v-ink)}
+.num{font-family:var(--display); font-weight:800; font-size:4cqw; color:#fff; background:var(--v-ink); border-radius:50%; width:8cqw; height:8cqw; display:inline-grid; place-items:center; vertical-align:.6cqw; margin-right:1.6cqw}
+.tag{font-family:var(--mono); font-size:3.4cqw; letter-spacing:.1em; text-transform:uppercase; color:#2f6f6c}
+.card{background:#ffffffe0; border:1px solid #fff; border-radius:3.5cqw; box-shadow:0 3cqw 8cqw #34475422}
+.logo{width:9cqw; right:7%; top:5%; opacity:.9}
+
+/* flat map */
+.map{left:6%; right:6%; border-radius:4cqw; overflow:hidden; background:#fff; box-shadow:0 3cqw 8cqw #34475428}
+.map svg{display:block; width:100%; height:auto}
+.odo{display:inline-flex; gap:.6cqw; font-family:var(--mono); font-weight:500}
+.odo span{background:var(--v-ink); color:#fff; border-radius:1cqw; width:6.4cqw; height:8.6cqw; display:grid; place-items:center; font-size:5.4cqw}
+.odo span.r{background:var(--v-green)}
+.odo i{font-style:normal; align-self:end; font-size:3cqw; color:#5f6b72; margin-left:1cqw; padding-bottom:1cqw}
+
+/* mileage log */
+.log{left:7%; right:7%; padding:4cqw 4cqw 3cqw}
+.log h4{margin:0 0 2.4cqw; font-family:var(--display); font-weight:800; font-size:5cqw; display:flex; justify-content:space-between; align-items:baseline}
+.log h4 small{font-family:var(--mono); font-weight:500; font-size:2.6cqw; color:#5f6b72; letter-spacing:.06em}
+.log table{width:100%; border-collapse:collapse; font-size:2.9cqw}
+.log th{font-family:var(--mono); font-weight:500; font-size:2.2cqw; letter-spacing:.06em; text-transform:uppercase; color:#7d888e; text-align:left; padding:0 .8cqw 1.4cqw; border-bottom:.3cqw solid #e2e8ea}
+.log td{padding:2cqw .8cqw; border-bottom:.3cqw dashed #e2e8ea; color:var(--v-ink); font-weight:500; white-space:nowrap}
+.log td.blank{color:#c4cbce}
+.log td.hot{background:#8CC04026; border-radius:1cqw; font-weight:700}
+.log td.mi{text-align:right; font-family:var(--mono)}
+.log tr.ghost td{color:#c4cbce}
+.q{font-family:var(--display); font-weight:800; color:#87C1BF; font-size:4cqw}
+
+/* phone */
+.phone{left:22%; right:22%; aspect-ratio:9/18.5; border-radius:7cqw; background:var(--v-ink); padding:2cqw; box-shadow:0 4cqw 10cqw #34475438}
+.phone .scr{height:100%; border-radius:5.4cqw; background:#F4F7F8; padding:5cqw 3cqw 3cqw; display:flex; flex-direction:column; gap:2cqw; overflow:hidden}
+.phone .bar{display:flex; justify-content:space-between; align-items:center; font-family:var(--display); font-weight:800; font-size:3.6cqw}
+.phone .bar small{font-family:var(--mono); font-weight:500; font-size:2cqw; color:#5f6b72}
+.trip{background:#fff; border-radius:2.4cqw; padding:2cqw 2.2cqw; box-shadow:0 1cqw 2.4cqw #34475418; display:flex; flex-direction:column; gap:.8cqw}
+.trip .t1{display:flex; justify-content:space-between; font-size:2.5cqw; font-weight:600}
+.trip .t2{font-family:var(--mono); font-size:1.9cqw; color:#7d888e}
+.pill{align-self:flex-start; font-family:var(--mono); font-size:1.9cqw; border-radius:99px; padding:.2cqw 1.6cqw; color:#fff; background:var(--v-green)}
+.pill.p{background:#BCBEC0}
+.pill.u{background:#fff; color:#7d888e; box-shadow:inset 0 0 0 .25cqw #BCBEC0}
+.trip.swipe{transform:translateX(9cqw); box-shadow:-6cqw 0 0 -1cqw #8CC04066, 0 1cqw 2.4cqw #34475418}
+.tot{margin-top:auto; display:flex; justify-content:space-between; font-family:var(--mono); font-size:2.1cqw; color:#5f6b72; border-top:.3cqw solid #e2e8ea; padding-top:1.6cqw}
+.tot b{font-family:var(--display); font-size:3.4cqw; color:var(--v-ink)}
+
+/* records folder */
+.folder{left:12%; right:12%; aspect-ratio:1.25; border-radius:3cqw; background:linear-gradient(#87C1BF,#6fb0ad); box-shadow:0 4cqw 10cqw #34475433}
+.folder::before{content:""; position:absolute; left:0; top:-5cqw; width:34%; height:7cqw; border-radius:2.4cqw 2.4cqw 0 0; background:#87C1BF}
+.folder .lbl{position:absolute; left:6%; bottom:7%; background:#fff; border-radius:1.6cqw; padding:1.4cqw 2.6cqw; font-family:var(--mono); font-size:2.6cqw; letter-spacing:.05em; color:var(--v-ink)}
+.paper{position:absolute; background:#fff; border-radius:1.4cqw; box-shadow:0 1.4cqw 3cqw #34475422; padding:2cqw; font-family:var(--mono); font-size:2.1cqw; color:#5f6b72}
+.paper b{display:block; font-family:var(--display); font-size:3cqw; color:var(--v-ink); margin-bottom:.8cqw}
+.paper i{display:block; height:.8cqw; border-radius:1cqw; background:#e2e8ea; margin-top:1cqw}
+
+.end{left:0; right:0; top:0; bottom:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5cqw; text-align:center; padding:0 10%}
+.end .disc{width:30cqw; height:30cqw; border-radius:50%; background:#fff; display:grid; place-items:center; box-shadow:0 3cqw 8cqw #34475428, 0 0 0 1.4cqw #AFE2E355}
+.end .disc img{width:22cqw}
+.bm{display:inline-flex; align-items:center; gap:2cqw; background:#fff; border-radius:99px; padding:2cqw 4.4cqw; font-family:var(--mono); font-size:3cqw; color:var(--v-ink); box-shadow:0 2cqw 5cqw #34475422}
+.bm svg{width:4.4cqw; height:4.4cqw}
+.strike{position:relative; color:#9aa4a9}
+.strike::after{content:""; position:absolute; left:-2%; right:-2%; top:52%; height:.8cqw; background:#344754; border-radius:1cqw}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brandrow"><img src="clear-financials-logo.png" alt="Clear Financials logo"><span class="eyebrow">Clear Financials · Week 1 · Fri, Nov 20 · Bookkeeping · Storyboard v1</span></div>
+  <h1>Track Your Business Mileage <em>the Easy Way</em></h1>
+  <p class="lede">A 30-second reel that follows one real-estate trip from start to finish. A car drives a flat map route to a listing appointment while a mileage log fills in by itself, one column per point. A phone app then sorts the trip into "Business", and the finished log files away with the receipts. The look is the same light frosted style as the Payroll Frequency reel, so the Week 1 posts match. The logo stays flat, there is no mascot, and only key words are highlighted, with no subtitles.</p>
+  <dl class="spec">
+    <div><dt>Format</dt><dd>Reel 9:16 · 1080×1920</dd></div>
+    <div><dt>Length</dt><dd>~31 s · 9 shots (~27.5 s without shot 8)</dd></div>
+    <div><dt>VO</dt><dd>VO 15 · vlogger style (to record)</dd></div>
+    <div><dt>Music</dt><dd>MBG 2 at 0.16 (or MBG 1)</dd></div>
+    <div><dt>Look</dt><dd>Light frosted + flat map / log / app</dd></div>
+    <div><dt>Pace</dt><dd>±0.5 s soft crossfades, 0.65 s text rise</dd></div>
+  </dl>
+</header>
+
+<section class="change">
+  <h2 style="margin:0">One trip carries the whole reel</h2>
+  <ul>
+    <li><b>Sample trip:</b> Fri, Nov 20 · Listing appointment · 412 Oak St · odometer 48,210 → 48,236 = <b>26 mi</b>. It suits the #RealEstateAgent audience and makes every point concrete.</li>
+    <li><b>The log fills column by column:</b> point 1 fills Date / Purpose / Destination, point 2 fills Start / End / Miles. The viewer watches the log being built, which is the lesson.</li>
+    <li><b>Wording is educational:</b> the lines describe what a mileage log holds ("the date, the business purpose…") instead of telling the owner what to do.</li>
+    <li><b>Added fact (optional shot 8):</b> driving from home to a regular office is commuting and usually doesn't count (IRS Pub 463). Cut it if you want to land closer to 28 s.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Script (VO 15 · ~80 words)</h2>
+  <div class="script">
+    <p>Driving for business? Those miles count.</p>
+    <p>But business miles are easy to forget, and hard to rebuild later.</p>
+    <p>So, what goes in a good mileage log?</p>
+    <p>One: the date, the business purpose, and the destination.</p>
+    <p>Two: the starting and ending odometer miles.</p>
+    <p>Three: a mileage-tracking app logs each trip as you drive. One swipe tags it "Business."</p>
+    <p>Four: the log is kept with your business records, right next to the receipts.</p>
+    <p class="opt">Oh, and the daily drive from home to a regular office? That's commuting, and it usually doesn't count.</p>
+    <p>Save this before your next business trip!</p>
+    <p class="dir">Caption: Business mileage is easy to forget and hard to rebuild later. A simple log keeps it organized. #SmallBusinessTips #RealEstateAgent #Bookkeeping</p>
+  </div>
+</section>
+
+<div class="timeline-bar">
+  <div class="timeline">
+    <a href="#s1" style="flex:2.6">1</a><a href="#s2" style="flex:3.6">2</a><a href="#s3" style="flex:2.4">3</a><a href="#s4" style="flex:3.6">4</a><a href="#s5" style="flex:3.2">5</a><a href="#s6" style="flex:4.6">6</a><a href="#s7" style="flex:3.8">7</a><a href="#s8" class="o" style="flex:4.6">8</a><a href="#s9" style="flex:3.9">9</a>
+  </div>
+  <small>0:00 → ~0:32 · estimated from word count at vlogger pace; timings are set to the VO take after recording · striped block = optional shot · tap a block to jump to that shot</small>
+</div>
+
+<section>
+<div class="grid">
+
+<!-- 1 -->
+<article class="shot" id="s1">
+  <div class="shot-top"><b>01 · Hook</b><span>0:00–0:02.6</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="safe">
+      <span class="tag">Bookkeeping tip</span>
+      <div class="cap">Driving for business? Those <span class="hl">miles count.</span></div>
+    </div>
+    <div class="map" style="top:39%; left:14%; right:14%" data-map="drive"></div>
+    <div style="left:8%; bottom:7%; display:flex; align-items:end"><span class="odo"><span>0</span><span>0</span><span>1</span><span class="r">2</span></span><i style="font-family:var(--mono); font-style:normal; font-size:3cqw; color:#5f6b72; margin-left:1.6cqw">mi</i></div>
+  </div>
+  <p class="vo">"Driving for business? Those <mark>miles count</mark>."</p>
+  <p class="notes"><b>Motion:</b> a flat, light street map fades up. A small car glides along a green route line that draws on behind it, and a mile counter rolls up in the corner. "miles count." gets a green highlight wipe.</p>
+  <div class="chips"><span class="chip">Route draw-on</span><span class="chip">Car glide along path</span><span class="chip fx">Odometer roll</span><span class="chip fx">Marker highlight</span></div>
+</article>
+
+<!-- 2 -->
+<article class="shot" id="s2">
+  <div class="shot-top"><b>02 · The problem</b><span>0:02.6–0:06.2</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="safe">
+      <div class="cap sm">Easy to <span class="hl t">forget</span>.<br>Hard to <span class="hl s">rebuild</span>.</div>
+    </div>
+    <div class="card log" style="top:36%">
+      <h4>Mileage log <small>MARCH?</small></h4>
+      <table>
+        <tr><th>Date</th><th>Where</th><th style="text-align:right">Miles</th></tr>
+        <tr class="ghost"><td>Mar 3?</td><td>Client…?</td><td class="mi"><span class="q">?</span></td></tr>
+        <tr class="ghost"><td><span class="q">?</span></td><td>Showing?</td><td class="mi"><span class="q">?</span></td></tr>
+        <tr class="ghost"><td><span class="q">?</span></td><td><span class="q">?</span></td><td class="mi"><span class="q">?</span></td></tr>
+        <tr class="ghost"><td><span class="q">?</span></td><td><span class="q">?</span></td><td class="mi"><span class="q">?</span></td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="vo">"But business miles are easy to <mark>forget</mark>, and hard to <mark>rebuild</mark> later."</p>
+  <p class="notes"><b>Motion:</b> the map defocuses behind a frosted log card. Its rows are faded half-memories ("Mar 3?", "Client…?"), and soft teal question marks blink in where the miles should be. One row's text blurs out as if forgotten.</p>
+  <div class="chips"><span class="chip">Defocus crossfade</span><span class="chip fx">Blur in / out</span></div>
+</article>
+
+<!-- 3 -->
+<article class="shot" id="s3">
+  <div class="shot-top"><b>03 · The question</b><span>0:06.2–0:08.6</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="safe" style="top:22%">
+      <span class="tag">4 things a log holds</span>
+      <div class="cap">What goes in a good <span class="hl">mileage log?</span></div>
+    </div>
+    <div class="card log" style="top:52%">
+      <h4>Mileage log <small>2026</small></h4>
+      <table>
+        <tr><th>Date</th><th>Purpose</th><th>To</th><th style="text-align:right">Mi</th></tr>
+        <tr><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td><td class="mi blank">—</td></tr>
+        <tr><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td><td class="mi blank">—</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="vo">"So, what goes in a good <mark>mileage log</mark>?"</p>
+  <p class="notes"><b>Motion:</b> the question marks clear, and the card resets to a clean, empty log with neat column headers. The question rises letter by letter above it.</p>
+  <div class="chips"><span class="chip">Card reset (wipe)</span><span class="chip fx">Split chars rise</span></div>
+</article>
+
+<!-- 4 -->
+<article class="shot" id="s4">
+  <div class="shot-top"><b>04 · Point 1</b><span>0:08.6–0:12.2</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="safe">
+      <div class="sub"><span class="num">1</span>Date · Purpose · Destination</div>
+    </div>
+    <div class="map" style="top:20%; left:14%; right:14%" data-map="arrive"></div>
+    <div class="card log" style="top:62%">
+      <table>
+        <tr><th>Date</th><th>Purpose</th><th>To</th></tr>
+        <tr><td class="hot">Nov 20</td><td class="hot">Listing appt.</td><td class="hot">412 Oak St</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="vo">"One: the <mark>date</mark>, the business <mark>purpose</mark>, and the <mark>destination</mark>."</p>
+  <p class="notes"><b>Motion:</b> the car pulls up to a green pin labelled "412 Oak St" and the pin drops in. The log below fills in three cells, each word typed as Ava says it: Nov 20 → Listing appt. → 412 Oak St. Each cell gets a soft green wash as it fills.</p>
+  <div class="chips"><span class="chip">Pin drop</span><span class="chip fx">Typewriter</span><span class="chip">Cell wash</span></div>
+</article>
+
+<!-- 5 -->
+<article class="shot" id="s5">
+  <div class="shot-top"><b>05 · Point 2</b><span>0:12.2–0:15.4</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="safe">
+      <div class="sub"><span class="num">2</span>Start + end miles</div>
+    </div>
+    <div class="card" style="left:8%; right:8%; top:25%; padding:4cqw; display:flex; flex-direction:column; gap:3cqw">
+      <div style="display:flex; justify-content:space-between; align-items:center"><span class="tag" style="color:#5f6b72">Start</span><span class="odo"><span>4</span><span>8</span><span>2</span><span>1</span><span class="r">0</span></span></div>
+      <div style="display:flex; justify-content:space-between; align-items:center"><span class="tag" style="color:#5f6b72">End</span><span class="odo"><span>4</span><span>8</span><span>2</span><span>3</span><span class="r">6</span></span></div>
+    </div>
+    <div class="card log" style="top:57%">
+      <table>
+        <tr><th>Date</th><th>Start</th><th>End</th><th style="text-align:right">Miles</th></tr>
+        <tr><td>Nov 20</td><td class="hot">48,210</td><td class="hot">48,236</td><td class="mi hot">26</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="vo">"Two: the <mark>starting and ending</mark> odometer miles."</p>
+  <p class="notes"><b>Motion:</b> the log slides left to show its next columns. Two odometer readings appear: Start 48,210, then the drums roll up to End 48,236. Both numbers drop into the log, and "26" lands in the Miles column with a short shine sweep.</p>
+  <div class="chips"><span class="chip">Log slide</span><span class="chip fx">Odometer roll</span><span class="chip fx">Shine sweep</span></div>
+</article>
+
+<!-- 6 -->
+<article class="shot" id="s6">
+  <div class="shot-top"><b>06 · Point 3 · App</b><span>0:15.4–0:20.0</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="safe" style="top:9%">
+      <div class="sub"><span class="num">3</span>A mileage app logs it for you</div>
+    </div>
+    <div class="phone" style="top:25%">
+      <div class="scr">
+        <div class="bar">Trips <small>NOV 2026</small></div>
+        <div class="trip swipe"><div class="t1"><span>412 Oak St</span><span>26 mi</span></div><div class="t2">Nov 20 · 9:12 AM</div><span class="pill">Business ✓</span></div>
+        <div class="trip"><div class="t1"><span>Title office</span><span>11 mi</span></div><div class="t2">Nov 19 · 2:40 PM</div><span class="pill">Business</span></div>
+        <div class="trip"><div class="t1"><span>Grocery</span><span>4 mi</span></div><div class="t2">Nov 19 · 6:05 PM</div><span class="pill p">Personal</span></div>
+        <div class="trip"><div class="t1"><span>Open house</span><span>18 mi</span></div><div class="t2">Nov 17 · 1:00 PM</div><span class="pill">Business</span></div>
+        <div class="tot"><span>BUSINESS · NOV</span><b>55 mi</b></div>
+      </div>
+    </div>
+  </div>
+  <p class="vo">"Three: a <mark>mileage-tracking app</mark> logs each trip as you drive. One swipe tags it <mark>'Business.'</mark>"</p>
+  <p class="notes"><b>Motion:</b> the map route shrinks into a phone screen (an icon-to-card morph). The new trip appears at the top as "Unsorted", then a swipe right turns its tag green "Business ✓". The other trips settle into Business or Personal, and the monthly business total rolls up to 55 mi. The phone is a flat generic UI, not a real app's brand.</p>
+  <div class="chips"><span class="chip">Map → phone morph</span><span class="chip">Swipe-to-tag</span><span class="chip fx">Odometer roll</span></div>
+</article>
+
+<!-- 7 -->
+<article class="shot" id="s7">
+  <div class="shot-top"><b>07 · Point 4 · Records</b><span>0:20.0–0:23.8</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="safe">
+      <div class="sub"><span class="num">4</span>Kept with your business records</div>
+    </div>
+    <div class="folder" style="top:42%">
+      <div class="paper" style="left:8%; top:-16cqw; width:30cqw; transform:rotate(-6deg)"><b>Receipts</b>Gas · Nov<i></i><i style="width:70%"></i></div>
+      <div class="paper" style="right:8%; top:-20cqw; width:32cqw; transform:rotate(4deg); box-shadow:0 0 0 .6cqw #8CC040, 0 1.4cqw 3cqw #34475422"><b>Mileage log</b>Nov 2026 · 55 mi<i></i><i style="width:60%"></i></div>
+      <div class="lbl">BUSINESS RECORDS · 2026</div>
+    </div>
+  </div>
+  <p class="vo">"Four: the log is kept with your <mark>business records</mark>, right next to the <mark>receipts</mark>."</p>
+  <p class="notes"><b>Motion:</b> the phone screen exports as a paper "Mileage log" sheet that floats down beside a "Receipts" sheet. Both slide into a soft teal records folder labelled "Business Records · 2026", and the folder closes gently.</p>
+  <div class="chips"><span class="chip">Paper float + file</span><span class="chip fx">Fade-up lines</span></div>
+</article>
+
+<!-- 8 -->
+<article class="shot" id="s8">
+  <div class="shot-top"><b>08 · Commute fact<i class="op">OPTIONAL</i></b><span>0:23.8–0:28.4</span></div>
+  <div class="frame">
+    <img class="logo" src="clear-financials-logo.png" alt="">
+    <div class="safe">
+      <span class="tag">Good to know</span>
+      <div class="cap sm">Home → regular office is <span class="hl s">commuting</span></div>
+    </div>
+    <div class="map" style="top:32%; left:14%; right:14%" data-map="commute"></div>
+    <div class="card" style="left:8%; right:8%; bottom:7%; padding:3cqw 4cqw; display:flex; justify-content:space-between; align-items:center">
+      <div><div class="tag" style="color:#5f6b72">Daily commute</div><div style="font-family:var(--display); font-weight:800; font-size:5.4cqw"><span class="strike">Business miles</span></div></div>
+      <span style="font-family:var(--mono); font-size:2.8cqw; color:#5f6b72">usually<br>doesn't count</span>
+    </div>
+  </div>
+  <p class="vo">"Oh, and the daily drive from home to a regular office? That's <mark>commuting</mark>, and it usually <mark>doesn't count</mark>."</p>
+  <p class="notes"><b>Motion:</b> the map returns with a grey dashed route from a house icon to an office icon. The route stays grey and doesn't turn green. On a frosted card, "Business miles" gets a slate strike-through as Ava says "doesn't count". Source: IRS Pub 463.</p>
+  <div class="chips"><span class="chip">Grey route draw</span><span class="chip fx">Strike and replace</span></div>
+</article>
+
+<!-- 9 -->
+<article class="shot" id="s9">
+  <div class="shot-top"><b>09 · End card</b><span>0:28.4–~0:32</span></div>
+  <div class="frame">
+    <div class="end">
+      <div class="disc"><img src="clear-financials-logo.png" alt="Clear Financials logo"></div>
+      <div class="cap sm"><span class="hl">Save this</span> before your next business trip</div>
+      <span class="bm"><svg viewBox="0 0 24 24" fill="#8CC040"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved</span>
+    </div>
+  </div>
+  <p class="vo">"<mark>Save this</mark> before your next business trip!"</p>
+  <p class="notes"><b>Motion:</b> the last card morphs into the white logo circle as the previous line ends, with no blank pause. The caption fades up, then a bookmark chip pops in and fills green on "Save". It holds about 1.5 s with a gentle float while the music fades. There is no website on the card.</p>
+  <div class="chips"><span class="chip">Card → logo circle</span><span class="chip fx">Fade-up lines</span><span class="chip">Bookmark fill</span></div>
+</article>
+
+</div>
+</section>
+
+<section class="todo">
+  <h2 style="margin:0">Before "go"</h2>
+  <ol>
+    <li>Approve the script, or edit any lines. Script file: <code>VO/VO 15 Script - Mileage Tracking.txt</code>.</li>
+    <li>Keep or cut optional shot 8 (the commuting fact). With it the reel runs ~31 s; without it, ~27.5 s.</li>
+    <li>VO: should I generate it with the same Ava vlogger settings as Payroll Frequency, or will you supply a recording?</li>
+    <li>Music: MBG 2 (as in Payroll Frequency) or MBG 1?</li>
+  </ol>
+</section>
+
+</div>
+<script>
+// Flat street-map plates. drive = route in progress; arrive = route done, pin at Oak St; commute = grey home→office route.
+const ROUTE="M14 84 L14 62 L40 62 L40 38 L70 38 L70 18 L86 18";
+const streets=()=>{let s="";for(let x=14;x<=86;x+=12)s+=`<line x1="${x}" y1="0" x2="${x}" y2="100" stroke="#eef2f3" stroke-width="3"/>`;
+  for(let y=6;y<=96;y+=11)s+=`<line x1="0" y1="${y}" x2="100" y2="${y}" stroke="#eef2f3" stroke-width="3"/>`;
+  return s+`<rect x="44" y="64" width="22" height="14" rx="3" fill="#AFE2E355"/><rect x="74" y="50" width="16" height="24" rx="3" fill="#8CC04022"/>`};
+const car=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-5" y="-3" width="10" height="6" rx="2" fill="#344754"/><rect x="0" y="-2.2" width="3" height="4.4" rx="1" fill="#AFE2E3"/></g>`;
+const pin=(x,y,c,label)=>`<g transform="translate(${x} ${y})"><path d="M0 0 C-5 -6 -5 -12 0 -12 C5 -12 5 -6 0 0Z" fill="${c}"/><circle cy="-8" r="1.8" fill="#fff"/>${label?`<rect x="-30" y="-3" width="30" height="7" rx="3.5" fill="#fff" stroke="#8CC040" stroke-width=".6"/><text x="-15" y="2" text-anchor="middle" font-size="4" font-family="IBM Plex Mono,monospace" fill="#344754">${label}</text>`:""}</g>`;
+const PLATES={
+  drive:`${streets()}<path d="${ROUTE}" fill="none" stroke="#BCBEC0" stroke-width="2.2" stroke-dasharray="3 3" stroke-linecap="round"/><path d="M14 84 L14 62 L40 62 L40 38 L56 38" fill="none" stroke="#8CC040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="84" r="2.6" fill="#344754"/>${pin(86,18,"#87C1BF")}${car(56,38,0)}`,
+  arrive:`${streets()}<path d="${ROUTE}" fill="none" stroke="#8CC040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="84" r="2.6" fill="#344754"/>${car(80,18,0)}${pin(86,18,"#8CC040","412 Oak St")}`,
+  commute:`${streets()}<path d="M20 80 L20 50 L64 50 L64 26" fill="none" stroke="#9aa4a9" stroke-width="2.4" stroke-dasharray="3 3" stroke-linecap="round"/>
+    <g transform="translate(20 84)"><path d="M-6 0 V-7 L0 -12 L6 -7 V0Z" fill="#344754"/><rect x="-1.6" y="-4" width="3.2" height="4" fill="#fff"/></g><text x="20" y="94" text-anchor="middle" font-size="4" font-family="IBM Plex Mono,monospace" fill="#5f6b72">HOME</text>
+    <g transform="translate(64 22)"><rect x="-6" y="-14" width="12" height="14" rx="1" fill="#87C1BF"/>${[...Array(6)].map((_,i)=>`<rect x="${-4+(i%2)*5}" y="${-12+Math.floor(i/2)*4}" width="3" height="2" fill="#fff"/>`).join("")}</g><text x="64" y="14" text-anchor="middle" font-size="4" font-family="IBM Plex Mono,monospace" fill="#5f6b72">OFFICE</text>`
+};
+document.querySelectorAll(".map").forEach(m=>{m.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#fff"/>${PLATES[m.dataset.map]}</svg>`});
+</script>
+</body>
+</html>

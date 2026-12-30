@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Separate Business Bank Account Storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Poppins:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#EAEDF2; --paper:#F8F9FA; --ink:#344754; --muted:#5f6b72; --rule:#BCBEC0;
+  --accent:#2f6f6c; --accent-soft:#AFE2E3; --go:#5f8f22;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root{--bg:#1d272e; --paper:#26333c; --ink:#EAEDF2; --muted:#a4b1b8; --rule:#3b4a54; --accent:#AFE2E3; --accent-soft:#2c4d52; --go:#8CC040; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:14px; line-height:1.5; padding:32px 16px 64px}
+.wrap{max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:40px}
+header{display:flex; flex-direction:column; gap:14px}
+.brandrow{display:flex; align-items:center; gap:12px}
+.brandrow img{width:60px; height:auto}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+h1{font-family:var(--display); font-weight:800; font-size:clamp(30px,5vw,50px); line-height:1.03; letter-spacing:-.02em; margin:0; text-wrap:balance}
+h1 em{font-style:normal; color:var(--go)}
+.lede{max-width:76ch; color:var(--muted); margin:0; font-size:15px}
+.spec{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border:1px solid var(--rule); border-radius:10px; background:var(--paper); overflow:hidden; margin:0}
+.spec div{padding:12px 14px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); margin:0 -1px -1px 0; min-width:0}
+.spec dt{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted)}
+.spec dd{margin:2px 0 0; font-weight:600}
+section > h2{font-family:var(--display); font-size:22px; font-weight:700; margin:0 0 6px; letter-spacing:-.01em}
+section > p.sub{margin:0 0 14px; color:var(--muted); max-width:76ch}
+.two{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:24px; align-items:start}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.script{background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:20px 22px; display:flex; flex-direction:column; gap:10px}
+.script p{margin:0; font-size:16px; line-height:1.65}
+.script .dir{font-size:13px; color:var(--muted); border-top:1px solid var(--rule); padding-top:10px}
+.script b{color:var(--go)}
+.why{background:var(--paper); border:1px solid var(--rule); border-left:4px solid var(--accent); border-radius:10px; padding:16px 18px}
+.why h3{margin:0 0 6px; font-family:var(--display); font-size:16px}
+.why table{width:100%; border-collapse:collapse; font-size:13px}
+.why td{padding:6px 6px; border-top:1px solid var(--rule); vertical-align:top}
+.why td:first-child{color:var(--muted); text-decoration:line-through; width:46%}
+.voices{display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:12px}
+.voice{background:var(--paper); border:1px solid var(--rule); border-radius:10px; padding:12px 14px; display:flex; flex-direction:column; gap:6px}
+.voice.pick{border-color:var(--go); box-shadow:0 0 0 1px var(--go)}
+.voice header{flex-direction:row; justify-content:space-between; align-items:baseline; gap:8px}
+.voice b{font-family:var(--display); font-size:16px}
+.voice small{font-family:var(--mono); font-size:11px; color:var(--muted)}
+.voice p{margin:0; font-size:13px; color:var(--muted)}
+.voice audio{width:100%; height:34px}
+.tag{font-family:var(--mono); font-size:10px; color:#fff; background:var(--go); border-radius:99px; padding:1px 8px}
+.timeline-bar{position:sticky; top:0; z-index:20; background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; box-shadow:0 6px 20px rgba(52,71,84,.12)}
+.timeline-bar small{color:var(--muted); font-size:12px}
+.timeline{display:flex; height:26px; border-radius:6px; overflow:hidden; background:var(--bg)}
+.timeline a{display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; border-right:1px solid var(--paper); background:var(--accent-soft); color:var(--ink); font-family:var(--mono); font-size:11px; text-decoration:none}
+.timeline a:nth-child(odd){filter:brightness(.94)}
+.timeline a:hover{background:var(--go); color:#fff}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:26px}
+.shot{display:flex; flex-direction:column; gap:10px; scroll-margin-top:90px}
+.shot-top{display:flex; justify-content:space-between; align-items:baseline; font-family:var(--mono); font-size:12px; color:var(--muted)}
+.shot-top b{font-family:var(--display); font-size:18px; color:var(--ink)}
+.frame{aspect-ratio:9/16; width:100%; border-radius:14px; overflow:hidden; background:#fff; border:1px solid var(--rule); box-shadow:0 10px 26px rgba(52,71,84,.14)}
+.frame svg{display:block; width:100%; height:100%}
+.vo{margin:0; font-size:14.5px; line-height:1.5; font-style:italic}
+.vo mark{background:var(--accent-soft); color:inherit; padding:0 3px; border-radius:3px; font-style:normal}
+.notes{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:4px; font-size:13px; color:var(--muted)}
+.notes li b{color:var(--ink); font-weight:600; font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.05em; margin-right:4px}
+.refbox{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px}
+.refbox div{background:var(--paper); border:1px solid var(--rule); border-radius:10px; padding:12px 14px; font-size:13px}
+.refbox b{display:block; font-family:var(--display); font-size:15px; margin-bottom:2px}
+.post{background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:16px 20px; max-width:76ch}
+.post p{margin:0 0 6px}
+footer{color:var(--muted); font-size:13px; border-top:1px solid var(--rule); padding-top:16px}
+/* SVG text */
+.t{font-family:Poppins,"Segoe UI",sans-serif}
+.t:not([fill]){fill:#344754}
+.shot-top span{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brandrow"><img src="clear-financials-logo.png" alt="Clear Financials logo"><span class="eyebrow">Clear Financials · Week 2 · Fri, Nov 27 · Bookkeeping · Storyboard v1</span></div>
+  <h1>Why You Need a <em>Separate</em> Business Bank Account</h1>
+  <p class="lede">A fast 30-second reel in the Ref3 style: a clean white stage, flat outlined illustrations that open out of a single line, circle-framed icons, dashed connectors and labels that ripple in letter by letter. One tangled bank statement (coffee, groceries, printer ink and a client payment all mixed together) splits into two clean accounts, and each transaction slides into its own lane. The four points then land one after another, with a number chip each. Logo flat, no mascot, no subtitles (only key words pop), and it ends on a "Save this" bookmark.</p>
+  <dl class="spec">
+    <div><dt>Format</dt><dd>Reel 9:16 · 1080×1920</dd></div>
+    <div><dt>Length</dt><dd>~33 s · 9 shots</dd></div>
+    <div><dt>VO</dt><dd>VO 17 · 88 words · 7 takes</dd></div>
+    <div><dt>Music</dt><dd>MBG 1 at 0.11 (upbeat)</dd></div>
+    <div><dt>Look</dt><dd>Ref3 flat white stage, CF colors</dd></div>
+    <div><dt>Pace</dt><dd>Snappy: 0.4 s pops, 0.5 s soft cuts</dd></div>
+  </dl>
+</header>
+
+<section>
+  <h2>VO script: punchier, less robotic</h2>
+  <p class="sub">Written the way a person talks to camera, not the way a brochure reads: short questions, quick answers, contractions and one casual opener. Each of the four points from the calendar row is still covered.</p>
+  <div class="two">
+    <div class="script">
+      <p>Okay, real talk. Coffee, groceries, printer ink, a client payment... all in <b>one account</b>? Yeah. That's where the <b>mess</b> starts.</p>
+      <p>Here's the fix. Open a <b>separate business bank account</b>.</p>
+      <p>Now every sale and every expense lands in its own lane. So tracking? <b>Easy.</b></p>
+      <p>Tax time? Your records are <b>already clean</b>. No more digging through personal charges.</p>
+      <p>Lenders and clients? They see a <b>real, organized business</b>.</p>
+      <p>And those hours you spend sorting every month? You <b>get them back</b>.</p>
+      <p>One account. <b>Huge difference.</b> Save this for your next bank visit!</p>
+      <p class="dir">Saved as <code>VO/VO 17 Script - Separate Bank Account.txt</code>. Bold = the words that pop on screen. Alternative hooks if you want to swap the first line: "Quick question: is your coffee on your business statement?" or "Raise your hand if your groceries and your printer ink live in the same account."</p>
+    </div>
+    <div class="why">
+      <h3>What changed to make it sound human</h3>
+      <table>
+        <tr><td>Using one account for everything? Here's why it gets messy.</td><td>"Okay, real talk." plus real items people buy, then "Yeah."</td></tr>
+        <tr><td>Easier to track business income and expenses</td><td>"Every sale and every expense lands in its own lane. So tracking? Easy."</td></tr>
+        <tr><td>Cleaner records at tax time</td><td>"Tax time? Already clean. No more digging through personal charges."</td></tr>
+        <tr><td>Looks more professional to lenders and clients</td><td>"They see a real, organized business."</td></tr>
+        <tr><td>Saves hours of sorting</td><td>"Those hours you spend sorting? You get them back."</td></tr>
+      </table>
+      <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">Questions followed by quick answers create the rhythm. Pauses are left at the voice's natural pace, with nothing padded, because padded gaps made earlier takes sound like AI.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Voice options (VO 17)</h2>
+  <p class="sub">All seven read the same script. Files are in <code>VO/VO 17 Voice Options/</code>. The "energetic" takes are pushed faster and slightly higher than the Week 1 reels so they feel like a creator talking, not a narrator.</p>
+  <div class="voices" id="voices"></div>
+</section>
+
+<section>
+  <h2>Ref3 traits carried over</h2>
+  <div class="refbox">
+    <div><b>Open out of a line</b>Every object starts as a short horizontal line with a green dash and unfolds upward, as Ref3's laptop and spreadsheet do.</div>
+    <div><b>Circle frames</b>Icons sit inside thin drawn-on circles (lender, client, clock), as Ref3 frames its accountant and banks.</div>
+    <div><b>Wavy and dashed connectors</b>Transactions travel along dashed paths, and the "mess" is a scribbled wavy line, like Ref3's data-transfer squiggle.</div>
+    <div><b>Label ripple</b>Labels ("Personal", "Business") ripple letter by letter with a short green underline.</div>
+    <div><b>Logo corner</b>A small flat logo sits top-left on every shot, the way Ref3 keeps its brand bug.</div>
+    <div><b>Energy upgrade</b>It moves faster than Ref3: overshoot pops (scale 0→1.08→1), quick slides with motion trails and a light camera push on every hit word.</div>
+  </div>
+</section>
+
+<div class="timeline-bar">
+  <div class="timeline" id="tl"></div>
+  <small>Times are estimated on the "Andrew energetic" take (32.8 s + 0.3 s lead-in + 1.5 s tail). The final cuts land on the pauses of whichever take you pick.</small>
+</div>
+
+<section>
+  <h2>Shots</h2>
+  <div class="grid" id="shots"></div>
+</section>
+
+<section>
+  <h2>Post copy (from the calendar)</h2>
+  <div class="post">
+    <p><b>Hook:</b> Using one account for everything? Here's why it gets messy.</p>
+    <p><b>Caption:</b> Mixing personal and business money makes bookkeeping harder than it needs to be. One simple change makes a big difference. #SmallBusinessTips #Bookkeeping</p>
+    <p style="margin:0"><b>CTA:</b> Save this for your next bank visit</p>
+  </div>
+</section>
+
+<footer>Next: pick a voice (and a hook line if you want to swap it), tell me any changes, then type <b>"go"</b> and I'll render it.</footer>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- icons, drawn at ~24x24 centred on 0,0 -->
+    <g id="i-coffee" fill="none" stroke="#344754" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M-8 -4h13v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z" fill="#F8F9FA"/><path d="M5 -1h2a3 3 0 0 1 0 6h-2"/><path d="M-4 -11c-1 2 1 3 0 5M0 -11c-1 2 1 3 0 5"/></g>
+    <g id="i-cart" fill="none" stroke="#344754" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M-11 -8h4l3 12h12l3-9h-16" /><circle cx="-2" cy="8" r="2" fill="#344754"/><circle cx="7" cy="8" r="2" fill="#344754"/></g>
+    <g id="i-print" fill="none" stroke="#344754" stroke-width="2" stroke-linejoin="round"><rect x="-6" y="-11" width="12" height="7" fill="#F8F9FA"/><rect x="-11" y="-4" width="22" height="10" rx="2" fill="#AFE2E3"/><rect x="-6" y="2" width="12" height="9" fill="#F8F9FA"/></g>
+    <g id="i-cash" fill="none" stroke="#344754" stroke-width="2" stroke-linejoin="round"><rect x="-11" y="-7" width="22" height="14" rx="2" fill="#8CC040"/><circle r="4" fill="#F8F9FA"/></g>
+    <g id="i-bank" fill="none" stroke="#344754" stroke-width="2" stroke-linejoin="round"><path d="M-12 -4l12-8 12 8z" fill="#87C1BF"/><path d="M-8 -2v9M-3 -2v9M3 -2v9M8 -2v9"/><path d="M-12 9h24"/></g>
+    <g id="i-person" fill="none" stroke="#344754" stroke-width="2"><circle cy="-5" r="5" fill="#F8F9FA"/><path d="M-10 11a10 9 0 0 1 20 0z" fill="#87C1BF"/></g>
+    <g id="i-check"><circle r="9" fill="#8CC040"/><path d="M-4 0l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="logo"><image href="clear-financials-logo.png" x="0" y="0" width="34" height="34"/><text x="40" y="15" class="t" font-size="9.5" font-weight="700">Clear Financials</text><text x="40" y="26" class="t" font-size="7" fill="#87C1BF">Bookkeeping</text></g>
+    <g id="ground"><line x1="70" x2="290" y1="0" y2="0" stroke="#BCBEC0" stroke-width="2" stroke-linecap="round"/><line x1="166" x2="194" y1="0" y2="0" stroke="#8CC040" stroke-width="3" stroke-linecap="round"/></g>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#87C1BF"/></marker>
+  </defs>
+</svg>
+
+<script>
+const VO_DIR = "../../VO/VO 17 Voice Options/30s version/";
+const voices = [
+  ["Andrew energetic","32.8 s","Warm, confident guy-next-door creator. Natural rhythm on the questions.",true],
+  ["Andrew hype","31.6 s","Same voice, faster and brighter. Lands closest to 30 s.",false],
+  ["Brian energetic","33.6 s","Casual and friendly. Sounds like he's talking to one viewer.",false],
+  ["Emma energetic","33.4 s","Bright, upbeat female creator. Crisp on 'Easy.' and 'Huge difference.'",false],
+  ["Ava energetic","34.4 s","Expressive female creator, most smile in the voice.",false],
+  ["Aria upbeat","37.0 s","The voice you chose for Mileage Tracking, sped up. Polished but runs ~4 s long.",false],
+  ["Christopher upbeat","37.3 s","Deeper male narrator, sped up. More 'announcer' than 'creator'; also long.",false],
+];
+document.getElementById("voices").innerHTML = voices.map(([n,d,p,pick])=>`
+  <div class="voice${pick?' pick':''}"><header><b>${n}</b><small>${d}${pick?' <span class="tag">my pick</span>':''}</small></header>
+  <p>${p}</p><audio controls preload="none" src="${VO_DIR}VO 17 - ${n}.mp3"></audio></div>`).join("");
+
+/* ---------- frame helpers (360x640 stage) ---------- */
+const W = s => `<svg viewBox="0 0 360 640" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="640" fill="#fff"/><use href="#logo" transform="translate(18 18)"/>${s}</svg>`;
+const pill = (x,y,txt,fill="#AFE2E3",col="#344754",fs=22) => { const w = txt.length*fs*0.6+28; return `<g transform="translate(${x-w/2} ${y})"><rect width="${w}" height="${fs+18}" rx="8" fill="${fill}"/><text x="${w/2}" y="${fs+3}" text-anchor="middle" class="t" font-size="${fs}" font-weight="700" fill="${col}">${txt}</text></g>`; };
+const chip = (x,y,n) => `<g transform="translate(${x} ${y})"><circle r="17" fill="#344754"/><text y="7" text-anchor="middle" class="t" font-size="19" font-weight="700" fill="#fff">${n}</text></g>`;
+const ann = (x,y,txt) => `<text x="${x}" y="${y}" class="t" font-size="10" fill="#87C1BF" font-family="IBM Plex Mono" text-anchor="middle">${txt}</text>`;
+const row = (x,y,icon,label,amt,col="#344754",fade=1,w=200,fs=12) => `<g transform="translate(${x} ${y})" opacity="${fade}"><rect width="${w}" height="34" rx="6" fill="#F8F9FA" stroke="#EAEDF2"/><use href="#${icon}" transform="translate(${fs<12?17:20} 17) scale(${fs<12?.6:.75})"/><text x="${fs<12?34:40}" y="22" class="t" font-size="${fs}" font-weight="500">${label}</text><text x="${w-10}" y="22" text-anchor="end" class="t" font-size="${fs}" font-weight="700" fill="${col}">${amt}</text></g>`;
+const card = (x,y,w,h,title,fill,body="") => `<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="12" fill="#fff" stroke="#344754" stroke-width="2"/><rect width="${w}" height="34" rx="12" fill="${fill}"/><rect y="22" width="${w}" height="12" fill="${fill}"/><text x="${w/2}" y="23" text-anchor="middle" class="t" font-size="13" font-weight="700" fill="#fff">${title}</text>${body}</g>`;
+
+const statement = (tilt=0, messy=false) => `
+<g transform="translate(70 150) rotate(${tilt} 110 140)">
+  <rect width="220" height="290" rx="10" fill="#fff" stroke="#344754" stroke-width="2"/>
+  <rect width="220" height="40" rx="10" fill="#87C1BF"/><rect y="28" width="220" height="12" fill="#87C1BF"/>
+  <text x="14" y="26" class="t" font-size="13" font-weight="700" fill="#fff">CHECKING ••4821</text>
+  ${row(10,54,"i-coffee","Coffee shop","-$4.50")}
+  ${row(10,96,"i-cart","Groceries","-$86.20")}
+  ${row(10,138,"i-print","Printer ink","-$42.99")}
+  ${row(10,180,"i-cash","Client payment","+$1,200","#5f8f22")}
+  ${row(10,222,"i-cart","Gas + snacks","-$61.75")}
+  ${messy?`<path d="M20 70c40-30 60 60 100 10s40 90 80 40-70 60-120 20 20 100 90 80-140-20-130 50" fill="none" stroke="#424143" stroke-width="2.2" opacity=".7"/>`:""}
+</g>`;
+
+const shots = [
+ { t:"0.0–5.5", n:"Hook: one tangled account",
+   vo:`Okay, real talk. Coffee, groceries, printer ink, a client payment... all in <mark>one account</mark>?`,
+   svg: W(`${statement(0)}
+     <use href="#ground" transform="translate(0 470)"/>
+     ${pill(180,500,"ONE account?")}
+     <path d="M48 190 q-20 60 8 120" fill="none" stroke="#8CC040" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 7"/>
+     ${ann(180,600,"rows drop in on each item named")}`),
+   cam:"Ground line draws, statement unfolds up out of it (0.5 s, overshoot). Slow push-in 100→106%.",
+   motion:"Each row slides in from the right exactly as its item is spoken (Coffee, Groceries, Printer ink, Client payment). On 'one account?' the pill pops with a bounce and the camera nudges 2%.",
+   text:"Pop word: ONE account?" },
+ { t:"5.5–7.8", n:"The mess",
+   vo:`Yeah. That's where the <mark>mess</mark> starts.`,
+   svg: W(`${statement(-6,true)}
+     <g transform="translate(286 160)"><circle r="26" fill="#fff" stroke="#344754" stroke-width="2"/><text y="10" text-anchor="middle" class="t" font-size="28" font-weight="700" fill="#E8A33D">?</text></g>
+     <use href="#ground" transform="translate(0 470)"/>
+     ${pill(180,500,"MESSY","#344754","#fff",24)}
+     ${ann(180,600,"scribble draws on · statement wobbles")}`),
+   cam:"Quick 3° tilt with a small shake on 'Yeah.' (0.3 s).",
+   motion:"A dark scribble draws across the rows (like Ref3's wavy line). Rows jitter out of order. A '?' circle draws on top-right.",
+   text:"Pop word: MESSY (dark pill)" },
+ { t:"7.8–11.1", n:"The fix: split into two",
+   vo:`Here's the fix. Open a <mark>separate business bank account</mark>.`,
+   svg: W(`<use href="#i-bank" transform="translate(180 150) scale(2.2)"/>
+     <path d="M150 182 L95 240 M210 182 L265 240" stroke="#87C1BF" stroke-width="2" stroke-dasharray="5 6" fill="none"/>
+     ${card(22,240,146,200,"PERSONAL","#344754",`<text x="73" y="110" text-anchor="middle" class="t" font-size="11" fill="#5f6b72">for life stuff</text>`)}
+     ${card(192,240,146,200,"BUSINESS","#8CC040",`<text x="73" y="110" text-anchor="middle" class="t" font-size="11" fill="#5f6b72">for the business</text>`)}
+     <use href="#ground" transform="translate(0 470)"/>
+     ${pill(180,500,"SEPARATE","#8CC040","#fff",24)}
+     ${ann(180,600,"one card tears into two · labels ripple in")}`),
+   cam:"Hard-ish cut on 'Here's the fix' with a white flash frame (2 frames), then hold.",
+   motion:"The messy statement snaps flat, then splits down the middle into two cards that slide apart. A bank icon drops in above, and dashed lines draw to each card. 'PERSONAL' / 'BUSINESS' ripple in letter by letter.",
+   text:"Pop word: SEPARATE (green)" },
+ { t:"11.1–16.3", n:"Point 1: every transaction in its lane",
+   vo:`Now every sale and every expense lands in its own lane. So tracking? <mark>Easy.</mark>`,
+   svg: W(`${card(22,120,146,300,"PERSONAL","#344754",`${row(8,48,"i-coffee","Coffee","-4.50","#344754",1,130,9)}${row(8,90,"i-cart","Groceries","-86.20","#344754",1,130,9)}${row(8,132,"i-cart","Gas","-61.75","#344754",1,130,9)}`)}
+     ${card(192,120,146,300,"BUSINESS","#8CC040",`${row(8,48,"i-cash","Client pay","+1,200","#5f8f22",1,130,9)}${row(8,90,"i-print","Printer ink","-42.99","#344754",1,130,9)}`)}
+     <g opacity=".5">${row(115,330,"i-print","Supplies","-18.40","#344754",1,130,9)}</g>
+     <path d="M180 365 C 200 380, 230 330, 250 300" stroke="#87C1BF" stroke-width="2" stroke-dasharray="5 5" fill="none" marker-end="url(#ah)"/>
+     ${chip(46,92,"1")}
+     <use href="#ground" transform="translate(0 470)"/>
+     ${pill(180,500,"Easy to track")}
+     ${ann(180,600,"transactions fly into the right card")}`),
+   cam:"Steady. Small push on 'Easy.'",
+   motion:"Transactions drop from the top one at a time and slide along dashed arcs into the right card with a soft motion trail and a 'tick' (sale → Business, coffee → Personal, ink → Business...). Chip 1 pops in.",
+   text:"Pop words: Easy to track · chip 1" },
+ { t:"16.3–21.1", n:"Point 2: clean at tax time",
+   vo:`Tax time? Your records are <mark>already clean</mark>. No more digging through personal charges.`,
+   svg: W(`<g transform="translate(80 120)">
+       <path d="M0 30h70l14-16h116v250H0z" fill="#AFE2E3" stroke="#344754" stroke-width="2" stroke-linejoin="round"/>
+       <rect x="16" y="46" width="168" height="200" rx="6" fill="#fff" stroke="#344754" stroke-width="2"/>
+       <text x="100" y="72" text-anchor="middle" class="t" font-size="12" font-weight="700">BUSINESS · 2026</text>
+       ${[0,1,2,3].map(i=>`<rect x="30" y="${88+i*34}" width="100" height="10" rx="4" fill="#EAEDF2"/><use href="#i-check" transform="translate(158 ${93+i*34}) scale(.8)"/>`).join("")}
+     </g>
+     <g opacity=".45"><text x="290" y="118" class="t" font-size="11" text-decoration="line-through">Groceries</text><text x="22" y="410" class="t" font-size="11" text-decoration="line-through">Coffee</text></g>
+     ${chip(70,130,"2")}
+     <use href="#ground" transform="translate(0 470)"/>
+     ${pill(180,500,"Already clean")}
+     ${ann(180,600,"personal items get crossed out and float away")}`),
+   cam:"Business card from shot 4 folds into a folder (match cut), zoom 100→104%.",
+   motion:"Checkmarks tick down the list one after another (0.15 s apart). Stray personal items appear, get a quick strike-through and drift off-screen.",
+   text:"Pop words: Already clean · chip 2" },
+ { t:"21.1–24.4", n:"Point 3: lenders and clients",
+   vo:`Lenders and clients? They see a <mark>real, organized business</mark>.`,
+   svg: W(`<g transform="translate(180 250)"><circle r="54" fill="#fff" stroke="#344754" stroke-width="2"/><rect x="-32" y="-22" width="64" height="44" rx="6" fill="#8CC040"/><text y="5" text-anchor="middle" class="t" font-size="10" font-weight="700" fill="#fff">BUSINESS</text></g>
+     <g transform="translate(78 400)"><circle r="38" fill="#fff" stroke="#87C1BF" stroke-width="2.5"/><use href="#i-bank" transform="scale(1.6)"/><text y="58" text-anchor="middle" class="t" font-size="12" font-weight="700">Lender</text></g>
+     <g transform="translate(282 400)"><circle r="38" fill="#fff" stroke="#87C1BF" stroke-width="2.5"/><use href="#i-person" transform="scale(1.7)"/><text y="58" text-anchor="middle" class="t" font-size="12" font-weight="700">Client</text></g>
+     <path d="M140 290 L104 366 M220 290 L256 366" stroke="#87C1BF" stroke-width="2" stroke-dasharray="5 6"/>
+     <use href="#i-check" transform="translate(110 368)"/><use href="#i-check" transform="translate(314 368)"/>
+     ${chip(118,196,"3")}
+     ${pill(180,500,"Looks professional")}
+     ${ann(180,600,"circles draw on · dashed lines connect")}`),
+   cam:"Pull back slightly as the circles appear (zoom 106→100%).",
+   motion:"The center circle draws on (Ref3 style), then Lender and Client circles pop in, connected by dashed lines that draw outward. Green checks bounce on both.",
+   text:"Pop words: Looks professional · chip 3" },
+ { t:"24.4–28.9", n:"Point 4: hours back",
+   vo:`And those hours you spend sorting every month? You <mark>get them back</mark>.`,
+   svg: W(`<g transform="translate(180 270)"><circle r="92" fill="#fff" stroke="#344754" stroke-width="3"/>
+       ${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<line x1="${Math.sin(a)*78}" y1="${-Math.cos(a)*78}" x2="${Math.sin(a)*86}" y2="${-Math.cos(a)*86}" stroke="#344754" stroke-width="2"/>`}).join("")}
+       <path d="M0 0 L0 -60" stroke="#344754" stroke-width="4" stroke-linecap="round"/><path d="M0 0 L-44 -22" stroke="#8CC040" stroke-width="4" stroke-linecap="round"/><circle r="5" fill="#344754"/>
+       <path d="M30 -112 A118 118 0 0 0 -100 -60" fill="none" stroke="#8CC040" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#ah)"/>
+     </g>
+     ${chip(70,170,"4")}
+     <g opacity=".5"><rect x="250" y="390" width="70" height="48" rx="6" fill="#EAEDF2" stroke="#BCBEC0"/><text x="285" y="419" text-anchor="middle" class="t" font-size="10">sorting…</text></g>
+     <use href="#ground" transform="translate(0 470)"/>
+     ${pill(180,500,"Hours back")}
+     ${ann(180,600,"clock spins forward, then rewinds")}`),
+   cam:"Slight push-in while the hands spin.",
+   motion:"On 'hours you spend sorting' the hands whirl forward while a pile of statements stacks up beside it. On 'get them back' the pile vanishes and the hands rewind along a green arrow with a whoosh.",
+   text:"Pop words: Hours back · chip 4" },
+ { t:"28.9–30.4", n:"Recap: before vs after",
+   vo:`One account. <mark>Huge difference.</mark>`,
+   svg: W(`<line x1="180" y1="120" x2="180" y2="450" stroke="#BCBEC0" stroke-width="2" stroke-dasharray="4 6"/>
+     <g transform="translate(18 170) rotate(-5 70 100)" opacity=".75"><rect width="140" height="200" rx="8" fill="#fff" stroke="#344754" stroke-width="2"/><rect width="140" height="28" rx="8" fill="#BCBEC0"/>${[0,1,2,3,4].map(i=>`<rect x="12" y="${44+i*28}" width="${80+(i%3)*14}" height="12" rx="4" fill="#EAEDF2"/>`).join("")}<path d="M10 60c30-20 40 50 70 10s30 70 50 30-60 40-100 10" fill="none" stroke="#424143" stroke-width="2" opacity=".7"/></g>
+     <g transform="translate(196 150)"><rect width="146" height="100" rx="10" fill="#fff" stroke="#344754" stroke-width="2"/><rect width="146" height="26" rx="10" fill="#344754"/><text x="73" y="18" text-anchor="middle" class="t" font-size="11" font-weight="700" fill="#fff">PERSONAL</text>
+       <rect y="120" width="146" height="100" rx="10" fill="#fff" stroke="#344754" stroke-width="2"/><rect y="120" width="146" height="26" rx="10" fill="#8CC040"/><text x="73" y="138" text-anchor="middle" class="t" font-size="11" font-weight="700" fill="#fff">BUSINESS</text>
+       ${[0,1].map(i=>`<rect x="12" y="${40+i*22}" width="90" height="10" rx="4" fill="#EAEDF2"/><rect x="12" y="${160+i*22}" width="90" height="10" rx="4" fill="#EAEDF2"/>`).join("")}</g>
+     <text x="88" y="410" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#5f6b72">before</text><text x="269" y="410" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#5f8f22">after</text>
+     <use href="#ground" transform="translate(0 470)"/>
+     ${pill(180,500,"Huge difference","#8CC040","#fff",22)}`),
+   cam:"Wipe left-to-right along the dashed divider (0.5 s).",
+   motion:"Split screen as the brief asks: tangled statement on the left, two clean accounts on the right. 'One account.' highlights the left, 'Huge difference' lights the right.",
+   text:"Pop words: Huge difference" },
+ { t:"30.4–34.5", n:"End card: save it",
+   vo:`Save this for your next <mark>bank visit</mark>!`,
+   svg: `<svg viewBox="0 0 360 640" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="640" fill="#fff"/>
+     <image href="clear-financials-logo.png" x="120" y="170" width="120" height="120"/>
+     <text x="180" y="322" text-anchor="middle" class="t" font-size="22" font-weight="700">Clear Financials</text>
+     <line x1="150" x2="210" y1="338" y2="338" stroke="#8CC040" stroke-width="3" stroke-linecap="round"/>
+     <g transform="translate(180 420)"><path d="M-16 -26h32v52l-16-12-16 12z" fill="#8CC040"/></g>
+     <text x="180" y="482" text-anchor="middle" class="t" font-size="17" font-weight="600">Save this for your</text>
+     <text x="180" y="506" text-anchor="middle" class="t" font-size="17" font-weight="700" fill="#5f8f22">next bank visit</text>
+     ${ann(180,600,"logo flat · bookmark drops + bounces")}</svg>`,
+   cam:"The Business card shrinks into the logo circle (morph, no blank frame). Gentle float for the ~1.5 s tail.",
+   motion:"Logo settles flat with the name rippling in. A green bookmark drops in and bounces once on 'Save this'. No website, no pitch.",
+   text:"Save this for your next bank visit" },
+];
+
+const total = 34.5;
+document.getElementById("tl").innerHTML = shots.map((s,i)=>{const [a,b]=s.t.split("–").map(Number);return `<a href="#s${i+1}" style="flex:${b-a}" title="${s.n}">${i+1}</a>`}).join("");
+document.getElementById("shots").innerHTML = shots.map((s,i)=>`
+  <article class="shot" id="s${i+1}">
+    <div class="shot-top"><b>${i+1}. ${s.n}</b><span>${s.t} s</span></div>
+    <div class="frame">${s.svg}</div>
+    <p class="vo">"${s.vo}"</p>
+    <ul class="notes"><li><b>Camera</b>${s.cam}</li><li><b>Motion</b>${s.motion}</li><li><b>Text</b>${s.text}</li></ul>
+  </article>`).join("");
+</script>
+</body>
+</html>

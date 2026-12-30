@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Record Keeping Storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Oswald:wght@500;700&display=swap">
+<style>
+/* Production sheet: header, spec strip, Ref 5 translation table, script, sticky timeline, then acts of 9:16 frames with notes. */
+:root{
+  --bg:#EAEDF2; --paper:#F8F9FA; --ink:#344754; --muted:#5f6b72; --rule:#BCBEC0;
+  --accent:#2f6f6c; --accent-soft:#AFE2E3; --go:#5f8f22;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --cond:"Oswald","Arial Narrow",sans-serif;
+  /* footage palette: fixed, the video is always dark */
+  --v-void:#0c161c; --v-deep:#152530; --v-slate:#344754; --v-aqua:#AFE2E3; --v-teal:#87C1BF; --v-green:#8CC040; --v-white:#F8F9FA;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d272e; --paper:#26333c; --ink:#EAEDF2; --muted:#a4b1b8; --rule:#3b4a54; --accent:#AFE2E3; --accent-soft:#2c4d52; --go:#8CC040; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d272e; --paper:#26333c; --ink:#EAEDF2; --muted:#a4b1b8; --rule:#3b4a54; --accent:#AFE2E3; --accent-soft:#2c4d52; --go:#8CC040; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:14px; line-height:1.5; padding:32px 16px 64px}
+.wrap{max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:40px}
+header{display:flex; flex-direction:column; gap:14px}
+.brandrow{display:flex; align-items:center; gap:12px}
+.brandrow img{width:60px; height:auto}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+h1{font-family:var(--display); font-weight:800; font-size:clamp(30px,5vw,50px); line-height:1.03; letter-spacing:-.02em; margin:0; text-wrap:balance}
+h1 em{font-style:normal; color:var(--go)}
+.lede{max-width:72ch; color:var(--muted); margin:0; font-size:15px}
+.spec{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border:1px solid var(--rule); border-radius:10px; background:var(--paper); overflow:hidden; margin:0}
+.spec div{padding:12px 14px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); margin:0 -1px -1px 0; min-width:0}
+.spec dt{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted)}
+.spec dd{margin:2px 0 0; font-weight:600}
+section > h2,.act-head h2{font-family:var(--display); font-size:22px; font-weight:700; margin:0 0 10px; letter-spacing:-.01em}
+.mapwrap{overflow-x:auto; border:1px solid var(--rule); border-radius:10px}
+table{width:100%; border-collapse:collapse; background:var(--paper)}
+th{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); text-align:left; font-weight:500}
+th,td{padding:10px 14px; border-bottom:1px solid var(--rule); vertical-align:top; min-width:180px}
+tr:last-child td{border-bottom:0}
+.script{background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:20px 22px; display:flex; flex-direction:column; gap:10px; max-width:74ch}
+.script p{margin:0; font-size:16px; line-height:1.65}
+.script .dir{font-size:13px; color:var(--muted); border-top:1px solid var(--rule); padding-top:10px}
+.timeline-bar{position:sticky; top:0; z-index:20; background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; box-shadow:0 6px 20px rgba(52,71,84,.12)}
+.timeline-bar small{color:var(--muted); font-size:12px}
+.timeline{display:flex; height:26px; border-radius:6px; overflow:hidden; background:var(--bg)}
+.timeline a{display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; border-right:1px solid var(--paper); background:var(--accent-soft); color:var(--ink); font-family:var(--mono); font-size:11px; text-decoration:none}
+.timeline a:nth-child(odd){filter:brightness(.94)}
+.timeline a:hover{background:var(--go); color:#fff}
+.act{display:flex; flex-direction:column; gap:16px}
+.act-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; border-bottom:1px solid var(--rule); padding-bottom:8px}
+.act-head h2{margin:0}
+.act-head span{font-family:var(--mono); font-size:12px; color:var(--muted)}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:22px}
+.shot{display:flex; flex-direction:column; gap:10px; scroll-margin-top:90px}
+.shot-top{display:flex; justify-content:space-between; align-items:baseline; font-family:var(--mono); font-size:12px; color:var(--muted)}
+.shot-top b{font-family:var(--display); font-size:18px; color:var(--ink)}
+.vo{margin:0; font-size:14.5px; line-height:1.5}
+.vo mark{background:var(--accent-soft); color:inherit; padding:0 3px; border-radius:3px}
+.notes{margin:0; font-size:13px; color:var(--muted)}
+.notes b{color:var(--ink); font-weight:600}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{font-family:var(--mono); font-size:11px; border:1px solid var(--rule); border-radius:99px; padding:1px 8px; color:var(--muted); background:var(--paper)}
+.chip.ref{border-color:var(--accent); color:var(--accent)}
+.todo{background:var(--paper); border:1px solid var(--rule); border-left:4px solid var(--go); border-radius:10px; padding:16px 18px}
+.todo ol{margin:6px 0 0; padding-left:20px}
+.todo li{margin:4px 0}
+
+/* ===== the 9:16 frames (video footage) ===== */
+.frame{position:relative; aspect-ratio:9/16; border-radius:12px; overflow:hidden; container-type:inline-size; background:radial-gradient(120% 80% at 50% 30%, var(--v-deep), var(--v-void) 70%); color:var(--v-white); font-family:var(--body); box-shadow:0 10px 30px rgba(12,22,28,.25)}
+.frame .stars{position:absolute; inset:0; background-image:radial-gradient(1px 1px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 72% 12%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 42%,#AFE2E388,transparent),radial-gradient(1px 1px at 86% 60%,#fff6,transparent),radial-gradient(1px 1px at 22% 74%,#fff5,transparent),radial-gradient(1.5px 1.5px at 60% 86%,#AFE2E377,transparent),radial-gradient(1px 1px at 92% 30%,#fff6,transparent)}
+.frame .floor{position:absolute; left:-40%; right:-40%; bottom:-6%; height:46%; transform:perspective(60cqw) rotateX(62deg); transform-origin:bottom; background-image:linear-gradient(#87C1BF55 1px,transparent 1px),linear-gradient(90deg,#87C1BF55 1px,transparent 1px); background-size:7cqw 7cqw; mask-image:linear-gradient(transparent,#000 60%)}
+.frame .ph{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:saturate(.55) brightness(.5) contrast(1.15)}
+.frame .grade{position:absolute; inset:0; background:linear-gradient(180deg,#0c161c33,#0c161c00 40%,#0c161ccc), linear-gradient(120deg,#1e5a6a66,#0c161c00 60%); mix-blend-mode:normal}
+.frame .rim{position:absolute; inset:0; background:radial-gradient(60% 30% at 80% 0%,#87C1BF44,transparent 70%)}
+.frame .safe{position:absolute; left:8%; right:8%; top:15%; bottom:12%; display:flex; flex-direction:column; justify-content:flex-end; gap:3cqw}
+.frame .safe.mid{justify-content:center; align-items:center; text-align:center}
+.frame .safe.top{justify-content:flex-start}
+.cap{font-family:var(--cond); font-weight:700; text-transform:uppercase; line-height:1.02; letter-spacing:.01em; font-size:10.5cqw; text-shadow:0 2px 14px #0009}
+.cap.sm{font-size:7.5cqw; line-height:1.14}
+.cap .g{color:var(--v-green)}
+.cap .a{color:var(--v-aqua)}
+.hl{display:inline; background:var(--v-green); color:#0c161c; padding:0 1.5cqw; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+.chrome{font-family:var(--cond); font-weight:700; text-transform:uppercase; font-size:11.5cqw; line-height:1; background:linear-gradient(180deg,#fff 0%,#cfd8dc 45%,#7d8f99 52%,#e9eef0 100%); -webkit-background-clip:text; background-clip:text; color:transparent; transform:perspective(80cqw) rotateY(-10deg); transform-origin:left; padding-right:2cqw; filter:drop-shadow(0 0 8px #AFE2E355)}
+.badge{position:absolute; top:6%; left:8%; font-family:var(--cond); font-weight:700; font-size:7cqw; color:var(--v-green); letter-spacing:.06em}
+.badge span{display:block; font-family:var(--mono); font-weight:400; font-size:3.4cqw; color:var(--v-aqua); letter-spacing:.08em}
+.glass{background:linear-gradient(160deg,#AFE2E322,#87C1BF0d); border:1px solid #AFE2E366; border-radius:3cqw; box-shadow:0 0 6cqw #87C1BF33, inset 0 0 4cqw #AFE2E311; backdrop-filter:blur(4px); padding:4cqw}
+.glass h4{margin:0 0 2cqw; font-family:var(--cond); font-weight:500; font-size:5cqw; letter-spacing:.06em; text-transform:uppercase; color:var(--v-aqua)}
+.row{display:flex; justify-content:space-between; font-family:var(--mono); font-size:3.6cqw; padding:1.2cqw 0; border-bottom:1px solid #AFE2E322}
+.tick{color:var(--v-green)}
+.flag{color:#f0b45a}
+.lbl{font-family:var(--mono); font-size:3.2cqw; letter-spacing:.06em; text-transform:uppercase; color:var(--v-aqua)}
+.cursor{display:inline-block; width:.6cqw; height:1em; background:var(--v-green); vertical-align:-.15em; margin-left:.5cqw}
+.wm{position:absolute; right:5%; bottom:3.5%; width:9cqw; opacity:.85}
+.trans{position:absolute; left:0; right:0; bottom:0; padding:2cqw 4cqw; background:#0c161cd9; font-family:var(--mono); font-size:3.1cqw; color:var(--v-aqua); letter-spacing:.03em}
+.abs{position:absolute}
+.split{position:absolute; inset:0; display:grid; grid-template-rows:1fr 1fr; gap:1.2cqw; background:#000}
+.split div{position:relative; overflow:hidden}
+.warp{position:absolute; inset:0; background:repeating-conic-gradient(from 0deg at 50% 45%, #AFE2E300 0deg 3deg, #AFE2E355 3deg 3.4deg, #AFE2E300 3.4deg 7deg); mask-image:radial-gradient(circle at 50% 45%, transparent 8%, #000 70%)}
+.paper{position:absolute; width:12cqw; height:15cqw; background:#e9eef0; border-radius:.6cqw; box-shadow:0 0 3cqw #AFE2E366}
+.paper::after{content:""; position:absolute; inset:18% 16%; background:repeating-linear-gradient(#9aa6ad 0 1px,transparent 1px 2.4cqw)}
+.orb{position:absolute; left:50%; top:50%; width:24cqw; height:24cqw; transform:translate(-50%,-50%); border-radius:50%; background:radial-gradient(circle at 40% 35%,#fff,#AFE2E3 25%,#87C1BF 50%,#87C1BF00 72%); box-shadow:0 0 14cqw #87C1BFaa}
+.ring{position:absolute; left:50%; top:50%; border:1px solid #AFE2E377; border-radius:50%; transform:translate(-50%,-50%) rotateX(68deg)}
+.node{position:absolute; transform:translate(-50%,-50%); width:15cqw; text-align:center; font-family:var(--mono); font-size:2.7cqw; color:var(--v-aqua); text-transform:uppercase; letter-spacing:.04em}
+.node i{display:grid; place-items:center; margin:0 auto 1cqw; width:11cqw; height:11cqw; border-radius:50%; border:1px solid #AFE2E3aa; background:#152530cc; box-shadow:0 0 4cqw #87C1BF55; font-style:normal; font-size:5cqw; color:var(--v-white)}
+.drum{display:inline-grid; place-items:center; width:18cqw; height:24cqw; background:linear-gradient(180deg,#0c161c,#2b3d48 30%,#4d6270 50%,#2b3d48 70%,#0c161c); border-radius:2cqw; font-family:var(--cond); font-weight:700; font-size:16cqw; color:var(--v-white); box-shadow:inset 0 0 3cqw #000, 0 0 5cqw #87C1BF33}
+.fc{position:absolute; transform:translate(-50%,-50%); text-align:center; font-family:var(--mono); font-size:3cqw; color:var(--v-aqua)}
+.fc i{display:grid; place-items:center; margin:0 auto 1.2cqw; width:15cqw; height:15cqw; border-radius:2.4cqw; border:1px solid #AFE2E399; background:#152530; font-style:normal; font-size:6.5cqw; color:var(--v-white); box-shadow:0 0 4cqw #87C1BF44}
+.fc.on i{border-color:var(--v-green); box-shadow:0 0 5cqw #8CC04088}
+.pedestal{position:absolute; left:50%; bottom:36%; width:60cqw; height:12cqw; transform:translateX(-50%); border-radius:50%; background:radial-gradient(closest-side,#fff 0%,#AFE2E3 25%,#87C1BF55 60%,transparent); box-shadow:0 0 12cqw #87C1BF88}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brandrow"><img src="clear-financials-logo.png" alt="Clear Financials logo"><span class="eyebrow">Clear Financials · Video 12 · Storyboard v1 · Nov 11, 2026</span></div>
+  <h1>Your records, <em>one connected system</em></h1>
+  <p class="lede">Built from the post "How do you handle financial documentation and record-keeping for your business? Let's exchange best practices for staying organized!" It is framed for every small business in the US: six habits that hold whether you run a café in Ohio or a crew in Texas. It teaches and does not sell, and it ends on a comment question. The look follows <b>Reference Videos/Ref 5.mp4</b>, recolored from purple and gold into Clear Financials teal and green.</p>
+  <dl class="spec">
+    <div><dt>Format</dt><dd>9:16 · 1080×1920 · 30 fps</dd></div>
+    <div><dt>Length</dt><dd>about 1:25 · 17 shots</dd></div>
+    <div><dt>VO</dt><dd>VO 13 (to record) · 214 words</dd></div>
+    <div><dt>Music</dt><dd>MBG 1 at 0.11, 3 s fade-out</dd></div>
+    <div><dt>Look</dt><dd>Ref 5: dark cinematic + holograms</dd></div>
+    <div><dt>Text</dt><dd>Key words only, no subtitles</dd></div>
+    <div><dt>Mascot / URL</dt><dd>None / none</dd></div>
+  </dl>
+</header>
+
+<section>
+  <h2>How Ref 5 translates</h2>
+  <div class="mapwrap"><table>
+    <thead><tr><th>In Ref 5</th><th>In this video</th></tr></thead>
+    <tbody>
+      <tr><td>Purple and gold palette, deep navy void</td><td>Void #0c161c → Dark Blue Gray #344754, glow in Light Aqua #AFE2E3 and Soft Teal #87C1BF, Green #8CC040 where Ref 5 uses gold</td></tr>
+      <tr><td>Stressed man in a blue-lit office buried in paper; split-screen stacked shots</td><td>CC0 photos graded dark with a teal rim light and a slow push-in. Shot 2 is a stacked split-screen.</td></tr>
+      <tr><td>Condensed chrome type on black: "DISCONNECTED SYSTEMS = MORE MANUAL WORK"</td><td>Shot 5: "SCATTERED RECORDS = MORE MANUAL WORK", in the same tilted chrome treatment</td></tr>
+      <tr><td>Hyperspace warp, then paper storm onto a glowing grid floor</td><td>Shot 6 is the turn from problem to habits. The papers land and snap into six glowing tiles.</td></tr>
+      <tr><td>Glass dashboards joined by glowing connector lines; holo card on a light pedestal</td><td>Habits 1, 3 and 4 (accounts, receipt note, reconciliation)</td></tr>
+      <tr><td>Phone UI close-up · odometer drums · icon flowchart with lighting arrows</td><td>Habit 2 (receipt capture) · habit 6 (3 / 4 / 7 years) · habit 5 (folder system)</td></tr>
+      <tr><td>Orb hub with modules on rings + "ONE CONNECTED BUSINESS SYSTEM"</td><td>Shot 13: six habit icons orbit the orb, with "ONE CONNECTED SYSTEM"</td></tr>
+      <tr><td>Logo reveal on a particle gradient; end card with phone number</td><td>Logo reveal, then "Clear finances. Better decisions." and the comment question. No phone, no URL.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>VO script</h2>
+  <div class="script">
+    <p>Receipts in a shoebox. Invoices buried in your inbox. A spreadsheet nobody has touched since March.</p>
+    <p>From a coffee shop in Ohio to a contractor in Texas, the U.S. has more than thirty-three million small businesses. And at tax time, most of them ask the same question: where are my records?</p>
+    <p>Scattered records mean more manual work. So let's swap what actually works. Six habits.</p>
+    <p>One. Keep business and personal money apart. One business bank account. One business card.</p>
+    <p>Two. Capture receipts the day you get them. A clear photo counts. The IRS accepts digital copies, as long as they're complete and readable.</p>
+    <p>Three. Write down the why. A twenty-four-dollar lunch means nothing in April. "Lunch with supplier, pricing review" does.</p>
+    <p>Four. Reconcile every month. That means matching your books to your bank statement, line by line, so nothing is missing or counted twice.</p>
+    <p>Five. Give every record one home. A folder for the year, then the month, then the type.</p>
+    <p>Six. Know how long to keep it. The IRS generally asks for three years after you file. Payroll records, four. Many owners keep seven to be safe.</p>
+    <p>Put the six together, and scattered paper becomes one connected system. Tax prep goes faster. Loan applications get easier. And your decisions come from real numbers, not guesses.</p>
+    <p>Now it's your turn. What's the one habit that keeps your records organized? Share it in the comments, and let's swap best practices.</p>
+    <p class="dir">Saved as VO/VO 13 Script - Record Keeping.txt. Read it at a natural pace with no added pauses. Facts: the SBA Office of Advocacy counts 34M+ US small businesses, so "more than 33 million" is a safe figure. Record periods come from IRS Pub 583: generally 3 years, employment tax records at least 4. IRS Rev. Proc. 97-22 allows electronic copies of records.</p>
+  </div>
+</section>
+
+<nav class="timeline-bar" aria-label="Shot timeline">
+  <small>Timeline · tap a shot</small>
+  <div class="timeline" id="tl"></div>
+</nav>
+
+<!-- ACT 1 -->
+<section class="act">
+  <div class="act-head"><h2>Act 1: The mess every business knows</h2><span>0:00 – 0:21 · shots 1–5</span></div>
+  <div class="grid">
+
+    <article class="shot" id="s1" data-d="3">
+      <div class="shot-top"><b>01</b><span>0:00 – 0:03</span></div>
+      <div class="frame">
+        <img class="ph" src="photos/signing.jpg" alt=""><div class="grade"></div><div class="rim"></div>
+        <div class="safe"><div class="cap">Receipts in a <span class="hl">shoebox</span></div></div>
+        <div class="trans">IN: cold open · slow push-in 1.00→1.08</div>
+      </div>
+      <p class="vo">"Receipts in a <mark>shoebox</mark>."</p>
+      <p class="notes"><b>Ref 5 0:00.</b> Hands sorting a pile of paper under cool blue light, with a teal rim light from the top right. A loose receipt drifts down through the frame.</p>
+      <div class="chips"><span class="chip ref">Ref 5 · office open</span><span class="chip">photo</span></div>
+    </article>
+
+    <article class="shot" id="s2" data-d="5">
+      <div class="shot-top"><b>02</b><span>0:03 – 0:08</span></div>
+      <div class="frame">
+        <div class="split">
+          <div><img class="ph" src="photos/notes-laptop.jpg" alt=""><div class="grade"></div><div class="abs lbl" style="left:6%;top:12%">Inbox · 1,284 unread</div></div>
+          <div><img class="ph" src="photos/calculator.jpg" alt=""><div class="grade"></div><div class="abs lbl" style="left:6%;bottom:10%">Last edited: <span style="color:#f0b45a">March 3</span></div></div>
+        </div>
+        <div class="safe mid"><div class="cap sm">Nobody's touched it<br>since <span class="hl">March</span></div></div>
+        <div class="trans">CUT: stacked split-screen, top slides down</div>
+      </div>
+      <p class="vo">"Invoices buried in your <mark>inbox</mark>. A spreadsheet nobody has touched since <mark>March</mark>."</p>
+      <p class="notes"><b>Ref 5 0:04.</b> A two-panel split. Top: a laptop inbox with an unread counter rolling up. Bottom: a desk with the calculator, and a "Last edited: March 3" label typing on.</p>
+      <div class="chips"><span class="chip ref">Ref 5 · split-screen</span><span class="chip">typing label</span></div>
+    </article>
+
+    <article class="shot" id="s3" data-d="6">
+      <div class="shot-top"><b>03</b><span>0:08 – 0:14</span></div>
+      <div class="frame">
+        <div class="stars"></div>
+        <svg class="abs" style="left:4%;right:4%;top:24%;width:92%" viewBox="0 0 100 64" aria-hidden="true">
+          <defs><pattern id="dots" width="2" height="2" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".45" fill="#87C1BF"/></pattern>
+          <filter id="glow"><feGaussianBlur stdDeviation=".8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+          <polygon points="8,3 52,3 56,8 62,9 66,7 70,13 74,11 80,7 88,2 92,6 88,12 86,16 82,22 80,28 82,32 76,40 74,46 76,56 73,60 70,52 68,48 60,48 52,50 48,58 44,56 40,48 34,46 24,44 16,40 10,32 4,20 6,8" fill="url(#dots)" stroke="#AFE2E3" stroke-width=".35" opacity=".9"/>
+          <g fill="#8CC040" filter="url(#glow)"><circle cx="68" cy="21" r="1.6"/><circle cx="44" cy="47" r="1.6"/></g>
+          <g fill="#AFE2E3" opacity=".85"><circle cx="11" cy="30" r=".9"/><circle cx="80" cy="14" r=".9"/><circle cx="74" cy="52" r=".9"/><circle cx="59" cy="20" r=".9"/><circle cx="33" cy="25" r=".9"/><circle cx="13" cy="7" r=".9"/><circle cx="71" cy="40" r=".9"/><circle cx="22" cy="38" r=".9"/><circle cx="52" cy="34" r=".9"/></g>
+          <text x="68" y="17" fill="#F8F9FA" font-size="2.6" font-family="IBM Plex Mono" text-anchor="middle">Coffee shop · OH</text>
+          <text x="44" y="43" fill="#F8F9FA" font-size="2.6" font-family="IBM Plex Mono" text-anchor="middle">Contractor · TX</text>
+        </svg>
+        <div class="safe"><div class="cap"><span class="g">33 million+</span><br>small businesses</div></div>
+        <div class="trans">CUT: match-zoom out from a desk into a dot map · pins light up</div>
+      </div>
+      <p class="vo">"From a coffee shop in <mark>Ohio</mark> to a contractor in <mark>Texas</mark>, the U.S. has more than <mark>thirty-three million</mark> small businesses."</p>
+      <p class="notes"><b>New for this video.</b> A hologram US map made of teal dots floats in the dark. The Ohio and Texas pins flare green as they are named, then dozens more pins ripple on from coast to coast. "33 million+" rolls up with an odometer count.</p>
+      <div class="chips"><span class="chip ref">Ref 5 · holo + grid</span><span class="chip">odometer count</span></div>
+    </article>
+
+    <article class="shot" id="s4" data-d="4">
+      <div class="shot-top"><b>04</b><span>0:14 – 0:18</span></div>
+      <div class="frame">
+        <img class="ph" src="photos/phone-call.jpg" alt="" style="object-position:70% 50%"><div class="grade"></div><div class="rim"></div>
+        <div class="abs glass" style="left:8%;right:8%;top:22%;padding:3cqw 4cqw;border-radius:99px;display:flex;gap:2cqw;align-items:center">
+          <span style="font-size:4.5cqw">⌕</span><span style="font-family:var(--mono);font-size:4cqw">where are my records?<span class="cursor"></span></span>
+        </div>
+        <div class="safe"><div class="cap sm">Every tax season.<br><span class="a">Same question.</span></div></div>
+        <div class="trans">CUT: defocus rack onto the search bar</div>
+      </div>
+      <p class="vo">"And at tax time, most of them ask the same question: <mark>where are my records?</mark>"</p>
+      <p class="notes"><b>Ref 5 0:10.</b> An owner on a call looks off-frame, worried. A frosted search bar types the question in front of them, letter by letter, with a green cursor.</p>
+      <div class="chips"><span class="chip ref">Ref 5 · person + UI</span><span class="chip">search-bar type</span></div>
+    </article>
+
+    <article class="shot" id="s5" data-d="3">
+      <div class="shot-top"><b>05</b><span>0:18 – 0:21</span></div>
+      <div class="frame" style="background:#06090b">
+        <div class="stars" style="opacity:.5"></div>
+        <div class="safe" style="justify-content:center"><div class="chrome">Scattered<br>records<br><span style="font-size:.7em">=</span><br>more<br>manual work</div></div>
+        <div class="trans">CUT to black · chrome type slams in line by line</div>
+      </div>
+      <p class="vo">"<mark>Scattered records</mark> mean more <mark>manual work</mark>."</p>
+      <p class="notes"><b>Ref 5 0:12.</b> Tilted condensed chrome type on near-black, with a light sweep across the letters. Each line lands on its stressed word.</p>
+      <div class="chips"><span class="chip ref">Ref 5 · chrome kinetic</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ACT 2 -->
+<section class="act">
+  <div class="act-head"><h2>Act 2: Six habits that work anywhere in the US</h2><span>0:21 – 1:03 · shots 6–12</span></div>
+  <div class="grid">
+
+    <article class="shot" id="s6" data-d="4">
+      <div class="shot-top"><b>06</b><span>0:21 – 0:25</span></div>
+      <div class="frame">
+        <div class="warp"></div><div class="floor"></div>
+        <div class="paper" style="left:14%;top:30%;transform:rotate(-24deg)"></div>
+        <div class="paper" style="left:62%;top:22%;transform:rotate(18deg)"></div>
+        <div class="paper" style="left:40%;top:46%;transform:rotate(-8deg) scale(.8)"></div>
+        <div class="paper" style="left:72%;top:52%;transform:rotate(30deg) scale(.7)"></div>
+        <div class="paper" style="left:8%;top:56%;transform:rotate(12deg) scale(.7)"></div>
+        <div class="safe top" style="top:12%"><div class="cap" style="text-align:center"><span class="g">6</span> habits<br>that work</div></div>
+        <div class="trans">TRANSITION: hyperspace warp → paper storm lands on grid</div>
+      </div>
+      <p class="vo">"So let's swap what actually works. <mark>Six habits.</mark>"</p>
+      <p class="notes"><b>Ref 5 0:16–0:21.</b> The chrome type shatters into streaks and becomes a warp. Papers tumble out of the void onto a glowing teal grid floor, and each one snaps flat into a glowing tile. This is the turn from problem to fix.</p>
+      <div class="chips"><span class="chip ref">Ref 5 · warp + paper storm</span><span class="chip">3D</span></div>
+    </article>
+
+    <article class="shot" id="s7" data-d="5">
+      <div class="shot-top"><b>07</b><span>0:25 – 0:30</span></div>
+      <div class="frame">
+        <div class="stars"></div><div class="floor" style="opacity:.6"></div>
+        <div class="badge">01<span>SEPARATE</span></div>
+        <div class="abs glass" style="left:8%;width:50%;top:24%;transform:perspective(60cqw) rotateY(14deg)">
+          <h4>Business</h4><div class="row"><span>Checking</span><span class="tick">●</span></div><div class="row"><span>Card ••42</span><span class="tick">●</span></div>
+        </div>
+        <div class="abs glass" style="right:8%;width:40%;top:46%;opacity:.55;transform:perspective(60cqw) rotateY(-14deg)">
+          <h4>Personal</h4><div class="row"><span>Groceries</span><span>—</span></div>
+        </div>
+        <svg class="abs" style="left:0;top:0;width:100%;height:100%" viewBox="0 0 90 160" aria-hidden="true"><path d="M30 58 V72 Q30 76 34 76 H58 V82" stroke="#f0b45a" stroke-width=".6" fill="none" stroke-dasharray="2 1.5"/><text x="46" y="74" fill="#f0b45a" font-size="4" text-anchor="middle">✕</text></svg>
+        <div class="safe"><div class="cap sm">Keep business &amp;<br>personal <span class="hl">apart</span></div></div>
+        <div class="trans">IN: tiles rise from the grid into glass cards</div>
+      </div>
+      <p class="vo">"One. Keep business and personal money <mark>apart</mark>. One business bank account. One business card."</p>
+      <p class="notes"><b>Ref 5 0:25.</b> Two glass cards rise out of the grid. A dashed connector between them flickers and cuts with an ✕, and the cards drift apart. The Business card lights green.</p>
+      <div class="chips"><span class="chip ref">Ref 5 · glass dashboards</span><span class="chip">connector line</span></div>
+    </article>
+
+    <article class="shot" id="s8" data-d="7">
+      <div class="shot-top"><b>08</b><span>0:30 – 0:37</span></div>
+      <div class="frame">
+        <img class="ph" src="photos/desk-flatlay.jpg" alt="" style="filter:saturate(.5) brightness(.42) contrast(1.15)"><div class="grade"></div>
+        <div class="badge">02<span>CAPTURE</span></div>
+        <div class="abs" style="left:24%;right:24%;top:24%;height:44%;border:1px solid #AFE2E3aa;border-radius:3cqw;background:#152530dd;box-shadow:0 0 6cqw #87C1BF55;padding:4cqw;display:flex;flex-direction:column;gap:2cqw">
+          <div class="lbl">Receipt · scanned</div>
+          <div style="flex:1;background:#e9eef0;border-radius:1cqw;position:relative;overflow:hidden"><div style="position:absolute;inset:14% 14%;background:repeating-linear-gradient(#9aa6ad 0 1px,transparent 1px 2.6cqw)"></div><div style="position:absolute;left:0;right:0;top:55%;height:.8cqw;background:var(--v-green);box-shadow:0 0 3cqw var(--v-green)"></div></div>
+          <div style="font-family:var(--mono);font-size:3.2cqw" class="tick">✓ Saved · Nov 11</div>
+        </div>
+        <div class="safe"><div class="cap sm">The <span class="hl">same day</span><br><span class="a">A clear photo counts</span></div></div>
+        <div class="trans">CUT: whip from grid to a phone close-up</div>
+      </div>
+      <p class="vo">"Two. Capture receipts <mark>the day you get them</mark>. A clear photo counts. The IRS accepts <mark>digital copies</mark>, as long as they're complete and readable."</p>
+      <p class="notes"><b>Ref 5 0:38.</b> A phone close-up over a desk. The screen shows a receipt under a green scan line, then "✓ Saved · Nov 11" pops in. Small print on screen: "IRS Rev. Proc. 97-22: legible, complete digital copies."</p>
+      <div class="chips"><span class="chip ref">Ref 5 · phone UI</span><span class="chip">scan line</span></div>
+    </article>
+
+    <article class="shot" id="s9" data-d="6">
+      <div class="shot-top"><b>09</b><span>0:37 – 0:43</span></div>
+      <div class="frame">
+        <div class="stars"></div>
+        <div class="badge">03<span>NOTE THE WHY</span></div>
+        <div class="abs glass" style="left:12%;right:12%;top:24%">
+          <h4>Receipt</h4>
+          <div class="row"><span>Diner · Columbus</span><span>$24.00</span></div>
+          <div class="row"><span>Nov 6</span><span>Card ••42</span></div>
+          <div class="lbl" style="margin-top:3cqw">Business purpose</div>
+          <div style="font-family:var(--mono);font-size:3.8cqw;margin-top:1cqw;color:var(--v-white)">Lunch w/ supplier – pricing review<span class="cursor"></span></div>
+        </div>
+        <div class="pedestal"></div>
+        <div class="safe"><div class="cap sm">Write down<br>the <span class="hl">why</span></div></div>
+        <div class="trans">IN: card rises on a light pedestal, slow orbit</div>
+      </div>
+      <p class="vo">"Three. Write down <mark>the why</mark>. A twenty-four-dollar lunch means nothing in April. 'Lunch with supplier, pricing review' does."</p>
+      <p class="notes"><b>Ref 5 0:33.</b> A holo receipt card floats on a glowing pedestal while the camera orbits slowly. It first shows only "$24.00". Then the purpose line types in, and the card's edge turns from grey to green.</p>
+      <div class="chips"><span class="chip ref">Ref 5 · holo pedestal</span><span class="chip">typing cursor</span></div>
+    </article>
+
+    <article class="shot" id="s10" data-d="7">
+      <div class="shot-top"><b>10</b><span>0:43 – 0:50</span></div>
+      <div class="frame">
+        <div class="stars"></div><div class="floor" style="opacity:.5"></div>
+        <div class="badge">04<span>RECONCILE</span></div>
+        <div class="abs glass" style="left:6%;width:41%;top:24%;padding:3cqw">
+          <h4 style="font-size:4cqw">Your books</h4>
+          <div class="row"><span>Rent</span><span>1,800</span></div><div class="row"><span>Supplies</span><span>214</span></div><div class="row"><span>Fuel</span><span>62</span></div><div class="row"><span>Fuel</span><span class="flag">62</span></div>
+        </div>
+        <div class="abs glass" style="right:6%;width:41%;top:24%;padding:3cqw">
+          <h4 style="font-size:4cqw">Bank stmt</h4>
+          <div class="row"><span>Rent</span><span class="tick">✓</span></div><div class="row"><span>Supplies</span><span class="tick">✓</span></div><div class="row"><span>Fuel</span><span class="tick">✓</span></div><div class="row"><span>—</span><span class="flag">2×?</span></div>
+        </div>
+        <div class="safe"><div class="cap sm"><span class="hl">Reconcile</span><br>every month</div></div>
+        <div class="trans">CUT: camera dolly across the dashboards</div>
+      </div>
+      <p class="vo">"Four. <mark>Reconcile</mark> every month. That means matching your books to your bank statement, line by line, so nothing is <mark>missing</mark> or <mark>counted twice</mark>."</p>
+      <p class="notes"><b>Ref 5 0:26.</b> Two glass panels sit side by side. Glowing connector lines run between matching rows and each one ends in a green ✓. The duplicate "Fuel 62" glows amber, then fades out of the books. This is the jargon term of the video, and the VO defines it.</p>
+      <div class="chips"><span class="chip ref">Ref 5 · connector lines</span><span class="chip">term explained</span></div>
+    </article>
+
+    <article class="shot" id="s11" data-d="5">
+      <div class="shot-top"><b>11</b><span>0:50 – 0:55</span></div>
+      <div class="frame">
+        <div class="stars"></div>
+        <div class="badge">05<span>ONE HOME</span></div>
+        <svg class="abs" style="left:0;top:0;width:100%;height:100%" viewBox="0 0 90 160" aria-hidden="true">
+          <g stroke="#8CC040" stroke-width=".6" fill="none"><path d="M45 51 V56"/><path d="M45 75.5 V81 H20 V89"/><path d="M45 81 V89"/><path d="M45 81 H70 V89"/></g>
+        </svg>
+        <div class="fc on" style="left:50%;top:26%"><i>▣</i>2026</div>
+        <div class="fc on" style="left:50%;top:41%"><i>▤</i>November</div>
+        <div class="fc" style="left:22%;top:62%"><i>🧾</i>Receipts</div>
+        <div class="fc" style="left:50%;top:62%"><i>✉</i>Invoices</div>
+        <div class="fc" style="left:78%;top:62%"><i>$</i>Payroll</div>
+        <div class="safe"><div class="cap sm">Year › Month › <span class="hl">Type</span></div></div>
+        <div class="trans">CUT: icons light in sequence along arrows</div>
+      </div>
+      <p class="vo">"Five. Give every record <mark>one home</mark>. A folder for the year, then the month, then the type."</p>
+      <p class="notes"><b>Ref 5 0:44.</b> An icon flowchart. Glowing arrows draw down from 2026 to November, then branch to Receipts, Invoices and Payroll. Each tile lights green as the arrow reaches it.</p>
+      <div class="chips"><span class="chip ref">Ref 5 · icon flowchart</span></div>
+    </article>
+
+    <article class="shot" id="s12" data-d="8">
+      <div class="shot-top"><b>12</b><span>0:55 – 1:03</span></div>
+      <div class="frame">
+        <div class="stars"></div>
+        <div class="badge">06<span>HOW LONG</span></div>
+        <div class="abs" style="left:6%;right:6%;top:26%;display:flex;justify-content:space-between;text-align:center">
+          <div><span class="drum">3</span><div class="lbl" style="margin-top:2cqw">years<br>general</div></div>
+          <div><span class="drum">4</span><div class="lbl" style="margin-top:2cqw">years<br>payroll</div></div>
+          <div><span class="drum" style="color:var(--v-green)">7</span><div class="lbl" style="margin-top:2cqw;color:var(--v-green)">to be<br>safe</div></div>
+        </div>
+        <div class="safe"><div class="cap sm">Know how long<br>to <span class="hl">keep it</span></div></div>
+        <div class="trans">CUT: odometer drums roll and lock one by one</div>
+      </div>
+      <p class="vo">"Six. Know how long to keep it. The IRS generally asks for <mark>three years</mark> after you file. Payroll records, <mark>four</mark>. Many owners keep <mark>seven</mark> to be safe."</p>
+      <p class="notes"><b>Ref 5 0:40.</b> Three metallic odometer drums spin and lock on 3, then 4, then 7, each on its spoken word. The 7 locks in green. Small print on screen: "Source: IRS Publication 583."</p>
+      <div class="chips"><span class="chip ref">Ref 5 · odometer drums</span><span class="chip">3D</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ACT 3 -->
+<section class="act">
+  <div class="act-head"><h2>Act 3: Connected, then your turn</h2><span>1:03 – 1:25 · shots 13–17</span></div>
+  <div class="grid">
+
+    <article class="shot" id="s13" data-d="5">
+      <div class="shot-top"><b>13</b><span>1:03 – 1:08</span></div>
+      <div class="frame">
+        <div class="stars"></div>
+        <div class="ring" style="width:84cqw;height:84cqw"></div><div class="ring" style="width:60cqw;height:60cqw"></div>
+        <div class="orb"></div>
+        <div class="node" style="left:50%;top:30%"><i>⇄</i>Separate</div>
+        <div class="node" style="left:82%;top:40%"><i>📷</i>Capture</div>
+        <div class="node" style="left:82%;top:60%"><i>✎</i>Why</div>
+        <div class="node" style="left:50%;top:70%"><i>✓</i>Reconcile</div>
+        <div class="node" style="left:18%;top:60%"><i>▣</i>One home</div>
+        <div class="node" style="left:18%;top:40%"><i>⧗</i>Retain</div>
+        <div class="safe top" style="top:8%"><div class="cap sm" style="text-align:center">One <span class="g">connected</span><br>system</div></div>
+        <div class="trans">TRANSITION: pull back · six tiles fly into orbit</div>
+      </div>
+      <p class="vo">"Put the six together, and scattered paper becomes <mark>one connected system</mark>."</p>
+      <p class="notes"><b>Ref 5 0:28–0:34.</b> The camera pulls back. All six habit tiles fly in from earlier shots and lock into orbit around a glowing orb, and energy lines pulse from each one into the core. Words reveal one at a time, with "CONNECTED" in green.</p>
+      <div class="chips"><span class="chip ref">Ref 5 · orb hub</span><span class="chip">3D</span></div>
+    </article>
+
+    <article class="shot" id="s14" data-d="7">
+      <div class="shot-top"><b>14</b><span>1:08 – 1:15</span></div>
+      <div class="frame">
+        <img class="ph" src="photos/agent-cafe.jpg" alt="" style="filter:saturate(.7) brightness(.62) contrast(1.1)"><div class="grade"></div><div class="rim"></div>
+        <div class="abs" style="left:8%;right:8%;top:20%;display:flex;flex-direction:column;gap:2.4cqw">
+          <div class="glass" style="padding:2.4cqw 3.4cqw;font-family:var(--mono);font-size:3.6cqw"><span class="tick">✓</span> Faster tax prep</div>
+          <div class="glass" style="padding:2.4cqw 3.4cqw;font-family:var(--mono);font-size:3.6cqw;margin-left:8cqw"><span class="tick">✓</span> Easier loan applications</div>
+          <div class="glass" style="padding:2.4cqw 3.4cqw;font-family:var(--mono);font-size:3.6cqw;margin-left:16cqw"><span class="tick">✓</span> Real numbers</div>
+        </div>
+        <div class="safe"><div class="cap sm">Real numbers,<br><span class="hl">not guesses</span></div></div>
+        <div class="trans">TRANSITION: orb flares to white → lifted, warmer grade</div>
+      </div>
+      <p class="vo">"<mark>Tax prep</mark> goes faster. <mark>Loan applications</mark> get easier. And your decisions come from <mark>real numbers</mark>, not guesses."</p>
+      <p class="notes"><b>Ref 5 0:46–0:50.</b> The light flare resolves into a calm owner working at a laptop, with a warmer and brighter grade (the "after"). Three glass chips stack in, one per benefit.</p>
+      <div class="chips"><span class="chip ref">Ref 5 · office + holo overlay</span></div>
+    </article>
+
+    <article class="shot" id="s15" data-d="4">
+      <div class="shot-top"><b>15</b><span>1:15 – 1:19</span></div>
+      <div class="frame">
+        <img class="ph" src="photos/referral-call.jpg" alt="" style="filter:saturate(.6) brightness(.55) contrast(1.1)"><div class="grade"></div><div class="rim"></div>
+        <div class="safe"><div class="cap">What's <span class="g">your</span><br>#1 habit?</div></div>
+        <div class="trans">CUT: push-in on the owner</div>
+      </div>
+      <p class="vo">"Now it's <mark>your turn</mark>. What's the one habit that keeps your records organized?"</p>
+      <p class="notes"><b>Ref 5 0:52.</b> An owner smiles toward the camera, as if speaking to the viewer. The big question builds word by word in condensed type.</p>
+      <div class="chips"><span class="chip ref">Ref 5 · direct address</span></div>
+    </article>
+
+    <article class="shot" id="s16" data-d="4">
+      <div class="shot-top"><b>16</b><span>1:19 – 1:23</span></div>
+      <div class="frame">
+        <div class="stars"></div><div class="floor" style="opacity:.5"></div>
+        <div class="abs" style="left:8%;right:8%;top:22%;display:flex;flex-direction:column;gap:3cqw">
+          <div class="glass" style="padding:3cqw;font-size:3.6cqw"><b style="color:var(--v-aqua)">Owner · Ohio</b><br>Receipt photo before I leave the lot.</div>
+          <div class="glass" style="padding:3cqw;font-size:3.6cqw;margin-left:10cqw"><b style="color:var(--v-aqua)">Owner · Texas</b><br>Reconcile every first Friday.</div>
+          <div class="glass" style="padding:3cqw;font-size:3.6cqw;border-color:var(--v-green)"><span style="color:var(--v-green)">💬 Your habit…</span><span class="cursor"></span></div>
+        </div>
+        <div class="safe"><div class="cap sm">Let's swap<br><span class="hl">best practices</span></div></div>
+        <div class="trans">CUT: comment cards float up from the grid</div>
+      </div>
+      <p class="vo">"Share it in the <mark>comments</mark>, and let's swap <mark>best practices</mark>."</p>
+      <p class="notes"><b>New for this video.</b> Comment-style glass cards rise, echoing the Ohio and Texas pins from shot 3. They are labelled as example habits, not real reviews. The last card is an empty reply field with a blinking cursor. This is the post's "let's exchange best practices" prompt.</p>
+      <div class="chips"><span class="chip">comment prompt</span><span class="chip">no selling</span></div>
+    </article>
+
+    <article class="shot" id="s17" data-d="3">
+      <div class="shot-top"><b>17</b><span>1:23 – 1:26</span></div>
+      <div class="frame" style="background:radial-gradient(90% 60% at 50% 40%,#344754,#0c161c 75%)">
+        <div class="stars"></div>
+        <div class="safe mid" style="gap:4cqw">
+          <img src="clear-financials-logo.png" alt="Clear Financials logo" style="width:40cqw;filter:drop-shadow(0 0 6cqw #87C1BF88)">
+          <div class="cap sm">Clear finances.<br><span class="g">Better decisions.</span></div>
+          <div class="lbl">What's your #1 habit? ↓</div>
+        </div>
+        <div class="trans">OUT: light sweep across logo · music fades 3 s</div>
+      </div>
+      <p class="vo"><i>(music only)</i></p>
+      <p class="notes"><b>Ref 5 0:54–0:58.</b> The logo assembles from particles with a light sweep, then the sign-off appears with the comment nudge. No URL, no phone number, no offer.</p>
+      <div class="chips"><span class="chip ref">Ref 5 · logo reveal</span><span class="chip">no URL</span></div>
+    </article>
+  </div>
+</section>
+
+<section class="todo">
+  <h2 style="font-family:var(--display);font-size:20px;margin:0">Before "go"</h2>
+  <ol>
+    <li>Approve the script, or send edits. It is 214 words, about 1:25 at a natural pace.</li>
+    <li>Record <b>VO 13</b> from <i>VO/VO 13 Script - Record Keeping.txt</i> and drop it in <i>VO/</i>.</li>
+    <li>Check the look: Ref 5 techniques, recolored purple and gold → teal and green. The photos are reused CC0 stills graded dark. If you want new people shots that are closer to Ref 5's moody office, say so.</li>
+    <li>Then type <b>go</b>.</li>
+  </ol>
+</section>
+
+</div>
+<script>
+(function(){
+  var tl=document.getElementById('tl'); var shots=document.querySelectorAll('.shot');
+  shots.forEach(function(s,i){var a=document.createElement('a'); a.href='#'+s.id; a.textContent=i+1; a.style.flex=s.dataset.d; a.title='Shot '+(i+1)+' · '+s.dataset.d+' s'; tl.appendChild(a);});
+})();
+</script>
+</body>
+</html>

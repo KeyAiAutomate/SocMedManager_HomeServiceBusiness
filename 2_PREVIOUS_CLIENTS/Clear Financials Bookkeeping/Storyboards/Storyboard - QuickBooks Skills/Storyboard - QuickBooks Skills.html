@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 QuickBooks Skills Storyboard (1 min)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#EAEDF2; --paper:#F8F9FA; --ink:#344754; --muted:#5f6b72; --rule:#BCBEC0;
+  --accent:#2f6f6c; --accent-soft:#AFE2E3; --go:#5f8f22; --warn:#a55a1c;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --v-teal:#2f6f6c; --v-deep:rgba(30,72,74,.9); --v-white:#F8F9FA; --v-ink:#344754; --v-green:#8CC040; --v-amber:#c9741f;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:14px; line-height:1.5; padding:32px 16px 64px}
+a{color:var(--accent)}
+.wrap{max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:40px}
+header{display:flex; flex-direction:column; gap:14px}
+.brandrow{display:flex; align-items:center; gap:12px}
+.brandrow img{width:60px; height:auto}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+h1{font-family:var(--display); font-weight:800; font-size:clamp(30px,5vw,50px); line-height:1.03; letter-spacing:-.02em; margin:0; text-wrap:balance}
+h1 em{font-style:normal; color:var(--go)}
+.lede{max-width:74ch; color:var(--muted); margin:0; font-size:15px}
+.spec{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border:1px solid var(--rule); border-radius:10px; background:var(--paper); overflow:hidden; margin:0}
+.spec div{padding:12px 14px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); margin:0 -1px -1px 0; min-width:0}
+.spec dt{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted)}
+.spec dd{margin:2px 0 0; font-weight:600}
+h2.sec{font-family:var(--display); font-size:22px; margin:0 0 12px}
+.script{background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:20px 22px; display:flex; flex-direction:column; gap:12px; max-width:74ch}
+.script p{margin:0; font-size:16px; line-height:1.65}
+.script mark{background:var(--accent-soft); color:inherit; padding:0 3px; border-radius:3px}
+.script .dir{font-size:13px; color:var(--muted); border-top:1px solid var(--rule); padding-top:10px}
+.vwrap{overflow-x:auto}
+.vtable{width:100%; border-collapse:collapse; background:var(--paper); border:1px solid var(--rule)}
+.vtable th{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); text-align:left; font-weight:500}
+.vtable th,.vtable td{padding:10px 14px; border-bottom:1px solid var(--rule); vertical-align:middle}
+.vtable tr:last-child td{border-bottom:0}
+.vtable audio{width:260px; max-width:100%; height:34px}
+.vtable .pick td{background:rgba(140,192,64,.12)}
+.badge{font-family:var(--mono); font-size:10.5px; background:var(--go); color:#fff; padding:1px 7px; border-radius:10px; margin-left:6px}
+.num{font-variant-numeric:tabular-nums; font-family:var(--mono); font-size:13px}
+.timeline-bar{position:sticky; top:0; z-index:20; background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; box-shadow:0 6px 20px rgba(52,71,84,.12)}
+.timeline-bar small{color:var(--muted); font-size:12px}
+.timeline{display:flex; height:26px; border-radius:6px; overflow:hidden; background:var(--bg)}
+.timeline a{height:100%; min-width:0; overflow:hidden; border-right:1px solid var(--paper); background:var(--accent-soft); color:var(--ink); font-family:var(--mono); font-size:10px; display:flex; align-items:center; justify-content:center; text-decoration:none}
+.timeline a.les{background:#87C1BF}
+.timeline a.end{background:var(--rule)}
+.act{display:flex; flex-direction:column; gap:16px}
+.act-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; border-bottom:1px solid var(--rule); padding-bottom:8px}
+.act-head h2{font-family:var(--display); font-size:22px; font-weight:700; margin:0}
+.act-head span{font-family:var(--mono); font-size:12px; color:var(--muted)}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:22px}
+.shot{display:flex; flex-direction:column; gap:10px; min-width:0; scroll-margin-top:90px}
+.shot-top{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-family:var(--mono); font-size:12px; font-variant-numeric:tabular-nums; white-space:nowrap}
+.shot-top b{font-weight:500; overflow:hidden; text-overflow:ellipsis}
+.notes{display:flex; flex-direction:column; gap:7px; margin:0}
+.notes div{display:grid; grid-template-columns:62px 1fr; gap:8px}
+.notes dt{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); padding-top:2px}
+.notes dd{margin:0; min-width:0}
+.notes .vo dd{font-style:italic}
+.todo{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; max-width:78ch}
+.todo b{color:var(--warn)}
+.credits{margin:0; padding-left:18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:4px 24px; font-size:12px; color:var(--muted)}
+
+/* ================= 9:16 frame · Ref 4 look ================= */
+/* Fixed layout grid for every frame:
+   safe area  x 8.3–91.7 %, y 13.5–81.25 %  (dashed line)
+   keyword    one block, top 15.5 %, centred
+   zone       x 10–90 %, y 29–79 %; the main object is centred inside it */
+.frame{position:relative; container-type:inline-size; aspect-ratio:9/16; border-radius:10px; overflow:hidden; background:var(--v-white); isolation:isolate; font-family:var(--body); color:var(--v-ink)}
+.frame.aqua{background:radial-gradient(90% 55% at 15% 12%,#e3f5f5 0,transparent 70%),radial-gradient(80% 60% at 95% 85%,#87C1BF 0,transparent 75%),linear-gradient(160deg,#AFE2E3,#F8F9FA 55%,#AFE2E3)}
+.frame .bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0}
+.frame .bg.soft{filter:blur(7px) saturate(.8); opacity:.5; transform:scale(1.1)}
+.frame .scrim{position:absolute; inset:0; z-index:1; background:linear-gradient(180deg,rgba(20,34,38,.5),rgba(20,34,38,.12) 34%,rgba(20,34,38,.2) 60%,rgba(20,34,38,.55))}
+.frame.light .scrim{background:linear-gradient(180deg,rgba(248,249,250,.9),rgba(248,249,250,.3) 32%,rgba(248,249,250,0) 60%)}
+.frame .safe{position:absolute; inset:13.5% 8.3% 18.75%; border:1px dashed rgba(52,71,84,.22); border-radius:4px; z-index:5; pointer-events:none}
+.frame.photo:not(.light) .safe{border-color:rgba(255,255,255,.3)}
+.frame .tag{position:absolute; left:6px; bottom:6px; z-index:6; font-family:var(--mono); font-size:10px; color:#fff; background:rgba(52,71,84,.78); padding:2px 6px; border-radius:4px}
+.kw{position:absolute; left:10%; right:10%; top:15.5%; z-index:3; font-family:var(--display); font-weight:800; font-size:6.8cqw; line-height:1.2; letter-spacing:-.01em; text-align:center; text-wrap:balance; color:var(--v-ink)}
+.frame.photo:not(.light) .kw{color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.hl{background:var(--v-teal); color:#fff; padding:0 .2em; border-radius:.14em; text-shadow:none; white-space:nowrap}
+.blur{filter:blur(.12em); opacity:.55}
+.blur2{filter:blur(.25em); opacity:.25}
+u{display:inline-block; width:.55cqw; height:1em; background:var(--v-teal); vertical-align:-.12em; margin-left:.4cqw; text-decoration:none; animation:blink 1s steps(2) infinite}
+.zone{position:absolute; z-index:3; left:10%; right:10%; top:29%; bottom:21%; display:flex; flex-direction:column; justify-content:center; gap:3cqw}
+.zone.full{top:15.5%}
+
+/* dark-teal glass stat card */
+.glass{border-radius:5cqw; padding:5cqw 5cqw; background:var(--v-deep); color:#fff; backdrop-filter:blur(8px); box-shadow:0 4cqw 8cqw -3cqw rgba(0,0,0,.6); text-align:center; display:flex; flex-direction:column; align-items:center; gap:1.5cqw}
+.glass .big{font-family:var(--display); font-weight:800; font-size:30cqw; line-height:1.25; font-variant-numeric:tabular-nums}
+.glass .big.money{font-size:15cqw; line-height:1.2}
+.glass .sub{font-size:4.8cqw; line-height:1.3; font-weight:500}
+.glass .split{display:flex; gap:3cqw; justify-content:center; font-size:3.6cqw}
+.glass .split span{background:rgba(255,255,255,.12); border-radius:3cqw; padding:1cqw 2.6cqw; white-space:nowrap}
+.glass svg{width:11cqw; height:11cqw}
+
+/* 3D skill card */
+.stage3d{perspective:120cqw; padding:0 3cqw}
+.lesson{position:relative; transform:rotateY(-14deg) rotateX(6deg); background:linear-gradient(150deg,rgba(47,111,108,.97),rgba(30,72,74,.97)); color:#fff; border-radius:5cqw; padding:6cqw; display:flex; flex-direction:column; gap:2.4cqw; box-shadow:-3cqw 7cqw 12cqw -4cqw rgba(20,40,45,.6), inset 0 0 0 1px rgba(255,255,255,.18)}
+.lesson::after{content:""; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(115deg,rgba(255,255,255,.22),transparent 38%); pointer-events:none}
+.lesson .lab{font-family:var(--mono); font-size:3.6cqw; letter-spacing:.12em; text-transform:uppercase; color:#AFE2E3}
+.lesson .ico{width:14cqw; height:14cqw; border-radius:3.5cqw; background:rgba(255,255,255,.12); display:grid; place-items:center}
+.lesson .ico svg{width:8.5cqw; height:8.5cqw}
+.lesson b{font-family:var(--display); font-size:9.6cqw; line-height:1.25; letter-spacing:-.01em}
+.lesson .what{font-size:4.5cqw; color:#e3f5f5}
+.dots{display:flex; gap:1.6cqw; margin-top:1.5cqw}
+.dots i{flex:1; height:1.3cqw; border-radius:1cqw; background:rgba(255,255,255,.22)}
+.dots i.on{background:var(--v-green)}
+
+/* frosted UI card */
+.frost{border-radius:4cqw; padding:4.4cqw; background:rgba(248,249,250,.95); color:var(--v-ink); backdrop-filter:blur(10px); box-shadow:0 4cqw 9cqw -3cqw rgba(0,0,0,.45); display:flex; flex-direction:column; gap:1.2cqw; font-size:3.7cqw}
+.frost .hd{display:flex; justify-content:space-between; align-items:center; gap:2cqw; font-family:var(--display); font-weight:700; font-size:4.8cqw}
+.frost .hd small{font:500 3cqw var(--mono); color:#5f6b72; white-space:nowrap}
+.frost .hd small.ok{color:#4f7d1c}
+.row{display:grid; grid-template-columns:1fr auto; gap:.5cqw 2cqw; padding:1.7cqw 0; border-bottom:1px solid #dfe4e8; align-items:center}
+.row:last-child{border-bottom:0}
+.row .nm{font-weight:600; white-space:nowrap}
+.row .amt{font-variant-numeric:tabular-nums; font-weight:600; text-align:right; white-space:nowrap}
+.row .amt.in{color:#4f7d1c}
+.row .dt{font-size:3cqw; color:#6d777d; white-space:nowrap}
+.pill{justify-self:end; font:600 3cqw var(--body); padding:.4cqw 2cqw; border-radius:3cqw; background:#EAEDF2; color:#5f6b72; white-space:nowrap}
+.pill.paid{background:#e6f2d4; color:#4f7d1c}
+.pill.open{background:#d9f1f1; color:#2f6f6c}
+.pill.over{background:#fbe6d5; color:#a55a1c}
+.pill.auto{background:#d9f1f1; color:#2f6f6c}
+.row.ghost{opacity:.45}
+.field{display:flex; flex-direction:column; gap:.7cqw; font-size:3.1cqw; color:#5f6b72}
+.field span{font-size:4.2cqw; color:var(--v-ink); background:#fff; border:1px solid #BCBEC0; border-radius:1.6cqw; padding:1.3cqw 2.4cqw; white-space:nowrap}
+.field span.on{border-color:var(--v-teal); box-shadow:0 0 0 1px var(--v-teal)}
+.chip{align-self:flex-start; display:inline-flex; align-items:center; gap:1.4cqw; background:var(--v-green); color:#fff; font-weight:600; font-size:4cqw; padding:1.1cqw 3cqw; border-radius:4cqw; white-space:nowrap}
+.chip svg{width:3.6cqw; height:3.6cqw}
+.tick{display:inline-grid; place-items:center; width:5cqw; height:5cqw; border-radius:50%; background:var(--v-green); flex:none}
+.tick svg{width:3cqw; height:3cqw}
+.btnrow{display:flex; justify-content:flex-end}
+.btn{background:var(--v-teal); color:#fff; font-weight:600; font-size:3.8cqw; padding:1.3cqw 4cqw; border-radius:5cqw; box-shadow:0 0 0 1.4cqw rgba(47,111,108,.18); white-space:nowrap}
+
+/* paper documents */
+.paper{position:relative; background:#fff; color:var(--v-ink); padding:5.5cqw 5.5cqw 4.5cqw; box-shadow:0 5cqw 9cqw -3cqw rgba(30,50,55,.55); display:flex; flex-direction:column; gap:1.5cqw; font-size:3.8cqw}
+.paper b.t{font-family:var(--display); font-size:6.2cqw; letter-spacing:.02em}
+.paper small{font-size:3.1cqw; color:#5f6b72}
+.paper p{margin:0; display:flex; justify-content:space-between; gap:2cqw; border-bottom:1px solid #EAEDF2; padding-bottom:1.4cqw; font-variant-numeric:tabular-nums; white-space:nowrap}
+.paper p small{font-size:3cqw}
+.paper p.tot{font-weight:700; border-bottom:0; font-size:4.3cqw}
+.paper p.net{font-weight:700; border:0; background:#eef6e2; color:#3f6a12; padding:1.4cqw 1.8cqw; border-radius:1.4cqw; font-size:4.4cqw}
+.paper .wm{position:absolute; top:3cqw; right:3cqw; font:500 3cqw var(--mono); color:#6d777d; border:1px solid #BCBEC0; border-radius:3px; padding:0 1.2cqw}
+.rcpt{align-self:flex-end; width:46%; margin-right:3cqw; background:#fff; color:var(--v-ink); padding:3.2cqw; font-size:3.2cqw; line-height:1.35; box-shadow:0 3cqw 6cqw -2cqw rgba(0,0,0,.4); display:flex; flex-direction:column; gap:.8cqw; transform:rotate(-4deg)}
+.rcpt b{font-family:var(--mono); font-size:3.5cqw; letter-spacing:.06em}
+.rcpt span{display:flex; justify-content:space-between; border-top:1px dashed #BCBEC0; padding-top:.8cqw; white-space:nowrap}
+.search{background:#fff; border:1px solid #BCBEC0; border-radius:7cqw; padding:2.2cqw 4cqw; font-size:4.2cqw; display:flex; align-items:center; gap:2cqw; box-shadow:0 3cqw 6cqw -3cqw rgba(0,0,0,.35); white-space:nowrap}
+.search svg{width:4.4cqw; height:4.4cqw; flex:none}
+.seg{display:grid; grid-template-columns:repeat(3,1fr); gap:1.2cqw; background:#EAEDF2; border-radius:2.4cqw; padding:1cqw; font-size:3.4cqw; text-align:center}
+.seg span{padding:1.1cqw 0; border-radius:1.8cqw; white-space:nowrap}
+.seg span.on{background:#fff; color:var(--v-teal); font-weight:600; box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.cmp{gap:2.6cqw}
+.cmp .lbl{display:flex; justify-content:space-between; font-size:3.6cqw; font-variant-numeric:tabular-nums; white-space:nowrap; margin-bottom:1cqw}
+.cmp .lbl b{font-weight:600}
+.bar{height:4cqw; border-radius:2cqw; background:#dfe4e8; overflow:hidden}
+.bar i{display:block; height:100%; border-radius:2cqw; background:#87C1BF}
+.bar i.now{background:var(--v-green)}
+.up{align-self:flex-start; font-weight:600; font-size:3.8cqw; color:#3f6a12; background:#eef6e2; border-radius:3cqw; padding:.8cqw 2.6cqw; white-space:nowrap}
+
+/* recap + end card */
+.mini{display:flex; align-items:center; gap:3cqw; background:rgba(30,72,74,.92); color:#fff; border-radius:3.4cqw; padding:3cqw 3.6cqw; font-weight:600; font-size:4.8cqw; box-shadow:0 3cqw 6cqw -3cqw rgba(0,0,0,.5); white-space:nowrap}
+.mini .ic{width:9cqw; height:9cqw; border-radius:2.4cqw; background:rgba(255,255,255,.12); display:grid; place-items:center; flex:none}
+.mini .ic svg{width:5.4cqw; height:5.4cqw}
+.mini small{font:500 3cqw var(--mono); color:#AFE2E3; letter-spacing:.08em; display:block}
+.mini .tick{margin-left:auto; width:6cqw; height:6cqw}
+.mini .tick svg{width:3.6cqw; height:3.6cqw}
+.course{gap:2.2cqw}
+.course .steps{display:flex; justify-content:space-between; font-size:3.4cqw; color:#5f6b72; white-space:nowrap}
+.pace{display:flex; gap:2cqw; justify-content:center}
+.pace span{font:600 3.8cqw var(--body); background:rgba(248,249,250,.94); color:var(--v-ink); padding:1.1cqw 3.2cqw; border-radius:4cqw; white-space:nowrap; box-shadow:0 2cqw 4cqw -2cqw rgba(0,0,0,.4)}
+.endwrap{align-items:center; text-align:center; gap:5cqw}
+.endwrap img{width:40cqw; height:auto}
+.endwrap .pg{font-family:var(--display); font-weight:800; font-size:7.4cqw; line-height:1.15; text-wrap:balance}
+.endwrap .inv{font-size:5cqw; font-weight:500; line-height:1.35}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.frame *{animation:none !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brandrow"><img src="clear-financials-logo.png" alt="Clear Financials logo"><span class="eyebrow">Clear Financials · Week 3 · Fri, Dec 4 · Educational · v3 (1 min)</span></div>
+  <h1>3 QuickBooks Skills Every Business Owner <em>Should Know</em></h1>
+  <p class="lede">You don't have to be an accountant to understand your QuickBooks. This is the 1-minute version, in the Ref 4 look: real photos of people at work, soft aqua frosted gradients, dark-teal glass cards, paper documents marked "Sample", and keywords that blur into teal boxes. Each skill opens on a tilted 3D skill card. It then gets three short beats: what it is, how it works, and why it matters. It ends on an educational takeaway and a comment question, with no service mention. Every frame uses the same layout grid. The keyword line always sits at the top. The main object is centred in one zone inside the safe area, so nothing is cut at the edges.</p>
+  <dl class="spec">
+    <div><dt>Format</dt><dd>Reel 9:16 · 1080×1920</dd></div>
+    <div><dt>Length</dt><dd>1:00 (VO 57.3 s)</dd></div>
+    <div><dt>Shots</dt><dd>21</dd></div>
+    <div><dt>Look</dt><dd>Ref 4 · realistic photos</dd></div>
+    <div><dt>VO</dt><dd>VO 19 · pick below</dd></div>
+    <div><dt>Music</dt><dd>MBG 1 at 0.11 (or MBG 2)</dd></div>
+    <div><dt>Mascot</dt><dd>None</dd></div>
+    <div><dt>End card</dt><dd>Flat logo + comment question, no URL</dd></div>
+  </dl>
+</header>
+
+<section>
+  <h2 class="sec">Script · VO 19 v3 (183 words)</h2>
+  <div class="script">
+    <p>You don't have to be an <mark>accountant</mark> to understand your <mark>QuickBooks</mark>. You just need <mark>three skills</mark>. Let's go.</p>
+    <p>Skill one: the <mark>bank feed</mark>. Once your bank is <mark>connected</mark>, transactions flow right into QuickBooks. Nothing gets typed in <mark>by hand</mark>. You review each one and give it a <mark>category</mark>. Printer paper? Office supplies. A client payment? <mark>Income</mark>. When every transaction has the right category, your reports <mark>tell the truth</mark>.</p>
+    <p>Skill two: <mark>invoices</mark>. Create one with the customer, the work, and the <mark>due date</mark>. Send it straight from QuickBooks, and it <mark>tracks it</mark> for you. Paid, open, or overdue, all <mark>at a glance</mark>. So you always know <mark>who still owes you</mark>, and how much.</p>
+    <p>Skill three: the <mark>profit and loss</mark> report. It shows money in, money out, and <mark>what's left</mark>. Pick a date range, and it's ready in a <mark>few clicks</mark>. Put this month next to last month, and you can see where your business is <mark>heading</mark>.</p>
+    <p><mark>Three skills</mark>. Bank feed, invoices, profit and loss. Once you know them, your numbers start <mark>making sense</mark>. Which one will you try first? <mark>Tell us in the comments</mark>.</p>
+    <p class="dir">Highlighted words are the only words on screen (no running subtitles). It still covers the brief's three skills, in order, now with one "how it works" beat and one "why it matters" beat each. Purely educational: no service mention or "send us a message" line. It ends on a comment question. The 36 s version is kept as "Storyboard - QuickBooks Skills v1 (36s).html".</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">VO options (1 min)</h2>
+  <div class="vwrap"><table class="vtable">
+    <thead><tr><th>Voice</th><th>Style</th><th>Length</th><th>Listen</th></tr></thead>
+    <tbody>
+      <tr class="pick"><td><b>Andrew</b><span class="badge">suggested</span></td><td>Warm male creator, lively (+17%)</td><td class="num">57.3 s</td><td><audio controls preload="none" src="../../VO/VO%2019%20Voice%20Options/VO%2019%20-%20Andrew%20lively.mp3"></audio></td></tr>
+      <tr><td><b>Emma</b></td><td>Bright female creator, upbeat (+13%)</td><td class="num">57.1 s</td><td><audio controls preload="none" src="../../VO/VO%2019%20Voice%20Options/VO%2019%20-%20Emma%20lively.mp3"></audio></td></tr>
+      <tr><td><b>Brian</b></td><td>Casual male creator, relaxed (+22%)</td><td class="num">57.1 s</td><td><audio controls preload="none" src="../../VO/VO%2019%20Voice%20Options/VO%2019%20-%20Brian%20lively.mp3"></audio></td></tr>
+      <tr><td><b>Aria</b></td><td>Polished female narrator (+36%)</td><td class="num">58.7 s</td><td><audio controls preload="none" src="../../VO/VO%2019%20Voice%20Options/VO%2019%20-%20Aria%20narrator.mp3"></audio></td></tr>
+      <tr><td><b>Ava</b></td><td>Friendly female creator, energetic (+24%)</td><td class="num">57.7 s</td><td><audio controls preload="none" src="../../VO/VO%2019%20Voice%20Options/VO%2019%20-%20Ava%20lively.mp3"></audio></td></tr>
+      <tr><td><b>Christopher</b></td><td>Steady male narrator (+38%)</td><td class="num">59.0 s</td><td><audio controls preload="none" src="../../VO/VO%2019%20Voice%20Options/VO%2019%20-%20Christopher%20narrator.mp3"></audio></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<div class="timeline-bar" aria-label="Shot timeline">
+  <small>Timeline · 0:00 – 1:00 · cuts timed to the Andrew take (other voices shift by under 1.5 s; cuts are re-timed to the chosen take at render)</small>
+  <nav class="timeline">
+    <a href="#s1" style="flex:1.40">1</a><a href="#s2" style="flex:1.60">2</a><a href="#s3" style="flex:2.23">3</a>
+    <a class="les" href="#s4" style="flex:1.74">4</a><a href="#s5" style="flex:4.55">5</a><a href="#s6" style="flex:1.63">6</a><a href="#s7" style="flex:4.16">7</a><a href="#s8" style="flex:1.74">8</a><a href="#s9" style="flex:4.03">9</a>
+    <a class="les" href="#s10" style="flex:1.72">10</a><a href="#s11" style="flex:3.26">11</a><a href="#s12" style="flex:2.81">12</a><a href="#s13" style="flex:3.23">13</a><a href="#s14" style="flex:2.70">14</a>
+    <a class="les" href="#s15" style="flex:2.57">15</a><a href="#s16" style="flex:2.86">16</a><a href="#s17" style="flex:2.89">17</a><a href="#s18" style="flex:3.52">18</a>
+    <a href="#s19" style="flex:3.85">19</a><a href="#s20" style="flex:2.74">20</a><a class="end" href="#s21" style="flex:4.77">21</a>
+  </nav>
+</div>
+
+<!-- ================= HOOK ================= -->
+<section class="act">
+  <div class="act-head"><h2>Hook</h2><span>0:00 – 0:05.2 · shots 1–3</span></div>
+  <div class="grid">
+
+    <article class="shot" id="s1">
+      <div class="shot-top"><b>01 · Open</b><span>0:00.0 – 0:01.4</span></div>
+      <div class="frame aqua">
+        <div class="zone full" style="bottom:18.75%">
+          <div class="kw" style="position:static; font-size:8.6cqw">You don't have to be an <span class="hl">accoun<span class="blur">ta</span><span class="blur2">nt</span></span></div>
+        </div>
+        <div class="safe"></div><span class="tag">aqua frosted gradient</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Soft aqua frosted gradient with slowly drifting light. Plain text first, like Ref 4's opening.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"You don't have to be an accountant…"</dd></div>
+        <div><dt>Motion</dt><dd>Words blur in letter by letter; the teal box wipes in behind "accountant".</dd></div>
+        <div><dt>Out</dt><dd>The line fades as the photo defocuses in behind it.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s2">
+      <div class="shot-top"><b>02 · The owner</b><span>0:01.4 – 0:03.0</span></div>
+      <div class="frame photo">
+        <img class="bg" src="photos/owner-desk.jpg" alt="Business owner typing on a laptop at a wooden desk by a bright window" style="object-position:60% 50%">
+        <div class="scrim"></div>
+        <div class="kw">…to understand your <span class="hl">QuickBooks</span></div>
+        <div class="safe"></div><span class="tag">photo · owner at desk</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Real photo: a business owner typing at a wooden desk by a bright window. Slow push in toward the laptop.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"…to understand your QuickBooks."</dd></div>
+        <div><dt>Motion</dt><dd>"QuickBooks" blurs into its teal box.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s3">
+      <div class="shot-top"><b>03 · Three skills</b><span>0:03.0 – 0:05.23</span></div>
+      <div class="frame photo">
+        <img class="bg" src="photos/business-owner.jpg" alt="Business owner with a laptop on his lap" style="object-position:58% 50%">
+        <div class="scrim"></div>
+        <div class="zone">
+          <div class="glass">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#AFE2E3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="24" rx="2.5"/><path d="M2 38h44"/><path d="M15 26l6-6 5 4 8-8"/></svg>
+            <div class="big">3</div>
+            <div class="sub">QuickBooks skills every business owner should know</div>
+          </div>
+        </div>
+        <div class="safe"></div><span class="tag">dark-teal glass card</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Business owner with a laptop, behind Ref 4's dark-teal glass card.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"You just need three skills. Let's go."</dd></div>
+        <div><dt>Motion</dt><dd>The card rises in and the "3" rolls 1 → 2 → 3 like an odometer. On "Let's go" the card tips forward.</dd></div>
+        <div><dt>Out</dt><dd>Card fly-through: the card turns into skill card 1.</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- ================= SKILL 1 ================= -->
+<section class="act">
+  <div class="act-head"><h2>Skill 1 · Bank feed</h2><span>0:05.2 – 0:23.1 · shots 4–9</span></div>
+  <div class="grid">
+
+    <article class="shot" id="s4">
+      <div class="shot-top"><b>04 · Skill card 1</b><span>0:05.23 – 0:06.97</span></div>
+      <div class="frame aqua">
+        <img class="bg soft" src="photos/man-typing.jpg" alt="">
+        <div class="zone"><div class="stage3d"><div class="lesson">
+          <span class="lab">Skill 1 of 3</span>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></svg></span>
+          <b>Bank feed</b>
+          <span class="what">Review &amp; categorize</span>
+          <div class="dots"><i class="on"></i><i></i><i></i></div>
+        </div></div></div>
+        <div class="safe"></div><span class="tag">3D skill card</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Glossy dark-teal 3D skill card with real depth and a soft shadow, floating over the next photo blurred.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Skill one: the bank feed."</dd></div>
+        <div><dt>Motion</dt><dd>The card swings in on Y (‑40° → ‑14°), a sheen sweeps across, and the first progress bar fills green.</dd></div>
+        <div><dt>Out</dt><dd>The card turns edge-on; the photo comes into focus.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s5">
+      <div class="shot-top"><b>05 · Connected</b><span>0:06.97 – 0:11.52</span></div>
+      <div class="frame photo">
+        <img class="bg" src="photos/man-typing.jpg" alt="Man typing on a laptop at a wooden desk" style="object-position:52% 50%">
+        <div class="scrim"></div>
+        <div class="kw">Bank <span class="hl">connected</span></div>
+        <div class="zone"><div class="frost">
+          <div class="hd">Bank feed <small class="ok">● CONNECTED</small></div>
+          <div class="row"><span class="nm">Staples #0421</span><span class="amt">−$42.18</span><span class="dt">Dec 2 · Checking ••4417</span><span class="pill">For review</span></div>
+          <div class="row"><span class="nm">Client payment</span><span class="amt in">+$1,250.00</span><span class="dt">Dec 2 · Checking ••4417</span><span class="pill">For review</span></div>
+          <div class="row ghost"><span class="nm">Shell Oil 1182</span><span class="amt">−$56.40</span><span class="dt">Dec 1 · Card ••9012</span><span class="pill">For review</span></div>
+        </div></div>
+        <div class="safe"></div><span class="tag">photo + frosted bank-feed card</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Real photo: hands on a laptop. A generic frosted bank-feed card floats in front (no real QuickBooks screen or logo).</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Once your bank is connected, transactions flow right into QuickBooks."</dd></div>
+        <div><dt>Motion</dt><dd>On "connected" the green dot pulses once. On "flow", rows drop in one by one from the top with a soft settle.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s6">
+      <div class="shot-top"><b>06 · No typing</b><span>0:11.52 – 0:13.15</span></div>
+      <div class="frame aqua">
+        <div class="kw">Nothing typed <span class="hl">by hand</span></div>
+        <div class="zone"><div class="frost">
+          <div class="hd">Imported today <small>3 NEW</small></div>
+          <div class="row"><span class="nm">Staples #0421</span><span class="amt">−$42.18</span><span class="dt">From bank</span><span class="pill auto">⟳ Auto</span></div>
+          <div class="row"><span class="nm">Client payment</span><span class="amt in">+$1,250.00</span><span class="dt">From bank</span><span class="pill auto">⟳ Auto</span></div>
+          <div class="row"><span class="nm">Shell Oil 1182</span><span class="amt">−$56.40</span><span class="dt">From card</span><span class="pill auto">⟳ Auto</span></div>
+        </div></div>
+        <div class="safe"></div><span class="tag">frosted card on aqua</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>The same card, lifted off the photo onto the aqua background. Each row gets an "Auto" import tag.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Nothing gets typed in by hand."</dd></div>
+        <div><dt>Motion</dt><dd>Defocus transition from the photo. The three "Auto" tags pop in quickly, one after another.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s7">
+      <div class="shot-top"><b>07 · Category</b><span>0:13.15 – 0:17.31</span></div>
+      <div class="frame aqua">
+        <div class="kw">Give each one a <span class="hl">category</span></div>
+        <div class="zone">
+          <div class="rcpt"><b>STAPLES</b>Store 0421 · 12/02<span><i>Printer paper</i><i>38.99</i></span><span><i>Tax</i><i>3.19</i></span><span><b>TOTAL</b><b>42.18</b></span></div>
+          <div class="frost">
+            <div class="row"><span class="nm">Staples #0421</span><span class="amt">−$42.18</span></div>
+            <label class="field">Category<span class="on">Office suppl<u></u></span></label>
+            <span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg>Office supplies</span>
+          </div>
+        </div>
+        <div class="safe"></div><span class="tag">receipt + typing field</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Zoom into the Staples row. A real-looking paper receipt for printer paper sits above the card.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"You review each one and give it a category. Printer paper? Office supplies."</dd></div>
+        <div><dt>Motion</dt><dd>On "Printer paper?" the receipt slides in. The field types "Office supplies" with a cursor, then snaps into a green chip with a tick on "Office supplies."</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s8">
+      <div class="shot-top"><b>08 · Income</b><span>0:17.31 – 0:19.05</span></div>
+      <div class="frame photo">
+        <img class="bg" src="photos/phone-laptop.jpg" alt="Person holding a phone beside a laptop at a wooden desk" style="object-position:38% 50%">
+        <div class="scrim"></div>
+        <div class="kw">A client payment? <span class="hl">Income</span></div>
+        <div class="zone"><div class="frost">
+          <div class="row"><span class="nm">Client payment</span><span class="amt in">+$1,250.00</span><span class="dt">Dec 2 · Checking ••4417</span></div>
+          <label class="field">Category<span class="on">Income</span></label>
+          <span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg>Income</span>
+        </div></div>
+        <div class="safe"></div><span class="tag">photo + frosted card</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Real photo: an owner checking a phone beside a laptop. The client-payment row gets its category.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"A client payment? Income."</dd></div>
+        <div><dt>Motion</dt><dd>Smooth slide from shot 7 (horizontal motion blur). The same chip animation, faster, so it reads as a pattern.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s9">
+      <div class="shot-top"><b>09 · Tell the truth</b><span>0:19.05 – 0:23.08</span></div>
+      <div class="frame photo">
+        <img class="bg" src="photos/businesswoman.jpg" alt="Businesswoman working on a laptop at a table" style="object-position:12% 50%">
+        <div class="scrim"></div>
+        <div class="kw">Reports that <span class="hl">tell the truth</span></div>
+        <div class="zone"><div class="frost">
+          <div class="hd">December so far <small>SAMPLE</small></div>
+          <div class="row"><span class="nm">Income</span><span class="amt in">$1,250.00</span></div>
+          <div class="row"><span class="nm">Office supplies</span><span class="amt">$42.18</span></div>
+          <div class="row"><span class="nm">Fuel</span><span class="amt">$56.40</span></div>
+          <div class="row"><span class="nm">Uncategorized</span><span class="amt in">$0.00 ✓</span></div>
+        </div></div>
+        <div class="safe"></div><span class="tag">photo + summary card</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Real photo: a businesswoman at her laptop. The categorized rows from shots 6–8 slide into a short summary.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"When every transaction has the right category, your reports tell the truth."</dd></div>
+        <div><dt>Motion</dt><dd>Each row slides into its line in the summary. "Uncategorized" counts down to $0.00 and turns green on "truth".</dd></div>
+        <div><dt>Out</dt><dd>Defocus into skill card 2.</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- ================= SKILL 2 ================= -->
+<section class="act">
+  <div class="act-head"><h2>Skill 2 · Invoices</h2><span>0:23.1 – 0:36.8 · shots 10–14</span></div>
+  <div class="grid">
+
+    <article class="shot" id="s10">
+      <div class="shot-top"><b>10 · Skill card 2</b><span>0:23.08 – 0:24.8</span></div>
+      <div class="frame aqua">
+        <img class="bg soft" src="photos/notes-laptop.jpg" alt="">
+        <div class="zone"><div class="stage3d"><div class="lesson">
+          <span class="lab">Skill 2 of 3</span>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 12h7M9 16h5"/></svg></span>
+          <b>Invoices</b>
+          <span class="what">Create, send &amp; track</span>
+          <div class="dots"><i class="on"></i><i class="on"></i><i></i></div>
+        </div></div></div>
+        <div class="safe"></div><span class="tag">3D skill card</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Same 3D card, new icon; the second progress bar fills.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Skill two: invoices."</dd></div>
+        <div><dt>Motion</dt><dd>The card swings in exactly like shot 4 (same position, same angle).</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s11">
+      <div class="shot-top"><b>11 · Create</b><span>0:24.8 – 0:28.06</span></div>
+      <div class="frame aqua">
+        <div class="kw">Customer, work, <span class="hl">due date</span></div>
+        <div class="zone"><div class="frost">
+          <div class="hd">New invoice <small>#1042</small></div>
+          <label class="field">Customer<span>Rivera Design Co.</span></label>
+          <label class="field">Product / service<span>Product photos (10) · $850.00</span></label>
+          <label class="field">Due date<span class="on">Dec 18, 2026<u></u></span></label>
+        </div></div>
+        <div class="safe"></div><span class="tag">frosted invoice form</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>A simple frosted invoice form with three fields (fictional customer).</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Create one with the customer, the work, and the due date."</dd></div>
+        <div><dt>Motion</dt><dd>Each field types in on its word: "customer", "the work", "the due date". The teal focus ring moves down the form.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s12">
+      <div class="shot-top"><b>12 · Send</b><span>0:28.06 – 0:30.87</span></div>
+      <div class="frame photo">
+        <img class="bg" src="photos/notes-laptop.jpg" alt="Man writing notes beside an open laptop" style="object-position:40% 50%">
+        <div class="scrim"></div>
+        <div class="kw">Send it. <span class="hl">Tracked.</span></div>
+        <div class="zone"><div class="paper">
+          <span class="wm">SAMPLE</span>
+          <b class="t">INVOICE</b><small>#1042 · Dec 3, 2026 · Due Dec 18</small>
+          <small>Bill to: Rivera Design Co.</small>
+          <p><span>Product photos (10)</span><span>$850.00</span></p>
+          <p class="tot"><span>Total</span><span>$850.00</span></p>
+          <div class="btnrow"><span class="btn">Send ➜</span></div>
+        </div></div>
+        <div class="safe"></div><span class="tag">photo + paper invoice</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Real photo: an owner writing notes beside a laptop. The finished invoice, marked "Sample", floats in front.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Send it straight from QuickBooks, and it tracks it for you."</dd></div>
+        <div><dt>Motion</dt><dd>The form from shot 11 turns into the paper invoice (same width, same centre). "Send" pulses on "send". On "tracks it" the invoice shrinks into a single row and slides down out of view.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s13">
+      <div class="shot-top"><b>13 · At a glance</b><span>0:30.87 – 0:34.1</span></div>
+      <div class="frame aqua">
+        <div class="kw">All <span class="hl">at a glance</span></div>
+        <div class="zone"><div class="frost">
+          <div class="hd">Invoices <small>DEC 2026</small></div>
+          <div class="row"><span class="nm">#1040 · Harbor Bakery</span><span class="amt">$1,200.00</span><span class="dt">Paid Dec 1</span><span class="pill paid">Paid</span></div>
+          <div class="row"><span class="nm">#1042 · Rivera Design</span><span class="amt">$850.00</span><span class="dt">Due Dec 18</span><span class="pill open">Open</span></div>
+          <div class="row"><span class="nm">#1039 · Lane Fitness</span><span class="amt">$375.00</span><span class="dt">8 days late</span><span class="pill over">Overdue</span></div>
+        </div></div>
+        <div class="safe"></div><span class="tag">frosted invoice list</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Frosted invoice list on aqua (fictional customers). The sent invoice arrives as row #1042.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Paid, open, or overdue, all at a glance."</dd></div>
+        <div><dt>Motion</dt><dd>Each status pill lights up on its word: green "Paid", teal "Open", amber "Overdue". Then the teal box wipes behind "at a glance".</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s14">
+      <div class="shot-top"><b>14 · Who owes you</b><span>0:34.1 – 0:36.8</span></div>
+      <div class="frame photo">
+        <img class="bg" src="photos/man-phone-cafe.jpg" alt="Man checking his phone beside a laptop by a window" style="object-position:62% 50%">
+        <div class="scrim"></div>
+        <div class="kw">Who <span class="hl">still owes you</span></div>
+        <div class="zone"><div class="glass">
+          <div class="sub">Still owed</div>
+          <div class="big money">$1,225.00</div>
+          <div class="split"><span>Open $850</span><span>Overdue $375</span></div>
+        </div></div>
+        <div class="safe"></div><span class="tag">photo + glass total</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Real photo: an owner checking his phone by a window. The dark-teal glass card returns with the total still owed.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"So you always know who still owes you, and how much."</dd></div>
+        <div><dt>Motion</dt><dd>The two small pills fade in first. The total rolls up on an odometer to $1,225.00 on "how much".</dd></div>
+        <div><dt>Out</dt><dd>Defocus into skill card 3.</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- ================= SKILL 3 ================= -->
+<section class="act">
+  <div class="act-head"><h2>Skill 3 · Profit &amp; loss</h2><span>0:36.8 – 0:48.6 · shots 15–18</span></div>
+  <div class="grid">
+
+    <article class="shot" id="s15">
+      <div class="shot-top"><b>15 · Skill card 3</b><span>0:36.8 – 0:39.37</span></div>
+      <div class="frame aqua">
+        <img class="bg soft" src="photos/white-desk.jpg" alt="">
+        <div class="zone"><div class="stage3d"><div class="lesson">
+          <span class="lab">Skill 3 of 3</span>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V5M16 20v-7M22 20H2"/></svg></span>
+          <b>Profit &amp; loss</b>
+          <span class="what">Run the report</span>
+          <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        </div></div></div>
+        <div class="safe"></div><span class="tag">3D skill card</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Third 3D card; all three progress bars green.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Skill three: the profit and loss report."</dd></div>
+        <div><dt>Motion</dt><dd>Same swing-in as shots 4 and 10. On "report" it fades as the desk photo comes into focus.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s16">
+      <div class="shot-top"><b>16 · What's left</b><span>0:39.37 – 0:42.23</span></div>
+      <div class="frame photo light">
+        <img class="bg" src="photos/white-desk.jpg" alt="White desk with notebook, phone, glasses and laptop" style="object-position:78% 50%">
+        <div class="scrim"></div>
+        <div class="kw">In, out, <span class="hl">what's left</span></div>
+        <div class="zone"><div class="paper">
+          <span class="wm">SAMPLE</span>
+          <b class="t">Profit and Loss</b><small>Nov 1 – Nov 30, 2026</small>
+          <p><span>Income <small>· money in</small></span><span>$12,400.00</span></p>
+          <p><span>Expenses <small>· money out</small></span><span>$8,150.00</span></p>
+          <p class="net"><span>Net profit</span><span>$4,250.00</span></p>
+        </div></div>
+        <div class="safe"></div><span class="tag">photo + paper P&amp;L</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Real photo of a clean white desk. A paper report marked "Sample" lies on it.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"It shows money in, money out, and what's left."</dd></div>
+        <div><dt>Motion</dt><dd>Each line counts up on its words (in → out → left); the net line fills green.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s17">
+      <div class="shot-top"><b>17 · A few clicks</b><span>0:42.23 – 0:45.12</span></div>
+      <div class="frame aqua">
+        <div class="kw">Ready in a <span class="hl">few clicks</span></div>
+        <div class="zone">
+          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6f6c" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>Profit and Loss<u></u></div>
+          <div class="frost">
+            <div class="hd">Report period</div>
+            <div class="seg"><span>Last month</span><span class="on">This month</span><span>This year</span></div>
+            <label class="field">Dates<span>Nov 1 – Nov 30, 2026</span></label>
+            <div class="btnrow"><span class="btn">Run report</span></div>
+          </div>
+        </div>
+        <div class="safe"></div><span class="tag">search bar + date picker</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Ref 4's search bar types "Profit and Loss". A small frosted date picker sits below it, the same width.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Pick a date range, and it's ready in a few clicks."</dd></div>
+        <div><dt>Motion</dt><dd>A cursor makes three clicks, timed to the words: the search result, "This month", then "Run report" (button press with a soft ripple).</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s18">
+      <div class="shot-top"><b>18 · Where it's heading</b><span>0:45.12 – 0:48.64</span></div>
+      <div class="frame photo">
+        <img class="bg" src="photos/man-mug.jpg" alt="Man working on a laptop behind a coffee mug" style="object-position:8% 50%">
+        <div class="scrim"></div>
+        <div class="kw">See where it's <span class="hl">heading</span></div>
+        <div class="zone"><div class="frost cmp">
+          <div class="hd">Net profit <small>SAMPLE</small></div>
+          <div><div class="lbl"><span>October</span><b>$3,600</b></div><div class="bar"><i style="width:68%"></i></div></div>
+          <div><div class="lbl"><span>November</span><b>$4,250</b></div><div class="bar"><i class="now" style="width:80%"></i></div></div>
+          <span class="up">▲ $650 vs last month</span>
+        </div></div>
+        <div class="safe"></div><span class="tag">photo + month comparison</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Real photo: an office table with a coffee mug and bright artwork (crop chosen so the keyword never sits on a face). A frosted card puts October and November side by side.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Put this month next to last month, and you can see where your business is heading."</dd></div>
+        <div><dt>Motion</dt><dd>October's bar grows on "last month", then November's grows past it. The "▲ $650" tag pops in on "heading".</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- ================= CLOSE ================= -->
+<section class="act">
+  <div class="act-head"><h2>Recap &amp; close</h2><span>0:48.6 – 1:00 · shots 19–21</span></div>
+  <div class="grid">
+
+    <article class="shot" id="s19">
+      <div class="shot-top"><b>19 · Recap</b><span>0:48.64 – 0:52.49</span></div>
+      <div class="frame aqua">
+        <div class="kw"><span class="hl">Three skills</span></div>
+        <div class="zone">
+          <div class="mini"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></svg></span><span><small>SKILL 1</small>Bank feed</span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg></span></div>
+          <div class="mini"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 12h7M9 16h5"/></svg></span><span><small>SKILL 2</small>Invoices</span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg></span></div>
+          <div class="mini"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V5M16 20v-7M22 20H2"/></svg></span><span><small>SKILL 3</small>Profit &amp; loss</span><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg></span></div>
+        </div>
+        <div class="safe"></div><span class="tag">recap stack</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>The three skill cards come back as one aligned stack, all the same width.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Three skills. Bank feed, invoices, profit and loss."</dd></div>
+        <div><dt>Motion</dt><dd>Each card slides up into place on its name and gets its green tick.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s20">
+      <div class="shot-top"><b>20 · Making sense</b><span>0:52.49 – 0:55.23</span></div>
+      <div class="frame photo">
+        <img class="bg" src="photos/learning-notes.jpg" alt="Woman taking notes beside her laptop at home" style="object-position:38% 50%">
+        <div class="scrim"></div>
+        <div class="kw">Your numbers <span class="hl">make sense</span></div>
+        <div class="zone" style="justify-content:flex-end">
+          <div class="frost">
+            <div class="hd">This month <small>SAMPLE</small></div>
+            <div class="row"><span class="nm">Uncategorized</span><span class="amt in">$0.00 ✓</span><span class="dt">Bank feed</span></div>
+            <div class="row"><span class="nm">Still owed to you</span><span class="amt">$1,225.00</span><span class="dt">Invoices</span></div>
+            <div class="row"><span class="nm">Net profit</span><span class="amt in">$4,250.00</span><span class="dt">Profit &amp; loss</span></div>
+          </div>
+        </div>
+        <div class="safe"></div><span class="tag">photo + summary card</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Real photo: a business owner at home, taking notes beside her laptop. A small summary card sits low in the frame so she stays visible. It brings back one number from each skill.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Once you know them, your numbers start making sense."</dd></div>
+        <div><dt>Motion</dt><dd>The recap stack turns into the summary card. Each row's number settles in turn (feed → invoices → P&amp;L); "make sense" blurs into its teal box.</dd></div>
+        <div><dt>Out</dt><dd>Soft defocus to the end card (no blank pause).</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s21">
+      <div class="shot-top"><b>21 · End card</b><span>0:55.23 – 1:00.0</span></div>
+      <div class="frame aqua">
+        <div class="zone full endwrap" style="bottom:18.75%">
+          <img src="clear-financials-logo.png" alt="Clear Financials logo">
+          <div class="pg">Which one will you try first?</div>
+          <div class="inv">Tell us in the comments.</div>
+          <div class="pace"><span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#2f6f6c" stroke-width="2.4" stroke-linejoin="round" style="vertical-align:-1px;margin-right:4px"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Save this for later</span></div>
+        </div>
+        <div class="safe"></div><span class="tag">flat logo end card</span>
+      </div>
+      <dl class="notes">
+        <div><dt>Visual</dt><dd>Flat logo (no 3D), centred, with the comment question and a small "Save this for later" pill. No website, no service mention.</dd></div>
+        <div class="vo"><dt>VO</dt><dd>"Which one will you try first? Tell us in the comments."</dd></div>
+        <div><dt>Motion</dt><dd>The logo settles in, the question blurs in word by word, and the save pill pops in last. A gentle float for about 2.2 s after the VO, then a 3 s music fade.</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">Notes for approval</h2>
+  <ol class="todo">
+    <li><b>Educational only:</b> the course mention, the "lessons" wording and the "send us a message" line are all removed. The video ends on what the three skills give you, and a comment question.</li>
+    <li><b>Voice:</b> pick one of the six takes (Andrew is suggested; the cuts above are timed to it).</li>
+    <li><b>Layout:</b> every frame uses one grid: keywords on the same top line, and the main object centred in the same zone inside the safe area. All 21 frames were re-checked automatically at three screen widths: nothing crosses the safe area, no text overflows its box, and no keyword overlaps a card.</li>
+    <li><b>Music:</b> MBG 1 at 0.11 by default, or MBG 2.</li>
+    <li>Type <b>"go"</b> to render.</li>
+  </ol>
+</section>
+
+<section>
+  <h2 class="sec">Photo credits (all CC0, Unsplash via Wikimedia Commons)</h2>
+  <ul class="credits">
+    <li>owner-desk.jpg · "Man at a laptop in an office (Unsplash)"</li>
+    <li>business-owner.jpg · "Businessman typing on a laptop (Unsplash)"</li>
+    <li>man-typing.jpg · "Man typing on laptop (Unsplash)"</li>
+    <li>phone-laptop.jpg · "Man with smartphone and laptop (Unsplash)"</li>
+    <li>businesswoman.jpg · "Businesswoman working at table (Unsplash)"</li>
+    <li>notes-laptop.jpg · "Businessman working and writing notes in office (Unsplash)"</li>
+    <li>man-phone-cafe.jpg · "Man sitting with laptop (Unsplash)"</li>
+    <li>white-desk.jpg · "White work table with notes, smartphone and laptop (Unsplash)"</li>
+    <li>man-mug.jpg · "Working man behind a mug (Unsplash)"</li>
+    <li>learning-notes.jpg · "Taking notes at a coffee table (Unsplash)"</li>
+  </ul>
+</section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuickBooks Online Setup · Storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Poppins:wght@500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#EAEDF2; --paper:#F8F9FA; --ink:#344754; --muted:#5f6b72; --rule:#BCBEC0;
+  --accent:#2f6f6c; --accent-soft:#AFE2E3; --go:#5f8f22;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --cap:"Poppins","Segoe UI",system-ui,sans-serif;
+  --teal:#2f7f78; --teal-d:#24645f; --slate:#2c3a40; --amber:#d98a2b; --green:#8CC040; --green-d:#4a7a17;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:14px; line-height:1.5; padding:32px 16px 64px}
+.wrap{max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:40px}
+header{display:flex; flex-direction:column; gap:14px}
+.brandrow{display:flex; align-items:center; gap:12px}
+.brandrow img{width:60px; height:auto}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+h1{font-family:var(--display); font-weight:800; font-size:clamp(30px,5vw,50px); line-height:1.03; letter-spacing:-.02em; margin:0; text-wrap:balance}
+h1 em{font-style:normal; color:var(--go)}
+.lede{max-width:76ch; color:var(--muted); margin:0; font-size:15px}
+.spec{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border:1px solid var(--rule); border-radius:10px; background:var(--paper); overflow:hidden; margin:0}
+.spec div{padding:12px 14px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); margin:0 -1px -1px 0; min-width:0}
+.spec dt{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted)}
+.spec dd{margin:2px 0 0; font-weight:600}
+section > h2{font-family:var(--display); font-size:22px; font-weight:700; margin:0 0 10px; letter-spacing:-.01em}
+.change{background:var(--paper); border:1px solid var(--rule); border-left:4px solid var(--accent); border-radius:10px; padding:16px 18px; max-width:80ch}
+.change ul{margin:6px 0 0; padding-left:20px}
+.change li{margin:4px 0}
+.script{background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:20px 22px; display:flex; flex-direction:column; gap:10px; max-width:74ch}
+.script p{margin:0; font-size:16px; line-height:1.65}
+.script .dir{font-size:13px; color:var(--muted); border-top:1px solid var(--rule); padding-top:10px}
+.timeline-bar{position:sticky; top:0; z-index:60; background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; box-shadow:0 6px 20px rgba(52,71,84,.08)}
+.timeline-bar small{color:var(--muted); font-size:12px}
+.timeline{display:flex; height:26px; border-radius:6px; overflow:hidden; background:var(--bg)}
+.timeline a{display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; border-right:1px solid var(--paper); background:var(--accent-soft); color:var(--ink); font-family:var(--mono); font-size:11px; text-decoration:none}
+.timeline a:nth-child(odd){filter:brightness(.94)}
+.timeline a:hover{background:var(--go); color:#fff}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:28px}
+.shot{display:flex; flex-direction:column; gap:10px; scroll-margin-top:90px}
+.shot-top{display:flex; justify-content:space-between; align-items:baseline; font-family:var(--mono); font-size:12px; color:var(--muted)}
+.shot-top b{font-family:var(--display); font-size:18px; color:var(--ink)}
+.vo{margin:0; font-size:14.5px; line-height:1.5}
+.vo mark{background:var(--accent-soft); color:inherit; padding:0 3px; border-radius:3px}
+.notes{margin:0; font-size:13px; color:var(--muted)}
+.det{margin:0; display:grid; grid-template-columns:auto 1fr; gap:4px 10px; font-size:13px; color:var(--muted); border-top:1px solid var(--rule); padding-top:8px}
+.det dt{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); padding-top:2px}
+.det dd{margin:0}
+.acts{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px}
+.act{background:var(--paper); border:1px solid var(--rule); border-radius:10px; padding:12px 14px}
+.act b{font-family:var(--display); font-size:15px; display:block}
+.act span{font-family:var(--mono); font-size:11px; color:var(--accent)}
+.act p{margin:4px 0 0; font-size:13px; color:var(--muted)}
+ol.todo{margin:6px 0 0; padding-left:20px}
+ol.todo li{margin:6px 0}
+code{font-family:var(--mono); font-size:12.5px; background:var(--bg); padding:1px 5px; border-radius:4px}
+
+/* ============ 9:16 frame: the sunlit desk world (same as 3 Signs) ============ */
+.frame{position:relative; aspect-ratio:9/16; width:100%; border-radius:14px; overflow:hidden; container-type:inline-size; box-shadow:0 10px 28px rgba(52,71,84,.18); isolation:isolate;
+  background:
+    radial-gradient(120% 70% at 70% 30%, rgba(255,214,160,.38), transparent 60%),
+    repeating-linear-gradient(97deg, rgba(90,45,15,.0) 0 1.2cqw, rgba(90,45,15,.06) 1.2cqw 1.5cqw, rgba(255,230,200,.04) 1.5cqw 3.1cqw),
+    repeating-linear-gradient(97deg, transparent 0 23.6cqw, rgba(70,35,12,.35) 23.6cqw 24cqw),
+    linear-gradient(170deg,#c98a4f,#b5743c 55%,#a5662f);}
+.frame.close{background:
+    radial-gradient(110% 60% at 60% 40%, rgba(255,214,160,.42), transparent 62%),
+    repeating-linear-gradient(94deg, rgba(90,45,15,.0) 0 2.4cqw, rgba(90,45,15,.07) 2.4cqw 3cqw, rgba(255,230,200,.05) 3cqw 6cqw),
+    repeating-linear-gradient(94deg, transparent 0 47cqw, rgba(70,35,12,.35) 47cqw 47.7cqw),
+    linear-gradient(170deg,#cb8d52,#b5743c 60%,#a1622c);}
+/* window gobo: parallel bands only (crossing bands read as an X) */
+.frame::after{content:""; position:absolute; inset:-20%; z-index:30; pointer-events:none; mix-blend-mode:multiply; filter:blur(1.6cqw);
+  background:
+    linear-gradient(118deg, transparent 0 30%, rgba(70,35,10,.14) 30% 32%, transparent 32% 62%, rgba(70,35,10,.12) 62% 64%, transparent 64% 100%),
+    radial-gradient(9% 5% at 18% 22%, rgba(40,50,20,.32), transparent 70%),
+    radial-gradient(6% 9% at 24% 30%, rgba(40,50,20,.28), transparent 70%),
+    linear-gradient(128deg, rgba(60,30,8,.26) 0 16%, transparent 28%);}
+.frame .tc{position:absolute; top:3cqw; right:3.5cqw; z-index:40; font-family:var(--mono); font-size:3cqw; color:rgba(255,255,255,.85); background:rgba(0,0,0,.28); padding:.4cqw 1.6cqw; border-radius:99px}
+.obj{position:absolute; z-index:5}
+.shadow{box-shadow: 1.2cqw 2.4cqw 3.2cqw rgba(60,28,6,.38), .3cqw .6cqw .8cqw rgba(60,28,6,.25)}
+
+/* desk props */
+.paper{background:#fbfaf6; border-radius:.6cqw; padding:3cqw; font-family:var(--cap); color:#2c3a40}
+.paper .t{font-weight:800; font-size:4cqw; letter-spacing:.02em}
+.paper .l{height:.9cqw; background:#dcdcd6; border-radius:1cqw; margin:1.6cqw 0}
+.rcpt{background:#fffefa; width:18cqw; padding:2cqw; border-radius:.3cqw; clip-path:polygon(0 0,100% 0,100% 94%,90% 100%,80% 94%,70% 100%,60% 94%,50% 100%,40% 94%,30% 100%,20% 94%,10% 100%,0 94%)}
+.rcpt i{display:block; height:.7cqw; background:#d9d8d2; margin:1.2cqw 0; border-radius:1cqw}
+.rcpt b{display:block; font-family:var(--cap); font-size:2.3cqw; color:#55606a; font-weight:700}
+.mug{width:16cqw; height:16cqw; border-radius:50%; background:radial-gradient(circle at 50% 50%, #3b2412 0 52%, #e9e4dc 54% 72%, #d8d1c6 74%)}
+.mug::after{content:""; position:absolute; right:-4cqw; top:5cqw; width:5.6cqw; height:5.6cqw; border:1.5cqw solid #e2dcd2; border-radius:50%}
+.coin{width:7cqw; height:7cqw; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff1b0, #e2b13a 45%, #b9861c 80%); box-shadow:.4cqw .8cqw 1cqw rgba(60,28,6,.4)}
+.plant{width:34cqw; height:34cqw; border-radius:50%; background:
+  radial-gradient(30% 14% at 30% 30%, #4f8a3a 60%, transparent 62%),
+  radial-gradient(14% 30% at 62% 26%, #5b9844 60%, transparent 62%),
+  radial-gradient(30% 13% at 70% 64%, #3f7a30 60%, transparent 62%),
+  radial-gradient(13% 30% at 34% 68%, #4c8838 60%, transparent 62%),
+  radial-gradient(22% 22% at 50% 50%, #6a4a2a 60%, transparent 62%)}
+.bcard{width:34cqw; height:21cqw; border-radius:2cqw; padding:2.2cqw; font-family:var(--cap); color:#fff; display:flex; flex-direction:column; justify-content:space-between}
+.bcard b{font-size:2.8cqw; letter-spacing:.06em}
+.bcard .chip{width:6cqw; height:4.4cqw; border-radius:.8cqw; background:linear-gradient(135deg,#f3dc8c,#c9a23a)}
+.bcard span{font-family:var(--mono); font-size:2.6cqw; opacity:.9}
+.bcard.bank{background:linear-gradient(135deg,#348a82,#24645f)}
+.bcard.credit{background:linear-gradient(135deg,#465a66,#2c3a40)}
+
+/* the 3D laptop (generic app, no real product UI) */
+.lap{position:absolute; z-index:6}
+.lap .lid{background:#2c3a40; border-radius:2.4cqw 2.4cqw .8cqw .8cqw; padding:1.8cqw}
+.lap .scr{background:#f7f8f6; border-radius:1cqw; height:100%; overflow:hidden; display:flex; flex-direction:column; font-family:var(--cap); color:#2c3a40}
+.lap .deck{height:8cqw; margin:0 -5cqw; border-radius:0 0 2.6cqw 2.6cqw; clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);
+  background:
+    linear-gradient(transparent 0 70%, rgba(0,0,0,.08) 70% 72%, transparent 72%),
+    repeating-linear-gradient(90deg, #c4c9cc 0 3.4cqw, #b3b9bd 3.4cqw 3.7cqw),
+    linear-gradient(#d9dde0,#b9bfc3)}
+.lap .deck{display:flow-root}
+.lap .deck::after{content:""; display:block; margin:5.4cqw auto 0; width:22cqw; height:1.6cqw; border-radius:1cqw; background:#aab1b5}
+.ah{background:var(--teal); color:#fff; font-weight:700; font-size:3.2cqw; padding:1.6cqw 2.6cqw; display:flex; justify-content:space-between; align-items:center; gap:2cqw}
+.ah small{font-weight:500; font-size:2.3cqw; opacity:.9}
+.ah .dots{display:flex; gap:.8cqw}
+.ah .dots i{width:1.4cqw; height:1.4cqw; border-radius:50%; background:rgba(255,255,255,.55)}
+.ab{padding:1.6cqw 2.6cqw; display:flex; flex-direction:column; gap:.3cqw; flex:1; min-height:0}
+.row{display:flex; justify-content:space-between; align-items:center; gap:1.6cqw; font-size:2.8cqw; padding:1.2cqw 0; border-bottom:.25cqw solid #e2e6e4; white-space:nowrap}
+.row .amt{font-weight:600}
+.row .pos{color:var(--green-d)}
+.grp{font-size:2.2cqw; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#8a9499; margin-top:.8cqw}
+.tag{font-size:2.1cqw; font-weight:600; padding:.2cqw 1.3cqw; border-radius:99px; white-space:nowrap}
+.tag.n{background:#d9efee; color:var(--teal-d)}
+.tag.ok{background:#e1f0cf; color:var(--green-d)}
+.sample{font-family:var(--cap); font-size:2.1cqw; font-weight:600; color:#9aa3a6; letter-spacing:.12em; text-transform:uppercase}
+.ckrow{display:flex; align-items:center; gap:2cqw; font-size:3.1cqw; padding:1.5cqw 0; border-bottom:.25cqw solid #e2e6e4}
+.box{flex:0 0 auto; width:4.4cqw; height:4.4cqw; border-radius:1cqw; border:.5cqw solid #b7c0c4; background:#fff}
+.tick{flex:0 0 auto; width:4.6cqw; height:4.6cqw; border-radius:50%; background:var(--green); color:#fff; font-weight:800; font-size:3cqw; line-height:4.6cqw; text-align:center}
+
+/* day-1 checklist card that rides along every shot */
+.ck{width:36cqw; background:#fbfaf6; border-radius:1.6cqw; padding:2cqw 2.4cqw; font-family:var(--cap); color:#2c3a40; z-index:8}
+.ck h4{margin:0 0 .6cqw; font-size:2.5cqw; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--teal-d)}
+.ck div{display:flex; align-items:center; gap:1.4cqw; font-size:2.7cqw; font-weight:600; padding:.7cqw 0}
+.ck .box{width:3.4cqw; height:3.4cqw; border-width:.4cqw}
+.ck .tick{width:3.6cqw; height:3.6cqw; font-size:2.3cqw; line-height:3.6cqw}
+.ck .now{color:var(--teal-d)}
+.ck .now .box{border-color:var(--teal)}
+
+/* big green check that lands in each "set" moment */
+.bigtick{width:20cqw; height:20cqw; border-radius:50%; background:var(--green); color:#fff; font-family:var(--cap); font-weight:800; font-size:12cqw; line-height:20cqw; text-align:center; z-index:9; box-shadow:0 0 0 2cqw rgba(140,192,64,.25), 1cqw 2cqw 3cqw rgba(60,28,6,.35)}
+
+/* captions */
+.caps{position:absolute; left:6cqw; right:6cqw; z-index:50; display:flex; flex-direction:column; align-items:center; gap:1.2cqw; text-align:center}
+.cap{font-family:var(--cap); font-weight:700; font-size:5.4cqw; line-height:1.15; padding:1.2cqw 3cqw; border-radius:1.6cqw; box-shadow:0 1cqw 2.4cqw rgba(40,20,5,.25)}
+.cap.t{background:var(--teal); color:#fff}
+.cap.w{background:#fbfaf6; color:#24323a}
+.cap.sm{font-size:4.1cqw; font-weight:600}
+.cap .hl{color:var(--teal)}
+.cap.t .hl{color:#d6f39e}
+.flow{position:absolute; z-index:7; border-top:.6cqw dashed rgba(255,250,235,.85)}
+.chipt{position:absolute; z-index:7; font-family:var(--cap); font-size:2.4cqw; font-weight:600; background:#fbfaf6; color:#2c3a40; padding:.6cqw 1.6cqw; border-radius:99px}
+.bars{display:flex; align-items:flex-end; gap:1.6cqw; height:12cqw}
+.bars i{flex:1; border-radius:.8cqw .8cqw 0 0}
+.tile{background:#fff; border:.25cqw solid #e2e6e4; border-radius:1.2cqw; padding:1.4cqw 1.8cqw}
+.tile small{display:block; font-size:2.1cqw; font-weight:600; color:#8a9499; letter-spacing:.08em; text-transform:uppercase}
+.tile b{font-size:3.6cqw}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brandrow"><img src="clear-financials-logo.png" alt="Clear Financials logo"><span class="eyebrow">Clear Financials · Week 3 · Mon, Nov 30 · QBO Setup · Storyboard v1</span></div>
+  <h1>QuickBooks Online Setup: <em>4 Things to Get Right From Day 1</em></h1>
+  <p class="lede">A 40-second reel. A 3D laptop opens on a sunlit desk to a generic setup screen with four empty boxes. Each setup item gets its own screen, and its box checks in green once it's set. The reel ends on a clean dashboard with all four checked, then the flat logo and the brief's invitation. The look is the warm 3D desk from <b>3 Signs Your Books</b>, because the brief asks for a 3D laptop and that Three.js desk build already exists. The app screens are generic, in Clear Financials teal, with no real QuickBooks interface or logo.</p>
+  <dl class="spec">
+    <div><dt>Format</dt><dd>Reel · 1080 × 1920</dd></div>
+    <div><dt>Length</dt><dd>~0:40 · 8 shots</dd></div>
+    <div><dt>Look</dt><dd>Ref 2 sunlit 3D desk (as 3 Signs)</dd></div>
+    <div><dt>VO</dt><dd>VO 18 · 104 words · voice TBD</dd></div>
+    <div><dt>Music</dt><dd>MBG 1 or MBG 2 (your pick)</dd></div>
+    <div><dt>Mascot</dt><dd>None</dd></div>
+  </dl>
+</header>
+
+<section>
+  <h2>Script (VO 18 · 104 words)</h2>
+  <div class="script">
+    <p>Setting up QuickBooks Online? Get these four right from day one.</p>
+    <p>One: a chart of accounts that fits your business. The list of categories your money sorts into. A bakery's list won't match a plumber's.</p>
+    <p>Two: bank and credit card feeds. Connected, your transactions flow in on their own. No typing them in.</p>
+    <p>Three: sales tax settings, if they apply to you. Then each invoice gets the right rate, and QuickBooks tracks what you owe.</p>
+    <p>Four: correct opening balances. If your starting numbers don't match the bank, every report after is off.</p>
+    <p>Four checks. Clean books from day one. Questions about your setup? Send us a message.</p>
+    <p class="dir">Educational, not selling. Each item gets one plain-language line that explains what it is or what it does. Three terms are explained: chart of accounts, bank feeds and opening balances. The last line is the brief's own CTA, kept as with Payroll Frequency. Saved as <code>VO/VO 18 Script - QBO Setup.txt</code>.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Structure</h2>
+  <div class="acts">
+    <div class="act"><span>0:00–0:04 · shot 1</span><b>Hook</b><p>The laptop opens and a setup screen shows four empty boxes.</p></div>
+    <div class="act"><span>0:04–0:13 · shots 2–3</span><b>1 · Chart of accounts</b><p>What it is, then a bakery list beside a plumber list. ✓</p></div>
+    <div class="act"><span>0:13–0:19 · shot 4</span><b>2 · Bank &amp; card feeds</b><p>Two cards on the desk stream transactions into the screen. ✓</p></div>
+    <div class="act"><span>0:19–0:27 · shot 5</span><b>3 · Sales tax</b><p>An invoice adds its tax line, and a "tax owed" tally counts up. ✓</p></div>
+    <div class="act"><span>0:27–0:34 · shot 6</span><b>4 · Opening balances</b><p>A wrong start number tilts the reports, then it matches the statement. ✓</p></div>
+    <div class="act"><span>0:34–0:41 · shots 7–8</span><b>Payoff + end</b><p>A clean dashboard with 4/4 checked, then the flat logo and the invitation.</p></div>
+  </div>
+</section>
+
+<div class="timeline-bar">
+  <div class="timeline">
+    <a href="#s1" style="flex:4.3">01</a><a href="#s2" style="flex:6.2">02</a><a href="#s3" style="flex:2.9">03</a><a href="#s4" style="flex:6">04</a><a href="#s5" style="flex:7.5">05</a><a href="#s6" style="flex:6.7">06</a><a href="#s7" style="flex:2.8">07</a><a href="#s8" style="flex:4.4">08</a>
+  </div>
+  <small>0:00 → ~0:40.8 · times are estimated from word count (about 2.75 words a second with a vlogger voice); cuts move to the chosen take's pauses at render · tap a block to jump to that shot</small>
+</div>
+
+<section class="grid">
+
+<!-- 01 HOOK -->
+<article class="shot" id="s1">
+  <div class="shot-top"><b>01 · Hook</b><span>0:00.0–0:04.3</span></div>
+  <div class="frame">
+    <span class="tc">0:00</span>
+    <div class="obj plant" style="left:-12cqw;top:-10cqw"></div>
+    <div class="obj mug shadow" style="left:76cqw;top:8cqw"></div>
+    <div class="lap" style="left:10cqw;top:30cqw;width:80cqw">
+      <div class="lid shadow" style="height:56cqw"><div class="scr">
+        <div class="ah"><span>Set up your books</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="ab">
+          <div class="ckrow"><span class="box"></span>Chart of accounts</div>
+          <div class="ckrow"><span class="box"></span>Bank &amp; card feeds</div>
+          <div class="ckrow"><span class="box"></span>Sales tax</div>
+          <div class="ckrow" style="border:0"><span class="box"></span>Opening balances</div>
+        </div>
+      </div></div>
+      <div class="deck shadow"></div>
+    </div>
+    <div class="obj coin" style="left:8cqw;top:104cqw"></div><div class="obj coin" style="left:14cqw;top:109cqw"></div>
+    <div class="obj rcpt shadow" style="left:70cqw;top:100cqw;transform:rotate(12deg)"><b>RECEIPT</b><i></i><i style="width:60%"></i></div>
+    <div class="caps" style="top:128cqw"><span class="cap w">Setting up</span><span class="cap t">QuickBooks Online?</span></div>
+  </div>
+  <p class="vo">"Setting up <mark>QuickBooks Online</mark>? Get these <mark>four</mark> right from <mark>day one</mark>."</p>
+  <dl class="det">
+    <dt>Camera</dt><dd>Starts high over the desk on a closed laptop, then pushes in slowly with a 5° turn as the lid opens.</dd>
+    <dt>Motion</dt><dd>The lid hinges open over about 1 s, and the screen glows on in the warm light. On "four", the four rows drop onto the screen one by one, each with an empty box.</dd>
+    <dt>Text</dt><dd>"Setting up / QuickBooks Online?" then swaps on "four" to "4 things / to get right on day 1".</dd>
+    <dt>SFX</dt><dd>A soft laptop-lid creak, and a light tick per row.</dd>
+  </dl>
+</article>
+
+<!-- 02 CHART OF ACCOUNTS -->
+<article class="shot" id="s2">
+  <div class="shot-top"><b>02 · Chart of accounts</b><span>0:04.3–0:10.5</span></div>
+  <div class="frame close">
+    <span class="tc">0:04</span>
+    <div class="obj ck shadow" style="left:5cqw;top:7cqw;transform:rotate(-3deg)"><h4>Day 1 setup</h4>
+      <div class="now"><span class="box"></span>Accounts</div><div><span class="box"></span>Feeds</div><div><span class="box"></span>Sales tax</div><div><span class="box"></span>Opening bal.</div></div>
+    <div class="obj coin" style="left:56cqw;top:10cqw"></div><div class="obj coin" style="left:63cqw;top:16cqw"></div>
+    <div class="obj rcpt shadow" style="left:76cqw;top:14cqw;transform:rotate(14deg)"><b>RENT</b><i></i><i style="width:60%"></i></div>
+    <div class="lap" style="left:7cqw;top:46cqw;width:86cqw">
+      <div class="lid shadow" style="height:66cqw"><div class="scr">
+        <div class="ah"><span>Chart of accounts</span><small>Sample</small></div>
+        <div class="ab">
+          <span class="grp">Income</span>
+          <div class="row">Sales<span class="tag n">Income</span></div>
+          <span class="grp">Expenses</span>
+          <div class="row">Rent<span class="tag n">Expense</span></div>
+          <div class="row">Supplies<span class="tag n">Expense</span></div>
+          <div class="row" style="border:0">Vehicle &amp; fuel<span class="tag n">Expense</span></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="caps" style="top:128cqw"><span class="cap t">Chart of accounts</span><span class="cap w sm">the categories your money sorts into</span></div>
+  </div>
+  <p class="vo">"One: a <mark>chart of accounts</mark> that fits your business. The <mark>list of categories</mark> your money sorts into."</p>
+  <dl class="det">
+    <dt>Transition</dt><dd>A ~0.8 s glide in toward the screen. The "Chart of accounts" row on the screen grows into this full page.</dd>
+    <dt>Motion</dt><dd>The day-1 checklist card slides in top left with row 1 lit in teal. On "categories", two coins roll off the desk into the Sales row and the rent receipt glides into the Rent row. Each row pulses as something lands in it.</dd>
+    <dt>Text</dt><dd>"Chart of accounts" with "the list of categories your money sorts into" (term explained).</dd>
+    <dt>SFX</dt><dd>A coin clink and a paper swish.</dd>
+  </dl>
+</article>
+
+<!-- 03 FITS YOUR BUSINESS -->
+<article class="shot" id="s3">
+  <div class="shot-top"><b>03 · Fits your business</b><span>0:10.5–0:13.4</span></div>
+  <div class="frame close">
+    <span class="tc">0:10</span>
+    <div class="obj ck shadow" style="left:5cqw;top:7cqw;transform:rotate(-3deg)"><h4>Day 1 setup</h4>
+      <div><span class="tick">✓</span>Accounts</div><div><span class="box"></span>Feeds</div><div><span class="box"></span>Sales tax</div><div><span class="box"></span>Opening bal.</div></div>
+    <div class="lap" style="left:5cqw;top:46cqw;width:90cqw">
+      <div class="lid shadow" style="height:62cqw"><div class="scr" style="flex-direction:row">
+        <div style="flex:1;display:flex;flex-direction:column;border-right:.4cqw solid #e2e6e4">
+          <div class="ah" style="font-size:3cqw">Bakery</div>
+          <div class="ab"><div class="row">Pastry sales</div><div class="row" style="background:#e1f0cf;margin:0 -1.2cqw;padding:1.2cqw">Flour &amp; ingredients</div><div class="row" style="background:#e1f0cf;margin:0 -1.2cqw;padding:1.2cqw">Ovens</div><div class="row" style="border:0">Packaging</div></div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column">
+          <div class="ah" style="font-size:3cqw;background:var(--teal-d)">Plumber</div>
+          <div class="ab"><div class="row">Service calls</div><div class="row" style="background:#e1f0cf;margin:0 -1.2cqw;padding:1.2cqw">Pipes &amp; fittings</div><div class="row" style="background:#e1f0cf;margin:0 -1.2cqw;padding:1.2cqw">Van &amp; fuel</div><div class="row" style="border:0">Tools</div></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="obj bigtick" style="left:68cqw;top:28cqw">✓</div>
+    <div class="caps" style="top:128cqw"><span class="cap w">Bakery ≠ plumber</span><span class="cap t">Fits <span class="hl">your</span> business</span></div>
+  </div>
+  <p class="vo">"A <mark>bakery's</mark> list won't match a <mark>plumber's</mark>."</p>
+  <dl class="det">
+    <dt>Transition</dt><dd>The screen splits down the middle with a soft wipe, so the one list becomes two.</dd>
+    <dt>Motion</dt><dd>The rows unique to each trade light up in pale green: flour and ovens on one side, pipes and van fuel on the other. Then the big green ✓ pops on, flies to the checklist card and ticks row 1.</dd>
+    <dt>Text</dt><dd>"Bakery ≠ plumber" with "Fits your business".</dd>
+    <dt>SFX</dt><dd>A bright "ding" on the check. The same sound marks every check.</dd>
+  </dl>
+</article>
+
+<!-- 04 FEEDS -->
+<article class="shot" id="s4">
+  <div class="shot-top"><b>04 · Bank &amp; card feeds</b><span>0:13.4–0:19.4</span></div>
+  <div class="frame">
+    <span class="tc">0:13</span>
+    <div class="obj ck shadow" style="left:5cqw;top:7cqw;transform:rotate(-3deg)"><h4>Day 1 setup</h4>
+      <div><span class="tick">✓</span>Accounts</div><div class="now"><span class="box"></span>Feeds</div><div><span class="box"></span>Sales tax</div><div><span class="box"></span>Opening bal.</div></div>
+    <div class="obj bcard bank shadow" style="left:52cqw;top:6cqw;transform:rotate(6deg)"><b>BANK</b><span class="chip"></span><span>•••• 4821</span></div>
+    <div class="obj bcard credit shadow" style="left:58cqw;top:28cqw;transform:rotate(-4deg)"><b>CREDIT</b><span class="chip"></span><span>•••• 1093</span></div>
+    <div class="flow" style="left:62cqw;top:52cqw;width:12cqw;transform:rotate(100deg);transform-origin:left"></div>
+    <div class="chipt" style="left:66cqw;top:54cqw">+$1,240.00</div>
+    <div class="lap" style="left:7cqw;top:66cqw;width:86cqw">
+      <div class="lid shadow" style="height:50cqw"><div class="scr">
+        <div class="ah"><span>Bank feed</span><span class="tag ok" style="background:#e1f0cf">Connected</span></div>
+        <div class="ab">
+          <div class="row">Stripe payout<span class="tag n">New</span><span class="amt pos">+$1,240.00</span></div>
+          <div class="row">Office supplies<span class="tag n">New</span><span class="amt">−$64.18</span></div>
+          <div class="row">Fuel<span class="tag n">New</span><span class="amt">−$48.20</span></div>
+          <div class="row" style="border:0"><span class="sample">Sample</span></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="caps" style="top:136cqw"><span class="cap w">Bank + card feeds</span><span class="cap t">flow in <span class="hl">on their own</span></span></div>
+  </div>
+  <p class="vo">"Two: <mark>bank and credit card feeds</mark>. Connected, your transactions <mark>flow in on their own</mark>. No typing them in."</p>
+  <dl class="det">
+    <dt>Transition</dt><dd>A glide back and up so the cards and laptop share the frame. Checklist row 2 lights up.</dd>
+    <dt>Motion</dt><dd>A bank card and a credit card slide onto the desk. A glowing dashed line links each card to the laptop, and the badge flips to "Connected". Small transaction pills travel down the lines and become rows on the screen, each tagged "New". On "No typing", the camera passes the keyboard, which stays untouched. Then ✓ ticks row 2.</dd>
+    <dt>Text</dt><dd>"Bank + card feeds" with "flow in on their own".</dd>
+    <dt>SFX</dt><dd>A soft whoosh per pill, then the check ding.</dd>
+  </dl>
+</article>
+
+<!-- 05 SALES TAX -->
+<article class="shot" id="s5">
+  <div class="shot-top"><b>05 · Sales tax</b><span>0:19.4–0:26.9</span></div>
+  <div class="frame close">
+    <span class="tc">0:19</span>
+    <div class="obj ck shadow" style="left:5cqw;top:7cqw;transform:rotate(-3deg)"><h4>Day 1 setup</h4>
+      <div><span class="tick">✓</span>Accounts</div><div><span class="tick">✓</span>Feeds</div><div class="now"><span class="box"></span>Sales tax</div><div><span class="box"></span>Opening bal.</div></div>
+    <div class="obj paper shadow" style="left:56cqw;top:10cqw;width:36cqw;padding:2.4cqw;transform:rotate(5deg)"><div class="t" style="font-size:2.6cqw;color:var(--teal-d)">SALES TAX OWED</div><div style="font-weight:800;font-size:6cqw">$14.00</div><span class="sample">Sample</span></div>
+    <div class="lap" style="left:7cqw;top:44cqw;width:86cqw">
+      <div class="lid shadow" style="height:70cqw"><div class="scr">
+        <div class="ah"><span>Invoice #1042</span><small>Sample</small></div>
+        <div class="ab">
+          <div class="row">Custom cake order<span class="amt">$200.00</span></div>
+          <div class="row">Subtotal<span class="amt">$200.00</span></div>
+          <div class="row" style="background:#e1f0cf;margin:0 -1.2cqw;padding:1.2cqw">Sales tax · 7%<span class="amt">$14.00</span></div>
+          <div class="row" style="border:0"><b>Total</b><b style="font-size:3.6cqw">$214.00</b></div>
+          <div class="row" style="border:0;justify-content:flex-start;gap:1.4cqw"><span style="width:7cqw;height:3.8cqw;border-radius:99px;background:var(--green);position:relative;display:inline-block"><i style="position:absolute;right:.5cqw;top:.5cqw;width:2.8cqw;height:2.8cqw;border-radius:50%;background:#fff"></i></span><span style="font-size:2.5cqw">Charge sales tax · <b>if it applies</b></span></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="caps" style="top:136cqw"><span class="cap t">Sales tax</span><span class="cap w sm">right rate · tracks what you owe</span></div>
+  </div>
+  <p class="vo">"Three: <mark>sales tax</mark> settings, <mark>if they apply</mark> to you. Then each invoice gets the <mark>right rate</mark>, and QuickBooks <mark>tracks what you owe</mark>."</p>
+  <dl class="det">
+    <dt>Transition</dt><dd>A sideways glide along the desk to a close view of the screen. Checklist row 3 lights up.</dd>
+    <dt>Motion</dt><dd>On "if they apply", a small toggle slides on. That beat shows the setting is a choice, since not every business charges sales tax. On "right rate", the invoice's tax line types in and highlights green, and the total rolls from $200.00 to $214.00 on odometer digits. On "what you owe", $14.00 floats up from the invoice onto the "Sales tax owed" slip on the desk. Then ✓ ticks row 3.</dd>
+    <dt>Text</dt><dd>"Sales tax" with "right rate · tracks what you owe". The 7% rate is labelled as a sample.</dd>
+    <dt>SFX</dt><dd>A toggle click, an odometer whirr, then the ding.</dd>
+  </dl>
+</article>
+
+<!-- 06 OPENING BALANCES -->
+<article class="shot" id="s6">
+  <div class="shot-top"><b>06 · Opening balances</b><span>0:26.9–0:33.6</span></div>
+  <div class="frame">
+    <span class="tc">0:27</span>
+    <div class="obj ck shadow" style="left:5cqw;top:7cqw;transform:rotate(-3deg)"><h4>Day 1 setup</h4>
+      <div><span class="tick">✓</span>Accounts</div><div><span class="tick">✓</span>Feeds</div><div><span class="tick">✓</span>Sales tax</div><div class="now"><span class="box"></span>Opening bal.</div></div>
+    <div class="obj paper shadow" style="left:50cqw;top:8cqw;width:44cqw;height:44cqw;transform:rotate(5deg)"><div class="t" style="font-size:3cqw">BANK STATEMENT</div><span class="sample">Sample · Jan 1</span><div class="l"></div><div class="l" style="width:70%"></div><div style="font-size:2.5cqw;margin-top:2cqw">Balance</div><div style="font-weight:800;font-size:5.6cqw">$8,412.50</div></div>
+    <div class="lap" style="left:7cqw;top:62cqw;width:86cqw">
+      <div class="lid shadow" style="height:52cqw"><div class="scr">
+        <div class="ah"><span>Opening balance</span><small>Checking · Jan 1</small></div>
+        <div class="ab" style="justify-content:center;align-items:center;gap:1.4cqw">
+          <span class="sample">Starting balance</span>
+          <b style="font-size:8cqw;color:var(--green-d)">$8,412.50</b>
+          <span class="tag ok" style="font-size:2.6cqw">Matches the bank</span>
+        </div>
+      </div></div>
+    </div>
+    <div class="obj shadow" style="left:28cqw;top:41cqw;width:18cqw;height:18cqw;border-radius:50%;background:var(--green);color:#fff;font-family:var(--cap);font-weight:800;font-size:11cqw;line-height:18cqw;text-align:center;z-index:9">=</div>
+    <div class="caps" style="top:136cqw"><span class="cap t">Opening balance</span><span class="cap w sm">starts where the bank does</span></div>
+  </div>
+  <p class="vo">"Four: <mark>correct opening balances</mark>. If your starting numbers <mark>don't match the bank</mark>, every report after is off."</p>
+  <dl class="det">
+    <dt>Transition</dt><dd>A glide up to show a paper bank statement next to the laptop. Checklist row 4 lights up.</dd>
+    <dt>Motion</dt><dd>First the screen shows a mistyped <b>$8,142.50</b> in amber, with a ≠ badge between it and the statement. On "every report after is off", three thin report cards fan out behind the laptop at a tilt, labelled Profit &amp; loss, Balance sheet and Taxes, and each one is slightly crooked. Then the digits roll to <b>$8,412.50</b>, the badge turns into a green "=", the reports snap straight, and ✓ ticks row 4.</dd>
+    <dt>Text</dt><dd>"Opening balance" with "starts where the bank does". The term is explained: the balance your books start from on day one.</dd>
+    <dt>SFX</dt><dd>A low wobble on the tilt, an odometer roll, then the ding.</dd>
+  </dl>
+</article>
+
+<!-- 07 CLEAN DASHBOARD -->
+<article class="shot" id="s7">
+  <div class="shot-top"><b>07 · Clean from day one</b><span>0:33.6–0:36.4</span></div>
+  <div class="frame">
+    <span class="tc">0:34</span>
+    <div class="obj plant" style="left:-12cqw;top:-10cqw"></div>
+    <div class="obj ck shadow" style="left:58cqw;top:8cqw;transform:rotate(4deg)"><h4>Day 1 setup</h4>
+      <div><span class="tick">✓</span>Accounts</div><div><span class="tick">✓</span>Feeds</div><div><span class="tick">✓</span>Sales tax</div><div><span class="tick">✓</span>Opening bal.</div></div>
+    <div class="lap" style="left:7cqw;top:48cqw;width:86cqw">
+      <div class="lid shadow" style="height:62cqw"><div class="scr">
+        <div class="ah"><span>Dashboard</span><span class="tag ok" style="background:#e1f0cf">Setup 4/4 ✓</span></div>
+        <div class="ab" style="display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw">
+          <div class="tile"><small>Bank balance</small><b>$8,412.50</b></div>
+          <div class="tile"><small>Open invoices</small><b>3</b></div>
+          <div class="tile" style="grid-column:1/3"><small>Income vs. expenses</small>
+            <div class="bars"><i style="height:60%;background:var(--teal)"></i><i style="height:38%;background:#AFE2E3"></i><i style="height:75%;background:var(--teal)"></i><i style="height:44%;background:#AFE2E3"></i><i style="height:88%;background:var(--teal)"></i><i style="height:50%;background:#AFE2E3"></i></div></div>
+        </div>
+      </div></div>
+      <div class="deck shadow"></div>
+    </div>
+    <div class="obj mug shadow" style="left:8cqw;top:30cqw"></div>
+    <div class="caps" style="top:134cqw"><span class="cap w">4 checks.</span><span class="cap t">Clean books <span class="hl">from day one</span></span></div>
+  </div>
+  <p class="vo">"<mark>Four checks</mark>. <mark>Clean books</mark> from day one."</p>
+  <dl class="det">
+    <dt>Transition</dt><dd>A slow pull back and up. The desk is tidy now: no loose receipts, just the mug, the plant and the finished checklist.</dd>
+    <dt>Motion</dt><dd>The four checks on the card ripple green once, left to right. The screen settles into a clean, generic dashboard: bank balance, open invoices, and an income vs. expenses chart whose bars grow up. The "Setup 4/4 ✓" badge stamps on.</dd>
+    <dt>Text</dt><dd>"4 checks." with "Clean books from day one".</dd>
+  </dl>
+</article>
+
+<!-- 08 END CARD -->
+<article class="shot" id="s8">
+  <div class="shot-top"><b>08 · End card</b><span>0:36.4–0:40.8</span></div>
+  <div class="frame close">
+    <span class="tc">0:36</span>
+    <div class="obj shadow" style="left:12cqw;top:36cqw;width:76cqw;height:84cqw;border-radius:4cqw;background:#fbfaf6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:5cqw;text-align:center;font-family:var(--cap);z-index:8">
+      <img src="clear-financials-logo.png" alt="" style="width:34cqw;height:auto">
+      <div style="font-weight:800;font-size:6cqw;color:#24323a;line-height:1.1">Clear Financials</div>
+      <div style="width:12cqw;height:.8cqw;background:var(--green);border-radius:1cqw"></div>
+      <div style="font-weight:600;font-size:4.4cqw;color:#344754;line-height:1.25">Questions about<br>your setup?</div>
+      <div style="font-weight:700;font-size:4.2cqw;color:#fff;background:var(--teal);padding:1.4cqw 3.6cqw;border-radius:99px">Send us a message</div>
+    </div>
+    <div class="obj coin" style="left:14cqw;top:128cqw"></div><div class="obj coin" style="left:80cqw;top:24cqw"></div>
+  </div>
+  <p class="vo">"<mark>Questions about your setup?</mark> Send us a message."</p>
+  <dl class="det">
+    <dt>Transition</dt><dd>The dashboard's green "4/4 ✓" badge grows and morphs into the logo circle, with no blank pause. It starts as shot 7's line ends.</dd>
+    <dt>Motion</dt><dd>A flat logo, not 3D, on an off-white card resting on the desk. The name rises in, the short green dash wipes under it, then the question and the "Send us a message" pill fade up. A gentle float holds for about 1.5 s after the VO.</dd>
+    <dt>Text</dt><dd>"Questions about your setup?" and "Send us a message". No website or handle.</dd>
+  </dl>
+</article>
+
+</section>
+
+<section>
+  <h2>Before "go"</h2>
+  <div class="change">
+    <ol class="todo">
+      <li><b>Approve the script</b> above (104 words, ~40 s). The brief's points are kept in order, and each gets one explaining line.</li>
+      <li><b>Look:</b> the sunlit 3D desk (as 3 Signs) is suggested because the brief asks for a 3D laptop. The light frosted look (Payroll / Mileage) or Ref 3 flat would also work.</li>
+      <li><b>Voice:</b> I'll generate VO 18 options (vlogger and narrator takes) into <code>VO/VO 18 Voice Options/</code> once the script is approved.</li>
+      <li><b>Music:</b> MBG 1 or MBG 2.</li>
+      <li>Sample figures on screen ($200 cake order, 7% sample rate, $8,412.50 opening balance) are all labelled "Sample".</li>
+    </ol>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

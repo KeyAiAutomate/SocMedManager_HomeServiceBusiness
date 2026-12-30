@@ -1,0 +1,916 @@
+<title>Spreadsheet Evenings Storyboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: production sheet. Brand header, spec strip, synced VO + music player, then acts, each a grid of 9:16 frames with shot notes underneath. */
+:root{
+  /* page tokens, built from the Clear Financials brand kit */
+  --bg:#EAEDF2; --paper:#F8F9FA; --ink:#344754; --muted:#5f6b72; --rule:#BCBEC0;
+  --accent:#2f6f6c; --accent-soft:#AFE2E3; --go:#5f8f22; --warn:#a55a1c;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+  /* video palette = brand kit (fixed: these depict the footage, not the page) */
+  --b-green:#8CC040; --b-bluegray:#344754; --b-aqua:#AFE2E3; --b-teal:#87C1BF;
+  --b-charcoal:#424143; --b-gray:#BCBEC0; --b-vlgray:#EAEDF2; --b-white:#F8F9FA;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1d272e; --paper:#26333c; --ink:#EAEDF2; --muted:#a4b1b8; --rule:#3b4a54;
+  --accent:#AFE2E3; --accent-soft:#2c4d52; --go:#8CC040; --warn:#e3a066; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1d272e; --paper:#26333c; --ink:#EAEDF2; --muted:#a4b1b8; --rule:#3b4a54;
+  --accent:#AFE2E3; --accent-soft:#2c4d52; --go:#8CC040; --warn:#e3a066; color-scheme:dark}
+
+body{background:var(--bg); color:var(--ink); font-family:var(--body); font-size:14px; line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:32px 64px}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--bg)}
+.wrap{max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:40px}
+
+header{display:flex; flex-direction:column; gap:14px}
+.brandrow{display:flex; align-items:center; gap:12px}
+.brandrow img{width:64px; height:auto}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+h1{font-family:var(--display); font-weight:800; font-size:clamp(30px,5vw,52px); line-height:1.02; letter-spacing:-.02em; margin:0; text-wrap:balance}
+h1 em{font-style:normal; color:var(--go)}
+.lede{max-width:70ch; color:var(--muted); margin:0; font-size:15px}
+
+.spec{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border:1px solid var(--rule); border-radius:10px; background:var(--paper); overflow:hidden; margin:0}
+.spec div{padding:12px 14px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); margin:0 -1px -1px 0; min-width:0}
+.spec dt{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted)}
+.spec dd{margin:2px 0 0; font-weight:600; font-variant-numeric:tabular-nums}
+
+.look{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px 24px}
+.look section{display:flex; flex-direction:column; gap:8px; min-width:0}
+.look h3{font-family:var(--display); font-size:16px; margin:0}
+.look p{margin:0; color:var(--muted)}
+.swatches{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 12px}
+.sw{display:flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11px; color:var(--muted); min-width:0}
+.sw i{width:18px; height:18px; flex:none; border-radius:4px; border:1px solid var(--rule); display:block}
+.poses{display:flex; gap:10px; flex-wrap:wrap}
+.poses figure{margin:0; display:flex; flex-direction:column; gap:4px; align-items:center; font-family:var(--mono); font-size:10.5px; color:var(--muted)}
+.poses img{height:96px; width:auto; border-radius:8px; border:1px solid var(--rule); background:#fff}
+
+.act{display:flex; flex-direction:column; gap:16px}
+.act-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; border-bottom:1px solid var(--rule); padding-bottom:8px}
+.act-head h2{font-family:var(--display); font-size:22px; font-weight:700; margin:0; letter-spacing:-.01em}
+.act-head span{font-family:var(--mono); font-size:12px; color:var(--muted)}
+.act-head p{flex-basis:100%; margin:0; color:var(--muted); max-width:70ch}
+
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:20px}
+.shot{display:flex; flex-direction:column; gap:10px; min-width:0}
+.shot-top{display:flex; justify-content:space-between; align-items:baseline; font-family:var(--mono); font-size:12px}
+.shot-top b{font-weight:500; color:var(--ink)}
+.shot-top b .mz{color:var(--accent); font-weight:500}
+
+/* ---------- the frame: Ref3-style flat explainer on white ---------- */
+.frame{position:relative; aspect-ratio:9/16; max-width:100%; border-radius:10px; overflow:hidden; background:var(--b-white); isolation:isolate; border:1px solid var(--rule)}
+.frame svg.sc{position:absolute; inset:0; width:100%; height:100%; z-index:0}
+.frame .safe{position:absolute; inset:12% 4% 20% 4%; border:1px dashed rgba(52,71,84,.22); border-radius:4px; z-index:2; pointer-events:none}
+.frame .lbug{position:absolute; z-index:4; top:13%; left:7%; width:13%; height:auto}
+.frame .ost{position:absolute; left:8%; right:8%; z-index:3; font-family:var(--display); font-weight:800; color:var(--b-bluegray); line-height:1.04; letter-spacing:-.015em; text-wrap:balance; text-align:center}
+.frame .sub{position:absolute; left:8%; right:8%; bottom:22%; z-index:3; font-family:var(--body); font-weight:500; font-size:10px; line-height:1.3; color:var(--b-charcoal); text-align:center; text-wrap:balance}
+.frame .tag{position:absolute; left:6px; bottom:6px; z-index:4; font-family:var(--mono); font-size:10px; color:#fff; background:rgba(52,71,84,.75); padding:2px 6px; border-radius:4px}
+.frame .badge{position:absolute; z-index:3; border-radius:50%; object-fit:cover; object-position:50% 20%; border:3px solid var(--b-white); box-shadow:0 0 0 2px var(--b-teal)}
+.frame .cut{position:absolute; z-index:3; height:auto}
+.frame.dark{background:var(--b-bluegray); border-color:var(--b-bluegray)}
+.frame.dark .safe{border-color:rgba(255,255,255,.25)}
+.dgreen{color:#5f8f22} .amber{color:#c9741f}
+
+/* ---------- notes ---------- */
+.notes{display:flex; flex-direction:column; gap:8px; margin:0}
+.notes div{display:grid; grid-template-columns:62px 1fr; gap:8px; min-width:0}
+.notes dt{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); padding-top:2px}
+.notes dd{margin:0; min-width:0}
+.notes .vo dd{font-style:italic}
+.notes .teach dd{color:var(--accent)}
+.notes .sync dd{font-family:var(--mono); font-size:12px; line-height:1.55; font-variant-numeric:tabular-nums}
+.notes .sync dd em{font-style:normal; color:var(--accent); font-weight:500}
+.chip{display:inline-block; font-family:var(--mono); font-size:11px; background:var(--accent-soft); color:var(--ink); padding:1px 7px; border-radius:999px; white-space:nowrap}
+
+.brief{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px}
+.brief div{background:var(--paper); border:1px solid var(--rule); border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:4px; min-width:0}
+.brief h4{margin:0; font-family:var(--display); font-size:15px}
+.brief p{margin:0; color:var(--muted)}
+.legend{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px 24px; margin:0; padding:0; list-style:none}
+.legend li{display:flex; justify-content:space-between; gap:12px; border-bottom:1px solid var(--rule); padding:6px 0; min-width:0}
+.legend li span:last-child{font-family:var(--mono); font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap}
+.todo{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; max-width:75ch}
+.todo b{color:var(--warn); font-weight:600}
+h2.sec{font-family:var(--display); font-size:22px; margin:0}
+
+/* ---------- synced VO + music player ---------- */
+.player{position:sticky; top:env(safe-area-inset-top, 0px); z-index:20; background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:8px; box-shadow:0 6px 20px rgba(52,71,84,.12)}
+.player-row{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.player .play{font:600 13px var(--body); color:#1f2d16; background:var(--b-green); border:0; border-radius:999px; padding:7px 16px; cursor:pointer}
+.player .play:focus-visible, .player label:focus-within{outline:2px solid var(--accent); outline-offset:2px}
+.player label{display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); cursor:pointer}
+.player .cap{flex:1 1 220px; min-width:0; font-size:13px; font-style:italic; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.now{display:flex; gap:10px; font-family:var(--mono); font-size:13px; font-variant-numeric:tabular-nums}
+.now span:first-child{font-weight:500; color:var(--accent)}
+.timeline{display:flex; height:26px; border-radius:6px; overflow:hidden; position:relative; background:var(--bg)}
+.timeline button{all:unset; box-sizing:border-box; cursor:pointer; height:100%; border-right:1px solid var(--paper); background:var(--accent-soft); color:var(--ink); font-family:var(--mono); font-size:10px; display:flex; align-items:center; justify-content:center; overflow:hidden; min-width:0}
+.timeline button.mz{background:#cfe5b0}
+.timeline button.end{background:var(--rule)}
+.timeline button.live{background:var(--b-green); color:#1f2d16}
+.timeline button:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+.timeline .head{position:absolute; top:0; bottom:0; width:2px; background:var(--ink); left:0; pointer-events:none}
+.shot-top button.tc{all:unset; cursor:pointer; color:var(--muted); font-variant-numeric:tabular-nums; border-bottom:1px dotted currentColor}
+.shot-top button.tc:hover, .shot-top button.tc:focus-visible{color:var(--accent)}
+.shot.live .frame{outline:3px solid var(--b-green); outline-offset:3px}
+.shot.live .shot-top b{color:var(--go)}
+.key{display:flex; gap:14px; flex-wrap:wrap; font-size:11px; color:var(--muted)}
+.key i{display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:-1px}
+/* ---------- additions for this reel: the day-to-evening lighting arc ---------- */
+.frame.dusk{background:linear-gradient(#2b3a45,#344754 60%,#3d4f5c); border-color:#344754}
+.frame.dusk .safe{border-color:rgba(255,255,255,.22)}
+.frame.dusk .ost{color:#F8F9FA}
+.frame.warm{background:linear-gradient(#f6e3cf,#F8F9FA 55%)}
+.frame.aqua{background:linear-gradient(#AFE2E3,#F8F9FA 70%)}
+.frame .kw{position:absolute; left:8%; right:8%; z-index:3; font-family:var(--display); font-weight:800; text-align:center; line-height:1.05; letter-spacing:-.01em; text-wrap:balance; color:var(--b-bluegray)}
+.frame.dusk .kw{color:#F8F9FA}
+.kw .hl{background:linear-gradient(transparent 58%, rgba(140,192,64,.55) 58%); padding:0 2px}
+.kw .am{color:#e39a5c}
+.arc{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-radius:10px; overflow:hidden; border:1px solid var(--rule)}
+.arc div{padding:10px 12px; font-size:12px; min-width:0; display:flex; flex-direction:column; gap:2px}
+.arc b{font-family:var(--display); font-size:14px}
+@media (max-width:640px){.arc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.player .cap{white-space:normal; font-style:normal; color:var(--muted)}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="rl" viewBox="0 0 30 2"><rect width="30" height="1" rx=".5" fill="#87C1BF"/></symbol>
+  <symbol id="lap" viewBox="0 0 60 40">
+    <rect x="6" y="0" width="48" height="32" rx="2" fill="#344754"/><rect x="8.5" y="2.5" width="43" height="27" fill="#AFE2E3"/>
+    <path d="M0 33 H60 L57 37 H3 Z" fill="#BCBEC0"/>
+  </symbol>
+  <symbol id="grid" viewBox="0 0 40 26">
+    <rect width="40" height="26" fill="#F8F9FA"/>
+    <g stroke="#87C1BF" stroke-width=".4"><path d="M0 5H40M0 10H40M0 15H40M0 20H40M10 0V26M20 0V26M30 0V26"/></g>
+    <rect width="40" height="5" fill="#87C1BF" opacity=".5"/>
+  </symbol>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6f80"/><stop offset=".6" stop-color="#c98a62"/><stop offset="1" stop-color="#f2b37a"/></linearGradient>
+  <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#AFE2E3" stop-opacity=".55"/><stop offset="1" stop-color="#AFE2E3" stop-opacity="0"/></radialGradient>
+  <symbol id="win" viewBox="0 0 50 56">
+    <rect x="0" y="0" width="50" height="56" rx="2" fill="#344754"/>
+    <rect x="3" y="3" width="44" height="50" fill="url(#sky)"/>
+    <circle cx="25" cy="42" r="9" fill="#f2b37a"/>
+    <g fill="#2b3a45"><rect x="3" y="38" width="8" height="15"/><rect x="11" y="32" width="6" height="21"/><rect x="31" y="35" width="7" height="18"/><rect x="38" y="29" width="9" height="24"/></g>
+    <path d="M25 3V53M3 28H47" stroke="#344754" stroke-width="1.6"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+
+<header>
+  <div class="brandrow"><img src="clear-financials-logo.png" alt="Clear Financials Bookkeeping logo"><div class="eyebrow">Clear Financials Bookkeeping · Video 7 · Storyboard v1 · for approval</div></div>
+  <h1>Your business day shouldn't end <em>with a spreadsheet.</em></h1>
+  <p class="lede">A 22-shot vertical reel of about 1:22, built on one idea: the light in the room tells the story. It opens at dusk in an empty shop where the owner is still at the laptop. The problem shots stay dim. When the VO turns to "keeping your books updated", the lights come up and the explainer runs in clean daylight. The invitation returns to the same window at the same hour, but now the laptop is closed and the evening feels warm. Key words are highlighted on screen, with no running subtitles. The mascot appears in two shots, and the end card is an invitation with no website.</p>
+  <dl class="spec">
+    <div><dt>Format</dt><dd>9:16 · 1080 × 1920</dd></div>
+    <div><dt>Runtime</dt><dd>≈ 1:22 (VO ≈ 1:17 + end card)</dd></div>
+    <div><dt>Voice-over</dt><dd>Not recorded yet · VO 7</dd></div>
+    <div><dt>Music</dt><dd>MBG 2 proposed · fades at end</dd></div>
+    <div><dt>Mascot on screen</dt><dd>2 shots · ≈ 8.5 s total</dd></div>
+    <div><dt>Look</dt><dd>Flat 2D, layered parallax, lighting arc</dd></div>
+  </dl>
+</header>
+
+<div class="player" id="player">
+  <div class="player-row">
+    <span class="cap">Timings are estimates from the script's section marks. I'll retime every cut once the VO is recorded.</span>
+  </div>
+  <div class="timeline" id="timeline" aria-label="Shot timeline"></div>
+  <div class="key"><span><i style="background:#344754"></i>Dusk, the problem</span><span><i style="background:var(--accent-soft)"></i>Daylight, the fix</span><span><i style="background:#f6d9bb"></i>Warm evening, the invitation</span><span><i style="background:#cfe5b0"></i>Mascot on screen</span><span><i style="background:var(--rule)"></i>End card</span></div>
+</div>
+
+<div class="look">
+  <section>
+    <h3>The lighting arc</h3>
+    <div class="arc">
+      <div style="background:#344754;color:#F8F9FA"><b>Dusk</b>01–10 · stuck after hours</div>
+      <div style="background:#AFE2E3;color:#344754"><b>Lights up</b>11 · the turn</div>
+      <div style="background:#F8F9FA;color:#344754"><b>Daylight</b>12–16 · what you gain</div>
+      <div style="background:#f6d9bb;color:#344754"><b>Warm evening</b>17–21 · time back</div>
+    </div>
+    <p>The same window appears in 01 and 17. First it frames a stressful evening, then a relaxed one. Viewers feel the change without being told.</p>
+  </section>
+  <section>
+    <h3>Brand palette in the edit</h3>
+    <div class="swatches">
+      <span class="sw"><i style="background:#344754"></i>Blue gray · dusk stage</span>
+      <span class="sw"><i style="background:#F8F9FA"></i>White · daylight stage</span>
+      <span class="sw"><i style="background:#AFE2E3"></i>Light aqua · screen glow</span>
+      <span class="sw"><i style="background:#87C1BF"></i>Soft teal · rule, grid lines</span>
+      <span class="sw"><i style="background:#8CC040"></i>Green · key-word highlight</span>
+      <span class="sw"><i style="background:#e39a5c"></i>Soft amber · sunset, warnings</span>
+    </div>
+  </section>
+  <section>
+    <h3>Mascot, only where needed</h3>
+    <div class="poses">
+      <figure><img src="Mascot%20Sheet/Poses/m-tip.jpg" alt="Mascot, Giving a Tip pose">11 Giving a Tip</figure>
+      <figure><img src="Mascot%20Sheet/Poses/m-call.jpg" alt="Mascot, On a Call pose">20 On a Call</figure>
+    </div>
+    <p>She arrives with the lights in 11, when the VO gives the tip, and returns in 20 when Clear Financials is named. She stays out of the hook so the owner's evening reads as real life, and out of the end card so the logo gets the last word.</p>
+  </section>
+  <section>
+    <h3>Sound</h3>
+    <p>MBG 2 under the VO at about −18 dB. MBG 1 carried the last two reels, so this keeps the series fresh. Soft room tone and a ticking clock in 01–10, a light-switch click at 11, paper and pen sounds through the daylight section, and a chime on the logo.</p>
+  </section>
+</div>
+
+<!-- ===================== ACT 1 ===================== -->
+<section class="act">
+  <div class="act-head"><h2>Act 1 · Hook</h2><span>0:00.0 – 0:12.5</span>
+    <p>The shop closes, the team leaves, and one laptop stays lit. Then the title lands.</p></div>
+  <div class="grid">
+
+    <article class="shot" id="s01" data-in="0" data-out="1.8" data-k="dusk">
+      <div class="shot-top"><b>01</b><span>0:00.0 – 0:01.8</span></div>
+      <div class="frame dusk">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <use href="#win" x="20" y="34" width="50" height="56"/>
+          <circle cx="76" cy="30" r="6" fill="#F8F9FA" stroke="#87C1BF" stroke-width="1"/><path d="M76 30V25.6M76 30V34.4" stroke="#344754" stroke-width="1" stroke-linecap="round"/>
+          <path d="M38 96L45 90L52 96" fill="none" stroke="#BCBEC0" stroke-width=".6"/>
+          <rect x="30" y="96" width="30" height="10" rx="2" fill="#e39a5c"/>
+          <text x="45" y="103.2" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="5.5" fill="#F8F9FA" letter-spacing=".6">CLOSED</text>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="kw" style="top:70%;font-size:19px">Your workday is <span class="hl">over.</span></div>
+        <span class="tag">WS · shop window at dusk</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Your workday is over,"</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:00.0</em> sun sinks behind the skyline<br><em>0:00.6</em> clock hand hits 6:00<br><em>0:01.0</em> "over": sign flips OPEN → CLOSED</dd></div>
+        <div><dt>Visual</dt><dd>A shop window at sunset in layered paper cut-outs. Sky, skyline and window frame drift at different speeds in a slow parallax push-in. The wall clock and the sign say the day is done.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Tracking breathe</span> on "over"</dd></div>
+        <div><dt>Cut</dt><dd>Clock-hand wipe: the minute hand sweeps the frame into 02</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s02" data-in="1.8" data-out="5.4" data-k="dusk">
+      <div class="shot-top"><b>02</b><span>0:01.8 – 0:05.4</span></div>
+      <div class="frame dusk">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect x="10" y="40" width="70" height="1.4" rx=".7" fill="#BCBEC0"/>
+          <g stroke="#BCBEC0" stroke-width="1" stroke-linecap="round"><path d="M22 41v4M36 41v4M50 41v4M64 41v4"/></g>
+          <path d="M14 64 l2 2 l4 -4" stroke="#8CC040" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <text x="23" y="66" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="4.2" fill="#EAEDF2">customers</text>
+          <circle cx="71" cy="90" r="16" fill="#f2b37a" opacity=".12"/>
+          <g fill="#2b3a45" stroke="#5f6b72" stroke-width=".6"><rect x="8" y="88" width="22" height="3"/><rect x="34" y="88" width="22" height="3"/><rect x="60" y="88" width="22" height="3"/></g>
+          <g fill="#5f6b72"><rect x="16" y="78" width="6" height="10" rx="1"/><rect x="42" y="78" width="6" height="10" rx="1"/></g>
+          <path d="M71 74 l-4 9 h8 Z" fill="#f2b37a"/><rect x="70.4" y="83" width="1.2" height="5" fill="#BCBEC0"/>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="kw" style="top:62%;font-size:17px">The team has gone <span class="hl">home.</span></div>
+        <span class="tag">WS · empty office</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"your customers are taken care of, and your team has gone home."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:02.2</em> "customers": a green check ticks<br><em>0:03.8</em> "team has gone home": desk lamps switch off left to right, coat hooks swing empty<br>One lamp stays on</dd></div>
+        <div><dt>Visual</dt><dd>Three desks in silhouette. An empty coat rail and switched-off lamps show that everyone has left. The last lamp, far right, is the owner's.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Fade-up lines</span> on the key line</dd></div>
+        <div><dt>Cut</dt><dd>Push into the last lit desk. The lamp clicks off and only the laptop glow remains.</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s03" data-in="5.4" data-out="10.5" data-k="dusk">
+      <div class="shot-top"><b>03</b><span>0:05.4 – 0:10.5</span></div>
+      <div class="frame dusk">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <circle cx="45" cy="92" r="34" fill="url(#glow)"/>
+          <use href="#grid" x="22" y="30" width="46" height="30"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="3.6" fill="#344754"><text x="25" y="44">???</text><text x="47" y="49.5">-$86</text><text x="35" y="55">???</text></g>
+          <use href="#lap" x="27" y="80" width="36" height="24"/>
+          <path d="M34 124 q11 -14 22 0 Z" fill="#2b3a45"/><circle cx="45" cy="108" r="6" fill="#2b3a45"/>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="kw" style="top:72%;font-size:15px">But you're <span class="hl">still</span> in a spreadsheet.</div>
+        <span class="tag">MS · owner at laptop</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"But you're still sitting in front of a spreadsheet, trying to figure out where your business money went."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:05.6</em> "still": laptop glow brightens<br><em>0:06.8</em> "spreadsheet": a grid lifts off the screen and floats<br><em>0:08.6</em> "money went": cells fill with "???"</dd></div>
+        <div><dt>Visual</dt><dd>The owner from behind, lit only by the screen. The spreadsheet rises above them like a thought, half its cells unknown.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Typewriter</span> inside the cells, then it backspaces to "???"</dd></div>
+        <div><dt>Cut</dt><dd>Laptop-lid close: the lid shuts toward camera and the frame goes dark</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s04" data-in="10.5" data-out="12.5" data-k="dusk">
+      <div class="shot-top"><b>04</b><span>0:10.5 – 0:12.5</span></div>
+      <div class="frame dusk">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect x="30" y="112" width="30" height="3" rx="1.5" fill="#BCBEC0"/>
+          <use href="#rl" x="30" y="120" width="30" height="2"/>
+          <text x="45" y="128" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="5" fill="#AFE2E3">Sound familiar?</text>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="ost" style="top:30%;font-size:21px">Your business day shouldn't end with a <span style="color:transparent;-webkit-text-stroke:1px #AFE2E3">spreadsheet.</span></div>
+        <span class="tag">TITLE · closed laptop</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Sound familiar?"</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:10.5</em> title rises out of the closed lid<br><em>0:11.4</em> "Sound familiar?" pops under the rule</dd></div>
+        <div><dt>Visual</dt><dd>The video title as a card above the closed laptop. "Spreadsheet" is drawn as an outline only.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Split chars rise</span> on the title + <span class="chip">Stroke to fill</span> on "spreadsheet"</dd></div>
+        <div><dt>Cut</dt><dd>Cell flip: the title breaks into spreadsheet cells that flip over to reveal the daylight of 05</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===================== ACT 2a ===================== -->
+<section class="act">
+  <div class="act-head"><h2>Act 2a · How it happens</h2><span>0:12.5 – 0:32.0</span>
+    <p>A busy day pushes the books aside, and the room gets dimmer as the weeks pass. Each problem gets one clear picture.</p></div>
+  <div class="grid">
+
+    <article class="shot" id="s05" data-in="12.5" data-out="16.5" data-k="day">
+      <div class="shot-top"><b>05</b><span>0:12.5 – 0:16.5</span></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <circle cx="45" cy="80" r="7" fill="#344754"/><path d="M34 100 q11 -12 22 0 v10 h-22 Z" fill="#344754"/>
+          <rect x="18" y="56" width="9" height="14" rx="2" fill="#344754"/><rect x="19.5" y="58" width="6" height="9" fill="#AFE2E3"/>
+          <rect x="60" y="58" width="13" height="10" fill="#c9a77a"/><path d="M60 61H73" stroke="#a8875c" stroke-width=".8"/>
+          <rect x="40" y="50" width="12" height="9" rx="4.5" fill="#AFE2E3"/><text x="46" y="56.3" text-anchor="middle" font-size="4.5" font-family="IBM Plex Sans, sans-serif" font-weight="600" fill="#344754">Hi!</text>
+          <rect x="58" y="108" width="22" height="12" fill="#BCBEC0"/><rect x="66" y="112" width="6" height="1.4" rx=".7" fill="#344754"/>
+          <text x="69" y="126" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="3.6" fill="#5f6b72">later</text>
+          <g transform="rotate(14 59 107)"><rect x="52" y="102" width="14" height="10" rx="1" fill="#87C1BF"/><text x="59" y="108.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="3.4" fill="#344754">BOOKS</text></g>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="kw" style="top:22%;font-size:17px">Bookkeeping, <span class="hl">set aside.</span></div>
+        <span class="tag">GFX · owner juggling the day</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Many business owners put bookkeeping aside while handling daily operations."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:13.6</em> "bookkeeping": BOOKS folder appears<br><em>0:14.4</em> "aside": it slides into the "later" drawer<br><em>0:15.0</em> "daily operations": phone, box and a customer's "Hi!" orbit the owner</dd></div>
+        <div><dt>Visual</dt><dd>Daytime and busy. The owner juggles calls, deliveries and customers. The books folder keeps getting nudged aside until it lands in a drawer marked "later".</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Word rotate</span> cycling "calls → orders → customers → books… later"</dd></div>
+        <div><dt>Cut</dt><dd>Drawer push: the drawer shuts and its front fills the frame, now dimmer</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s06" data-in="16.5" data-out="21" data-k="dusk">
+      <div class="shot-top"><b>06</b><span>0:16.5 – 0:21.0</span></div>
+      <div class="frame dusk">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <g fill="#F8F9FA" opacity=".7"><rect x="14" y="48" width="12" height="10" rx="1" transform="rotate(-25 20 53)"/><rect x="66" y="44" width="12" height="10" rx="1" transform="rotate(30 72 49)"/><rect x="70" y="70" width="10" height="8" rx="1" opacity=".5" transform="rotate(50 75 74)"/></g>
+          <rect x="27" y="58" width="36" height="36" rx="3" fill="#F8F9FA"/><rect x="27" y="58" width="36" height="9" rx="2" fill="#87C1BF"/>
+          <text x="45" y="85" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="16" fill="#344754">90</text>
+          <text x="45" y="91" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="3.4" fill="#5f6b72">days untouched</text>
+          <g fill="#BCBEC0" opacity=".5"><circle cx="34" cy="104" r=".7"/><circle cx="48" cy="106" r=".6"/><circle cx="56" cy="103" r=".8"/></g>
+          <rect x="30" y="106" width="30" height="8" rx="1" fill="#5f6b72"/><text x="45" y="111.6" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="3.6" fill="#BCBEC0">BOOKS</text>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="kw" style="top:22%;font-size:16px">Weeks… then <span class="hl">months.</span></div>
+        <span class="tag">GFX · tear-off calendar</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"But when financial records are left untouched for weeks or months, catching up becomes more difficult."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:17.8</em> "untouched": dust settles on the folder<br><em>0:18.6</em> "weeks or months": pages tear away, counter rolls 7 → 30 → 90<br><em>0:20.0</em> "more difficult": the room dims one more step</dd></div>
+        <div><dt>Visual</dt><dd>A tear-off calendar sheds pages above a dusty BOOKS folder. The light drops a little with every page.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Odometer roll</span> on the day counter</dd></div>
+        <div><dt>Cut</dt><dd>The last torn page floats down and becomes the first receipt of 07</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s07" data-in="21" data-out="23" data-k="dusk">
+      <div class="shot-top"><b>07</b><span>0:21.0 – 0:23.0</span></div>
+      <div class="frame dusk">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <g fill="#F8F9FA" stroke="#BCBEC0" stroke-width=".4">
+            <rect x="32" y="104" width="26" height="8" transform="rotate(-3 45 108)"/><rect x="31" y="96" width="26" height="8" transform="rotate(4 44 100)"/>
+            <rect x="33" y="88" width="26" height="8" transform="rotate(-6 46 92)"/><rect x="30" y="80" width="26" height="8" transform="rotate(5 43 84)"/>
+            <rect x="34" y="72" width="26" height="8" transform="rotate(-4 47 76)"/><rect x="31" y="64" width="26" height="8" transform="rotate(8 44 68)"/>
+            <rect x="36" y="56" width="26" height="8" transform="rotate(-10 49 60)"/>
+          </g>
+          <use href="#rl" x="30" y="118" width="30" height="2"/>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="kw" style="top:22%;font-size:20px">Receipts <span class="hl">pile up.</span></div>
+        <span class="tag">GFX · receipt tower</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Receipts pile up."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:21.2</em> receipts drop in one by one, each with a paper tick<br><em>0:22.2</em> "pile up": the tower wobbles</dd></div>
+        <div><dt>Visual</dt><dd>A wobbling tower of receipts standing on the teal rule.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Stacked echo</span> on "pile up", with copies stacking like the receipts</dd></div>
+        <div><dt>Cut</dt><dd>Topple wipe: the tower tips over and the receipts slide across to form the statement in 08</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s08" data-in="23" data-out="25.5" data-k="dusk">
+      <div class="shot-top"><b>08</b><span>0:23.0 – 0:25.5</span></div>
+      <div class="frame dusk">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect x="16" y="56" width="58" height="52" rx="3" fill="#F8F9FA"/>
+          <rect x="16" y="56" width="58" height="8" rx="2" fill="#87C1BF"/><text x="20" y="61.6" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="3.6" fill="#344754">Bank statement</text>
+          <g font-family="IBM Plex Mono, monospace" font-size="3.6" fill="#344754">
+            <text x="20" y="72">SQ*MKT 4471</text><text x="70" y="72" text-anchor="end">-86.40</text>
+            <text x="20" y="80">POS 0921 #?</text><text x="70" y="80" text-anchor="end">-212.15</text>
+            <text x="20" y="88">TRF 22/09 ??</text><text x="70" y="88" text-anchor="end">-1,050.00</text>
+            <text x="20" y="96">ACH PMT 8812</text><text x="70" y="96" text-anchor="end">-39.99</text>
+          </g>
+          <g fill="#e39a5c"><circle cx="13" cy="71" r="2.4"/><circle cx="13" cy="79" r="2.4"/><circle cx="13" cy="87" r="2.4"/></g>
+          <g font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="3.2" fill="#F8F9FA" text-anchor="middle"><text x="13" y="72.2">?</text><text x="13" y="80.2">?</text><text x="13" y="88.2">?</text></g>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="kw" style="top:24%;font-size:16px">Harder to <span class="hl">identify.</span></div>
+        <span class="tag">GFX · statement lines</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Transactions get harder to identify."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:23.4</em> statement lines slide in<br><em>0:24.3</em> "identify": descriptions scramble and fail to resolve; "?" markers pop</dd></div>
+        <div><dt>Visual</dt><dd>Real-looking bank codes such as "SQ*MKT 4471" with no context. Three of them get amber "?" markers.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Scramble decode</span>, a variant that never settles on a readable name</dd></div>
+        <div><dt>Cut</dt><dd>One line peels off as a receipt and drifts toward the desk edge in 09</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s09" data-in="25.5" data-out="27.5" data-k="dusk">
+      <div class="shot-top"><b>09</b><span>0:25.5 – 0:27.5</span></div>
+      <div class="frame dusk">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect x="0" y="90" width="64" height="5" fill="#5f6b72"/><rect x="0" y="95" width="64" height="30" fill="#2b3a45"/>
+          <path d="M70 84 q5 6 1 12" fill="none" stroke="#BCBEC0" stroke-width=".5" stroke-dasharray="1 1"/>
+          <g opacity=".55" transform="rotate(24 68 105)"><rect x="62" y="96" width="13" height="18" fill="#F8F9FA"/><path d="M64 101h8M64 105h8M64 109h7" stroke="#BCBEC0" stroke-width=".5"/></g>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="kw" style="top:30%;font-size:17px">Expenses <span class="hl" style="opacity:.55">overlooked.</span></div>
+        <span class="tag">CU · receipt slips off desk</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Expenses may be overlooked."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:26.2</em> "overlooked": the receipt slides off the desk edge and blurs as it falls out of frame</dd></div>
+        <div><dt>Visual</dt><dd>A close-up of the desk edge. One receipt quietly slips behind it and nobody sees it go.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Blur in</span> run in reverse, so "overlooked" blurs away with the receipt</dd></div>
+        <div><dt>Cut</dt><dd>Hard cut on a clock tick into 10</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s10" data-in="27.5" data-out="32" data-k="dusk">
+      <div class="shot-top"><b>10</b><span>0:27.5 – 0:32.0</span></div>
+      <div class="frame dusk">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <g stroke="#344754" stroke-width=".8">
+            <rect x="22" y="62" width="23" height="23" fill="#87C1BF"/><rect x="45" y="62" width="23" height="23" fill="#AFE2E3"/>
+            <rect x="22" y="85" width="23" height="23" fill="#AFE2E3"/>
+          </g>
+          <rect x="45" y="85" width="23" height="23" fill="none" stroke="#BCBEC0" stroke-width=".6" stroke-dasharray="1.5 1.2"/>
+          <rect x="58" y="112" width="14" height="14" fill="#8CC040" stroke="#344754" stroke-width=".8" transform="rotate(18 65 119)"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="3.4" fill="#344754"><text x="25" y="70">Income</text><text x="48" y="70">Expenses</text><text x="25" y="93">Cash</text></g>
+          <circle cx="76" cy="40" r="7" fill="#F8F9FA" stroke="#87C1BF" stroke-width="1"/><path d="M76 40V35M76 40L79 42" stroke="#344754" stroke-width="1" stroke-linecap="round"/>
+          <text x="76" y="52" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="3.4" fill="#e39a5c">11:47 pm</text>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="kw" style="top:22%;font-size:16px">Piecing it all <span class="hl">together.</span></div>
+        <span class="tag">GFX · finance puzzle</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"And suddenly, you're spending valuable time trying to piece together your business finances."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:28.0</em> "suddenly": clock spins forward to 11:47 pm<br><em>0:29.6</em> "piece together": three puzzle pieces lock in; the fourth won't fit</dd></div>
+        <div><dt>Visual</dt><dd>A four-piece puzzle labelled Income, Expenses and Cash, with one piece missing. The clock shows how late it is.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Split hover</span>: "together" splits apart and snaps back, like a piece that won't seat</dd></div>
+        <div><dt>Cut</dt><dd>Puzzle snap: the last piece clicks in, the click becomes a light switch, and the room fills with light for 11</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===================== ACT 2b ===================== -->
+<section class="act">
+  <div class="act-head"><h2>Act 2b · Lights up</h2><span>0:32.0 – 0:55.0</span>
+    <p>The turning point of the video. Daylight returns and each benefit gets its own clear picture.</p></div>
+  <div class="grid">
+
+    <article class="shot" id="s11" data-in="32" data-out="36" data-k="day" data-m="1">
+      <div class="shot-top"><b>11 <span class="mz">· mascot</span></b><span>0:32.0 – 0:36.0</span></div>
+      <div class="frame aqua">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <g transform="translate(14 104)">
+            <rect width="62" height="14" rx="2" fill="#F8F9FA" stroke="#87C1BF" stroke-width=".6"/>
+            <g font-family="IBM Plex Mono, monospace" font-size="3" fill="#5f6b72"><text x="4" y="5">wk1</text><text x="19.5" y="5">wk2</text><text x="35" y="5">wk3</text><text x="50.5" y="5">wk4</text></g>
+            <path d="M5 9l2 2 4-4M20.5 9l2 2 4-4M36 9l2 2 4-4M51.5 9l2 2 4-4" stroke="#8CC040" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+        <img class="cut" src="Mascot%20Sheet/Poses/m-tip.jpg" alt="" style="left:30%;top:30%;width:40%;mix-blend-mode:multiply">
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="kw" style="top:16%;font-size:15px">Update <span class="hl">throughout the month.</span></div>
+        <span class="tag">WS · mascot "Giving a Tip"</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Keeping your books updated throughout the month can make a real difference."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:32.0</em> light-switch click, the stage floods aqua to white<br><em>0:32.6</em> mascot pops up with a finger raised<br><em>0:34.0</em> "throughout the month": weekly checks tick wk1 → wk4<br><em>0:35.2</em> "real difference"</dd></div>
+        <div><dt>Visual</dt><dd>The mascot gives the tip. A small four-week strip fills with green checks, one per week, to teach the habit of updating little and often.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Shine sweep</span> across the key line as the light comes up</dd></div>
+        <div><dt>Cut</dt><dd>She steps aside and the wk4 check grows into the green inflow arrow of 12</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s12" data-in="36" data-out="40.5" data-k="day">
+      <div class="shot-top"><b>12</b><span>0:36.0 – 0:40.5</span></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <path d="M45 46 V62" stroke="#8CC040" stroke-width="5" stroke-linecap="round"/><path d="M39 60 L45 68 L51 60 Z" fill="#8CC040"/>
+          <path d="M33 70 h24 l-3 22 h-18 Z" fill="#AFE2E3" stroke="#344754" stroke-width="1"/><path d="M34.4 80 h21.2 l-1.6 11 h-18 Z" fill="#8CC040" opacity=".7"/>
+          <path d="M45 92 Q30 100 22 110M45 92 V110M45 92 Q60 100 68 110" stroke="#87C1BF" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <g fill="#F8F9FA" stroke="#344754" stroke-width=".8"><rect x="13" y="110" width="18" height="10" rx="1.5"/><rect x="36" y="110" width="18" height="10" rx="1.5"/><rect x="59" y="110" width="18" height="10" rx="1.5"/></g>
+          <g font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="3.4" fill="#344754" text-anchor="middle"><text x="22" y="116.4">Rent</text><text x="45" y="116.4">Payroll</text><text x="68" y="116.4">Supplies</text></g>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="kw" style="top:15%;font-size:15px">What's <span class="hl">coming in.</span><br>Where it's <span class="hl">going.</span></div>
+        <span class="tag">GFX · money flow</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"It helps you understand how much money is coming in, where your expenses are going,"</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:37.6</em> "coming in": green arrow pours into the jar<br><em>0:39.0</em> "expenses are going": the jar splits into Rent, Payroll and Supplies</dd></div>
+        <div><dt>Visual</dt><dd>A simple flow: money in at the top, a jar in the middle, labelled spending at the bottom. It explains money in and out without jargon.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Marker highlight</span> on "coming in" and "going"</dd></div>
+        <div><dt>Cut</dt><dd>Follow the flow: the camera rides the Payroll pipe down and lands on the gauge in 13</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s13" data-in="40.5" data-out="43" data-k="day">
+      <div class="shot-top"><b>13</b><span>0:40.5 – 0:43.0</span></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <g transform="translate(45 104)" fill="none" stroke-width="7">
+            <path d="M-26 0 A26 26 0 0 1 -13 -22.5" stroke="#e39a5c"/>
+            <path d="M-13 -22.5 A26 26 0 0 1 13 -22.5" stroke="#8CC040"/>
+            <path d="M13 -22.5 A26 26 0 0 1 26 0" stroke="#87C1BF"/>
+          </g>
+          <path d="M45 104 L49 82" stroke="#344754" stroke-width="2" stroke-linecap="round"/><circle cx="45" cy="104" r="3" fill="#344754"/>
+          <text x="45" y="116" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="4.6" fill="#5f8f22">on track</text>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="kw" style="top:24%;font-size:16px">Running <span class="hl">as expected?</span></div>
+        <span class="tag">GFX · business gauge</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"and whether your business is operating as expected."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:41.4</em> the needle swings across<br><em>0:42.2</em> "as expected": it settles in the green and "on track" pops</dd></div>
+        <div><dt>Visual</dt><dd>A three-zone gauge with the needle settling in the middle green zone.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Weight morph</span> on "as expected", from light to bold as the needle settles</dd></div>
+        <div><dt>Cut</dt><dd>Needle swipe: the needle keeps sweeping and wipes into the bar chart of 14</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s14" data-in="43" data-out="47" data-k="day">
+      <div class="shot-top"><b>14</b><span>0:43.0 – 0:47.0</span></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <g fill="#87C1BF"><rect x="18" y="80" width="7" height="14"/><rect x="28" y="76" width="7" height="18"/><rect x="38" y="82" width="7" height="12"/><rect x="58" y="78" width="7" height="16"/><rect x="68" y="80" width="7" height="14"/></g>
+          <rect x="48" y="58" width="7" height="36" fill="#e39a5c"/>
+          <circle cx="51.5" cy="52" r="4" fill="#e39a5c"/><text x="51.5" y="53.8" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="4.6" fill="#F8F9FA">!</text>
+          <path d="M14 94H78" stroke="#BCBEC0" stroke-width=".6"/>
+          <path d="M14 118 L26 114 L38 116 L50 108 L62 110 L76 102" fill="none" stroke="#8CC040" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="76" cy="102" r="1.8" fill="#8CC040"/>
+          <text x="14" y="126" font-family="IBM Plex Mono, monospace" font-size="3.4" fill="#5f6b72">cash flow</text>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="kw" style="top:17%;font-size:15px">Spot <span class="am">unusual spending.</span><br>Watch <span class="hl">cash flow.</span></div>
+        <span class="tag">GFX · spending bars + cash line</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"You can also spot unusual spending, monitor cash flow,"</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:44.0</em> "unusual spending": one amber bar shoots up and gets a "!" flag<br><em>0:45.6</em> "cash flow": a green line draws left to right underneath</dd></div>
+        <div><dt>Visual</dt><dd>Two small charts stacked: monthly spending bars with one odd spike, then a rising cash-flow line. The picture explains "cash flow" as money moving over time.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Spotlight reveal</span> on the amber bar + <span class="chip">Marquee ticker</span> of amounts along the cash line</dd></div>
+        <div><dt>Cut</dt><dd>The charts fold up into a report page, the top sheet of 15</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s15" data-in="47" data-out="51" data-k="day">
+      <div class="shot-top"><b>15</b><span>0:47.0 – 0:51.0</span></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <g stroke="#344754" stroke-width=".8">
+            <rect x="26" y="68" width="38" height="46" rx="2" fill="#EAEDF2" transform="rotate(-6 45 91)"/>
+            <rect x="26" y="68" width="38" height="46" rx="2" fill="#F8F9FA" transform="rotate(3 45 91)"/>
+            <rect x="26" y="68" width="38" height="46" rx="2" fill="#F8F9FA"/>
+          </g>
+          <rect x="26" y="68" width="38" height="8" rx="2" fill="#87C1BF"/><text x="30" y="73.6" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="3.6" fill="#344754">Profit &amp; Loss</text>
+          <path d="M30 82h22M30 88h28M30 94h18M30 100h24" stroke="#BCBEC0" stroke-width=".8"/>
+          <circle cx="60" cy="108" r="6" fill="#8CC040"/><path d="M57 108l2 2 4-4" stroke="#F8F9FA" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="kw" style="top:17%;font-size:15px"><s style="color:#9aa3a8;font-weight:600">last-minute rush</s><br>Reports, <span class="hl">ready.</span></div>
+        <span class="tag">GFX · report stack</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"and prepare financial reports without having to rush through everything at the last minute."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:47.6</em> "financial reports": three pages deal onto the stack<br><em>0:49.4</em> "rush": "last-minute rush" is struck through<br><em>0:50.4</em> a green check stamps the top page</dd></div>
+        <div><dt>Visual</dt><dd>A tidy stack of reports with Profit &amp; Loss on top, stamped done. It's calm, the opposite of 10.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Strike and replace</span>: "last-minute rush" → "Reports, ready."</dd></div>
+        <div><dt>Cut</dt><dd>Stack slide-up wipe: the top report slides up and off to reveal 16</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s16" data-in="51" data-out="55" data-k="day">
+      <div class="shot-top"><b>16</b><span>0:51.0 – 0:55.0</span></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <rect x="44" y="70" width="2.4" height="50" fill="#344754"/>
+          <path d="M46 74 h22 l5 5 l-5 5 h-22 Z" fill="#8CC040"/><text x="57" y="80.4" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="3.8" fill="#1f2d16">Hire</text>
+          <path d="M44 88 h-22 l-5 5 l5 5 h22 Z" fill="#87C1BF"/><text x="32" y="94.4" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="3.8" fill="#344754">Expand</text>
+          <path d="M46 102 h18 l5 5 l-5 5 h-18 Z" fill="#AFE2E3"/><text x="56" y="108.4" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="3.8" fill="#344754">Save</text>
+          <use href="#rl" x="30" y="122" width="30" height="2"/>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="kw" style="top:17%;font-size:15px">Reliable information.<br><span class="hl">Better decisions.</span></div>
+        <span class="tag">GFX · decision signpost</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"And most importantly, you have reliable information when it's time to make important business decisions."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:51.8</em> "most importantly": the signpost rises<br><em>0:52.6</em> "reliable information"<br><em>0:54.0</em> "decisions": the "Hire" sign lights green</dd></div>
+        <div><dt>Visual</dt><dd>A signpost with real choices an owner faces: hire, expand or save. Good numbers make the choice clear, so one sign lights up.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Text mask fill</span> on "Better decisions"</dd></div>
+        <div><dt>Cut</dt><dd>Window match cut: the signpost becomes the window frame from 01, at sunset again</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===================== ACT 3 ===================== -->
+<section class="act">
+  <div class="act-head"><h2>Act 3 · Soft invitation</h2><span>0:55.0 – 1:12.0</span>
+    <p>Back to the evening from the hook, now warm and calm. Clear Financials is named once, at the end of this act.</p></div>
+  <div class="grid">
+
+    <article class="shot" id="s17" data-in="55" data-out="57.5" data-k="warm">
+      <div class="shot-top"><b>17</b><span>0:55.0 – 0:57.5</span></div>
+      <div class="frame warm">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <use href="#win" x="20" y="34" width="50" height="56"/>
+          <rect x="22" y="100" width="22" height="2" rx="1" fill="#BCBEC0"/><rect x="24" y="97" width="18" height="3" rx="1" fill="#344754"/>
+          <path d="M56 92 h9 v9 a4.5 4.5 0 0 1 -9 0 Z" fill="#87C1BF"/><path d="M65 94 a3 3 0 0 1 0 5" fill="none" stroke="#87C1BF" stroke-width="1.2"/>
+          <path d="M59 90 q1 -2 0 -4M62 90 q1 -2 0 -4" stroke="#BCBEC0" stroke-width=".6" fill="none"/>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="kw" style="top:68%;font-size:17px">Your evenings are <span class="hl">valuable,</span> too.</div>
+        <span class="tag">WS · same window, warm</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Your evenings are valuable, too."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:55.4</em> the same sunset as 01<br><em>0:56.2</em> "valuable": steam curls from the mug; the laptop is already closed</dd></div>
+        <div><dt>Visual</dt><dd>A deliberate echo of 01: same window, same hour. This time the laptop is shut, there's a warm drink, and the light is golden.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Underline draw</span> under "valuable"</dd></div>
+        <div><dt>Cut</dt><dd>Pull back from the window into 18</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s18" data-in="57.5" data-out="62.5" data-k="warm">
+      <div class="shot-top"><b>18</b><span>0:57.5 – 1:02.5</span></div>
+      <div class="frame warm">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <g transform="translate(20 56) rotate(-8)"><use href="#grid" width="26" height="17"/></g>
+          <g transform="translate(40 68) rotate(6) scale(1 .6)"><use href="#grid" width="26" height="17"/></g>
+          <path d="M40 84 q4 6 4 12" fill="none" stroke="#87C1BF" stroke-width=".6" stroke-dasharray="1 1"/>
+          <path d="M26 96 h14 l3 4 h21 v20 h-38 Z" fill="#87C1BF"/><rect x="26" y="100" width="38" height="20" fill="#AFE2E3"/>
+          <text x="45" y="112.6" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="4.4" fill="#344754">Done ✓</text>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="kw" style="top:20%;font-size:16px">Less time <span class="hl">catching up.</span></div>
+        <span class="tag">GFX · sheets fold into folder</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Instead of spending them catching up on transactions and spreadsheets,"</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>0:58.6</em> "transactions": statement lines from 08 float in<br><em>1:00.4</em> "spreadsheets": the sheets fold like paper and drop into a "Done" folder</dd></div>
+        <div><dt>Visual</dt><dd>The clutter from Act 2 folds itself away into one tidy folder.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">3D cube words</span>: "transactions / spreadsheets" turns over to show "your time"</dd></div>
+        <div><dt>Cut</dt><dd>Origami fold: the folder folds into three cards that fan out into 19</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s19" data-in="62.5" data-out="67.5" data-k="warm">
+      <div class="shot-top"><b>19</b><span>1:02.5 – 1:07.5</span></div>
+      <div class="frame warm">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <g transform="rotate(-8 22 80)">
+            <rect x="12" y="66" width="20" height="28" rx="2" fill="#F8F9FA" stroke="#344754" stroke-width=".8"/>
+            <rect x="16" y="74" width="12" height="9" fill="#87C1BF"/><path d="M15 74 h14 l-2 -3 h-10 Z" fill="#8CC040"/>
+            <text x="22" y="90" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="3.4" fill="#344754">business</text>
+          </g>
+          <g>
+            <rect x="35" y="62" width="20" height="28" rx="2" fill="#F8F9FA" stroke="#344754" stroke-width=".8"/>
+            <path d="M38 82 l7 -11 l7 11 Z" fill="#87C1BF"/><path d="M45 71 v-5 l5 2 l-5 2 Z" fill="#8CC040"/>
+            <text x="45" y="87" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="3.4" fill="#344754">goals</text>
+          </g>
+          <g transform="rotate(8 68 80)">
+            <rect x="58" y="66" width="20" height="28" rx="2" fill="#F8F9FA" stroke="#344754" stroke-width=".8"/>
+            <path d="M62 78 l6 -5 l6 5 v6 h-12 Z" fill="#AFE2E3" stroke="#344754" stroke-width=".6"/><circle cx="68" cy="80" r="1.4" fill="#e39a5c"/>
+            <text x="68" y="90" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="3.4" fill="#344754">life</text>
+          </g>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="kw" style="top:66%;font-size:14px">Your business. Your goals.<br><span class="hl">Life outside work.</span></div>
+        <span class="tag">GFX · three cards</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"give yourself more time to focus on your business, your goals, and the things that matter outside of work."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>1:03.6</em> "your business": storefront card lifts<br><em>1:04.6</em> "your goals": flag-on-a-hill card lifts<br><em>1:05.8</em> "outside of work": home card lifts and a light glows in its window</dd></div>
+        <div><dt>Visual</dt><dd>Three cards for what the time back is for: the shop, a goal, and home.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Word emphasis</span>, one word per card as it lifts</dd></div>
+        <div><dt>Cut</dt><dd>Card shuffle: the cards stack and slide off, leaving the white stage for 20</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s20" data-in="67.5" data-out="72" data-k="day" data-m="1">
+      <div class="shot-top"><b>20 <span class="mz">· mascot</span></b><span>1:07.5 – 1:12.0</span></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <rect width="90" height="160" fill="#F8F9FA"/>
+          <g font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="4.2" fill="#344754">
+            <rect x="48" y="62" width="34" height="10" rx="5" fill="#AFE2E3"/><text x="52" y="68.6">✓ Organized</text>
+            <rect x="48" y="76" width="34" height="10" rx="5" fill="#AFE2E3"/><text x="52" y="82.6">✓ Accurate</text>
+            <rect x="48" y="90" width="34" height="10" rx="5" fill="#AFE2E3"/><text x="52" y="96.6">✓ Up to date</text>
+          </g>
+          <use href="#rl" x="30" y="122" width="30" height="2"/>
+        </svg>
+        <img class="cut" src="Mascot%20Sheet/Poses/m-call.jpg" alt="" style="left:5%;top:34%;width:44%;mix-blend-mode:multiply">
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="kw" style="top:18%;font-size:16px"><span class="hl">Clear Financials</span> can help.</div>
+        <span class="tag">WS · mascot "On a Call"</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Clear Financials can help keep your financial records organized, accurate, and up to date."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>1:07.6</em> "Clear Financials": the mascot pops up on the phone<br><em>1:09.6</em> "organized" · <em>1:10.4</em> "accurate" · <em>1:11.2</em> "up to date": a chip pops for each</dd></div>
+        <div><dt>Visual</dt><dd>The only time the company is named. The mascot is on a call, showing that help is a conversation away, with three promise chips beside her.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Shimmering label</span> running down the three chips</dd></div>
+        <div><dt>Cut</dt><dd>Walls expand: the frame edges push outward into the open space of 21</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===================== ACT 4 ===================== -->
+<section class="act">
+  <div class="act-head"><h2>Act 4 · Closing</h2><span>1:12.0 – 1:22.0</span>
+    <p>The last line is shown as space opening up, followed by the logo and tagline.</p></div>
+  <div class="grid">
+
+    <article class="shot" id="s21" data-in="72" data-out="77" data-k="warm">
+      <div class="shot-top"><b>21</b><span>1:12.0 – 1:17.0</span></div>
+      <div class="frame aqua">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true">
+          <g fill="#BCBEC0" opacity=".6"><path d="M0 40 L8 48 V112 L0 120 Z"/><path d="M90 40 L82 48 V112 L90 120 Z"/></g>
+          <path d="M14 80h6M15 76l4 4-4 4M76 80h-6M75 76l-4 4 4 4" stroke="#87C1BF" stroke-width=".8" stroke-linecap="round" fill="none"/>
+          <circle cx="45" cy="72" r="5" fill="#344754"/>
+          <path d="M45 77 v20 M45 97 l-5 14 M45 97 l5 14 M45 82 l-10 -10 M45 82 l10 -10" stroke="#344754" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <use href="#rl" x="30" y="116" width="30" height="2"/>
+        </svg>
+        <img class="lbug" src="clear-financials-logo.png" alt="">
+        <div class="safe"></div>
+        <div class="kw" style="top:15%;font-size:14px">Organized finances.<br>A little more <span class="hl" style="letter-spacing:.06em">breathing room.</span></div>
+        <span class="tag">WS · walls slide out</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>"Because your business deserves organized finances, and you deserve a little more breathing room."</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>1:12.6</em> "organized finances"<br><em>1:15.0</em> "breathing room": the side walls slide outward and the owner stretches, arms up</dd></div>
+        <div><dt>Visual</dt><dd>"Breathing room" taken literally. The walls push back, the space opens to a pale sky, and the owner stretches with raised arms, echoing the two figures in the logo.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Letter wave</span> on "breathing room" while its letters spread wider</dd></div>
+        <div><dt>Cut</dt><dd>Figure match: the stretching owner morphs into the logo's raised-arms figures</dd></div>
+      </dl>
+    </article>
+
+    <article class="shot" id="s22" data-in="77" data-out="82" data-k="end">
+      <div class="shot-top"><b>22</b><span>1:17.0 – 1:22.0</span></div>
+      <div class="frame">
+        <svg class="sc" viewBox="0 0 90 160" aria-hidden="true"><rect width="90" height="160" fill="#F8F9FA"/></svg>
+        <img class="cut" src="clear-financials-logo.png" alt="" style="left:28%;top:26%;width:44%">
+        <div class="safe"></div>
+        <div class="ost" style="top:55%;font-size:15px">Clear Financials Bookkeeping</div>
+        <div class="ost" style="top:66%;font-size:10.5px;font-family:var(--body);font-weight:500;color:#2f6f6c">Clear Books. Better Decisions.<br>More Peace of Mind.</div>
+        <span class="tag">END · logo + tagline</span>
+      </div>
+      <dl class="notes">
+        <div class="vo"><dt>VO</dt><dd>Music only</dd></div>
+        <div class="sync"><dt>Sync</dt><dd><em>1:17.0</em> logo resolves with a chime<br><em>1:17.8</em> name rises<br><em>1:18.8</em> tagline, one phrase at a time<br><em>1:20.5</em> music fades out by 1:22</dd></div>
+        <div><dt>Visual</dt><dd>A clean white end card with logo, name and tagline. No website, following your note on the last reel.</dd></div>
+        <div><dt>Motion</dt><dd><span class="chip">Blur in</span>, one tagline phrase at a time</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<section class="act">
+  <div class="brief">
+    <div><h4>Education before selling</h4><p>The first 55 seconds explain why monthly bookkeeping matters. Clear Financials is named once, at 1:07.5, and the ending is an invitation.</p></div>
+    <div><h4>Plain language</h4><p>"Cash flow" is shown as a line of money over time (14) and "financial reports" as a labelled Profit &amp; Loss page (15). No term is left unexplained.</p></div>
+    <div><h4>Real-world scenario</h4><p>A shop closing at 6, an owner still at the laptop at 11:47 pm, real-looking bank codes, and real choices like hiring or expanding.</p></div>
+    <div><h4>Faithful to the script</h4><p>Every line of the script gets its own shot or beat, in order, and the video title appears as a card in 04.</p></div>
+  </div>
+</section>
+
+<section class="act">
+  <div class="act-head"><h2>Motion map</h2><span>Text effects from /Motion Graphics References + transitions</span>
+    <p>All 26 reference effects were used in earlier videos, so none of them is new. This reel uses them in new places and pairings. Every transition is new to the series.</p></div>
+  <ul class="legend">
+    <li><span>Tracking breathe</span><span>01</span></li>
+    <li><span>Fade-up lines</span><span>02</span></li>
+    <li><span>Typewriter (backspacing to ???)</span><span>03</span></li>
+    <li><span>Split chars rise · Stroke to fill</span><span>04</span></li>
+    <li><span>Word rotate</span><span>05</span></li>
+    <li><span>Odometer roll</span><span>06</span></li>
+    <li><span>Stacked echo</span><span>07</span></li>
+    <li><span>Scramble decode (unresolved)</span><span>08</span></li>
+    <li><span>Blur in, reversed</span><span>09</span></li>
+    <li><span>Split hover</span><span>10</span></li>
+    <li><span>Shine sweep</span><span>11</span></li>
+    <li><span>Marker highlight</span><span>12</span></li>
+    <li><span>Weight morph</span><span>13</span></li>
+    <li><span>Spotlight reveal · Marquee ticker</span><span>14</span></li>
+    <li><span>Strike and replace</span><span>15</span></li>
+    <li><span>Text mask fill</span><span>16</span></li>
+    <li><span>Underline draw</span><span>17</span></li>
+    <li><span>3D cube words</span><span>18</span></li>
+    <li><span>Word emphasis</span><span>19</span></li>
+    <li><span>Shimmering label</span><span>20</span></li>
+    <li><span>Letter wave</span><span>21</span></li>
+    <li><span>Blur in</span><span>22</span></li>
+    <li><span>Clock-hand wipe</span><span>01 → 02</span></li>
+    <li><span>Lamp-off push-in</span><span>02 → 03</span></li>
+    <li><span>Laptop-lid close</span><span>03 → 04</span></li>
+    <li><span>Cell flip</span><span>04 → 05</span></li>
+    <li><span>Drawer push</span><span>05 → 06</span></li>
+    <li><span>Topple wipe</span><span>07 → 08</span></li>
+    <li><span>Puzzle snap + light switch</span><span>10 → 11</span></li>
+    <li><span>Follow the flow</span><span>12 → 13</span></li>
+    <li><span>Needle swipe</span><span>13 → 14</span></li>
+    <li><span>Stack slide-up</span><span>15 → 16</span></li>
+    <li><span>Window match cut (callback to 01)</span><span>16 → 17</span></li>
+    <li><span>Origami fold · card shuffle</span><span>18 → 19 → 20</span></li>
+    <li><span>Walls expand</span><span>20 → 21</span></li>
+    <li><span>Figure match into logo</span><span>21 → 22</span></li>
+  </ul>
+</section>
+
+<section class="act">
+  <h2 class="sec">Before I render</h2>
+  <ul class="todo">
+    <li><b>Voice-over:</b> the VO folder only has VO 1–6, and VO 6 was the Budget Tip reel. Please add the recording for this script (I'll treat it as VO 7). All timings here are estimates, and I'll retime every cut to the recording.</li>
+    <li><b>Music:</b> I've proposed MBG 2 because MBG 1 was used on the last two reels. Tell me if you'd rather keep MBG 1.</li>
+    <li><b>Look:</b> flat 2D like the Budget Tip reel, but with layered parallax depth and the dusk-to-daylight lighting arc so it doesn't feel like a repeat.</li>
+    <li><b>Example details</b> such as "11:47 pm", the bank codes and the 90-day counter are made up for illustration.</li>
+    <li>Type <b>"go"</b> when you're happy and I'll build and render it.</li>
+  </ul>
+</section>
+
+</div>
+
+<script>
+(() => {
+  const tl = document.getElementById('timeline');
+  const shots = [...document.querySelectorAll('article.shot')];
+  const total = Math.max(...shots.map(s => +s.dataset.out));
+  const fill = {dusk:'#344754', day:'var(--accent-soft)', warm:'#f6d9bb', end:'var(--rule)'};
+  const ink = {dusk:'#F8F9FA', day:'var(--ink)', warm:'#344754', end:'var(--ink)'};
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  shots.forEach(s => {
+    const b = document.createElement('button');
+    const k = s.dataset.m ? null : s.dataset.k;
+    b.type = 'button';
+    b.style.flex = String((s.dataset.out - s.dataset.in) / total);
+    b.style.background = k ? fill[k] : '#cfe5b0';
+    b.style.color = k ? ink[k] : '#1f2d16';
+    b.textContent = s.id.slice(1);
+    b.title = 'Go to shot ' + s.id.slice(1);
+    b.addEventListener('click', () => s.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'}));
+    tl.appendChild(b);
+  });
+})();
+</script>
