@@ -1,0 +1,31 @@
+{
+ "d": [
+  3.9,
+  5.7,
+  5.0,
+  3.6,
+  5.5
+ ],
+ "start": [
+  0.0,
+  3.9,
+  9.6,
+  14.6,
+  18.2
+ ],
+ "total": 23.7,
+ "len": [
+  2.96,
+  4.78,
+  4.12,
+  2.73,
+  3.18
+ ],
+ "lines": [
+  "Water's pouring in. Do you know where your main shutoff is?",
+  "Look where the water line enters your home. It's often on a basement wall, near the meter.",
+  "Found it? Turn it off, then open a faucet. If the water stops, it works.",
+  "Stiff or rusty? Don't force it. Ask a plumber.",
+  "Then hang a red tag on it, so everyone at home can find it."
+ ]
+}

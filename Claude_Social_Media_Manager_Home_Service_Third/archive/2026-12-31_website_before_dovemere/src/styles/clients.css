@@ -1,0 +1,105 @@
+/* PAST CLIENTS - /clients, plus "Also in this project" on the sample pages.
+   Built on case-study.css and results.css. */
+.cl-clients { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.cl-client {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  color: inherit;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  transition: transform var(--dur-med) var(--ease-spring), border-color var(--dur-fast) var(--ease-out);
+}
+.cl-client:hover { transform: translateY(-2px); border-color: var(--orange); }
+.cl-client:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.cl-client:hover .rs-project__link { color: var(--orange-ink); }
+.cl-client__media { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #FFFFFF; border-bottom: 1px solid var(--line); }
+.cl-client__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cl-clients .cl-client__media img { object-fit: contain; background: #EFEBE4; }
+.cl-client__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 8px; padding: clamp(18px, 1.8vw, 26px); }
+.cl-client__body .cs-h2 { font-size: clamp(20px, 1.7vw, 28px); margin-top: 4px; }
+.cl-client__industry { font-size: 14px; font-weight: 600; color: var(--orange-ink); }
+.cl-client__text { font-size: 15px; line-height: 1.6; color: var(--muted); }
+.cl-client__body .rs-project__link { padding-top: 6px; }
+
+.cl-fits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.cl-fit__kind { font-size: 12.5px; font-weight: 700; color: var(--orange-ink); }
+.cs-card .cl-fit__made { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); font-weight: 600; color: var(--navy); }
+.cl-fit--you { border: 2px solid var(--orange); }
+
+/* Also in this project: the guide, the report and the video. */
+.cs-parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cs-parts .cl-client__body .cs-h3 { font-size: 17px; }
+.cs-parts .cl-client__media img { object-position: 50% 0; }
+
+@media (max-width: 1279px) { .cl-fits { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 899px) { .cl-clients, .cs-parts { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 599px) { .cl-fits { grid-template-columns: minmax(0, 1fr); } }
+
+/* Menu groups: a small label above the sample projects. */
+.rail__group { padding: 10px 10px 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.tabbar__rule { margin: 6px 12px; border: 0; border-top: 1px solid var(--line); }
+.tabbar__group { padding: 10px 12px 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+/* Ten rows instead of seven: the rail tightens so it still fits one screen. */
+@media (min-width: 1100px) {
+  .rail { padding-top: clamp(14px, 3vh, 40px); padding-bottom: 20px; }
+  .rail__avatar { width: clamp(72px, 15vh, 170px); }
+  .rail__name { margin-top: clamp(6px, 1.4vh, 18px); }
+  .rail__actions { margin-top: clamp(8px, 1.4vh, 16px); }
+  .rail__nav { margin-top: clamp(10px, 1.9vh, 26px); padding-top: clamp(8px, 1.5vh, 20px); }
+  /* fit.css squeezes every row to the same height; rows with a label need more. */
+  .rail .rail__nav { min-height: 0; flex: none; }
+  .rail .rail__nav li { flex: none; }
+  .rail__rule { margin: 8px 10px; border: 0; border-top: 1px solid var(--line); }
+  .rail__nav .rail__link { height: clamp(31px, 4.1vh, 48px); gap: 11px; padding: 0 10px; font-size: 15.5px; white-space: nowrap; }
+  .rail__copy { padding-top: clamp(10px, 1.8vh, 28px); }
+}
+@media (min-width: 1100px) and (max-height: 800px) {
+  .rail__handle { display: none; }
+  .rail__nav ul { gap: 1px; }
+  .rail__nav .rail__link { font-size: 15px; }
+  .rail__group { padding-block: 5px 2px; }
+  .rail__rule { margin-block: 4px; }
+}
+
+/* Home: the company names inside the Sample Projects card are the links. */
+.bento__names { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.bento__names a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--navy);
+  text-decoration: none;
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.bento__names a:hover { box-shadow: inset 0 0 0 1px var(--orange); color: var(--orange-ink); }
+.bento__names a:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.bento__names svg { flex: none; color: var(--orange); }
+
+/* Client videos: playable, grouped by shape. */
+.cv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; margin: 0; padding: 0; list-style: none; }
+.cv--tall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cv__item { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.cv__video { display: block; width: 100%; height: auto; border-radius: 16px; background: #0B1220; border: 1px solid var(--line-strong); }
+.cv__video:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.cv__title { font-size: 14.5px; font-weight: 700; line-height: 1.4; color: var(--navy); }
+.cv__title span { margin-left: 4px; font-weight: 500; color: var(--muted); }
+.cv-hero { align-self: center; justify-self: center; width: 100%; }
+.cv-hero--tall { width: min(300px, 78%); }
+.cl-client__reel { display: flex; justify-content: center; gap: 12px; height: 100%; padding: 14px; background: #E4EFEC; }
+.cl-client .cl-client__reel img { width: auto; height: 100%; border-radius: 10px; object-fit: contain; background: none; box-shadow: 0 8px 20px -12px rgba(6, 12, 26, 0.6); }
+.cl-client__media { position: relative; }
+.cl-client__play { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #FFFFFF; background: rgba(6, 12, 26, 0.86); }
+@media (max-width: 1279px) { .cv--tall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .cv { grid-template-columns: minmax(0, 1fr); } .cv--tall { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cs-h3--gap { margin-top: 20px; }

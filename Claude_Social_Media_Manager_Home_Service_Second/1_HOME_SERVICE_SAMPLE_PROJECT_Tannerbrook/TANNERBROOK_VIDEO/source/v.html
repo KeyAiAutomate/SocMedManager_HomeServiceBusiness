@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf8><title>Where's Your Shutoff?</title><link rel=stylesheet href="../../DESIGN_SOURCE/base.css"><style>
+body{width:1080px;height:1920px;overflow:hidden;background-color:var(--w);position:relative}
+#w,.l,.ti{position:absolute;overflow:hidden}#w{left:0;top:0;width:1080px;height:1080px}.l{inset:0}.l div,.ti div{position:absolute;width:1080px;height:1080px;background-size:cover}
+.l div{inset:0}.ti{width:135px;height:135px}
+#n{position:absolute;left:0;top:945px;width:270px;height:270px;background:var(--b);color:#fff;font:800 270px/255px H;text-align:center}
+#h{position:absolute;left:54px;right:120px;top:1255px;background:var(--w);padding:6px 0 14px}#h h1{font-size:132px;line-height:.92}#h em{font-style:normal;color:var(--b)}
+#q{position:absolute;right:54px;top:1115px;display:flex;gap:12px}#q i{width:38px;height:38px;border:3px solid var(--l);background:#fff}
+.br{position:absolute;left:0;right:0;bottom:0;height:128px;background:var(--k);color:#fff;padding:0 54px;display:flex;justify-content:space-between;align-items:center;font:500 27px/1.35 B}.br b{display:block;font:700 42px/1.1 H}
+#g{width:480px;left:520px;top:600px;transform-origin:50% -500px;--h:#8d8a88}</style><body class=tile>
+<div id=w><div class=l><div id=p></div></div><div id=k></div></div><div id=n></div><div id=q><i></i><i></i><i></i><i></i><i></i></div><div id=h><h1></h1></div>
+<div class=tag id=g style="--s:900px"><svg viewBox="0 0 120 260" preserveAspectRatio="none"><path d="M60 260C20 170 80 110 56 0M60 260C100 180 50 100 64 0" fill=none stroke="#11162B" stroke-width=5 vector-effect="non-scaling-stroke"/></svg><h2 style="font-size:96px;text-align:center">Main water shutoff</h2></div>
+<div class=br><span><b>Tannerbrook Plumbing</b>Rockford, IL · License 055-[number]</span><span style="text-align:right">Stock photos<br>Sample video, fictional company</span></div>
+<script>
+const D=[3.9,5.7,5,3.6,5.5],S=D.map((_,i)=>D.slice(0,i).reduce((a,b)=>a+b,0));
+const X=[['7699331','60% 30%','Water’s pouring in. <em>Where’s your shutoff?</em>','?'],['6474460','50% 20%','Look where the <em>water line enters.</em>','1'],['3992952','62% 40%','Turn it off. <em>Open a faucet.</em> Did it stop?','2'],['32588548','20% 100%','Stiff or rusty? <em>Don’t force it.</em>','3'],['36729704','30% 50%','Hang a red tag<br><em>on it.</em>','4']];
+const $=i=>document.getElementById(i),bg=i=>`background-image:url(../../DESIGN_SOURCE/photos/${X[i][0]}.jpg);background-position:${X[i][1]}`;
+const c=x=>Math.max(0,Math.min(1,x)),o=x=>1-Math.pow(1-c(x),4);let cur=-1;
+const zoom=(i,u)=>`scale(${1.02+.06*u/D[i]})`;
+window.render=t=>{let k=S.findLastIndex(s=>t>=s-1e-6);const u=t-S[k];
+ if(k!==cur){cur=k;$('p').style.cssText=bg(k);$('n').textContent=X[k][3];$('n').style.background=k===4||k===0?'var(--r)':'var(--b)';document.querySelector('#h h1').innerHTML=X[k][2];
+  $('q').querySelectorAll('i').forEach((e,i)=>{e.style.background=i<=k?'var(--r)':'#fff';e.style.borderColor=i<=k?'var(--r)':'var(--l)'});
+  $('k').innerHTML=k?Array.from({length:64},(_,i)=>{const x=i%8,y=i>>3;return`<div class=ti style="left:${x*135}px;top:${y*135}px"><div style="left:${-x*135}px;top:${-y*135}px;${bg(k-1)};transform:${zoom(k-1,D[k-1])};transform-origin:50% 50%"></div></div>`}).join(''):''}
+ $('p').style.transform=zoom(k,u);
+ [...$('k').children].forEach((e,i)=>{const q=c((u-((i%8)+(i>>3))*.032)/.2);e.style.transform=`scaleX(${1-q*q})`;e.style.visibility=q>=1?'hidden':''});
+ const a=t<.1?1:o((u-.12)/.45);$('h').style.opacity=a;$('h').style.transform=`translateY(${40*(1-a)}px)`;
+ const g=$('g');g.style.visibility=k===4?'':'hidden';if(k===4){const v=Math.max(0,u-.7),d=o(v/.45);g.style.transform=`translateY(${-1300*(1-d)}px) rotate(${10*Math.exp(-v*1.1)*Math.cos(v*5)-2}deg)`}};render(0)</script>

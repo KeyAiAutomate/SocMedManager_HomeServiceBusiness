@@ -1,0 +1,27 @@
+<!doctype html><meta charset=utf8><title>Your AC Is Talking</title><link rel=stylesheet href="../../DESIGN_SOURCE/base.css"><style>
+body{width:1080px;height:1920px;overflow:hidden;background:var(--g);color:#fff;position:relative}
+.s{position:absolute;inset:0;display:none}.w{position:absolute;left:0;right:0;top:0;height:1130px;overflow:hidden}.w div{position:absolute;inset:0;background-size:cover}
+.v{left:56px;right:56px;top:150px;height:880px}.v i{width:90px;height:90px;border-width:9px}
+.t{position:absolute;left:64px;right:150px;top:1190px}.t h1{font-size:104px;line-height:1}.t h1 em{font-style:normal;color:var(--y)}
+.n{position:absolute;left:64px;top:1062px;background:var(--y);color:var(--g);font:800 46px/1 H;padding:22px 32px}
+.m{font-size:76px;margin-top:26px;line-height:1}
+.br{position:absolute;left:64px;right:64px;bottom:56px;display:flex;justify-content:space-between;align-items:end;font:500 27px/1.35 B}.br b{display:block;font:800 36px/1.2 H;color:var(--y)}
+#fl{position:absolute;inset:0 0 auto 0;height:1130px;background:#fff;opacity:0}</style><body><div id=r></div><div class="a v" id=v><i></i><i></i><i></i><i></i></div><div id=fl></div>
+<div class=br><span><b>Larkstead Heating & Air</b>Broken Arrow, OK · License OK #[number]</span><span style="text-align:right">Stock photos<br>Sample video, fictional company</span></div>
+<script>
+const D=[3.3,4,3.6,4.2,3.4,5.6],S=D.map((_,i)=>D.slice(0,i).reduce((a,b)=>a+b,0));
+// photo, position, headline, chip, handwritten note
+const X=[['8055079','62% 30%','Is your AC trying to <em>tell you something?</em>','',''],
+['8945149','62% 50%','Some rooms stay hot. <em>Others feel fine.</em>','Sign 1 of 3',''],
+['8791166','58% 50%','It’s noisier <em>than it used to be.</em>','Sign 2 of 3',''],
+['6963870','50% 50%','Bills climb. <em>Repairs keep coming.</em>','Sign 3 of 3',''],
+['32497161','66% 50%','Noticed one? <em>Ask a pro to look.</em>','What to do',''],
+['36812138','52% 50%','See the photo <em>before you agree to a repair.</em>','What to do','“Oh, that’s the part.”']];
+r.innerHTML=X.map(x=>`<div class=s><div class=w><div style="background-image:url(../../DESIGN_SOURCE/photos/${x[0]}.jpg);background-position:${x[1]}"></div></div>${x[3]?`<span class=n>${x[3]}</span>`:''}<div class=t><h1>${x[2]}</h1>${x[4]?`<p class=m>${x[4]}</p>`:''}</div></div>`).join('');
+const c=x=>Math.max(0,Math.min(1,x)),o=x=>1-Math.pow(1-c(x),4),E=[...document.querySelectorAll('.s')];
+window.render=t=>{let k=S.findLastIndex(s=>t>=s-1e-6);const u=t-S[k],p=u/D[k];E.forEach((e,i)=>e.style.display=i===k?'block':'none');const e=E[k];
+ e.querySelector('.w div').style.transform=`scale(${k%2?1.09-.07*p:1.02+.07*p})`;
+ const h=e.querySelector('h1'),a=t<.1?1:o(u/.5);h.style.opacity=a;h.style.transform=`translateY(${50*(1-a)}px)`;
+ const n=e.querySelector('.n');if(n)n.style.transform=`translateX(${-420*(1-o((u-.05)/.4))}px)`;
+ const m=e.querySelector('.m');if(m)m.style.clipPath=`inset(-10px ${100-100*c((u-1.5)/.7)}% -10px 0)`;
+ const q=k?1-o(u/.45):0;v.style.transform=`scale(${1+.09*q})`;fl.style.opacity=k?.85*(1-c(u/.22)):0};render(0)</script>

@@ -1,0 +1,3 @@
+// One wipe of a cloth: a zigzag stroke with round ends. The photo shows only where the cloth has been. k = 0..1 how much is wiped.
+const swipePath=(w,h,n)=>{const r=h/(n+.35)*.62,g=(h-2*r)/(n-.5);let d='';for(let i=0;i<n;i++)d+=`${i?'L':'M'}${r} ${r+g*(i+.5>n-.5?n-.5:i+.5)}L${w-r} ${r+g*i} `;return[d,2*r]};
+const swipeMask=(w,h,n,k=1)=>{const[d,t]=swipePath(w,h,n);return`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}'><path d='${d}' pathLength='1' fill='none' stroke='#000' stroke-width='${t}' stroke-linecap='round' stroke-linejoin='round' ${k<1?`stroke-dasharray='${k} 2'`:''}/></svg>`)}")`};

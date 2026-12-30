@@ -1,0 +1,35 @@
+{
+ "d": [
+  3.3,
+  4.0,
+  3.6,
+  4.2,
+  3.4,
+  5.6
+ ],
+ "start": [
+  0.0,
+  3.3,
+  7.3,
+  10.9,
+  15.1,
+  18.5
+ ],
+ "total": 24.1,
+ "len": [
+  2.01,
+  2.72,
+  1.95,
+  2.74,
+  2.31,
+  2.95
+ ],
+ "lines": [
+  "Is your AC trying to tell you something?",
+  "One: some rooms stay hot, while others feel fine.",
+  "Two: it's noisier than it used to be.",
+  "Three: bills climb, and the repairs keep coming.",
+  "Noticed one? Ask a pro to take a look.",
+  "And ask to see a photo, before you agree to a repair."
+ ]
+}

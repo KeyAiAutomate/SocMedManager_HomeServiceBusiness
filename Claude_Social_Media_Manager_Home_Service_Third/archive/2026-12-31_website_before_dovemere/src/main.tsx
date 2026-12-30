@@ -1,0 +1,95 @@
+import { StrictMode, lazy, Suspense } from 'react'
+import { createRoot } from 'react-dom/client'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { SAMPLES, samplePath } from '@/data/samples'
+import App from './App'
+import Home from '@/components/Home'
+import NotFound from '@/components/NotFound'
+import { restorePerfTier } from '@/lib/perf'
+import { restorePrefs } from '@/lib/a11y'
+
+// Every route but Home is its own chunk: the first visit only pays for Home.
+const ClientsView = lazy(() => import('@/views/ClientsView'))
+const CaseStudyView = lazy(() => import('@/views/CaseStudyView'))
+const ServicesView = lazy(() => import('@/views/ServicesView'))
+const ResultsGrid = lazy(() => import('@/components/ResultsGrid'))
+const VideosView = lazy(() => import('@/views/VideosView'))
+const AboutGrid = lazy(() => import('@/components/AboutGrid'))
+const ContactGrid = lazy(() => import('@/components/ContactGrid'))
+const Privacy = lazy(() => import('@/components/Privacy'))
+import './styles/tokens.css'
+import './styles/global.css'
+import './styles/theme-glyph.css'
+// The legacy section sheets first, then the shell. The redesign overrides them
+// (the floating nav pill hiding behind the rail, the compact workflow), and
+// equal-specificity rules are decided by source order.
+import './styles/sections.css'
+import './styles/extensions.css'
+import './styles/ai-stack.css'
+import './styles/shell.css'
+import './styles/rail.css'
+import './styles/home.css'
+import './styles/bento.css'
+import './styles/projects-grid.css'
+import './styles/case-study.css'
+import './styles/results.css'
+import './styles/clients.css'
+import './styles/videos.css'
+import './styles/services-grid.css'
+import './styles/pricing.css'
+import './styles/showcase.css'
+import './styles/testimonials-grid.css'
+import './styles/about-grid.css'
+import './styles/intro-video.css'
+import './styles/contact-grid.css'
+import './styles/boot.css'
+import './styles/credentials.css'
+import './styles/testimonials.css'
+import './styles/mobile-app.css'
+import './styles/a11y.css'
+// Apple design pass - an overlay on everything above; perf.css still wins.
+import './styles/apple.css'
+// Mobile motion + component pass on top of it (phone shell only).
+import './styles/mobile-pass.css'
+// Fit-or-scroll for the one-screen views, so zoom and short screens never clip.
+import './styles/fit.css'
+// Phone and tablet sizes and alignment.
+import './styles/mobile-fix.css'
+// Last: the perf tiers only ever turn things OFF, so they must win.
+import './styles/perf.css'
+
+// Re-apply this tab's performance verdict before the first paint, so a
+// downgraded visitor never sees the expensive layers flash back on reload.
+restorePerfTier()
+restorePrefs()
+
+const container = document.getElementById('root')
+if (!container) throw new Error('Root element #root not found')
+
+createRoot(container).render(
+  <StrictMode>
+    <BrowserRouter>
+      <Routes>
+        {/* The shell owns the rail, the shader and the intro; each child
+            renders into its one scrolling panel. */}
+        <Route element={<App />}>
+          <Route path="/" element={<Home />} />
+          {/* No page lists every project: each sample has its own (data/samples.ts). */}
+          <Route path="/projects" element={<Navigate to={samplePath(SAMPLES[0])} replace />} />
+          <Route path="/projects/:key/:slug" element={<CaseStudyView />} />
+          <Route path="/clients" element={<ClientsView />} />
+          <Route path="/clients/:slug" element={<CaseStudyView />} />
+          <Route path="/projects/:slug" element={<CaseStudyView />} />
+          <Route path="/services" element={<ServicesView />} />
+          <Route path="/results" element={<ResultsGrid />} />
+          <Route path="/videos" element={<VideosView />} />
+          <Route path="/about" element={<AboutGrid />} />
+          <Route path="/contact" element={<ContactGrid />} />
+        </Route>
+        {/* Standalone pages: their own layout, no rail, document scroll. */}
+        <Route path="/privacy" element={<Suspense fallback={null}><Privacy /></Suspense>} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </BrowserRouter>
+  </StrictMode>,
+)

@@ -1,0 +1,13 @@
+@font-face{font-family:H;src:url(fonts/bricolage-grotesque-800.woff2);font-weight:800}@font-face{font-family:H;src:url(fonts/bricolage-grotesque-600.woff2);font-weight:600}
+@font-face{font-family:B;src:url(fonts/figtree-500.woff2);font-weight:500}@font-face{font-family:B;src:url(fonts/figtree-700.woff2);font-weight:700}@font-face{font-family:M;src:url(fonts/covered-by-your-grace-400.woff2)}
+:root{--g:#12372E;--y:#FFB629;--c:#FBF6EA;--r:#B63F22;--k:#1B2622}
+.rw{--g:#14304F;--y:#F2A66B;--c:#F4F7FA;--r:#A34A1C;--k:#17222E}
+*{box-sizing:border-box;margin:0}body{font:500 34px/1.32 B}
+.p{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--c);color:var(--k)}
+.a{position:absolute}.ph{position:absolute;background-size:cover;background-position:50% 50%}
+h1{font:800 104px/.94 H;letter-spacing:-.035em}h2{font:800 66px/1 H;letter-spacing:-.025em}
+.f{position:absolute;left:0;right:0;bottom:0;height:96px;padding:0 54px;display:flex;align-items:center;justify-content:space-between;background:var(--g);color:#fff;font:500 22px/1.35 B}
+.f b{display:block;font:800 30px/1.15 H;color:var(--y)}.f small{font:500 20px/1.35 B;text-align:right}
+.v i{position:absolute;width:58px;height:58px;border:6px solid var(--y)}.v i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.v i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}.v i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.v i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.m{font:400 56px/.95 M;color:var(--y)}.chip{display:inline-block;background:var(--y);color:var(--g);font:700 28px/1 B;padding:15px 22px}
+.sh{box-shadow:0 14px 38px rgba(10,25,20,.32)}b{font-weight:700}

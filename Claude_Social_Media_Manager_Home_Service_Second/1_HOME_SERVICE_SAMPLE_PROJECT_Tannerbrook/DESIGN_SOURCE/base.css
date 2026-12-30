@@ -1,0 +1,14 @@
+@font-face{font-family:H;src:url(fonts/bc800.woff2);font-weight:800}@font-face{font-family:H;src:url(fonts/bc700.woff2);font-weight:700}@font-face{font-family:H;src:url(fonts/bc600.woff2);font-weight:600}
+@font-face{font-family:B;src:url(fonts/b500.woff2);font-weight:500}@font-face{font-family:B;src:url(fonts/b700.woff2);font-weight:700}
+:root{--b:#2340C7;--r:#D92F24;--k:#11162B;--w:#F3F6F5;--a:#CDE4E9;--l:#C9D6D8}
+*{box-sizing:border-box;margin:0}body{font:500 36px/1.32 B;color:var(--k)}b{font-weight:700}
+.p{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--w)}
+.tile{background-image:linear-gradient(var(--l) 3px,transparent 3px),linear-gradient(90deg,var(--l) 3px,transparent 3px);background-size:135px 135px}
+.a{position:absolute}.ph{position:absolute;background-size:cover}
+h1{font:800 150px/.88 H;letter-spacing:-.012em}h2{font:800 84px/.94 H;letter-spacing:-.008em}
+.f{position:absolute;left:0;right:0;bottom:0;height:90px;padding:0 54px;display:flex;align-items:center;justify-content:space-between;background:var(--k);color:#fff;font:500 21px/1.35 B}.f b{display:block;font:700 33px/1.1 H}.f small{font:500 20px/1.35 B;text-align:right}
+/* the red tag: the one repeated object in the brand */
+.tag{position:absolute;background:var(--r);color:#fff;border-radius:18px;padding:96px 38px 36px;box-shadow:0 16px 34px rgba(17,22,43,.3)}
+.tag:before{content:"";position:absolute;left:50%;top:26px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--h,var(--w));box-shadow:0 0 0 8px #fff}
+.tag svg{position:absolute;left:50%;bottom:calc(100% - 50px);margin-left:-60px;width:120px;height:var(--s,260px);overflow:visible}
+.step{display:flex;gap:24px;align-items:flex-start}.step i{flex:none;width:66px;height:66px;background:var(--b);color:#fff;font:800 50px/64px H;text-align:center;font-style:normal}
