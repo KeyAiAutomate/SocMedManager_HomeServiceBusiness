@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover: without it every env(safe-area-inset-*) the phone
+         shell pads with is 0. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <title>Keybird N. Evasco - Home Service Social Media Manager</title>
+    <meta name="description" content="Virtual assistant for home service businesses. Content planning, captions, graphics, short videos, replies and monthly reports." />
+    <meta name="author" content="Keybird N. Evasco" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <!-- The browser bar takes the page colour (--cream per theme); the inline
+         theme script below and lib/theme.ts keep it in step with the toggle.
+         Literal hex here only because this runs before any stylesheet loads. -->
+    <meta name="theme-color" content="#F4F4ED" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <!-- The rail avatar is above the fold on every desktop route. Keep this in
+         sync with profile.avatarSrc in src/data/profile.ts. -->
+    <link rel="preload" as="image" href="/images/profile/profile-bust.png" fetchpriority="high" media="(min-width: 1100px)" />
+
+    <!-- Add the address and share image once the site has a domain. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Keybird N. Evasco - Home Service Social Media Manager" />
+    <meta property="og:description" content="Social media for home service businesses. Posts and videos that show your work and answer homeowners’ questions." />
+
+    <!-- Theme before first paint: no flash of the wrong palette. Default is
+         light; dark is the visitor's opt-in, persisted in localStorage. -->
+    <script>
+      (function () {
+        try {
+          document.documentElement.dataset.theme =
+            localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+        if (document.documentElement.dataset.theme === 'dark') {
+          var bar = document.querySelector('meta[name="theme-color"]');
+          if (bar) bar.setAttribute('content', '#070B14');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
