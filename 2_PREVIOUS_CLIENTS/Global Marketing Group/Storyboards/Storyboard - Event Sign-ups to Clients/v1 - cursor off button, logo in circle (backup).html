@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Event Sign-ups to Clients Storyboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:"Norwester";src:url(fonts/norwester.otf);font-display:swap}
+@font-face{font-family:"Glacial Indifference";src:url(fonts/GlacialIndifference-Regular.otf);font-display:swap}
+:root{--bg:#f1f6f6;--panel:#fff;--ink:#12292b;--muted:#4f6b6f;--line:#d0e1e1;--accent:#1e6aa9;
+--f-d:"Norwester",Impact,sans-serif;--f-b:"Glacial Indifference","Segoe UI",sans-serif;--f-u:"Inter","Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1719;--panel:#122326;--ink:#e3f0ef;--muted:#9ab6b8;--line:#22393c;--accent:#6fb0e6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1719;--panel:#122326;--ink:#e3f0ef;--muted:#9ab6b8;--line:#22393c;--accent:#6fb0e6;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f-b)}
+.page{max-width:1240px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page h1,.page h2,.page h3{font-family:var(--f-d);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+.page h1{font-size:clamp(34px,5vw,54px)}.page h2{font-size:30px;margin:56px 0 18px}.page h3{font-size:22px}
+.lead{color:var(--muted);max-width:65ch;margin:12px 0 24px;font-size:19px}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;margin:24px 0 0}.spec dt{color:var(--muted)}.spec dd{margin:0}
+.vp{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#0d2a30;display:block;border:0;padding:0}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.ctl input{flex:1;min-width:120px;accent-color:var(--accent)}
+.pb{font:16px var(--f-b);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px}.pb,.card .vp{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+output{font-variant-numeric:tabular-nums;font-size:15px;color:var(--muted);white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}.card{min-width:0}
+.ch{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:14px 0 8px}.ch span{color:var(--muted);font-size:15px;white-space:nowrap}
+.card dl{margin:0;font-size:16px}.card dt{color:var(--accent);margin-top:8px;font-size:15px}.card dd{margin:0}
+.script{max-width:65ch;margin:0;padding-left:1.6em;font-size:19px}.notes{max-width:70ch;padding-left:1.2em}.notes li,.script li{margin-bottom:8px}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+/* ---------- 1920x1080 stage ---------- */
+.st{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;font:400 22px/1.35 var(--f-u);color:#18313a;background:#0a2229;text-align:left}
+.st .a{position:absolute}.st svg{display:block;flex:none}
+.night,.day,.scn{position:absolute;inset:0}
+.night{background:radial-gradient(circle at 60% 60%,#1c6570 0,#113e48 40%,#0a2229 85%)}
+.day{background:linear-gradient(165deg,#fff 0,#eef8f8 50%,#c6e8e6 100%)}
+.scn{perspective:2600px}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 34% 28%,#9df0e6,#36bbb2 42%,#1e6aa9 100%);box-shadow:0 50px 90px -30px rgba(0,30,40,.6)}
+.chrome{position:absolute;left:60px;top:34px;height:92px;background:#fff;border-radius:46px;box-shadow:0 16px 40px -16px rgba(0,30,40,.5);display:flex;align-items:center;gap:14px;padding:0 34px 0 10px}
+.chrome img{width:80px;height:80px;object-fit:contain}.chrome b{display:block;font:400 32px/1 var(--f-d);color:#235656}.chrome span{display:block;font:21px/1.2 var(--f-b);color:#4f6b6f;margin-top:4px}
+.when{position:absolute;right:60px;top:48px;height:64px;padding:0 28px;border-radius:32px;font:600 30px/64px var(--f-u);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lab{position:absolute;left:110px;top:150px;display:flex;align-items:center;gap:22px}
+.lab .num{background:#36bbb2;color:#06262a;font:34px/1 var(--f-d);padding:12px 18px 9px;border-radius:10px}.lab .tt{font:72px/1 var(--f-d);white-space:nowrap}
+.mk{background:linear-gradient(rgba(54,187,178,.55),rgba(54,187,178,.55)) 0 88%/0 44% no-repeat}
+.rail{position:absolute;left:1190px;top:184px;width:620px;height:8px;border-radius:4px;background:rgba(127,170,172,.35)}
+.rail i{position:absolute;left:0;top:0;height:8px;border-radius:4px;background:#36bbb2}.rail u{position:absolute;top:-12px;width:32px;height:32px;border-radius:50%;background:#fff;border:7px solid #36bbb2}
+.win{position:absolute;left:110px;top:256px;width:1700px;height:776px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 70px 120px -40px rgba(0,25,35,.7),0 0 0 1px rgba(20,60,80,.14)}
+.row{display:flex;align-items:center}.sp{flex:1}
+.bar{height:58px;background:#e8eef1;gap:10px;padding:0 22px}.dot{width:16px;height:16px;border-radius:50%}
+.url{margin-left:22px;height:38px;border-radius:19px;background:#fff;padding:0 20px;gap:10px;font-size:20px;color:#41565e;width:760px;white-space:nowrap}
+/* event page */
+.web{position:absolute;left:0;right:0;top:58px;bottom:0;background:radial-gradient(circle at 30% 70%,#13606b 0,#0c3445 38%,#071d31 80%)}
+.gnav{height:92px;color:#dcebee;padding:0 60px 0 70px;gap:36px;font-size:22px}.gnav img{width:70px;height:70px;object-fit:contain;background:#fff;border-radius:50%}.gnav b{font-size:26px;color:#fff;margin-left:-18px}
+.gnav .on{color:#7fe3d8;box-shadow:0 4px #7fe3d8;line-height:40px}
+.am{background:#f2b632;color:#14262e;font-weight:700;border-radius:12px;white-space:nowrap}
+.rc{position:absolute;left:960px;top:118px;width:660px;height:588px;border-radius:20px;background:#fff;padding:28px 40px;box-shadow:0 50px 90px -30px #000;color:#18313a}
+.rc h4{font:700 34px/1.2 var(--f-u);margin:0}
+.stp{gap:12px;margin:14px 0 4px}.stp span{height:40px;border-radius:20px;padding:0 16px;display:flex;align-items:center;gap:8px;font:600 19px/1 var(--f-u);background:#eef3f5;color:#6b8188;white-space:nowrap}
+.stp .on{background:#1e6aa9;color:#fff}.stp .dn{background:#e2f4ea;color:#14603d}
+.fl{font:600 19px/1.2 var(--f-u);color:#546b74;margin:14px 0 6px}
+.fi{height:58px;border:2px solid #cfdce1;border-radius:10px;padding:0 18px;font:500 24px/54px var(--f-u);white-space:nowrap;overflow:hidden}
+/* crm */
+.side{position:absolute;left:0;top:0;bottom:0;width:236px;background:#14323a;color:#c5dadd;padding:22px 0;font-size:21px}
+.side .lg{gap:12px;padding:0 20px 18px;color:#fff;font-weight:600}.side .lg i{width:48px;height:48px;border-radius:50%;background:#fff url(img/logo.png) center/42px no-repeat}
+.side .it{gap:14px;height:52px;padding:0 22px}.side .it.on{background:#0a2027;color:#fff;box-shadow:inset 5px 0 #36bbb2}
+.main{position:absolute;left:236px;right:0;top:0;bottom:0;background:#f4f8fa}
+.hd{height:70px;background:#fff;border-bottom:1px solid #dde7eb;padding:0 28px;gap:30px;font-size:21px;color:#546b74}.hd b{font-size:27px;color:#18313a}.hd .on{color:#1e6aa9;box-shadow:0 4px #1e6aa9;line-height:66px;font-weight:600}
+.tools{height:78px;padding:0 24px;gap:14px}.fld{height:48px;border:1px solid #cfdce1;border-radius:8px;background:#fff;padding:0 16px;gap:10px;font-size:20px;color:#546b74;white-space:nowrap}
+.prim{height:48px;border-radius:8px;background:#1e6aa9;color:#fff;font:600 20px/48px var(--f-u);padding:0 20px;white-space:nowrap}
+.col{position:absolute;top:156px;width:340px;height:78px;background:#fff;border-top:5px solid;border-radius:6px;padding:9px 16px;box-shadow:0 1px 3px rgba(20,50,60,.16)}.col b{font-size:22px;display:block}.col span{font-size:18px;color:#546b74}
+.opp{position:absolute;width:340px;height:148px;background:#fff;border-radius:8px;padding:14px 16px;box-shadow:0 1px 4px rgba(20,50,60,.22)}.opp b{font-size:23px;display:block}.opp span{font-size:19px;color:#546b74;display:block}.opp .ic{gap:14px;margin-top:8px;color:#5b7680}.opp .chip{display:inline-flex}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff;background:#178f86;flex:none}
+.chip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:18px;background:#e3eefa;color:#17588f;font-size:19px;font-weight:500;white-space:nowrap}
+.hot{background:#fde6dc;color:#b3261e;font-weight:600}
+.meta{font-size:18px;color:#5b7680}
+.box{border:1px solid #dde7eb;border-radius:10px;background:#fff;padding:16px 18px}
+.ck{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#23885a;color:#fff}
+.toast{position:absolute;height:92px;border-radius:14px;background:#fff;box-shadow:0 26px 50px -16px rgba(0,30,40,.6),0 0 0 1px #dde7eb;padding:0 26px;gap:18px;font-size:22px;white-space:nowrap}.toast b{display:block;font-size:24px}
+.node{position:absolute;width:560px;height:132px;background:#fff;border-radius:16px;border:2px solid #d3dfe4;box-shadow:0 18px 34px -18px rgba(0,30,40,.5);padding:0 26px;gap:22px;font-size:20px;color:#546b74}.node b{display:block;font-size:27px;color:#18313a;white-space:nowrap}
+.ico{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.hook{position:absolute;left:110px;font:124px/1 var(--f-d);color:#fff;white-space:nowrap}
+.tip{position:absolute;left:130px;font-family:var(--f-d);white-space:nowrap}
+.phone{position:absolute;background:#0b1114;border-radius:60px;padding:16px;box-shadow:0 60px 90px -30px rgba(0,30,40,.7),inset 0 0 0 4px #566165}
+.phone>div{border-radius:46px;height:100%;overflow:hidden;position:relative;background:linear-gradient(160deg,#7cd3cc,#1e6aa9)}
+.notch{position:absolute;left:130px;top:18px;width:128px;height:36px;border-radius:18px;background:#000;z-index:2}
+.cell{border-right:1px solid #dfe5e2;border-bottom:1px solid #dfe5e2;padding:0 12px;height:56px;line-height:56px;white-space:nowrap;overflow:hidden;font-size:21px}
+.tile{position:absolute;left:1060px;width:750px;height:170px;border-radius:22px;background:#fff;gap:30px;padding:0 36px;box-shadow:0 40px 70px -30px rgba(0,30,40,.55)}
+.tile b{font:700 76px/1 var(--f-u);font-variant-numeric:tabular-nums;width:150px}.tile span{font-size:30px;color:#41565e}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Event sign-ups to paying clients</h1>
+<p class="lead">A process demo in the same style as Inquiry to Booked Call. One person signs up for a Global Marketing Group workshop, pays on the same page, gets a confirmation and a reminder, and lands in the pipeline as a hot lead with a task for the virtual assistant.</p>
+<div class="vp" id="mvp"><div class="st" id="mst"></div></div>
+<div class="ctl"><button class="pb" id="play" type="button">Play</button><input id="scrub" aria-label="Timeline" type="range" min="0" step="0.05" value="0"><output id="tout"></output></div>
+<dl class="spec"><dt>Content row</dt><dd>99, Monday, Services. Facebook, Instagram, LinkedIn</dd><dt>Format</dt><dd>16:9, 1920 × 1080, 30 fps (the sheet says vertical, see the notes below)</dd><dt>Length</dt><dd id="len"></dd><dt>Company</dt><dd>Global Marketing Group on every screen: a sample event page, GMG CRM pipeline and tasks</dd><dt>Sample event</dt><dd>Grow With Systems, a live online workshop, Thu, Dec 17 at 2:00 PM, $49 ticket</dd><dt>On-screen text</dt><dd>A text label on each step and interface text only, no subtitles</dd><dt>Ending</dt><dd>A tip, then the logo with “Leave it to GMG!” and “Follow for more tips”</dd><dt>Voice</dt><dd>Not recorded yet. Timings are estimated at about 3 words per second</dd></dl>
+<h2>Shots</h2><div class="cards" id="cards"></div>
+<h2>Voice-over script</h2><ol class="script" id="script"></ol>
+<h2>Please check before rendering</h2>
+<ul class="notes">
+<li><b>Format.</b> The sheet asks for a vertical reel of about 20 seconds. I made it 16:9 and about 52 seconds, because the last two videos moved to 16:9 and more detail. I can cut a 9:16, 20-second version instead.</li>
+<li><b>Ending.</b> The sheet’s CTA “Planning an event? Message us for a funnel plan” is left out, because GMG videos teach rather than sell. It ends with a tagging tip instead.</li>
+<li><b>Hot lead timing.</b> Here the person is marked hot after they pay and attend. If GMG marks them hot as soon as they pay, shot 6 moves to Monday.</li>
+<li><b>Sample data.</b> The event page is a sample design. Daniel Reyes, Rosa Lim, the numbers and the dates are made up.</li>
+</ul></div>
+<script>
+const cl=x=>Math.max(0,Math.min(1,x)),L=(a,b,p)=>a+(b-a)*p;
+const eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,bk=x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2);
+const P=(t,a,b,f=eo)=>f(cl((t-a)/(b-a)));
+function E(p,c,s='',h='',tag='div'){const e=document.createElement(tag);if(c)e.className=c;e.style.cssText=s;e.innerHTML=h;p.appendChild(e);return e}
+const S=(e,o)=>Object.assign(e.style,o);
+const IC={home:'M3 11 12 4l9 7v9H3zM9 20v-6h6v6',chat:'M4 5h16v11H9l-5 4z',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6',opp:'M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v11h-4z',bolt:'M13 2 5 14h6l-1 8 9-13h-6z',mail:'M3 6h18v12H3zM3 7l9 7 9-7',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l4 2',tag:'M3 3h8l10 10-8 8L3 11zM7 7h.01',check:'M5 12l5 5L20 7',x:'M6 6l12 12M18 6 6 18',lock:'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3',phone:'M6 3h4l2 5-3 2c1 3 3 5 5 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 13 4 5c0-1 1-2 2-2z',globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',doc:'M6 3h9l4 4v14H6zM9 12h7M9 16h7',bell:'M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4',gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3',card:'M3 6h18v12H3zM3 10h18M7 15h4',flame:'M12 22a6 6 0 0 0 6-6c0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-3 5-3 8a6 6 0 0 0 6 6z',task:'M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11',ticket:'M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3zM14 4v12',sheet:'M4 3h16v18H4zM4 9h16M4 15h16M10 3v18'};
+const I=(n,z=24,c='currentColor',w=2)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[n]}"/></svg>`;
+const ck=(z=40)=>`<div class="ck" style="width:${z}px;height:${z}px">${I('check',z*.62,'#fff',3)}</div>`;
+const av=(t,z=52,c='#178f86')=>`<div class="av" style="width:${z}px;height:${z}px;font-size:${z*.38}px;background:${c}">${t}</div>`;
+const HOT=(z=19)=>`<span class="chip hot" style="font-size:${z}px">${I('flame',z+3,'#d9480f')}Hot lead</span>`;
+const PTR='<svg width="54" height="54" viewBox="0 0 24 24"><path d="M5 2l14 11-6.5 1L9.5 21z" fill="#12292b" stroke="#fff" stroke-width="1.6"/></svg>';
+const BAR=u=>`<div class="row bar"><i class="dot" style="background:#e8685c"></i><i class="dot" style="background:#e9b949"></i><i class="dot" style="background:#57b26a"></i><div class="row url">${I('lock',20)}<span>${u}</span></div></div>`;
+const SIDE=on=>`<div class="side"><div class="row lg"><i></i>GMG CRM</div>${[['home','Dashboard'],['chat','Conversations'],['cal','Calendars'],['user','Contacts'],['opp','Opportunities'],['task','Tasks'],['bolt','Automation'],['globe','Sites'],['gear','Settings']].map(x=>`<div class="row it ${x[1]===on?'on':''}">${I(x[0],24)}<span>${x[1]}</span></div>`).join('')}</div>`;
+const VO=['One event sign-up. Watch it become a paying client!','Someone finds your event page and registers in one step. Name, email, phone. Done.','Payment happens on the same page, so there’s no second link and no drop-off.','The second they pay, a confirmation text arrives.','The day before, a reminder follows, so they actually show up.','After the event, they land in your pipeline as a lead, marked hot.','And a task goes straight to your virtual assistant to follow up.','No names on a spreadsheet. Nobody forgotten.','Events that convert. Funnels that sell.','Quick tip: tag every sign-up by the event it came from, so you can see which events bring in clients. Leave it to GMG!'];
+function win(r,ry,html){const w=E(r,'win','',html);w.ry=ry;return w}
+// every window rises in, drifts, and leaves before the next one
+function mv(w,t,d,o={}){const a=o.in??.1,p=P(t,a,a+.8,eio),x=P(t,d-.4,d,eio),v=p*(1-x);S(w,{opacity:cl(v*2),transform:`translate3d(0,${(1-p)*220+x*-60}px,0) rotateX(${L(24,3,p)}deg) rotateY(${w.ry*p+Math.sin(t*.7)*1.1}deg) scale(${L(.82,1,v)})`})}
+const pop=(e,x,o='50% 50%')=>S(e,{opacity:cl(x/.12),transform:`scale(${L(.6,1,P(x,0,.4,bk))})`,transformOrigin:o});
+const slide=(e,x,dx=-30)=>S(e,{opacity:P(x,0,.35),transform:`translateX(${(1-P(x,0,.35))*dx}px)`});
+const out=(e,t,d)=>{e.style.opacity*=1-P(t,d-.4,d-.1)};
+const type=(e,t,a,b)=>{const q=cl((t-a)/(b-a));e.textContent=e.v.slice(0,Math.round(q*e.v.length));e.style.borderColor=q>0&&q<1?'#36bbb2':'#cfdce1'};
+const tap=(t,ts)=>ts.reduce((s,x)=>s+Math.sin(cl((t-x)/.25)*Math.PI),0);
+function cursor(r){return E(r,'a','left:0;top:0;z-index:5',PTR)}
+function toast(r,s,ic,c,h,b){return E(r,'row toast',s,`<div class="ico" style="width:54px;height:54px;background:${c}">${I(ic,30,'#fff')}</div><div><b>${h}</b>${b}</div>`)}
+// the sample GMG event page; mode 'det' = details step, 'pay' = payment step
+function evPage(p,mode){
+ p.innerHTML=BAR('glomarkgroup.com/events/grow-with-systems');
+ const g=E(p,'web');
+ E(g,'row gnav','','<img src="img/logo.png" alt=""><b>Global Marketing Group</b><span class="sp"></span><span>Services</span><span class="on">Events</span><span>Resources</span><span>About</span>');
+ E(g,'a','left:80px;top:130px;width:820px;color:#fff','<div style="color:#7fe3d8;font-weight:600;font-size:25px">Live online workshop</div><div style="font:700 80px/1.05 var(--f-u);margin-top:14px">Grow With Systems</div><div style="font-size:28px;line-height:1.45;color:#c3dbe0;margin-top:20px;width:700px">Turn more of your leads into paying clients.</div>');
+ const det=[['cal','Thu, Dec 17 · 2:00 PM'],['clock','90 minutes · Live online'],['ticket','$49 per seat'],['user','12 seats left']].map((x,i)=>E(g,'a row',`left:80px;top:${430+i*62}px;gap:16px;font-size:26px;color:#e6f2f3`,I(x[0],30,'#7fe3d8')+`<span>${x[1]}</span>`));
+ const c=E(g,'rc','','<h4>Reserve your seat</h4>'),pay=mode==='pay';
+ E(c,'row stp','',pay?`<span class="dn">${I('check',20,'#14603d',3)}Details</span><span class="on">2 Payment</span>`:`<span class="on">1 Details</span><span>2 Payment</span>`);
+ let fl,b;
+ if(!pay){fl=[['Full name','Daniel Reyes'],['Email','daniel@example.com'],['Phone','(555) 010-0187']].map(([l,v])=>{E(c,'fl','',l);const e=E(c,'fi');e.v=v;return e});b=E(c,'am','height:66px;line-height:66px;text-align:center;font-size:25px;margin-top:24px','Continue to payment')}
+ else{E(c,'box row','margin-top:16px;background:#f4f8fa;height:96px;gap:18px',`<div class="ico" style="width:58px;height:58px;background:#1e6aa9">${I('ticket',30,'#fff')}</div><div class="sp"><b style="font-size:23px">Grow With Systems</b><div class="meta">1 seat · Thu, Dec 17</div></div><b style="font-size:30px">$49.00</b>`);
+  E(c,'fl','','Card number');const n=E(c,'fi row','gap:14px',`${I('card',28,'#5b7680')}<span></span>`);n.lastChild.v='4242 4242 4242 4242';
+  const g2=E(c,'','display:grid;grid-template-columns:1fr 1fr;gap:0 20px'),e=[['Expiry','12 / 28'],['CVC','•••']].map(([l,v])=>{const q=E(g2);E(q,'fl','',l);const f=E(q,'fi');f.v=v;return f});
+  fl=[n.lastChild,...e];fl[0].box=n;b=E(c,'am','height:66px;line-height:66px;text-align:center;font-size:25px;margin-top:24px','Pay $49.00')}
+ return {g,c,fl,b,seats:det[3].lastChild}}
+function pipe(r,ry){
+ const w=win(r,ry,SIDE('Opportunities')),m=E(w,'main','',`<div class="row hd"><b>Opportunities</b><span class="on">Opportunities</span><span>Pipelines</span><span class="sp"></span>${av('AT',44,'#1e6aa9')}</div><div class="row tools"><div class="row fld" style="width:330px">${I('opp',22)}Event leads</div><div class="row fld">${I('tag',22)}grow-with-systems</div><span class="sp"></span><div class="row fld">Sort by</div><div class="prim">+ Opportunity</div></div>`);
+ const X=[24,380,736,1092],C=['#1e6aa9','#d08a1c','#23885a','#d9480f'];
+ const cols=['Registered','Paid','Attended','Hot lead'].map((n,i)=>E(m,'col',`left:${X[i]}px;border-color:${C[i]}`,`<b>${n}</b><span></span>`).lastChild);
+ const card=(n,s,v,i,y)=>E(m,'opp',`left:${X[i]}px;top:${y}px`,`<div class="row"><b class="sp">${n}</b>${av(n.split(' ').map(x=>x[0]).join(''),42,'#5b7680')}</div><span style="margin-top:-6px">${s}</span><span>${v}</span><div class="row ic">${['phone','chat','tag','task','cal'].map(x=>I(x,22)).join('')}</div>`);
+ card('Mia Chen','Grow With Systems','Registered',0,246);card('Sam Okafor','Grow With Systems','Registered',0,406);card('Lena Brooks','Grow With Systems','$49 paid',1,246);card('Raj Patel','Grow With Systems','$49 paid',1,406);card('Chris Vale','Grow With Systems','Attended',2,406);card('Nora Diaz','Grow With Systems','Attended · $49',3,406);
+ const me=card('Daniel Reyes','Grow With Systems','Attended · $49',2,246);S(me,{boxShadow:'0 24px 44px -14px rgba(30,106,169,.65),0 0 0 3px #36bbb2',zIndex:3});return {w,m,cols,me,X}}
+const SC=[
+{t:'Hook',d:3.6,k:2.6,w:'Mon 10:12 AM',v:'Night. Headline at left, the GMG event page tilted at right, and a New registration alert.',m:'Lines rise one by one, a marker sweeps “a paying client”, the event page floats in and the alert pops.',
+ b(r){const hk=['One sign-up.','Watch it become','<span class="mk">a paying client.</span>'].map((x,i)=>E(r,'hook',`top:${330+i*150}px`,x)),w=E(r,'win','left:1180px;top:230px');evPage(w,'det');const n=toast(r,'left:1260px;top:830px','user','#1e6aa9','New registration','Daniel Reyes · just now');
+ return(t,d)=>{const x=P(t,d-.4,d,eio);hk.forEach((h,n)=>{const p=P(t,n*.3,.5+n*.3);S(h,{opacity:p*(1-x),transform:`translateY(${(1-p)*60-x*60}px)`})});hk[2].firstChild.style.backgroundSize=`${P(t,1.3,2,eio)*100}% 44%`;const p=P(t,0,1.1);S(w,{opacity:p*(1-x),transformOrigin:'0 50%',transform:`translate3d(${(1-p)*300}px,0,0) rotateY(-26deg) rotateX(6deg) rotateZ(2deg) scale(.72)`});pop(n,t-1.4);n.style.opacity*=1-x}}},
+{t:'Sign-up page',d:5.6,k:4.4,w:'Mon 10:12 AM',v:'The sample GMG event page: workshop title, date, time, price and seats left, with a white Reserve your seat card. Step 1 of 2 is Details.',m:'The page rises as daylight sweeps up. The pointer clicks into the form, name, email and phone type in, Continue to payment is clicked and the seat count drops from 12 to 11.',
+ b(r){const w=win(r,-3,''),z=E(w,'a','left:0;top:0;width:1700px;height:776px;transform-origin:1290px 420px');const s=evPage(z,'det'),c=cursor(z);
+ return(t,d)=>{mv(w,t,d);z.style.transform=`scale(${L(1,1.05,P(t,1,2.5,eio))})`;s.fl.forEach((e,n)=>type(e,t,1.25+n*.7,1.75+n*.7));
+ const a=P(t,.6,1.2,eio),g=P(t,3.3,3.9,eio),k=tap(t,[1.15,4]);S(c,{transform:`translate(${L(L(700,1200,a),1580,g)}px,${L(L(700,380,a),650,g)}px) scale(${1-k*.2})`});
+ const ok=t>4.15;s.b.textContent=ok?'Details saved':'Continue to payment';s.b.style.background=ok?'#5fd39a':'#f2b632';s.seats.textContent=t>4.4?'11 seats left':'12 seats left';s.seats.style.color=t>4.4?'#f2b632':''}}},
+{t:'Payment, same page',d:5.6,k:4.6,w:'Mon 10:13 AM',v:'Same page, step 2 of 2: order summary for one Grow With Systems seat at $49.00, card number, expiry and CVC, and a Pay $49.00 button.',m:'The view eases in on the card. The card details type in, the pointer clicks Pay, the button turns green and a Payment received alert pops.',
+ b(r){const w=win(r,3,''),z=E(w,'a','left:0;top:0;width:1700px;height:776px;transform-origin:1290px 400px');const s=evPage(z,'pay'),c=cursor(z),n=toast(r,'left:200px;top:880px','check','#23885a','Payment received','$49.00 · Daniel Reyes');
+ return(t,d)=>{mv(w,t,d);z.style.transform=`scale(${L(1,1.1,P(t,.4,2,eio))})`;s.g.firstChild.nextSibling.style.filter=`blur(${P(t,.6,1.6)*3}px)`;
+ type(s.fl[0],t,1,1.9);s.fl[0].box.style.borderColor=s.fl[0].style.borderColor;type(s.fl[1],t,2,2.4);type(s.fl[2],t,2.5,2.8);
+ const a=P(t,.4,.9,eio),g=P(t,2.8,3.3,eio),k=tap(t,[.9,3.4]);S(c,{transform:`translate(${L(L(800,1150,a),1580,g)}px,${L(L(720,420,a),662,g)}px) scale(${1-k*.2})`});
+ const ok=t>3.55;s.b.textContent=ok?'Payment complete':'Pay $49.00';s.b.style.background=ok?'#5fd39a':'#f2b632';pop(n,t-3.8);out(n,t,d)}}},
+{t:'Confirmation text',d:4.4,k:3.4,w:'Mon 10:13 AM',v:'Left: three automation steps, Payment received, Send confirmation text, Add to Event leads. Right: Daniel’s phone with the GMG Events text thread.',m:'Each step ticks in turn. A green line runs from Send confirmation text to the phone, and the confirmation bubble pops on screen.',
+ b(r){const N=[['bolt','Payment received','Trigger','#1e6aa9'],['chat','Send confirmation text','Right away','#178f86'],['opp','Add to Event leads','Pipeline · Paid','#178f86']].map((n,i)=>{const e=E(r,'node row',`left:150px;top:${300+i*200}px`,`<div class="ico" style="width:72px;height:72px;border-radius:16px;background:${n[3]}">${I(n[0],38,'#fff')}</div><div><b>${n[1]}</b>${n[2]}</div>`);e.ck=E(e,'a','right:-16px;top:-16px',ck(46));return e});
+ const sv=E(r,'a','left:0;top:0','<svg width="1920" height="1080" fill="none" stroke-width="6" stroke-linecap="round"><path d="M430 432V500M430 632V700" stroke="#9fc4c6"/><path class="ln" pathLength="1" stroke-dasharray="1" stroke="#23885a" d="M712 566C930 566 1000 500 1200 500"/></svg>'),ln=sv.querySelector('.ln');
+ const ph=E(r,'phone','left:1220px;top:200px;width:430px;height:860px'),s=E(ph,'','background:#f4f8fa',`<div class="notch"></div><div class="row" style="flex-direction:column;padding-top:74px;gap:8px;border-bottom:1px solid #dde7eb;padding-bottom:16px;background:#fff"><img src="img/logo.png" alt="" style="width:74px;height:74px;object-fit:contain"><b style="font-size:23px">GMG Events</b></div><div class="meta" style="text-align:center;margin:18px 0 10px">Today 10:13 AM</div>`);
+ const bb=E(s,'','margin:0 20px;background:#e6edf0;border-radius:20px;padding:16px 20px;font-size:23px;line-height:1.38','You’re in, Daniel! <b>Grow With Systems</b> is Thu, Dec 17 at 2:00 PM. Join here: <u style="color:#1e6aa9">glomarkgroup.com/live</u>'),bm=E(s,'meta','margin:6px 24px','Delivered');
+ return(t,d)=>{const x=P(t,d-.4,d,eio);N.forEach((e,i)=>{const p=P(t,.1+i*.15,.6+i*.15,bk),c=[.7,1.2,2.4][i];S(e,{opacity:cl(p*2)*(1-x),transform:`translateX(${(1-p)*-120}px)`,borderColor:t>c?'#23885a':'#d3dfe4'});e.ck.style.transform=`scale(${P(t,c,c+.3,bk)})`});
+ S(ln,{strokeDashoffset:1-P(t,1.25,1.7,eio),opacity:1-x});sv.firstChild.firstChild.style.opacity=P(t,.3,.8)*(1-x);const p=P(t,.2,.9,eio);S(ph,{opacity:cl(p*2)*(1-x),transform:`translateY(${(1-p)*200}px) rotateY(-10deg)`});pop(bb,t-1.7,'0 0');S(bm,{opacity:P(t,2.1,2.3)})}}},
+{t:'Reminder, day before',d:5,k:3.8,w:'Wed 2:00 PM',v:'Left: a week card from Mon 14 to Thu 17. Monday shows Registered and paid, Thursday shows the workshop at 2:00 PM. Right: Daniel’s lock screen.',m:'Monday and Thursday fill in, an arc draws back from Thursday to Wednesday labelled 1 day before, the reminder block pops on Wednesday and the notification drops on the phone.',
+ b(r){const c=E(r,'a','left:110px;top:290px;width:1030px;height:520px;border-radius:22px;background:#fff;padding:30px;box-shadow:0 50px 90px -34px rgba(0,30,40,.6)','<div style="font:700 32px/1.2 var(--f-u)">December 2026</div>');
+ const D=['Mon 14','Tue 15','Wed 16','Thu 17'];D.forEach((x,i)=>E(c,'a',`left:${30+i*246}px;top:96px;width:230px;height:394px;border-radius:14px;background:#f4f8fa;padding:14px 18px;font:600 23px/1.2 var(--f-u);color:${i===2?'#1e6aa9':'#546b74'}`,x));
+ const blk=(i,y,bg,fg,ic,h,s)=>E(c,'a',`left:${42+i*246}px;top:${y}px;width:206px;border-radius:12px;background:${bg};color:${fg};padding:14px 16px;font:600 21px/1.3 var(--f-u)`,`${I(ic,28,fg)}<div style="margin-top:8px">${h}</div><div style="font-weight:400;font-size:18px">${s}</div>`);
+ const b0=blk(0,170,'#e2f4ea','#14603d','check','Registered','and paid $49'),b3=blk(3,300,'#1e6aa9','#fff','ticket','Workshop','2:00 PM, live'),b2=blk(2,300,'#fdf0d5','#8a5a00','bell','Reminder text','2:00 PM');
+ const sv=E(c,'a','left:0;top:0','<svg width="1030" height="520" fill="none" stroke="#36bbb2" stroke-width="5" stroke-linecap="round"><path pathLength="1" stroke-dasharray="1" d="M884 290C884 210 640 210 640 285M626 270l14 18 16-16"/></svg>').querySelector('path'),lb=E(c,'a chip','left:668px;top:196px;background:#d4eeed;color:#235656;font-weight:600','1 day before');
+ const ph=E(r,'phone','left:1330px;top:230px;width:420px;height:840px'),s=E(ph,'','','<div class="notch"></div><div style="text-align:center;color:#fff;margin-top:110px;font:600 100px/1 var(--f-u)">2:00</div><div style="text-align:center;color:#fff;font-size:24px;margin-top:10px">Wednesday, December 16</div>');
+ const n=E(s,'a','left:16px;right:16px;top:300px;border-radius:24px;background:#fff;padding:20px 22px;font-size:22px',`<div class="row" style="gap:12px;margin-bottom:8px">${I('bell',28,'#1e6aa9')}<b class="sp">GMG Events</b><span class="meta">now</span></div>Reminder: Grow With Systems is tomorrow at 2:00 PM. Your link: glomarkgroup.com/live`);
+ return(t,d)=>{const x=P(t,d-.4,d,eio),p=P(t,.1,.8,eio);S(c,{opacity:cl(p*2)*(1-x),transform:`translateY(${(1-p)*160-x*60}px) rotateY(${4*p}deg)`});pop(b0,t-.6);pop(b3,t-1);sv.style.strokeDashoffset=1-P(t,1.4,2.1,eio);S(lb,{opacity:P(t,1.8,2.1)});pop(b2,t-2.1);
+ const q=P(t,.5,1.2,eio);S(ph,{opacity:cl(q*2)*(1-x),transform:`translateX(${(1-q)*300}px) rotateY(-12deg)`});const k=P(t,2.6,3,bk);S(n,{opacity:cl((t-2.6)/.12),transform:`translateY(${(1-k)*-110}px)`})}}},
+{t:'Pipeline: hot lead',d:5.4,k:4.4,w:'Thu 3:35 PM',v:'GMG CRM Opportunities, Event leads pipeline filtered by the grow-with-systems tag: Registered, Paid, Attended and Hot lead. Daniel’s card sits in Attended.',m:'Daniel’s card lifts and glides into Hot lead, the column counts update, a red Hot lead tag pops on the card and the alert slides in.',
+ b(r){const p=pipe(r,-4),h=E(p.me,'a','right:14px;bottom:12px',HOT()),n=toast(r,'left:1290px;top:930px','flame','#d9480f','Marked hot: Daniel Reyes','Paid and attended');
+ return(t,d)=>{mv(p.w,t,d);const x=P(t,1.2,2,eio);S(p.me,{transform:`translate(${x*356}px,${-Math.sin(x*Math.PI)*40}px) rotate(${Math.sin(x*Math.PI)*4}deg)`,boxShadow:x>.95?'0 24px 44px -14px rgba(217,72,15,.6),0 0 0 3px #f08a5d':'0 24px 44px -14px rgba(30,106,169,.65),0 0 0 3px #36bbb2'});
+ const f=x>.8;['2 sign-ups','2 sign-ups · $98',f?'1 · $49':'2 · $98',f?'2 · $98':'1 · $49'].forEach((s,i)=>p.cols[i].textContent=s);pop(h,t-2.1,'100% 100%');pop(n,t-2.8);out(n,t,d)}}},
+{t:'Task for the VA',d:5.2,k:4.2,w:'Thu 3:35 PM',v:'GMG CRM Tasks list with a new task for Daniel at the top, and a task panel: Call Daniel about next steps, assigned to Rosa Lim, virtual assistant, due Friday 10:00 AM.',m:'The new task slides into the list and the panel slides out. Assigned to Rosa Lim is highlighted as it is said, then Rosa’s alert pops.',
+ b(r){const w=win(r,4,SIDE('Tasks')),m=E(w,'main','',`<div class="row hd"><b>Tasks</b><span class="on">All tasks</span><span>My tasks</span><span>Completed</span></div>`),l=E(m,'a','left:24px;top:94px;width:800px');
+ const row=(h,c,a,due,hi)=>E(l,'box row',`gap:16px;height:96px;margin-bottom:14px;${hi?'border:2px solid #36bbb2;box-shadow:0 18px 30px -18px rgba(0,30,40,.5)':''}`,`<div style="width:30px;height:30px;border:2px solid #9fb4bb;border-radius:8px;flex:none"></div><div class="sp"><b style="font-size:22px">${h}</b><div class="meta">${c}</div></div>${av(a,42,a==='RL'?'#6a5bb5':'#5b7680')}<span class="meta" style="width:118px;text-align:right">${due}</span>`);
+ const nw=row('Call Daniel about next steps','Daniel Reyes · Hot lead','RL','Fri 10 AM',1);[['Send workshop slides','Event leads · 14 contacts','AT','Fri 9 AM'],['Check in with Nora Diaz','Nora Diaz · Hot lead','RL','Fri 11 AM'],['Update Grow With Systems page','Sites','AT','Mon 2 PM']].forEach(x=>row(...x));
+ const pn=E(m,'a','left:850px;right:0;top:70px;bottom:0;background:#fff;border-left:1px solid #dde7eb;padding:26px 30px;box-shadow:-24px 0 40px -30px rgba(0,30,40,.5)',`<div class="row" style="gap:14px"><div class="ico" style="background:#e3eefa">${I('task',28,'#1e6aa9')}</div><div style="font:700 28px/1.2 var(--f-u)">New task</div><span class="sp"></span><span class="chip">From workflow</span></div>`);
+ const F=[['Task','<b style="font-size:24px">Call Daniel about next steps</b>'],['Contact',`<div class="row" style="gap:12px">${av('DR',40)}<b style="font-size:22px">Daniel Reyes</b>${HOT(17)}</div>`],['Assigned to',`<div class="row" style="gap:12px">${av('RL',40,'#6a5bb5')}<b style="font-size:22px">Rosa Lim</b><span class="meta">Virtual assistant</span></div>`],['Due','<b style="font-size:22px">Fri, Dec 18 · 10:00 AM</b>']].map((f,i)=>E(pn,'',`padding:14px 14px;border-radius:12px;margin-top:${i?6:18}px`,`<div class="meta" style="margin-bottom:6px">${f[0]}</div>${f[1]}`));
+ const n=toast(r,'left:1320px;top:150px','bell','#6a5bb5','Rosa Lim','New task assigned to you');
+ return(t,d)=>{mv(w,t,d);slide(nw,t-1,-60);S(pn,{transform:`translateX(${(1-P(t,1.2,1.8,eio))*640}px)`});F.forEach((e,i)=>slide(e,t-1.6-i*.2,30));F[2].style.background=t>2.4?'#efeafb':'';F[2].style.boxShadow=t>2.4?'inset 0 0 0 2px #6a5bb5':'';pop(n,t-3);out(n,t,d)}}},
+{t:'Nobody forgotten',d:4.6,k:3.9,w:'',v:'Left: a messy spreadsheet, event-signups-FINAL-v3.xlsx, with question marks and blank cells. Right: three tiles, 48 sign-ups captured, 48 in the pipeline, 0 forgotten.',m:'The spreadsheet rises, rows fade out as names get lost, then it tips, greys and drops. The three tiles pop in turn and count up.',
+ b(r){const w=E(r,'win','left:110px;top:250px;width:860px;height:720px',BAR('event-signups-FINAL-v3.xlsx')+`<div class="row" style="height:56px;background:#1f7244;color:#fff;padding:0 22px;gap:14px;font-weight:600">${I('sheet',26,'#fff')}Sheet1</div>`);w.ry=5;
+ const g=E(w,'','display:grid;grid-template-columns:230px 290px 150px 190px;font-size:21px'),R=[['Name','Email','Paid?','Called?'],['Mia C.','mia@...','yes',''],['Sam','','??',''],['Lena Brooks','lena@example.com','yes','left msg'],['R. Patel','raj@exampl','yes?',''],['Chris','','',''],['Nora Diaz','nora@example.com','yes','??'],['Daniel R','daniel@','',''],['(from DM)','','','']];
+ const rows=R.map((rw,i)=>rw.map((v,j)=>E(g,'cell',i?(['??','yes?'].includes(v)?'background:#fff3b0':''):'background:#eef2ef;font-weight:600',v)));
+ const T=[['user','48','Sign-ups captured','#1e6aa9'],['opp','48','In the pipeline','#178f86'],['check','0','Forgotten','#23885a']].map((x,i)=>{const e=E(r,'tile row',`top:${290+i*200}px`,`<div class="ico" style="width:86px;height:86px;border-radius:22px;background:${x[3]}">${I(x[0],46,'#fff')}</div><b style="color:${x[3]}">${x[1]}</b><span>${x[2]}</span>`);e.n=+x[1];return e});
+ return(t,d)=>{const x=P(t,d-.4,d,eio),p=P(t,.1,.8,eio),f=P(t,2,2.8,eio);S(w,{opacity:cl(p*2)*(1-x)*L(1,.35,f),filter:`grayscale(${f})`,transform:`translateY(${(1-p)*200+f*140}px) rotateY(${5*p}deg) rotateZ(${-6*f}deg) scale(${L(1,.92,f)})`});
+ [2,5,7,8].forEach((i,k)=>rows[i].forEach(c=>c.style.opacity=1-P(t,1+k*.22,1.3+k*.22)*.85));
+ T.forEach((e,i)=>{pop(e,t-2.1-i*.4);e.style.opacity*=1-x;e.children[1].textContent=Math.round(e.n*P(t,2.2+i*.4,2.9+i*.4))})}}},
+{t:'Hot lead card',d:4.6,k:4,w:'',v:'EVENTS THAT CONVERT. FUNNELS THAT SELL. at left. At right, Daniel’s pipeline card, enlarged: Hot lead tag and his full history.',m:'The lines rise with a marker sweep on “convert” and “sell”. The card rises and each history row ticks in.',
+ b(r){const T=[['Events that','top:250px;color:#235656'],['<span class="mk">convert.</span>','top:380px;color:#1e6aa9'],['Funnels that','top:540px;color:#235656'],['<span class="mk">sell.</span>','top:670px;color:#1e6aa9']].map(x=>E(r,'tip',x[1]+';font-size:124px;line-height:1',x[0]));
+ const c=E(r,'a','left:1010px;top:240px;width:800px;height:700px;border-radius:24px;background:#fff;padding:34px 40px;box-shadow:0 0 0 3px #f08a5d,0 60px 100px -36px rgba(217,72,15,.55)',`<div class="row" style="gap:20px">${av('DR',84)}<div class="sp"><div style="font:700 38px/1.2 var(--f-u)">Daniel Reyes</div><div class="meta" style="font-size:21px">Event leads · Grow With Systems</div></div>${HOT(24)}</div>`);
+ const H=[['ticket','Registered','Mon, Dec 14 · 10:12 AM'],['card','Paid $49.00','Same page, same minute'],['bell','Confirmation and reminder sent','Mon and Wed'],['check','Attended','Thu, Dec 17 · 2:00 PM'],['task','Task: Rosa Lim','Call Fri · 10:00 AM']].map((h,i)=>E(c,'row',`gap:20px;height:100px;border-top:1px solid #edf2f4;${i?'':'margin-top:26px'}`,`<div class="ico" style="width:58px;height:58px;background:#e3eefa">${I(h[0],30,'#1e6aa9')}</div><div class="sp"><b style="font-size:25px">${h[1]}</b><div class="meta">${h[2]}</div></div>${i<4?ck(40):`<span class="chip" style="background:#efeafb;color:#4a3d91">Open</span>`}`));
+ return(t,d)=>{const x=P(t,d-.4,d,eio);T.forEach((e,n)=>{const p=P(t,[.1,.4,1.6,1.9][n],[.6,.9,2.1,2.4][n]);S(e,{opacity:p*(1-x),transform:`translateY(${(1-p)*50}px)`})});T[1].firstChild.style.backgroundSize=`${P(t,.8,1.3,eio)*100}% 44%`;T[3].firstChild.style.backgroundSize=`${P(t,2.3,2.8,eio)*100}% 44%`;
+ const p=P(t,.2,1,eio);S(c,{opacity:cl(p*2)*(1-x),transform:`translateY(${(1-p)*200}px) rotateY(${-6*p}deg)`});H.forEach((e,i)=>slide(e,t-.9-i*.3,40))}}},
+{t:'Tip and sign-off',d:8.4,k:7.6,w:'',v:'A Quick tip label over TAG EVERY / SIGN-UP / BY EVENT., with a line under it. Large GMG logo and name at right, then Leave it to GMG! and Follow for more tips.',m:'The label pops, the lines rise and a marker sweeps “by event.” The small line fades in. The logo pops with a ring pulse as the sign-off is spoken.',
+ b(r){const q=E(r,'a','left:130px;top:190px;height:64px;padding:0 26px;border-radius:32px;background:#36bbb2;color:#06262a;font:38px/66px var(--f-d)','Quick tip');
+ const T=[['Tag every','top:300px;color:#235656'],['sign-up','top:440px;color:#235656'],['<span class="mk">by event.</span>','top:580px;color:#1e6aa9']].map(x=>E(r,'tip',x[1]+';font-size:136px;line-height:1',x[0])),sub=E(r,'a','left:134px;top:760px;width:820px;font:38px/1.3 var(--f-b);color:#41565e','Then you can see which events bring in clients.');
+ const lr=E(r,'a','left:1260px;top:220px;width:420px;height:420px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center','<img src="img/logo.png" alt="" style="width:360px;height:360px;object-fit:contain">'),nm=E(r,'a','left:1070px;width:800px;top:690px;text-align:center;font:62px/1 var(--f-d);color:#235656;white-space:nowrap','Global Marketing Group'),so=E(r,'a','left:1070px;width:800px;top:778px;text-align:center;font:54px/1 var(--f-d);color:#1e6aa9','Leave it to GMG!'),fo=E(r,'a','left:1070px;width:800px;top:858px;text-align:center;font:34px/1 var(--f-b);color:#41565e','Follow for more tips');
+ return t=>{pop(q,t-.1,'0 50%');T.forEach((e,n)=>{const x=P(t,.3+n*.45,.8+n*.45);S(e,{opacity:x,transform:`translateY(${(1-x)*50}px)`})});T[2].firstChild.style.backgroundSize=`${P(t,1.8,2.5,eio)*100}% 44%`;S(sub,{opacity:P(t,3.2,3.8)});
+ const pu=P(t,6,6.8);S(lr,{opacity:P(t,.6,1),transform:`scale(${P(t,.6,1.1,bk)})`,boxShadow:`0 0 0 ${pu*70}px rgba(54,187,178,${.4*(1-pu)}),0 40px 80px -30px rgba(20,60,70,.6)`});S(nm,{opacity:P(t,1,1.4)});pop(so,t-6);S(fo,{opacity:P(t,6.6,7)})}}}];
+let acc=0;SC.forEach((s,i)=>{s.a=acc;acc+=s.d;s.vo=VO[i]});const TOTAL=acc;
+const LAB=[null,'Sign-up page','Payment','Confirmation','Reminder','Hot lead','Task assigned','Nobody forgotten',null,null],NS=7,DAY=1,LAST=SC.length-1;
+function make(st,only){
+ E(st,'night');const day=E(st,'day'),o1=E(st,'orb','left:1780px;top:860px;width:260px;height:260px'),o2=E(st,'orb','left:-110px;top:420px;width:180px;height:180px');
+ const sc=SC.map((s,i)=>{if(only!=null&&only!==i)return null;const r=E(st,'scn');return{r,u:s.b(r)}});
+ const lab=E(st,'lab'),rail=E(st,'rail','','<i></i><u></u>'),when=E(st,'when');E(st,'chrome','','<img src="img/logo.png" alt=""><div><b>GLOBAL MARKETING GROUP</b><span>Your partner in Excellence</span></div>');let li=-1;
+ return T=>{let i=SC.findIndex(s=>T<s.a+s.d);if(i<0)i=LAST;const s=SC[i],t=T-s.a,dp=P(T-SC[DAY].a,-.1,1,eio);
+  S(day,{clipPath:`circle(${dp*150}% at 50% 115%)`});S(o1,{transform:`translateY(${Math.sin(T*.9)*22}px)`});S(o2,{transform:`translateY(${Math.cos(T*.8)*26}px)`});
+  sc.forEach((x,j)=>{if(x)x.r.style.display=j===i?'block':'none'});if(sc[i])sc[i].u(t,s.d);
+  if(i!==li){li=i;lab.innerHTML=LAB[i]?`<div class="num">Step ${i}</div><div class="tt">${LAB[i]}</div>`:'';when.textContent=s.w}
+  S(lab,{color:dp>.6?'#235656':'#fff',opacity:P(t,.1,.45)*(1-P(t,s.d-.2,s.d)),transform:`translateX(${(1-P(t,.1,.45))*-40}px)`});
+  S(when,{background:dp>.6?'#235656':'#36bbb2',color:dp>.6?'#fff':'#06262a',opacity:s.w?1:0,transform:`scale(${L(.85,1,P(t,0,.35,bk))})`});
+  S(rail,{opacity:P(T-SC[1].a,0,.4)*(1-P(T-SC[NS+1].a,-.3,0))});const pr=i<1?0:i>NS?100:L(Math.max(0,i-2),i-1,P(t,.1,.7,eio))*100/(NS-1);rail.children[0].style.width=pr+'%';rail.children[1].style.left=`calc(${pr}% - 16px)`}}
+const fit=vp=>vp.firstElementChild.style.transform=`scale(${vp.clientWidth/1920})`;
+const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target))),$=id=>document.getElementById(id),up=make($('mst'));ro.observe($('mvp'));fit($('mvp'));
+let T=2.6,playing=false,fresh=true,last=null;const scrub=$('scrub'),play=$('play');scrub.max=TOTAL;
+function lbl(){play.textContent=playing?'Pause':'Play'}
+function render(x){up(x);scrub.value=x;$('tout').textContent=`${x.toFixed(1)} / ${TOTAL.toFixed(1)} s`}
+function seek(x){fresh=false;T=x;render(x)}
+function start(){if(fresh||T>TOTAL-.2)seek(0);playing=true;lbl()}
+function stop(){playing=false;lbl()}
+play.onclick=()=>playing?stop():start();scrub.oninput=()=>seek(+scrub.value);
+function loop(ts){if(playing){T+=last?Math.min(.1,(ts-last)/1000):0;if(T>=TOTAL-.05){T=TOTAL-.05;stop()}render(T)}last=ts;requestAnimationFrame(loop)}
+render(T);$('len').textContent=`${TOTAL.toFixed(1)} seconds, ${SC.length} shots`;
+SC.forEach((s,i)=>{const c=E($('cards'),'card'),vp=E(c,'vp','width:100%','','button');vp.type='button';vp.setAttribute('aria-label','Play from shot '+(i+1));const st=E(vp,'st');make(st,i)(s.a+s.k);ro.observe(vp);fit(vp);
+ vp.onclick=()=>{seek(s.a+.01);start();$('mvp').scrollIntoView({block:'center'})};
+ E(c,'','',`<div class="ch"><h3>${i+1}. ${s.t}</h3><span>${s.a.toFixed(1)}–${(s.a+s.d).toFixed(1)} s</span></div><dl><dt>Visual</dt><dd>${s.v}</dd><dt>Motion</dt><dd>${s.m}</dd><dt>Voice-over</dt><dd>${s.vo}</dd></dl>`);E($('script'),'','',s.vo,'li')});
+if(location.hash==='#render'){ro.disconnect();const st=$('mst');document.body.appendChild(st);[...document.body.children].forEach(c=>{if(c!==st&&c.tagName!=='SCRIPT')c.style.display='none'});S(st,{transform:'none',position:'fixed'});window.TOTAL=TOTAL;window.renderAt=x=>{T=x;render(x)}}
+else requestAnimationFrame(loop);
+</script>
+</body>
+</html>

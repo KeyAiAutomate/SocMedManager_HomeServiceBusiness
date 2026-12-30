@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><title>3d</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+@font-face{font-family:"Norwester";src:url(/fonts/norwester.otf)}
+@font-face{font-family:"Glacial Indifference";src:url(/fonts/GlacialIndifference-Regular.otf)}
+html,body{margin:0;background:#06181e;overflow:hidden}
+#wrap{position:relative;width:1920px;height:1080px;overflow:hidden}
+#gl{position:absolute;inset:0;width:1920px;height:1080px}
+#shade{position:absolute;inset:0;background:radial-gradient(60% 46% at 100% 0,#06181ee6,#06181e00),linear-gradient(180deg,#06181ecc 0,#06181e00 30%)}
+.bug{position:absolute;left:46px;top:42px;display:flex;align-items:center;gap:19px}
+.bug img{width:100px;height:100px;border-radius:50%;background:#fff;object-fit:contain;padding:5px;box-shadow:0 10px 26px #0008}
+.bug span{font:400 42px/1 Norwester;letter-spacing:.08em;color:#fff}
+#cap{position:absolute;right:64px;top:50px;text-align:right;opacity:0}
+#cap div:nth-child(1){font:400 26px/1 "JetBrains Mono";letter-spacing:.14em;text-transform:uppercase;color:#8fe6de}
+#cap div:nth-child(2){font:400 104px/1.02 Norwester;color:#fff;margin-top:14px;text-shadow:0 6px 30px #0009}
+#cap div:nth-child(3){font:400 42px/1.1 Norwester;letter-spacing:.03em;color:#5fe3d8;margin-top:6px;text-shadow:0 4px 20px #000a}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><div id="wrap"><canvas id="gl"></canvas><div id="shade"></div>
+<div class="bug"><img src="/logo.png" alt=""><span>GLOBAL MARKETING GROUP</span></div>
+<div id="cap"><div></div><div></div><div></div></div></div>
+<script type="module" src="/world.js"></script></body></html>

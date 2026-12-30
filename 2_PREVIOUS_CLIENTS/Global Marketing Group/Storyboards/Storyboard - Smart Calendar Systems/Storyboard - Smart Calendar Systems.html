@@ -1,0 +1,753 @@
+<title>Smart Calendar Systems Storyboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+@font-face{font-family:"Norwester";src:url(fonts/norwester.otf);font-display:swap}
+@font-face{font-family:"Glacial Indifference";src:url(fonts/GlacialIndifference-Regular.otf);font-display:swap}
+/* Layout: GMG storyboard format. 16:9 animatic on top, transition map, then one card per shot with its key frame. One column on phones. */
+:root{
+  --bg:#f1f6f6; --panel:#ffffff; --ink:#12292b; --muted:#557074; --line:#d5e3e3;
+  --accent:#1e6aa9; --teal:#1f9c93; --chip:#e3f1f0; --warn:#c8442a;
+  --f-display:"Norwester",Impact,"Arial Narrow",sans-serif;
+  --f-body:"Glacial Indifference","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1719; --panel:#122326; --ink:#e3f0ef; --muted:#93b0b2; --line:#22393c;
+  --accent:#6fb0e6; --teal:#4fd0c6; --chip:#183236; --warn:#f08a6f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1719; --panel:#122326; --ink:#e3f0ef; --muted:#93b0b2; --line:#22393c;
+  --accent:#6fb0e6; --teal:#4fd0c6; --chip:#183236; --warn:#f08a6f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:34px;min-width:0}
+header.top{display:grid;gap:10px}
+.eyebrow{font:600 12px/1.4 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font:400 clamp(42px,7vw,82px)/.92 var(--f-display);margin:0;letter-spacing:.01em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--teal)}
+h2{font:400 32px/1 var(--f-display);margin:0 0 12px;letter-spacing:.02em}
+.lede{max-width:72ch;color:var(--muted);margin:0}
+.specs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none}
+.specs li{background:var(--chip);border-radius:99px;padding:5px 12px;font-size:13px}
+.specs b{font-weight:400;color:var(--muted);margin-right:4px}
+/* player */
+.player{display:grid;gap:12px;max-width:1000px;width:100%;margin:0 auto;min-width:0}
+.ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ctrl button{font:600 13px var(--f-mono);background:var(--accent);color:#fff;border:0;border-radius:99px;padding:8px 16px;cursor:pointer}
+.ctrl button:focus-visible,.shots button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.ctrl input{flex:1;min-width:160px;accent-color:var(--teal)}
+.ctrl output{font:13px var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums;min-width:96px}
+.shots{display:flex;gap:6px;flex-wrap:wrap}
+.shots button{font:12px var(--f-mono);background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:4px 9px;cursor:pointer}
+.shots button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+/* stage viewport (the video itself keeps one fixed look in both themes) */
+.vp{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#eaf6f5;box-shadow:0 22px 50px -26px rgba(10,40,45,.55)}
+.st{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;
+  background:radial-gradient(120% 95% at 28% 18%,#ffffff 0%,#eef8f7 46%,#d4eeed 100%);color:#12292b;font-family:var(--f-body)}
+.sc{position:absolute;inset:0;display:none}
+.sc>*{position:absolute}
+.sc *{box-sizing:border-box}
+.arcs{left:0;top:0;width:1920px;height:1080px;transform-origin:960px 540px}
+.chrome{left:56px;top:40px;display:flex;align-items:center;gap:16px;z-index:50}
+.chrome img{width:78px;height:78px;object-fit:contain}
+.chrome b{display:block;font:400 34px/1 "Norwester",Impact,sans-serif;color:#235656;letter-spacing:.02em}
+.chrome span{display:block;font:22px/1.2 "Glacial Indifference",sans-serif;color:#235656;margin-top:4px}
+.ico svg{width:100%;height:100%;display:block}
+/* title column */
+.tcol{display:grid;gap:0}
+.tc-eb{font:600 24px/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#1f9c93;margin-bottom:22px}
+.tc-t{font:400 116px/.94 "Norwester",Impact,sans-serif;color:#235656}
+.tc-t em{font-style:normal;color:#1e6aa9}
+.tc-s{font:36px/1.25 "Glacial Indifference",sans-serif;color:#3a5b5d;margin-top:26px;max-width:600px}
+/* app window */
+.win{position:absolute;background:#fff;border-radius:18px;box-shadow:0 40px 80px -30px rgba(20,60,70,.45),0 0 0 1px rgba(30,80,90,.08);overflow:hidden;font-family:Inter,"Segoe UI",sans-serif;color:#24393b}
+/* GMG Calendar View (follows the real CRM screen) */
+.win.gh{color:#101828;border-radius:14px}
+.gh-top{position:absolute;left:0;top:0;right:0;height:52px;border-bottom:1px solid #eaecf0;display:flex;align-items:center;gap:14px;padding:0 14px 0 0;font-size:14px;background:#fff}
+.gh-top .org{width:180px;flex:none;padding-left:16px;font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden}
+.gh-top .crumb{display:flex;gap:8px;align-items:center;color:#475467;white-space:nowrap;margin-right:auto}
+.gh-top .crumb i{font-style:normal;color:#98a2b3}
+.gh-top .crumb strong{color:#101828;font-weight:600}
+.gh-top .srch{display:flex;align-items:center;gap:8px;border:1px solid #d0d5dd;border-radius:99px;padding:6px 12px;color:#667085;width:190px;white-space:nowrap}
+.gh-top .srch kbd{margin-left:auto;font:11px Inter,sans-serif;color:#344054}
+.gh-top .ai{display:flex;align-items:center;gap:6px;border:1px solid #d0d5dd;border-radius:99px;padding:6px 12px;color:#7a2edb;font-weight:600;white-space:nowrap}
+.gh-top .av2{width:30px;height:30px;border-radius:50%;border:1px solid #d0d5dd;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.gh-top .ico{width:16px;height:16px;flex:none}
+.gh-side{position:absolute;left:0;top:52px;bottom:0;width:180px;background:#f9fafb;border-right:1px solid #eaecf0;padding:12px 8px;display:grid;align-content:start;gap:1px;font-size:13.5px;color:#344054}
+.gh-side .hd{font-size:10.5px;font-weight:600;letter-spacing:.06em;color:#667085;padding:4px 8px 6px}
+.gh-side .it{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:8px;white-space:nowrap}
+.gh-side .it .ico{width:15px;height:15px;color:#475467;flex:none}
+.gh-side .on{background:#fff;box-shadow:0 0 0 1px #eaecf0;font-weight:600}
+.gh-side hr{border:0;border-top:1px solid #eaecf0;margin:6px 8px}
+.gh-bar{position:absolute;top:52px;right:0;height:62px;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:14px}
+.gh-btn{display:flex;align-items:center;gap:8px;border:1px solid #d0d5dd;border-radius:8px;padding:7px 12px;background:#fff;color:#344054;font-weight:500;white-space:nowrap}
+.gh-btn .ico{width:14px;height:14px}
+.gh-btn.blue{border-color:#1d6ff2;color:#1d6ff2}
+.gh-btn.fill{background:#1d6ff2;border-color:#1d6ff2;color:#fff;font-weight:600}
+.gh-sp{flex:1}
+.cal-grid{position:absolute;border-top:1px solid #eaecf0}
+.cg-gmt{position:absolute;left:0;top:8px;width:58px;text-align:center;font-size:10px;line-height:1.3;color:#475467}
+.cg-day{position:absolute;top:0;height:46px;display:grid;place-items:center;font-size:16px;font-weight:600;color:#98a2b3;white-space:nowrap}
+.cg-day.now{color:#1d6ff2}.cg-day.wk{color:#101828}
+.cg-allday{position:absolute;left:0;top:46px;width:62px;height:30px;font-size:12px;color:#475467;display:grid;place-items:center end;padding-right:6px}
+.cg-hr{position:absolute;left:0;width:60px;text-align:right;font-size:10.5px;color:#475467;white-space:nowrap}
+.cg-ln{position:absolute;height:1px;background:#eaecf0}
+.cg-vl{position:absolute;width:1px;background:#eaecf0}
+.cg-now{position:absolute;height:2px;background:#f04438;z-index:3}
+.cg-now:before{content:"";position:absolute;left:-7px;top:-5px;border:6px solid transparent;border-left:7px solid #f04438}
+.gh-panel{position:absolute;right:0;bottom:0;border-left:1px solid #eaecf0;background:#fff;padding:12px 12px;font-size:13px;display:grid;align-content:start;gap:10px}
+.gh-panel .ph{display:flex;justify-content:space-between;font-size:15px;font-weight:600}
+.gh-panel .vb{background:#f2f6fd;border-radius:10px;padding:10px 12px;display:grid;gap:7px}
+.gh-panel .vb b{font-weight:600}
+.gh-panel .rd{display:flex;align-items:center;gap:8px;color:#344054}
+.gh-panel .rd i{width:15px;height:15px;border-radius:50%;border:1.5px solid #d0d5dd;flex:none}
+.gh-panel .rd.on i{border:4.5px solid #1d6ff2}
+.gh-panel .fl{display:flex;justify-content:space-between;font-weight:600}.gh-panel .fl span{color:#1d6ff2}
+.gh-panel .in{border:1px solid #d0d5dd;border-radius:8px;padding:7px 10px;color:#98a2b3;font-size:12px}
+.gh-panel .chk{display:flex;align-items:center;gap:8px;color:#344054}
+.gh-panel .chk i{width:15px;height:15px;border-radius:4px;border:1.5px solid #98a2b3;flex:none}
+.gh-panel .chk.on i{border-color:#eaaa08;background:#fef7e0}
+.gh-panel .more{color:#1d6ff2;font-weight:600}
+.ev{position:absolute;border-radius:6px;font-size:11.5px;font-weight:600;padding:4px 6px 4px 8px;line-height:1.2;overflow:hidden;border-left:4px solid}
+.ev.blue{background:#e7f0fe;border-color:#1d6ff2;color:#1849a9}.ev.teal{background:#e0f5f3;border-color:#36bbb2;color:#1d6b66}.ev.dteal{background:#e3ecec;border-color:#235656;color:#235656}
+.focus{position:absolute;border-radius:6px;border:1.5px dashed #98a2b3;color:#344054;font-size:11.5px;font-weight:700;padding:4px 6px;display:flex;gap:5px;align-items:flex-start;line-height:1.2;
+  background:repeating-linear-gradient(45deg,#eef0f3 0 7px,#f8f9fb 7px 14px)}
+.focus .ico{width:14px;height:14px;flex:none}
+.wf-head .ico{width:24px;height:24px;color:#1f8c84;flex:none}
+/* invitation */
+.env{z-index:1}
+.env .back,.env .front,.env .flap{position:absolute;inset:0}
+.env .back{background:#235656;border-radius:16px}
+.env .front{background:linear-gradient(160deg,#36bbb2,#2a9c94);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:16px;z-index:3}
+.env .flap{background:#2fb0a7;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:50% 0;z-index:4}
+.env .seal{position:absolute;left:50%;top:52%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:5;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
+.env .seal img{width:76px}
+.invite{width:780px;height:750px;background:#fff;border-radius:22px;box-shadow:0 50px 90px -40px rgba(20,60,70,.6);padding:26px;z-index:2}
+.invite .in2{position:absolute;inset:22px;border:3px double #36bbb2;border-radius:14px;display:grid;justify-items:center;align-content:start;text-align:center;padding:30px 50px 0}
+.invite .lg{display:flex;align-items:center;gap:12px;font:400 26px/1 "Norwester",sans-serif;color:#235656}
+.invite .lg img{width:50px}
+.invite h3{margin:14px 0 0;font:400 108px/1 "Norwester",sans-serif;color:#235656}
+.invite h3 em{font-style:normal;color:#f0532d}
+.invite .to{font:42px/1.2 "Glacial Indifference",sans-serif;color:#1e6aa9;margin-top:6px}
+.invite .rule{width:80%;border-top:2px dashed #cfe6e4;margin:24px 0 18px}
+.invite .rows{display:grid;gap:10px;justify-items:start}
+.invite .row{display:flex;align-items:center;gap:16px;font:31px/1.15 "Glacial Indifference",sans-serif;color:#12292b}
+.invite .row .ic{width:50px;height:50px;border-radius:14px;background:#e4f5f4;color:#1f8c84;display:grid;place-items:center;flex:none}
+.invite .row .ic .ico{width:28px;height:28px}
+.rsvp{display:flex;align-items:center;gap:12px;background:#1e6aa9;color:#fff;border-radius:99px;padding:18px 34px;font:400 38px/1 "Norwester",sans-serif;letter-spacing:.03em;margin-top:20px}
+.rsvp .ico{width:32px;height:32px}
+.tipbar{height:104px;border-radius:22px;background:#235656;color:#fff;display:flex;align-items:center;justify-content:center;font:46px/1 "Glacial Indifference",sans-serif;z-index:6;box-shadow:0 30px 60px -30px rgba(20,60,70,.6)}
+.tipbar .mk{background-image:linear-gradient(rgba(54,187,178,.55),rgba(54,187,178,.55))}
+.endq{left:0;right:0;text-align:center;font:400 150px/1 "Norwester",sans-serif;color:#235656}
+.endq .ac{color:#1e6aa9}
+/* hook */
+.thread{background:#fff;border-radius:26px;box-shadow:0 40px 80px -34px rgba(20,60,70,.5);overflow:hidden}
+.th-head{position:absolute;left:0;top:0;right:0;height:96px;border-bottom:1px solid #e9f0f0;display:flex;align-items:center;gap:16px;padding:0 30px;font-family:Inter,sans-serif}
+.th-head .av{width:54px;height:54px;border-radius:50%;background:#d4eeed;color:#235656;display:grid;place-items:center;font-weight:700;font-size:24px}
+.th-head b{display:block;font-size:24px}.th-head small{font-size:17px;color:#7a9497}
+.th-vp{position:absolute;left:0;right:0;top:96px;bottom:0;overflow:hidden}
+.th-in{position:absolute;left:0;right:0;top:20px;display:grid;gap:20px;padding:0 28px}
+.bub{height:76px;display:flex;align-items:center;padding:0 26px;border-radius:24px;font:500 27px Inter,sans-serif;max-width:600px;width:max-content;white-space:nowrap}
+.bub.l{background:#eef3f3;color:#24393b;border-bottom-left-radius:6px}
+.bub.r{background:#36bbb2;color:#fff;justify-self:end;border-bottom-right-radius:6px}
+.hook-big{font:400 190px/.86 "Norwester",Impact,sans-serif;color:#f0532d;transform-origin:0 50%}
+.hook-cnt{font:40px/1.2 "Glacial Indifference",sans-serif;color:#235656;background:#fff;border-radius:99px;padding:16px 32px;box-shadow:0 18px 40px -22px rgba(20,60,70,.5)}
+.hook-cnt b{font:400 54px/1 "Norwester",sans-serif;color:#1e6aa9}.hook-cnt b.r{color:#f0532d}
+.ring{border-radius:50%;border:20px solid #36bbb2;background-image:radial-gradient(120% 95% at 28% 18%,#ffffff 0%,#eef8f7 46%,#d4eeed 100%);background-size:1920px 1080px;background-origin:border-box;display:grid;place-items:center;z-index:40}
+.ring .ico{width:42%;height:42%;color:#235656}
+/* headline */
+.hl-box{border:5px solid #f0532d;border-radius:22px;padding:30px 44px 34px;background:rgba(255,255,255,.88);box-shadow:0 30px 70px -36px rgba(20,60,70,.5);z-index:5}
+.mask{overflow:hidden}
+.hl{font:400 100px/1 "Norwester",Impact,sans-serif;white-space:nowrap}
+.hl.l1{color:#1e6aa9;font-size:96px}.hl.l2{color:#f0532d;font-size:150px}.hl.l3{color:#235656;font-size:136px}
+.hl-sub{font:50px/1.2 "Glacial Indifference",sans-serif;color:#235656;z-index:6}
+.mk{background-image:linear-gradient(rgba(54,187,178,.4),rgba(54,187,178,.4));background-repeat:no-repeat;background-position:0 88%;background-size:0% 42%;padding:0 4px}
+.persp{perspective:2400px}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 50%}
+/* booking card */
+.book{position:absolute;inset:0;background:#fff;border-radius:24px;box-shadow:0 50px 90px -40px rgba(20,60,70,.55),0 0 0 1px rgba(30,80,90,.06);font-family:Inter,sans-serif;color:#24393b;overflow:hidden}
+.bk-l{position:absolute;left:0;top:0;bottom:0;width:320px;background:#f4fafa;border-right:1px solid #e6efef;padding:40px 34px}
+.bk-l .av{width:74px;height:74px;border-radius:50%;background:#235656;display:grid;place-items:center}
+.bk-l .av img{width:60px}
+.bk-l h4{margin:22px 0 6px;font-size:16px;color:#7a9497;font-weight:500}
+.bk-l h3{margin:0 0 18px;font-size:30px;line-height:1.15}
+.bk-l p{margin:10px 0;font-size:18px;color:#55707a;display:flex;gap:10px;align-items:center}
+.bk-l p .ico{width:22px;height:22px;color:#1f9c93}
+.bk-lbl{position:absolute;font-size:18px;font-weight:700;color:#55707a}
+.dchip{position:absolute;width:80px;height:92px;border-radius:14px;border:1.5px solid #e1ebeb;display:grid;place-items:center;align-content:center;gap:2px;font-size:15px;color:#7a9497}
+.dchip b{font-size:28px;color:#24393b}
+.dchip.on{background:#1e6aa9;border-color:#1e6aa9;color:#d8e8f6}.dchip.on b{color:#fff}
+.slot{position:absolute;width:148px;height:60px;border-radius:12px;border:1.5px solid #cfe6e4;display:grid;place-items:center;font-size:20px;font-weight:600;color:#1f8c84}
+.slot.off{color:#b9c9ca;border-color:#eef3f3;text-decoration:line-through}
+.slot.on{background:#36bbb2;color:#fff;border-color:#36bbb2}
+.cbtn{position:absolute;height:70px;border-radius:14px;background:#235656;color:#fff;display:grid;place-items:center;font-size:23px;font-weight:700}
+.booked{position:absolute;inset:0;background:#fff;display:grid;place-items:center;align-content:center;gap:16px;text-align:center}
+.booked .ck{width:150px;height:150px;border-radius:50%;background:#2fb36b;color:#fff;display:grid;place-items:center;margin:0 auto}
+.booked .ck .ico{width:84px;height:84px}
+.booked h3{margin:0;font:400 76px/1 "Norwester",sans-serif;color:#235656}
+.booked p{margin:0;font-size:26px;color:#55707a}
+.cursor{width:46px;height:46px;z-index:30;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.rip{width:90px;height:90px;border-radius:50%;border:4px solid #36bbb2;z-index:29;opacity:0}
+/* workflow */
+.wf-head{left:980px;top:150px;width:560px;height:60px;background:#fff;border-radius:14px;display:flex;align-items:center;gap:12px;padding:0 20px;font:600 19px Inter,sans-serif;color:#24393b;box-shadow:0 14px 30px -20px rgba(20,60,70,.45)}
+.wf-head .pill{margin-left:auto;font-size:15px;padding:5px 12px;border-radius:99px;background:#eef3f3;color:#7a9497}
+.wf-head .pill.pub{background:#dff5e9;color:#21995a}
+.wf-line{width:4px;background:#bfdedd;border-radius:2px;left:1258px;top:277px;transform-origin:50% 0}
+.wf-card{left:980px;width:560px;height:74px;background:#fff;border-radius:14px;display:flex;align-items:center;gap:16px;padding:0 18px;font-family:Inter,sans-serif;box-shadow:0 16px 34px -22px rgba(20,60,70,.5),0 0 0 1px rgba(30,80,90,.06)}
+.wf-card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#e4f5f4;color:#1f8c84;flex:none}
+.wf-card .ic .ico{width:24px;height:24px}
+.wf-card.trig .ic{background:#fde8e2;color:#f0532d}
+.wf-card b{display:block;font-size:20px;color:#24393b}.wf-card small{font-size:16px;color:#7a9497}
+.wf-card .tk{margin-left:auto;width:32px;height:32px;border-radius:50%;background:#2fb36b;color:#fff;display:grid;place-items:center}
+.wf-card .tk .ico{width:18px;height:18px}
+.dot{width:22px;height:22px;border-radius:50%;background:#36bbb2;box-shadow:0 0 0 8px rgba(54,187,178,.25);z-index:4}
+.stamp{font:400 58px/1 "Norwester",sans-serif;color:#21995a;border:6px solid #21995a;border-radius:16px;padding:12px 24px;background:rgba(255,255,255,.92);z-index:6;display:flex;gap:12px;align-items:center}
+.stamp .ico{width:50px;height:50px}
+/* routing */
+.modal{background:#fff;border-radius:24px;box-shadow:0 50px 90px -40px rgba(20,60,70,.55);font-family:Inter,sans-serif;padding:34px 36px;transform-origin:43% 50%}
+.modal h3{margin:0;font-size:32px;color:#24393b}.modal p{margin:6px 0 0;font-size:19px;color:#7a9497}
+.opt{position:absolute;top:130px;width:214px;height:330px;border-radius:18px;border:2px solid #e6efef;padding:26px 20px;display:grid;align-content:start;gap:10px;text-align:center;background:#fff}
+.opt .ic{width:74px;height:74px;border-radius:18px;background:#e4f5f4;color:#1f8c84;display:grid;place-items:center;margin:0 auto 6px}
+.opt .ic .ico{width:40px;height:40px}
+.opt b{font-size:22px;color:#24393b}.opt small{font-size:16px;color:#7a9497;line-height:1.35}
+.opt i{font-style:normal;margin-top:8px;font-size:16px;font-weight:600;border-radius:10px;padding:9px;background:#eef4f4;color:#55707a}
+.opt.on{border-color:#36bbb2;box-shadow:0 0 0 6px rgba(54,187,178,.2)}.opt.on i{background:#36bbb2;color:#fff}
+.node{width:250px;height:100px;background:#fff;border-radius:18px;display:flex;align-items:center;gap:14px;padding:0 18px;font-family:Inter,sans-serif;box-shadow:0 18px 40px -24px rgba(20,60,70,.55),0 0 0 1px rgba(30,80,90,.06);z-index:3}
+.node .ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:#e4f5f4;color:#1f8c84;flex:none}
+.node .ic .ico{width:30px;height:30px}
+.node.trig .ic{background:#fde8e2;color:#f0532d}
+.node b{display:block;font-size:21px;color:#24393b}.node small{font-size:16px;color:#7a9497}
+.pav{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px;flex:none}
+.st-chip{font-size:14px;font-weight:700;border-radius:99px;padding:3px 10px;margin-top:4px;display:inline-block}
+.busy{background:#f1f4f4;color:#9aabad}.free{background:#dff5e9;color:#21995a}
+.wires{left:0;top:0;width:1920px;height:1080px;z-index:2}
+.switch{display:flex;align-items:center;gap:12px;font:600 22px Inter,sans-serif;color:#55707a;background:#fff;border-radius:99px;padding:10px 18px;box-shadow:0 14px 30px -20px rgba(20,60,70,.45)}
+.switch .tr{width:58px;height:32px;border-radius:99px;background:#d5e0e0;position:relative}
+.switch .tr i{position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.assign{font:600 22px Inter,sans-serif;background:#235656;color:#fff;border-radius:14px;padding:14px 22px;z-index:4}
+/* team cal */
+.appi{width:96px;height:96px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 16px 30px -16px rgba(20,60,70,.5);z-index:3}
+.appi .ico{width:44px;height:44px}
+.hang{width:2px;background:rgba(54,187,178,.55);transform-origin:50% 0}
+.avs{display:flex;z-index:4}
+.avs .pav{border:4px solid #fff;margin-left:-14px;width:70px;height:70px;font-size:24px}
+.avs .pav:first-child{margin-left:0}
+/* recap */
+.rc-a{font:400 120px/1 "Norwester",sans-serif;color:#1e6aa9;white-space:nowrap}
+.rc-b{font:400 60px/1 "Norwester",sans-serif;color:#235656;white-space:nowrap}
+.rbox{border:5px solid #f0532d;border-radius:22px;background:rgba(255,255,255,.9);padding:30px 40px;display:grid;gap:22px}
+.rrow{display:flex;align-items:center;gap:26px;font:50px/1.1 "Glacial Indifference",sans-serif;color:#12292b}
+.rrow .ck{width:78px;height:78px;border-radius:50%;background:#2fb36b;color:#fff;display:grid;place-items:center;flex:none}
+.rrow .ck .ico{width:44px;height:44px}
+.dcal{perspective:1600px}
+.dpage{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -36px rgba(20,60,70,.55);backface-visibility:hidden;transform-origin:50% 0}
+.dpage .hd{height:112px;background:#f0532d;color:#fff;display:grid;place-items:center;font:400 46px/1 "Norwester",sans-serif;letter-spacing:.06em}
+.dpage .num{font:400 250px/1 "Norwester",sans-serif;color:#235656;text-align:center;margin-top:34px}
+.dpage .dn{font:400 52px/1 "Norwester",sans-serif;color:#1e6aa9;text-align:center;letter-spacing:.08em}
+/* question */
+.q{left:0;right:0;text-align:center;font:104px/1.12 "Glacial Indifference",sans-serif;color:#12292b}
+.q .ac{color:#1e6aa9}
+.caret{display:inline-block;width:6px;height:.9em;background:#36bbb2;vertical-align:-.1em;margin-left:6px}
+.clock{width:170px;height:170px;border-radius:50%;background:#fff;border:8px solid #235656;box-shadow:0 20px 40px -20px rgba(20,60,70,.5)}
+.clock i{position:absolute;left:50%;bottom:50%;width:8px;margin-left:-4px;border-radius:4px;background:#235656;transform-origin:50% 100%}
+/* audit */
+.badge{width:470px;height:470px;z-index:3}
+.bdg{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4fd3c9,#1e6aa9 75%);display:grid;place-items:center;align-content:center;text-align:center;color:#fff;box-shadow:0 50px 80px -40px rgba(20,60,90,.6)}
+.bdg:before{content:"";position:absolute;inset:22px;border-radius:50%;border:3px dashed rgba(255,255,255,.6)}
+.bdg b{font:400 120px/1 "Norwester",sans-serif}
+.bdg span{font:34px/1.15 "Glacial Indifference",sans-serif;margin:6px 0}
+.bdg em{font:400 78px/1 "Norwester",sans-serif;font-style:normal;letter-spacing:.06em}
+.rib{position:absolute;width:90px;height:190px;background:#f0532d;top:380px;z-index:-1;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.acard{left:960px;width:800px;height:110px;background:#fff;border-radius:18px;display:flex;align-items:center;gap:22px;padding:0 26px;box-shadow:0 20px 40px -26px rgba(20,60,70,.55),0 0 0 1px rgba(30,80,90,.06)}
+.acard .ic{width:62px;height:62px;border-radius:16px;background:#e4f5f4;color:#1f8c84;display:grid;place-items:center;flex:none}
+.acard .ic .ico{width:34px;height:34px}
+.acard b{display:block;font:400 40px/1 "Norwester",sans-serif;color:#235656}
+.acard small{font:24px/1.2 "Glacial Indifference",sans-serif;color:#557074}
+.acard .tk{margin-left:auto;width:46px;height:46px;border-radius:50%;background:#2fb36b;color:#fff;display:grid;place-items:center}
+.acard .tk .ico{width:26px;height:26px}
+.fixbar{left:960px;width:800px;height:96px;border-radius:18px;background:#235656;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 30px;font:400 42px/1 "Norwester",sans-serif;letter-spacing:.02em}
+.fixbar .ico{width:40px;height:40px}
+.npill{font:34px/1 "Glacial Indifference",sans-serif;color:#235656;background:#d4eeed;border-radius:99px;padding:16px 28px;display:flex;gap:12px;align-items:center}
+.npill .ico{width:30px;height:30px;color:#21995a}
+/* end */
+.endl{left:0;right:0;display:flex;justify-content:center;align-items:center;gap:30px;transform-origin:50% 50%}
+.endl .tx{font:400 150px/1 "Norwester",sans-serif;color:#235656;white-space:nowrap}
+.endl .tx.g{color:#1f9c93}
+.lring{width:230px;height:230px;border-radius:50%;border:3px solid rgba(54,187,178,.6);background:#fff;display:grid;place-items:center;box-shadow:0 30px 60px -30px rgba(20,60,70,.5);flex:none}
+.lring img{width:170px}
+.cta{left:50%;display:flex;align-items:center;gap:22px;background:#fff;border-radius:99px;padding:14px 14px 14px 44px;box-shadow:0 30px 60px -30px rgba(20,60,70,.5);white-space:nowrap}
+.cta .tx{font:46px/1 "Glacial Indifference",sans-serif;color:#12292b}
+.cta .tx b{font-weight:400;color:#1e6aa9}
+.cta .btn{display:flex;align-items:center;gap:12px;background:#1e6aa9;color:#fff;border-radius:99px;padding:22px 34px;font:400 40px/1 "Norwester",sans-serif;letter-spacing:.03em}
+.cta .btn .ico{width:36px;height:36px}
+.endname{left:0;right:0;text-align:center;font:30px/1.2 "Glacial Indifference",sans-serif;color:#557074}
+/* sections */
+.tmap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:720px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+th{font:600 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--chip)}
+td b{font-weight:400;color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;align-content:start;min-width:0}
+.card .vp{border-radius:0;box-shadow:none;cursor:pointer}
+.cb{padding:14px 16px 18px;display:grid;gap:8px;min-width:0}
+.cb-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cb-h .n{font:400 30px/1 var(--f-display);color:var(--teal)}
+.cb-h h3{margin:0;font:400 22px/1.05 var(--f-display);letter-spacing:.02em;flex:1;min-width:0}
+.cb-h .tc{font:12px var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.cb dl{margin:0;display:grid;gap:7px}
+.cb dt{font:600 10.5px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cb dd{margin:0;font-size:14.5px}
+.cb dd.vo{font-style:italic;border-left:3px solid var(--teal);padding-left:10px}
+.tag{display:inline-block;font:11px var(--f-mono);border-radius:6px;padding:2px 7px;background:var(--chip);color:var(--accent);margin-right:4px}
+.script{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 24px;display:grid;gap:10px}
+.script p{margin:0;max-width:75ch}
+.script p span{font:11px var(--f-mono);color:var(--muted);margin-right:8px}
+.notes{margin:0;padding-left:20px;display:grid;gap:6px;max-width:80ch}
+@media (prefers-reduced-motion: reduce){.ctrl button{transition:none}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">GMG video · Calendar row 85 · Mon · Facebook, Instagram, LinkedIn</div>
+    <h1>Smart <em>Calendar</em> Systems</h1>
+    <p class="lede">Service post turned into a motion ad: “Let Global Marketing Group manage your team and your time with smart calendar systems.” The transitions borrow from Ref 8 (circle reveal, tilted floating calendar, scheduling-type pop-up, hanging app icons, typed end line with a logo circle) and R6 (numbered chapters, workflow cards that build and tick, node wires, stacked proof cards). The GMG twist: the circle reveal is the headset ring from the logo, the headline and recap use the red-outlined multicolor style from the v2 post set, and a desk-calendar page flips to Monday.</p>
+    <ul class="specs">
+      <li><b>Format</b>16:9 · 1920×1080 · 30 fps</li>
+      <li><b>Length</b>60.3 s, timed to VO 5 A (Heart)</li>
+      <li><b>Shots</b>10</li>
+      <li><b>References</b>Ref 8 + R6</li>
+      <li><b>VO</b>VO 5 A · Heart (US female) + Music BG</li>
+      <li><b>Ending</b>Educational tip · Follow for more tips (no sales CTA)</li>
+      <li><b>Version</b>v4 · educational ending</li>
+    </ul>
+  </header>
+
+  <section class="player" aria-label="Animatic">
+    <div class="vp" id="mainvp"><div class="st" id="mainst"></div></div>
+    <div class="ctrl">
+      <button id="play" type="button">Pause</button>
+      <input id="scrub" type="range" min="0" max="54" step="0.01" value="0" aria-label="Timeline">
+      <output id="tout">0.0 / 54.0 s</output>
+    </div>
+    <div class="shots" id="shotbtns"></div>
+  </section>
+
+  <section>
+    <h2>Transition map</h2>
+    <div class="tmap"><table>
+      <thead><tr><th>Cut</th><th>Borrowed from</th><th>GMG version</th></tr></thead>
+      <tbody>
+        <tr><td>1 → 2</td><td>Ref 8, 0:02: a circle grows over the office shot to reveal the CRM</td><td>A calendar icon sits in a <b>teal headset ring</b> (the GMG logo shape); the ring expands to wipe the chat away</td></tr>
+        <tr><td>2 → 3</td><td>Ref 8, 0:03–0:05: camera pushes into the tilted calendar</td><td>The headline slides out left while the calendar pushes forward and fades; the booking card rises in its place</td></tr>
+        <tr><td>3 → 4 → 5</td><td>R6: numbered chapter labels with a soft blur slide between sections</td><td>Chapters <b>01 / 02 / 03</b> match the three check marks in the post; each ends with a 1 s blur slide left</td></tr>
+        <tr><td>Inside 4</td><td>R6, 0:01–0:08: workflow cards drop in, line grows, ticks run down, “Booked” stamp</td><td>Reminder workflow; a dot runs down the line, ticks each step, then a green <b>Showed up</b> stamp</td></tr>
+        <tr><td>Inside 5</td><td>Ref 8, 0:05–0:08: “Scheduling type” pop-up over the calendar · R6, 0:10–0:14: node wires</td><td>The cursor picks Assigned team, the pop-up shrinks into a node, and wires route the booking to the assigned team member</td></tr>
+        <tr><td>5 → 6</td><td>Ref 8, 0:09–0:11: app icons drop in on strings above the calendar</td><td>A tilted team calendar with calendar, video, email and SMS icons on strings, then hatched <b>Focus time</b> blocks lock in</td></tr>
+        <tr><td>7</td><td>Not in either reference</td><td>A desk-calendar page flips from Sunday 22 to <b>Monday 23</b>, next to the red-box check list</td></tr>
+        <tr><td>8 → 10</td><td>Ref 8, 0:11–0:18: typed line with blue accent, then the logo circle and URL</td><td>A typed question with a spinning clock, then a quick tip on an empty calendar (focus blocks first, bookings fill in around them), then “Protect your time.” types on and off before “Leave it to [logo] GMG!” and a typed “Follow for more calendar and systems tips” pill. No URL and no sales button</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Shots</h2>
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <section class="script">
+    <h2>VO script</h2>
+    <div id="script"></div>
+    <p style="color:var(--muted)" id="wc"></p>
+  </section>
+
+  <section>
+    <h2>Before render</h2>
+    <ul class="notes">
+      <li>The calendar now follows GMG’s real Calendar View: sidebar, CRM › Calendars › Calendar View, Today / date range / Week view, Sun–Sat week, All day row, red now-line and the Manage view panel. The Users list shows made-up names (Ana R., Marco D., Jess T.) instead of your real team. Say if you want the real names.</li>
+      <li>The ending is educational, with no offer: shot 9 teaches one habit (block focus time first, let bookings fill in around it), and the end card closes with “Protect your time. Leave it to GMG!” and “Follow for more calendar and systems tips”. The Message us button is gone. Say if you want a soft one back.</li>
+      <li>Format is 16:9 to match Ref 8 and the last render. If this is for Instagram Reels first, I can re-lay it out as 9:16.</li>
+      <li>The content sheet asks for a red outlined box. It is used twice (headline and recap), with red-orange taken from the v2 Monday post.</li>
+      <li>No subtitles. Only key words are on screen. Logo and name stay top-left in every shot.</li>
+      <li>Shot lengths are estimates and will be retimed to the recorded VO. Transitions run 1 s out, then in, except the hook, which stays fast.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const ebk=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const P=(t,a,b,f=eo)=>f(cl((t-a)/(b-a)));
+const L=(a,b,p)=>a+(b-a)*p;
+function E(p,cls,css,html,tag){const e=document.createElement(tag||'div');if(cls)e.className=cls;if(css)e.style.cssText=css;if(html!=null)e.innerHTML=html;if(p)p.appendChild(e);return e}
+function S(e,o){for(const k in o)e.style[k]=o[k]}
+function kf(t,keys){if(t<=keys[0][0])return keys[0].slice(1);for(let i=1;i<keys.length;i++){const a=keys[i-1],b=keys[i];if(t<=b[0]){const p=eio((t-a[0])/(b[0]-a[0]));return a.slice(1).map((v,j)=>L(v,b[j+1],p))}}return keys[keys.length-1].slice(1)}
+const PATHS={
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+ sms:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+ bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ video:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ check:'<path d="m5 12 5 5 9-10"/>',
+ web:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
+ flow:'<rect x="3" y="3" width="7" height="6" rx="1"/><rect x="14" y="15" width="7" height="6" rx="1"/><path d="M6.5 9v4a2 2 0 0 0 2 2H14"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 6 5"/>',
+ rr:'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+ spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+ gauge:'<path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/>',
+ card:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h6"/>',
+ mega:'<path d="M3 10v4h4l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/>',
+ chart:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+ filter:'<path d="M3 5h18l-7 8v6l-4-2v-4z"/>'
+};
+const I=n=>`<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${PATHS[n]}</svg></span>`;
+const CURSOR='<svg viewBox="0 0 24 24"><path d="M4 2l15 11-6.5 1.2L16 21l-3 1.4-3.4-6.9L4 20z" fill="#fff" stroke="#12292b" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+function typeSegs(el,segs,n){let out='',left=Math.floor(n);for(const s of segs){if(s.br){if(left>0||out)out+='<br>';continue}const part=s.t.slice(0,Math.max(0,left));left-=s.t.length;out+=s.c?`<span class="${s.c}">${part}</span>`:part;if(left<0)break}el.innerHTML=out}
+const segLen=segs=>segs.reduce((a,s)=>a+(s.t?s.t.length:0),0);
+function cursorAt(c,t,keys,vis){const [x,y]=kf(t,keys);S(c,{left:x+'px',top:y+'px',opacity:vis})}
+function rippleAt(r,t,clicks){let s=null;for(const c of clicks)if(t>=c[0]&&t<c[0]+.6)s=c;if(!s){r.style.opacity=0;return}const p=(t-s[0])/.6;S(r,{left:(s[1]-45)+'px',top:(s[2]-45)+'px',opacity:1-p,transform:`scale(${.3+p*1.1})`})}
+
+function titleCol(r,eb,title,sub,y){
+ const w=E(r,'tcol',`left:120px;top:${y||300}px;width:680px`);
+ const a=E(w,'tc-eb','',eb),b=E(w,'tc-t','',title),c=E(w,'tc-s','',sub);
+ return (t,dur)=>{const o=1-P(t,dur-1,dur-.15,eio);
+  S(a,{opacity:P(t,.15,.6)*o,transform:`translateY(${(1-P(t,.15,.6))*20}px)`});
+  S(b,{opacity:o,clipPath:`inset(-10% ${100-P(t,.3,1.1,eio)*100}% -10% 0)`,transform:`translateX(${-(1-o)*60}px)`});
+  S(c,{opacity:P(t,.9,1.5)*o,transform:`translateY(${(1-P(t,.9,1.5))*24}px)`});}
+}
+
+// Follows GMG's real CRM Calendar View: sidebar, breadcrumb, Today / date range / Week view toolbar,
+// Sun-Sat week with today in blue, GMT column, All day row, red now-line, optional Manage view panel.
+function calUI(parent,css,w,h,o={}){
+ const SW=180,PW=o.panel?230:0;
+ const win=E(parent,'win gh',css+`;width:${w}px;height:${h}px`);
+ E(win,'gh-top','',`<b class="org">Global Marketing Group</b><span class="crumb">CRM ▾ <i>›</i> Calendars ▾ <i>›</i> <strong>Calendar View ▾</strong></span><span class="srch">${I('search')}Search<kbd>Ctrl K</kbd></span><span class="ai">${I('spark')}Ask AI</span>${I('bell')}<span class="av2">GM</span>`);
+ const it=(ic,s,on)=>`<div class="it${on?' on':''}">${I(ic)}${s}</div>`;
+ E(win,'gh-side','',`<div class="hd">RECENTS</div>${it('cal','Calendar View')}${it('web','Websites')}${it('gauge','Dashboard')}<hr>${it('gauge','Dashboard')}${it('spark','AI')}${it('card','CRM',1)}${it('flow','Automations')}${it('mega','Marketing')}${it('web','Sites')}${it('chart','Reporting')}`);
+ E(win,'gh-bar',`left:${SW}px`,`<span class="gh-btn">Today</span><span class="gh-btn">‹&nbsp;&nbsp;&nbsp;Nov 22 – 28, 2026&nbsp;&nbsp;&nbsp;›</span><span class="gh-btn">Week view ▾</span><span class="gh-sp"></span><span class="gh-btn blue">${I('filter')}Manage view</span><span class="gh-btn">⋮</span><span class="gh-btn fill">+ New</span>`);
+ const gw=w-SW-PW,gh=h-114,g=E(win,'cal-grid',`left:${SW}px;top:114px;width:${gw}px;height:${gh}px`);
+ const TC=62,cw=(gw-TC)/7,HT=76,rh=(gh-HT)/9;
+ E(g,'cg-gmt','','GMT<br>-05:00');
+ ['22 Sun','23 Mon','24 Tue','25 Wed','26 Thu','27 Fri','28 Sat'].forEach((d,i)=>E(g,'cg-day'+(i==1?' now':i>1?' wk':''),`left:${TC+i*cw}px;width:${cw}px`,d));
+ E(g,'cg-allday','','All day');
+ E(g,'cg-ln',`left:0;right:0;top:46px`);E(g,'cg-ln',`left:0;right:0;top:${HT}px`);
+ for(let i=0;i<9;i++){E(g,'cg-ln',`left:${TC}px;right:0;top:${HT+i*rh}px`);const hr=8+i;E(g,'cg-hr',`top:${HT+i*rh+6}px`,`${String((hr-1)%12+1).padStart(2,'0')}:00 ${hr<12?'AM':'PM'}`)}
+ for(let i=0;i<=7;i++)E(g,'cg-vl',`top:0;bottom:0;left:${TC+i*cw}px`);
+ const y=hr=>HT+(hr-8)*rh;
+ const evs=[[1,10.5,1,'Client call · Rivera','blue'],[1,13,1.5,'Team sync','teal'],[2,11,1,'Discovery call','dteal'],[2,14,1,'Proposal review','blue'],[3,10,1,'Onboarding · Kettle &amp; Co','teal'],[3,15,1,'Client call','blue'],[4,12,1,'Strategy call','dteal'],[4,14.5,1,'Demo','teal'],[5,10.5,1,'Weekly review','blue'],[5,13.5,1,'Client call','teal']];
+ const ev=evs.map(([d,s,l,tx,c])=>E(g,'ev '+c,`left:${TC+d*cw+3}px;top:${y(s)+2}px;width:${cw-6}px;height:${l*rh-4}px`,tx));
+ E(g,'cg-now',`left:${TC}px;right:0;top:${y(12.4)}px`);
+ const fo=o.focus?[1,2,3,4,5].map(d=>E(g,'focus',`left:${TC+d*cw+3}px;top:${y(8)+2}px;width:${cw-6}px;height:${2*rh-4}px`,I('lock')+'Focus time')):[];
+ if(PW)E(win,'gh-panel',`top:114px;width:${PW}px`,`<div class="ph">Manage view<span>✕</span></div><div class="vb"><b>View by type</b><span class="rd on"><i></i>All</span><span class="rd"><i></i>Appointments</span><span class="rd"><i></i>Blocked slots</span></div><div class="fl">Filters<span>✕ Clear all</span></div><div class="in">Search users, calendars, or groups</div><b>Users&nbsp;&nbsp;3</b><span class="chk on"><i></i>Ana R.</span><span class="chk on"><i></i>Marco D.</span><span class="chk on"><i></i>Jess T.</span><span class="more">See more</span>`);
+ return {win,ev,fo};
+}
+
+const SC=[
+{title:'The back and forth',dur:4.5,key:2.7,ref:['Ref 8 circle reveal'],
+ vis:'A chat thread fills up fast: “Are you free Tuesday?”, “Wednesday at 3?”, “Can we do next week?”. On the right, BACK AND FORTH slams in red with a counter: 8 messages, 0 meetings booked.',
+ mo:'Bubbles pop in every 0.36 s and the thread scrolls. A calendar icon lands in a teal ring at center and the ring grows over the whole frame (Ref 8’s circle reveal, drawn as the GMG headset ring).',
+ kw:'BACK AND FORTH · 8 messages · 0 meetings booked',
+ vo:'“Does Tuesday work? How about three? Sorry, we’re booked.” Sound familiar?',
+ build(r){
+  const msgs=[['l','Hi! Are you free Tuesday?'],['r','Tuesday’s packed. Wednesday at 3?'],['l','I’m out Wednesday. Thursday?'],['r','Let me check with the team…'],['r','Thursday at 10 works!'],['l','Oh, I just took that slot elsewhere'],['r','Friday then?'],['l','Can we do next week instead?']];
+  const box=E(r,'thread','left:150px;top:170px;width:760px;height:820px');
+  E(box,'th-head','','<span class="av">C</span><div><b>Client</b><small>Trying to book a call</small></div>');
+  const inner=E(E(box,'th-vp'),'th-in');
+  const bs=msgs.map(([s,tx])=>E(inner,'bub '+s,'',tx));
+  const big=E(r,'hook-big','left:1010px;top:270px','BACK AND<br>FORTH');
+  const cnt=E(r,'hook-cnt','left:1014px;top:660px','');
+  const ring=E(r,'ring','',I('cal'));const ric=ring.firstChild;
+  return t=>{
+   bs.forEach((b,i)=>{const a=.15+i*.36,p=P(t,a,a+.3,ebk);S(b,{opacity:cl((t-a)/.12),transform:`translateY(${(1-p)*30}px) scale(${.85+.15*p})`})});
+   const n=cl((t-.15)/.36,0,8);inner.style.transform=`translateY(${-Math.max(0,n-6.6)*96}px)`;
+   const pb=P(t,1.7,2.05,ebk);S(big,{opacity:cl((t-1.7)/.1),transform:`scale(${L(1.5,1,pb)}) rotate(${Math.sin(cl(t-2,0,.4)*40)*(1-cl((t-2)/.4))*2}deg)`});
+   S(cnt,{opacity:P(t,2.3,2.6),transform:`translateY(${(1-P(t,2.3,2.6))*30}px)`});
+   cnt.innerHTML=`<b>${Math.round(L(0,8,P(t,2.35,3,eio)))}</b> messages · <b class="r">0</b> meetings booked`;
+   let s=0;if(t>=3.15)s=t<3.6?L(0,190,P(t,3.15,3.5,ebk)):L(190,2500,P(t,3.6,4.5,eio));
+   const x=960-s/2,y=540-s/2;S(ring,{width:s+'px',height:s+'px',left:x+'px',top:y+'px',display:s>0?'grid':'none',backgroundPosition:`${-x}px ${-y}px`,borderWidth:Math.min(20,s/8)+'px'});
+   ric.style.opacity=1-P(t,3.6,3.9);
+  }}},
+{title:'Headline',dur:5,key:3.3,ref:['v2 post style','Ref 8 tilted calendar'],
+ vis:'Red outlined box with the multicolor Norwester headline: LET GMG MANAGE (blue) / YOUR TEAM (red-orange) / & YOUR TIME (dark teal). Behind it, GMG’s Calendar View (week of Nov 22 – 28) floats in tilted 3D. Below: “with smart calendar systems”.',
+ mo:'The calendar rises and settles its tilt. The box border draws left to right, each line slides up out of a mask, and a teal marker sweeps behind “smart calendar systems”. Out: the headline slides left while the calendar pushes toward camera and fades.',
+ kw:'LET GMG MANAGE YOUR TEAM & YOUR TIME · smart calendar systems',
+ vo:'Let Global Marketing Group manage your team and your time with smart calendar systems.',
+ build(r){
+  const pw=E(r,'persp','left:820px;top:210px;width:1040px;height:680px');const tilt=E(pw,'tilt');
+  calUI(tilt,'left:0;top:0',1040,680);
+  const box=E(r,'hl-box','left:110px;top:230px');
+  const ls=[['l1','LET GMG MANAGE'],['l2','YOUR TEAM'],['l3','&amp; YOUR TIME']].map(([c,tx])=>E(E(box,'mask'),'hl '+c,'',tx));
+  const sub=E(r,'hl-sub','left:118px;top:820px','with <span class="mk">smart calendar systems</span>');const mk=sub.querySelector('.mk');
+  return t=>{
+   const pin=P(t,.1,1.3,eio),out=P(t,4.1,4.95,eio);
+   S(tilt,{transform:`translateY(${(1-pin)*260}px) rotateX(${L(28,14,pin)}deg) rotateY(${L(-28,-18,pin)+out*8}deg) rotateZ(3deg) scale(${L(.9,1,pin)+out*.3})`,opacity:pin*(1-P(t,4.4,4.95))});
+   S(box,{clipPath:`inset(-20px ${100-P(t,.3,.9,eio)*100}% -20px -20px)`,opacity:1-out,transform:`translateX(${-out*120}px)`});
+   ls.forEach((l,i)=>l.style.transform=`translateY(${(1-P(t,.55+i*.22,1.05+i*.22,eio))*110}%)`);
+   S(sub,{opacity:P(t,1.5,1.9)*(1-out),transform:`translateX(${-out*120}px)`});
+   mk.style.backgroundSize=`${P(t,2,2.8,eio)*100}% 42%`;
+  }}},
+{title:'01 No back and forth',dur:6,key:4.3,ref:['R6 chapter','Ref 8 cursor'],
+ vis:'Left: “01 · Booking link” / NO BACK AND FORTH. Right: a tilted GMG booking card (Strategy call · 30 min). The client taps Tue 24, then 10:30 AM, then Confirm. The card turns into a green BOOKED check for Tue, Nov 24 · 10:30 AM.',
+ mo:'The card rises in 3D. A cursor moves between the taps, each with a teal ripple. On confirm the card cross-dissolves to the Booked state with a check pop. Out: R6-style blur slide left.',
+ kw:'01 · NO BACK AND FORTH · Booked',
+ vo:'Clients pick an open slot and book themselves. No back and forth.',
+ build(r){
+  const tc=titleCol(r,'01 · Booking link','No <em>back and</em><br><em>forth</em>','Clients pick an open slot and book themselves.');
+  const pw=E(r,'persp','left:880px;top:200px;width:900px;height:620px');const tilt=E(pw,'tilt');
+  const bk=E(tilt,'book');
+  E(bk,'bk-l','',`<div class="av"><img src="img/logo.png" alt=""></div><h4>GMG Team</h4><h3>Strategy call</h3><p>${I('clock')}30 min</p><p>${I('video')}Video call</p><p>${I('sms')}Reminders included</p>`);
+  E(bk,'bk-lbl','left:360px;top:40px','Select a date');
+  const ds=['Mon|23','Tue|24','Wed|25','Thu|26','Fri|27'].map((d,i)=>{const[a,b]=d.split('|');return E(bk,'dchip',`left:${360+i*94}px;top:80px`,`${a}<b>${b}</b>`)});
+  E(bk,'bk-lbl','left:360px;top:208px','Select a time');
+  const sl=['9:00','10:30','11:00','1:00','2:30','4:00'].map((s,i)=>E(bk,'slot'+(i==2||i==4?' off':''),`left:${360+(i%3)*160}px;top:${248+Math.floor(i/3)*76}px`,s));
+  const cb=E(bk,'cbtn','left:360px;top:430px;width:468px','Confirm booking');
+  const bd=E(bk,'booked','',`<div class="ck">${I('check')}</div><h3>Booked</h3><p>Tue, Nov 24 · 10:30 AM</p><p style="font-size:20px">Confirmation sent by email and SMS</p>`);
+  const cur=E(bk,'cursor','',CURSOR),rip=E(bk,'rip');
+  const K=[[.8,860,640],[1.5,505,128],[1.8,505,128],[2.4,595,282],[2.7,595,282],[3.2,600,468],[3.6,600,468],[4.2,760,700]];
+  const C=[[1.6,400+40+45,126],[2.5,595,278],[3.3,594,465]];
+  return t=>{
+   tc(t,6);
+   const pin=P(t,.2,1.2,eio),out=P(t,5.1,6,eio);
+   S(tilt,{transform:`translateY(${(1-pin)*220}px) translateX(${-out*360}px) rotateX(${L(20,7,pin)}deg) rotateY(${L(-22,-9,pin)}deg)`,opacity:pin*(1-out),filter:`blur(${out*14}px)`});
+   ds[1].className='dchip'+(t>=1.6?' on':'');sl[1].className='slot'+(t>=2.5?' on':'');
+   S(cb,{transform:`scale(${t>=3.3&&t<3.5?.96:1})`});
+   S(bd,{opacity:P(t,3.55,3.9)});bd.firstChild.style.transform=`scale(${P(t,3.7,4.1,ebk)})`;
+   cursorAt(cur,t,K,P(t,.8,1)*(1-P(t,3.9,4.2)));rippleAt(rip,t,C.map(c=>[c[0],c[1]+0,c[2]+0]));
+  }}},
+{title:'02 No missed meetings',dur:6.5,key:5.5,ref:['R6 workflow build'],
+ vis:'Left: “02 · Auto reminders” / NO MISSED MEETINGS. Right: a vertical GMG CRM workflow: Appointment booked → Send confirmation (SMS) → Wait until 24 h before → Send reminder (Email) → Wait until 1 h before → Send reminder (SMS). The header pill flips from Draft to Published.',
+ mo:'R6’s build: cards drop in one by one while the connector line grows. A teal dot runs down the line and ticks each card green. A green SHOWED UP stamp thumps in at the end. Out: blur slide.',
+ kw:'02 · NO MISSED MEETINGS · Published · Showed up',
+ vo:'Confirmations and reminders go out on their own. No missed meetings.',
+ build(r){
+  const tc=titleCol(r,'02 · Auto reminders','No <em>missed</em><br>meetings','Confirmations and reminders go out on their own.');
+  const g=E(r,'','left:0;top:0;width:1920px;height:1080px');
+  const hd=E(g,'wf-head','position:absolute',`${I('flow')}Workflow · Appointment reminders<span class="pill">Draft</span>`);const pill=hd.querySelector('.pill');
+  const ln=E(g,'wf-line','position:absolute;height:520px');
+  const cs=[['bolt','Appointment booked','Trigger · Calendar'],['sms','Send confirmation','SMS · instantly'],['clock','Wait','Until 24 hours before'],['mail','Send reminder','Email · with call link'],['clock','Wait','Until 1 hour before'],['sms','Send reminder','SMS · “See you soon”']]
+   .map(([ic,b,s],i)=>E(g,'wf-card'+(i==0?' trig':''),`position:absolute;top:${240+i*104}px`,`<span class="ic">${I(ic)}</span><div><b>${b}</b><small>${s}</small></div><span class="tk">${I('check')}</span>`));
+  const dot=E(g,'dot','position:absolute;left:1249px');
+  const st=E(g,'stamp','position:absolute;left:1330px;top:850px',I('check')+'SHOWED UP');
+  return t=>{
+   tc(t,6.5);const out=P(t,5.6,6.5,eio);
+   S(g,{transform:`translateX(${-out*360}px)`,opacity:1-out,filter:`blur(${out*14}px)`});
+   S(hd,{opacity:P(t,.2,.5),transform:`translateY(${(1-P(t,.2,.5))*-20}px)`});pill.className='pill'+(t>=3?' pub':'');pill.textContent=t>=3?'Published':'Draft';
+   ln.style.transform=`scaleY(${P(t,.5,2.8,eio)})`;
+   cs.forEach((c,i)=>{const a=.45+i*.4,p=P(t,a,a+.35,ebk);S(c,{opacity:cl((t-a)/.15),transform:`translateY(${(1-p)*-24}px) scale(${.92+.08*p})`});
+    const yc=277+i*104,dy=L(277,797,P(t,3.2,5.1,eio));c.querySelector('.tk').style.transform=`scale(${t>3.2&&dy>=yc-2?P(t,3.2+(i/5)*1.9,3.45+(i/5)*1.9,ebk):0})`});
+   const dy=L(277,797,P(t,3.2,5.1,eio));S(dot,{top:(dy-11)+'px',opacity:t>3.15&&t<5.3?1:0});
+   const sp=P(t,5.2,5.45,ebk);S(st,{opacity:cl((t-5.2)/.08),transform:`rotate(-8deg) scale(${L(1.8,1,sp)})`});
+  }}},
+{title:'03 Smoother workflows',dur:7,key:5.9,ref:['Ref 8 pop-up','R6 node flow'],
+ vis:'Left: “03 · Team routing” / SMOOTHER WORKFLOWS. Right: a “Scheduling type” pop-up with four options (One-on-one, Assigned team, Group class, Collective). The cursor picks Assigned team. Then a node flow: New booking → Assigned team → Ana R. (Sales), Marco D. (Onboarding), Jess T. (Support). The booking goes to Marco, the assigned team member.',
+ mo:'Ref 8 pop-up: the window springs in and its cards pop in a stagger. On click, the pop-up shrinks into the Assigned team node. Grey wires draw out, the Active switch flips on, and a green wire runs to Marco. His chip turns green (“Assigned”) and an “Assigned · Marco D. · Tue 2:00 PM” card pops in. Out: blur slide.',
+ kw:'03 · SMOOTHER WORKFLOWS · Assigned team · Assigned',
+ vo:'Every booking goes straight to the assigned team. Smoother workflows.',
+ build(r){
+  const tc=titleCol(r,'03 · Team routing','Smoother<br><em>workflows</em>','Every booking goes straight to the assigned team.');
+  const g=E(r,'','left:0;top:0;width:1920px;height:1080px');
+  const md=E(g,'modal','position:absolute;left:830px;top:230px;width:1010px;height:520px','<h3>Scheduling type</h3><p>Choose how clients book your team</p>');
+  const ops=[['user','One-on-one','One person, one client'],['users','Assigned team','Goes to the team member you assign'],['users','Group class','Many clients, one slot'],['flow','Collective','Whole team together']]
+   .map(([ic,b,s],i)=>E(md,'opt',`left:${36+i*236}px`,`<span class="ic">${I(ic)}</span><b>${b}</b><small>${s}</small><i>Select</i>`));
+  const cur=E(g,'cursor','position:absolute',CURSOR),rip=E(g,'rip','position:absolute');
+  const sw=E(g,'switch','position:absolute;left:1600px;top:190px','<span class="tr"><i></i></span>Active');const tr=sw.querySelector('.tr'),kn=sw.querySelector('.tr i');
+  const svg=E(g,'wires','position:absolute','<svg width="1920" height="1080"><g fill="none" stroke-width="5" stroke-linecap="round"><path class="w" d="M1050 560 H1110" stroke="#c7d6d6"/><path class="w" d="M1360 560 C1430 560 1420 360 1500 360" stroke="#c7d6d6"/><path class="w" d="M1360 560 H1500" stroke="#c7d6d6"/><path class="w" d="M1360 560 C1430 560 1420 760 1500 760" stroke="#c7d6d6"/><path class="gw" d="M1050 560 H1110" stroke="#2fb36b"/><path class="gw" d="M1360 560 H1500" stroke="#2fb36b"/></g></svg>');
+  const ws=[...svg.querySelectorAll('.w')],gw=[...svg.querySelectorAll('.gw')];
+  [...ws,...gw].forEach(p=>{const l=p.getTotalLength?260:260;p.style.strokeDasharray=400;p.style.strokeDashoffset=400});
+  const n1=E(g,'node trig','position:absolute;left:800px;top:510px',`<span class="ic">${I('cal')}</span><div><b>New booking</b><small>Trigger</small></div>`);
+  const n2=E(g,'node','position:absolute;left:1082px;top:510px;width:306px',`<span class="ic">${I('users')}</span><div><b>Assigned team</b><small>Routes to the right person</small></div>`);
+  const ppl=[['Ana R.','#1e6aa9','Sales','busy',310],['Marco D.','#36bbb2','Onboarding','busy',510],['Jess T.','#235656','Support','busy',710]].map(([n,c,s,k,y])=>E(g,'node',`position:absolute;left:1500px;top:${y}px;width:270px`,`<span class="pav" style="background:${c}">${n[0]}${n.split(' ')[1][0]}</span><div><b>${n}</b><span class="st-chip ${k}">${s}</span></div>`));
+  const as=E(g,'assign','position:absolute;left:1500px;top:900px','Assigned · Marco D. · Tue 2:00 PM');
+  const K=[[.9,1500,900],[1.6,1170,470],[1.9,1170,470],[2.5,1210,520]];
+  return t=>{
+   tc(t,7);const out=P(t,6.1,7,eio);
+   S(g,{transform:`translateX(${-out*360}px)`,opacity:1-out,filter:`blur(${out*14}px)`});
+   const mi=P(t,.2,.7,ebk),mo=P(t,2.6,3.3,eio);
+   S(md,{opacity:cl((t-.2)/.15)*(1-mo),transform:`translate(${mo*-100}px,${mo*30}px) scale(${L(.85,1,mi)*L(1,.25,mo)})`,display:t<3.3?'block':'none'});
+   ops.forEach((o,i)=>{const a=.5+i*.12,p=P(t,a,a+.3,ebk);S(o,{opacity:cl((t-a)/.1),transform:`translateY(${(1-p)*30}px)`});o.className='opt'+(i==1&&t>=1.9?' on':'')});
+   cursorAt(cur,t,K,P(t,.9,1.1)*(1-P(t,2.4,2.6)));rippleAt(rip,t,[[1.9,1180,480]]);
+   [n1,n2,...ppl].forEach((n,i)=>{const a=i<2?3.1+i*.15:3.6+(i-2)*.15,p=P(t,a,a+.35,ebk);S(n,{opacity:cl((t-a)/.12),transform:`scale(${L(.7,1,p)})`})});
+   ws.forEach((w,i)=>w.style.strokeDashoffset=400*(1-P(t,3.4+i*.12,4.1+i*.12,eio)));
+   gw.forEach((w,i)=>w.style.strokeDashoffset=400*(1-P(t,4.8+i*.35,5.2+i*.35,eio)));
+   const on=P(t,4.3,4.5);S(tr,{background:on>.5?'#2fb36b':'#d5e0e0'});kn.style.left=(4+on*26)+'px';S(sw,{opacity:P(t,3.2,3.5)});
+   S(ppl[1],{boxShadow:t>=5.5?'0 0 0 5px rgba(47,179,107,.35),0 18px 40px -24px rgba(20,60,70,.55)':''});
+   const mc=ppl[1].querySelector('.st-chip');mc.className='st-chip '+(t>=5.5?'free':'busy');mc.textContent=t>=5.5?'Assigned':'Onboarding';
+   const ap=P(t,5.55,5.85,ebk);S(as,{opacity:cl((t-5.55)/.1),transform:`translateY(${(1-ap)*20}px) scale(${L(.9,1,ap)})`});
+  }}},
+{title:'Team calendar, protected time',dur:5.5,key:3.6,ref:['Ref 8 hanging icons'],
+ vis:'Left: “Team calendar” / PROTECTED TIME. Right: GMG’s own Calendar View (CRM › Calendars › Calendar View, Week view Nov 22 – 28, Mon 23 in blue, red now-line, Manage view panel with the team’s users ticked), tilted in 3D, with three team avatars stacked on its corner. Calendar, video, email and SMS icons hang above it on teal strings. Hatched Focus time blocks with lock icons fill every morning.',
+ mo:'The camera drifts and the tilt eases (Ref 8’s slow 3D float). The icons drop on their strings with a bounce. The Focus time blocks stamp in across Mon to Fri one by one. Out: the calendar sinks and fades (1 s).',
+ kw:'PROTECTED TIME · Focus time',
+ vo:'Every calendar in one place, with focus time protected.',
+ build(r){
+  const tc=titleCol(r,'Team calendar','Protected<br><em>time</em>','Every calendar in one place. Focus time blocked.');
+  const pw=E(r,'persp','left:760px;top:290px;width:1100px;height:680px');const tilt=E(pw,'tilt');
+  const c=calUI(tilt,'left:0;top:0',1100,680,{focus:true,panel:true});
+  const av=E(tilt,'avs','position:absolute;left:-30px;top:-34px',[['A','#1e6aa9'],['M','#36bbb2'],['J','#235656']].map(([n,col])=>`<span class="pav" style="background:${col}">${n}</span>`).join(''));
+  const ic=[['cal','#1e6aa9'],['video','#36bbb2'],['mail','#235656'],['sms','#f0532d']].map(([n,col],i)=>{const x=980+i*210;const h=E(r,'hang',`left:${x+47}px;top:0;height:${150+(i%2)*40}px`);const a=E(r,'appi',`left:${x}px;top:${150+(i%2)*40}px;color:${col}`,I(n));return[h,a]});
+  return t=>{
+   tc(t,5.5);const pin=P(t,0,1.1,eio),out=P(t,4.6,5.5,eio);
+   S(tilt,{transform:`translateY(${(1-pin)*180+out*140}px) rotateX(${L(26,16,pin)+t*.3}deg) rotateY(${L(-24,-12,pin)+t*.6}deg) rotateZ(2deg) scale(${L(.9,1,pin)})`,opacity:pin*(1-out)});
+   ic.forEach(([h,a],i)=>{const s=.7+i*.18,p=P(t,s,s+.6,ebk);h.style.transform=`scaleY(${p})`;S(a,{opacity:cl((t-s)/.12)*(1-out),transform:`translateY(${(1-p)*-220}px) rotate(${Math.sin((t-s)*5)*4*(1-P(t,s,s+1.4))}deg)`});h.style.opacity=1-out});
+   c.fo.forEach((f,i)=>{const s=1.9+i*.2,p=P(t,s,s+.3,ebk);S(f,{opacity:cl((t-s)/.1),transform:`scale(${L(1.3,1,p)})`})});
+   S(av,{opacity:P(t,1,1.4),transform:`scale(${P(t,1,1.4,ebk)})`});
+  }}},
+{title:'Three checks',dur:4,key:2.6,ref:['v2 post style','GMG original'],
+ vis:'START THE WEEK (blue) / WITH A CALENDAR THAT WORKS FOR YOU (dark teal). Below, the red outlined box with three green check marks: No back and forth · No missed meetings · Smoother workflows. Right: a 3D desk calendar.',
+ mo:'The desk-calendar page flips over from SUN 22 to MON 23. The box border draws, then each check pops in with its line sliding in from the left. Out: everything drops 40 px and fades.',
+ kw:'START THE WEEK · ✓ No back and forth ✓ No missed meetings ✓ Smoother workflows',
+ vo:'Start the week with a calendar that works for you.',
+ build(r){
+  const a=E(r,'rc-a','left:120px;top:180px','START THE WEEK');
+  const b=E(r,'rc-b','left:124px;top:310px','WITH A CALENDAR THAT WORKS FOR YOU');
+  const box=E(r,'rbox','left:120px;top:430px;width:900px');
+  const rows=['No back and forth','No missed meetings','Smoother workflows'].map(s=>E(box,'rrow','',`<span class="ck">${I('check')}</span><span>${s}</span>`));
+  const dc=E(r,'dcal','left:1260px;top:300px;width:430px;height:500px');
+  E(dc,'dpage','','<div class="hd">NOVEMBER 2026</div><div class="num">23</div><div class="dn">MONDAY</div>');
+  const fr=E(dc,'dpage','','<div class="hd">NOVEMBER 2026</div><div class="num" style="color:#9fb4b5">22</div><div class="dn" style="color:#9fb4b5">SUNDAY</div>');
+  return t=>{
+   const out=P(t,3.2,4,eio),o=1-out,dy=out*40;
+   S(a,{opacity:o,clipPath:`inset(-10% ${100-P(t,.1,.6,eio)*100}% -10% 0)`,transform:`translateY(${dy}px)`});
+   S(b,{opacity:P(t,.4,.8)*o,transform:`translateY(${(1-P(t,.4,.8))*20+dy}px)`});
+   S(box,{opacity:o,clipPath:`inset(-20px ${100-P(t,.6,1.1,eio)*100}% -20px -20px)`,transform:`translateY(${dy}px)`});
+   rows.forEach((rw,i)=>{const s=1+i*.42;rw.firstChild.style.transform=`scale(${P(t,s,s+.35,ebk)})`;S(rw.lastChild,{opacity:P(t,s+.1,s+.4),display:'inline-block',transform:`translateX(${(1-P(t,s+.1,s+.4))*-30}px)`})});
+   S(dc,{opacity:P(t,0,.3)*o,transform:`translateY(${dy}px) rotate(4deg)`});
+   fr.style.transform=`rotateX(${P(t,.5,1.2,eio)*-180}deg)`;fr.style.opacity=t<1.2?1:0;
+  }}},
+{title:'Where do your hours go?',dur:3.5,key:2.3,ref:['Ref 8 typed line'],
+ vis:'Center: “Not sure where / your hours are going?” with “your hours” in blue. Above it, a GMG clock whose hands spin fast.',
+ mo:'Ref 8 typing with a teal caret. The clock pops in and its hands race. Out: the text types back off and the clock shrinks (Ref 8 does the same between its lines).',
+ kw:'your hours',
+ vo:'Not sure where your hours are going?',
+ build(r){
+  const ck=E(r,'clock','left:875px;top:220px');const hh=E(ck,'','height:46px',''),mh=E(ck,'','height:62px;background:#36bbb2','');hh.style.position=mh.style.position='absolute';
+  [hh,mh].forEach(h=>h.className='');[hh,mh].forEach(h=>S(h,{left:'50%',bottom:'50%',width:'8px',marginLeft:'-4px',borderRadius:'4px',transformOrigin:'50% 100%'}));hh.style.background='#235656';
+  const q=E(r,'q','top:470px');const segs=[{t:'Not sure where'},{br:1},{t:'your hours',c:'ac'},{t:' are going?'}];const N=segLen(segs);
+  return t=>{
+   const n=t<2.9?L(0,N,P(t,.3,1.8,x=>x)):L(N,0,P(t,2.9,3.4,x=>x));typeSegs(q,segs,n);q.insertAdjacentHTML('beforeend',`<span class="caret" style="opacity:${Math.floor(t*3)%2||t<1.9?1:0}"></span>`);
+   S(ck,{transform:`scale(${P(t,.1,.5,ebk)*(1-P(t,2.9,3.4,eio))})`});
+   hh.style.transform=`rotate(${t*360}deg)`;mh.style.transform=`rotate(${t*1440}deg)`;
+  }}},
+{title:'Quick tip: focus time first',dur:11.6,key:8.6,ref:['Ref 8 tilted calendar','R6 build order'],
+ vis:'Left: “Quick tip” / BLOCK FOCUS TIME FIRST, then “Then let bookings fill in around it.” Right: GMG’s Calendar View, empty, tilted toward the title. Bottom: a dark teal statement bar: “A calendar should protect your time, not just fill it.”',
+ mo:'The empty week rises in 3D. On “Block your focus time first”, the hatched Focus time blocks stamp into every morning. On “Then let bookings fill in around it”, the appointments pop in one by one in the open slots around them. The statement bar slides up on the last sentence, with a teal marker under “protect your time”. Out: the calendar sinks and fades.',
+ kw:'QUICK TIP · BLOCK FOCUS TIME FIRST · Then let bookings fill in around it · A calendar should protect your time, not just fill it',
+ vo:'Here’s a simple fix. Block your focus time first, before the week fills up. Then let bookings fill in around it. Because a calendar should protect your time, not just fill it.',
+ build(r){
+  const col=E(r,'tcol','left:120px;top:250px;width:640px');
+  const eb=E(col,'tc-eb','','Quick tip'),tt=E(col,'tc-t','','Block focus<br><em>time first</em>'),sb=E(col,'tc-s','','Then let bookings fill in around it.');
+  const pw=E(r,'persp','left:790px;top:215px;width:1060px;height:630px');const tilt=E(pw,'tilt');
+  const c=calUI(tilt,'left:0;top:0',1060,630,{focus:true});
+  const bar=E(r,'tipbar','left:120px;top:900px;width:1680px','A calendar should&nbsp;&nbsp;<span class="mk">protect your time</span>, not just fill it.');const mk=bar.querySelector('.mk');
+  return t=>{
+   const out=P(t,10.7,11.6,eio),o=1-out;
+   S(eb,{opacity:P(t,.3,.8)*o,transform:`translateY(${(1-P(t,.3,.8))*20}px)`});
+   S(tt,{opacity:o,clipPath:`inset(-10% ${100-P(t,1.8,2.7,eio)*100}% -10% 0)`,transform:`translateX(${-out*60}px)`});
+   S(sb,{opacity:P(t,5.1,5.6)*o,transform:`translateY(${(1-P(t,5.1,5.6))*24}px)`});
+   const pin=P(t,.2,1.4,eio);
+   S(tilt,{transform:`translateY(${(1-pin)*200+out*140}px) rotateX(${L(24,13,pin)}deg) rotateY(${L(24,12,pin)-t*.3}deg) rotateZ(-2deg) scale(${L(.9,1,pin)})`,opacity:pin*o});
+   c.fo.forEach((f,i)=>{const s=2.4+i*.22,p=P(t,s,s+.3,ebk);S(f,{opacity:cl((t-s)/.1),transform:`scale(${L(1.3,1,p)})`})});
+   c.ev.forEach((e,i)=>{const s=5.4+i*.18,p=P(t,s,s+.3,ebk);S(e,{opacity:cl((t-s)/.1),transform:`scale(${L(.6,1,p)})`})});
+   S(bar,{opacity:P(t,7.4,7.9)*o,transform:`translateY(${(1-P(t,7.4,7.9))*40}px)`});mk.style.backgroundSize=`${P(t,8.2,9,eio)*100}% 42%`;
+  }}},
+{title:'Protect your time',dur:8,key:6.4,ref:['Ref 8 typed line + logo circle end'],
+ vis:'First “PROTECT YOUR TIME.” typed across the center (“your time” in blue). It types off and becomes “Leave it to [GMG logo in a white circle] GMG!”. Below: a white pill, “Follow for more calendar and systems tips”. Under that: Global Marketing Group · Your partner in Excellence. No sales button.',
+ mo:'Ref 8 ending: one line types on and off (“Take control of your time” in Ref 8), then “Leave it to” types, the logo circle scales in with a ring pulse and “GMG!” pops. The line lifts and the tips pill grows from center while its text types. Hold on the final frame as the music fades.',
+ kw:'PROTECT YOUR TIME · Leave it to GMG! · Follow for more calendar and systems tips',
+ vo:'Protect your time. Leave it to GMG.',
+ build(r){
+  const q=E(r,'endq','top:450px');const qs=[{t:'Protect '},{t:'your time',c:'ac'},{t:'.'}],QN=segLen(qs);
+  const row=E(r,'endl','top:330px');const t1=E(row,'tx','',''),lr=E(row,'lring','','<img src="img/logo.png" alt="">'),t2=E(row,'tx g','','GMG!');
+  const cta=E(r,'cta','top:660px;padding-right:44px');const ctx=E(cta,'tx','');const btn=E(cta,'','display:none');
+  const nm=E(r,'endname','top:840px','Global Marketing Group · Your partner in Excellence');
+  const s1=[{t:'Leave it to'}],s2=[{t:'Follow for more '},{t:'calendar and systems tips',c:''}];
+  const inner=u=>t=>u(t);
+  return T=>{
+   typeSegs(q,qs,T<1.1?L(0,QN,P(T,.15,.8,x=>x)):L(QN,0,P(T,1.15,1.45,x=>x)));q.style.display=T<1.5?'block':'none';
+   const t=T-1.5;row.style.display=t>0?'flex':'none';
+   typeSegs(t1,s1,L(0,11,P(t,.2,.9,x=>x)));
+   const lp=P(t,.9,1.4,ebk);S(lr,{transform:`scale(${lp})`,boxShadow:`0 0 0 ${P(t,1.2,1.9)*40}px rgba(54,187,178,${.35*(1-P(t,1.2,1.9))}),0 30px 60px -30px rgba(20,60,70,.5)`});
+   S(t2,{transform:`scale(${P(t,1.4,1.75,ebk)})`,opacity:cl((t-1.4)/.1)});
+   const up=P(t,2.4,3,eio);S(row,{transform:`translateY(${-up*90}px) scale(${L(1,.86,up)})`});
+   const cp=P(t,2.8,3.3,eio);S(cta,{opacity:cp,transform:`translateX(-50%) scale(${L(.6,1,cp)})`,top:L(700,640,cp)+'px'});
+   ctx.innerHTML='';typeSegs(ctx,s2,L(0,segLen(s2),P(t,3.1,4.2,x=>x)));
+   S(nm,{opacity:P(t,4.4,4.9)});
+  }}}
+];
+// timing, retimed to VO 5 A (Heart). Each entry: real shot length, and an optional warp
+// [[realTime, sceneTime], ...] that stretches a scene's own animation to fit its VO line.
+const TIMING=[
+ [4.6,[[0,0],[4.5,4.5],[4.6,4.5]]],
+ [6.6,[[0,0],[1.6,1.6],[5.6,4.0],[6.6,5.0]]],
+ [6,null],[6.5,null],[7,null],[5.5,null],[4,null],[3.5,null],
+ [11.6,null],
+ [8,[[0,0],[7.5,7.5],[8,7.5]]]];
+// VO line placement (seconds after shot start) and the line's span in the VO file
+const VO_AT=[.15,.5,.5,.5,1.0,.6,.4,.4,.4,.2];
+SC.forEach((s,i)=>{s.sd=s.dur;s.dur=TIMING[i][0];s.w=TIMING[i][1];s.voAt=VO_AT[i]});
+function warp(s,t){const w=s.w;if(!w)return t;for(let i=1;i<w.length;i++){if(t<=w[i][0]){const a=w[i-1],b=w[i];return L(a[1],b[1],(t-a[0])/(b[0]-a[0]||1))}}return w[w.length-1][1]}
+let acc=0;SC.forEach(s=>{s.start=acc;acc+=s.dur});const TOTAL=acc;
+
+function makeStage(st){
+ return SC.map(sc=>{const r=E(st,'sc');
+  const arcs=E(r,'arcs','',`<svg width="1920" height="1080" viewBox="0 0 1920 1080"><g fill="none" stroke="#fff" stroke-width="3"><circle cx="1720" cy="-80" r="430"/><circle cx="140" cy="1200" r="540"/><circle cx="1900" cy="1120" r="260"/></g><g fill="none" stroke="#36bbb2" stroke-opacity=".25" stroke-width="2"><circle cx="1720" cy="-80" r="480"/><circle cx="140" cy="1200" r="600"/></g></svg>`);
+  const u=sc.build(r);
+  E(r,'chrome','','<img src="img/logo.png" alt=""><div><b>GLOBAL MARKETING GROUP</b><span>Your partner in Excellence</span></div>');
+  return {r,u,arcs}});
+}
+function fit(vp){const st=vp.firstElementChild;const s=vp.clientWidth/1920;st.style.transform=`scale(${s})`}
+const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
+
+// main player
+const mainvp=document.getElementById('mainvp'),main=makeStage(document.getElementById('mainst'));ro.observe(mainvp);fit(mainvp);
+let cur=-1;
+function render(T){
+ let i=SC.findIndex(s=>T<s.start+s.dur);if(i<0)i=SC.length-1;
+ if(i!==cur){main.forEach((m,j)=>m.r.style.display=j===i?'block':'none');cur=i;btns.forEach((b,j)=>b.classList.toggle('on',j===i))}
+ const lt=T-SC[i].start;main[i].u(warp(SC[i],lt));main[i].arcs.style.transform=`rotate(${T*.5}deg)`;
+ scrub.value=T;tout.textContent=`${T.toFixed(1)} / ${TOTAL.toFixed(1)} s`;
+}
+const scrub=document.getElementById('scrub'),tout=document.getElementById('tout'),play=document.getElementById('play');scrub.max=TOTAL;
+const sb=document.getElementById('shotbtns');
+const btns=SC.map((s,i)=>{const b=E(sb,'','',`${i+1} · ${s.title}`,'button');b.type='button';b.onclick=()=>{T=s.start;render(T)};return b});
+let T=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=null;
+play.textContent=playing?'Pause':'Play';
+play.onclick=()=>{playing=!playing;play.textContent=playing?'Pause':'Play';last=null};
+scrub.oninput=()=>{T=+scrub.value;render(T)};
+function loop(ts){if(playing){if(last!=null)T=(T+(ts-last)/1000)%TOTAL;last=ts}else last=null;render(T);requestAnimationFrame(loop)}
+render(playing?0:SC[1].start+3.3);requestAnimationFrame(loop);
+
+// cards
+const cards=document.getElementById('cards');
+const fmt=s=>{const m=Math.floor(s/60),x=s-m*60;return `${m}:${x.toFixed(1).padStart(4,'0')}`};
+SC.forEach((s,i)=>{
+ const c=E(cards,'card');const vp=E(c,'vp');const st=E(vp,'st');
+ const one=SC[i];const r=E(st,'sc','display:block');
+ E(r,'arcs','',main[0].arcs.innerHTML);const u=one.build(r);E(r,'chrome','','<img src="img/logo.png" alt=""><div><b>GLOBAL MARKETING GROUP</b><span>Your partner in Excellence</span></div>');
+ u(one.key);ro.observe(vp);fit(vp);
+ vp.title='Play from this shot';vp.onclick=()=>{T=s.start;playing=true;play.textContent='Pause';mainvp.scrollIntoView({behavior:'smooth',block:'center'})};
+ E(c,'cb','',`<div class="cb-h"><span class="n">${i+1}</span><h3>${s.title}</h3><span class="tc">${fmt(s.start)}–${fmt(s.start+s.dur)} · ${s.dur}s</span></div>
+ <div>${s.ref.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+ <dl><dt>Visual</dt><dd>${s.vis}</dd><dt>Motion &amp; transition</dt><dd>${s.mo}</dd><dt>On-screen words</dt><dd>${s.kw}</dd><dt>VO</dt><dd class="vo">${s.vo}</dd></dl>`);
+});
+// script
+const sc=document.getElementById('script');let words=0;
+SC.forEach((s,i)=>{E(sc,'','',`<span>${i+1} · ${fmt(s.start)}</span>${s.vo}`,'p');words+=s.vo.replace(/[“”]/g,'').split(/\s+/).filter(Boolean).length});
+// #render: stage only at 1920x1080, driven frame by frame by the renderer
+if(location.hash==='#render'){playing=false;ro.disconnect();const st=document.getElementById('mainst');document.body.appendChild(st);
+ [...document.body.children].forEach(c=>{if(c!==st&&c.tagName!=='SCRIPT')c.style.display='none'});
+ S(st,{transform:'none',position:'fixed',left:'0',top:'0'});document.body.style.cssText='margin:0;padding:0;overflow:hidden;background:#fff';
+ window.TOTAL=TOTAL;window.renderAt=t=>{T=t;render(t)};}
+document.getElementById('wc').textContent=`${words} words. At the VO 3 pace of about 3 words per second that is roughly ${Math.round(words/3)} s of voice inside ${TOTAL.toFixed(0)} s, which leaves room for the hook and the end hold.`;
+</script>

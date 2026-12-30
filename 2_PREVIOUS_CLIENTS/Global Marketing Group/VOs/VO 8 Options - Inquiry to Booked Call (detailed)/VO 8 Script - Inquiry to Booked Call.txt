@@ -1,0 +1,15 @@
+From inquiry to booked call - VO 8 (detailed, lively, 68.4 s)
+
+1. One inquiry. Watch it book itself!
+2. It can start anywhere! Your website, a Facebook or Instagram message, LinkedIn, or a missed call.
+3. This one starts on the website. Monday, 9:14 PM, Maya fills out the contact form!
+4. She hits send, and the form passes her details straight into the CRM. No retyping!
+5. The CRM checks for a duplicate, tags the source, and opens her contact record.
+6. She lands in the pipeline as a new lead, and the assigned team gets an alert.
+7. Now the workflow starts! A text and an email go out, with a booking link.
+8. No booking yet? It waits until morning, then sends a friendly follow-up.
+9. Maya opens the link, and sees only the open times. She picks Wednesday at ten!
+10. Right away, her card moves to Booked, and the follow-ups stop.
+11. A confirmation goes out, then a reminder one hour before.
+12. And the call is on your calendar, with her source, messages, and notes in one place. No chasing!
+13. Quick tip! List where your leads come from, then map each step before you automate. Leave it to GMG!

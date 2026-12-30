@@ -1,0 +1,268 @@
+<title>Inquiry to Booked Call Storyboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:"Norwester";src:url(fonts/norwester.otf);font-display:swap}
+@font-face{font-family:"Glacial Indifference";src:url(fonts/GlacialIndifference-Regular.otf);font-display:swap}
+/* Layout: vertical animatic beside the brief, then a grid of nine 9:16 frames with notes, then script and open points. */
+:root{--bg:#f1f6f6;--panel:#fff;--ink:#12292b;--muted:#4f6b6f;--line:#d0e1e1;--accent:#1e6aa9;--chip:#e0f1f0;
+--f-d:"Norwester",Impact,sans-serif;--f-b:"Glacial Indifference","Segoe UI",sans-serif;--f-u:"Inter","Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1719;--panel:#122326;--ink:#e3f0ef;--muted:#9ab6b8;--line:#22393c;--accent:#6fb0e6;--chip:#183236;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1719;--panel:#122326;--ink:#e3f0ef;--muted:#9ab6b8;--line:#22393c;--accent:#6fb0e6;--chip:#183236;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 var(--f-b)}
+.page{max-width:1240px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-d);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,54px)}h2{font-size:30px;margin:56px 0 18px}h3{font-size:22px}
+.top{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:40px;align-items:start}
+.lead{color:var(--muted);max-width:60ch;margin:12px 0 24px;font-size:19px}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;margin:0}
+.spec dt{color:var(--muted)}.spec dd{margin:0}
+.vp{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;border-radius:14px;background:#0d2a30}
+.ctl{display:flex;gap:10px;align-items:center;margin-top:12px}
+.ctl input{flex:1;min-width:0;accent-color:var(--accent)}
+select{font:16px var(--f-b);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px}
+button{font:16px var(--f-b);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+output{font-variant-numeric:tabular-nums;font-size:15px;color:var(--muted);white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px}
+.card{min-width:0}.card .vp{border:0;padding:0;display:block}
+.ch{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:14px 0 8px}
+.ch span{color:var(--muted);font-size:15px;white-space:nowrap}
+.card dl{margin:0;font-size:16px}.card dt{color:var(--accent);margin-top:8px;font-size:15px}.card dd{margin:0}
+.script{max-width:65ch;margin:0;padding-left:1.4em;font-size:19px}.script li{margin-bottom:6px}
+.notes{max-width:70ch;padding-left:1.2em}.notes li{margin-bottom:8px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.top,.cards{grid-template-columns:minmax(0,1fr)}.vp{max-width:340px;margin:0 auto}}
+
+/* ---- 1080x1920 stage: fixed film colours ---- */
+.st{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;font-family:var(--f-b);color:#12292b;background:#0d2a30;text-align:left}
+.st *{position:absolute;box-sizing:border-box}
+.st span,.st em,.st b{position:static;font-style:normal;font-weight:inherit}
+.night,.day{inset:0}
+.night{background:radial-gradient(circle at 50% 62%,#1c6570 0,#113e48 38%,#0a2229 80%)}
+.day{background:linear-gradient(165deg,#fff 0,#eef8f8 45%,#bfe5e3 100%)}
+.orb{border-radius:50%;background:radial-gradient(circle at 34% 28%,#9df0e6,#36bbb2 42%,#1e6aa9 100%);box-shadow:0 50px 90px -30px rgba(0,30,40,.6)}
+.chrome{left:60px;top:90px;height:104px;width:540px;background:#fff;border-radius:52px;box-shadow:0 16px 40px -16px rgba(0,30,40,.5)}
+.chrome img{left:14px;top:6px;width:92px;height:92px;object-fit:contain}
+.chrome b{position:absolute;left:118px;top:20px;font:36px/1 var(--f-d);color:#235656;white-space:nowrap}
+.chrome span{position:absolute;left:119px;top:62px;font-size:24px;line-height:1;color:#4f6b6f;white-space:nowrap}
+.when{right:60px;top:108px;height:68px;padding:0 26px;border-radius:34px;font:600 31px/68px var(--f-u);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lab{left:60px;top:254px;width:960px}
+.lab .num{position:static;display:inline-block;background:#36bbb2;color:#06262a;font:34px/1 var(--f-d);padding:11px 20px 9px;border-radius:10px}
+.lab .tt{position:static;font:98px/1.02 var(--f-d);margin-top:14px;white-space:nowrap}
+.mk{background:linear-gradient(rgba(54,187,178,.55),rgba(54,187,178,.55)) 0 88%/0 44% no-repeat}
+.rail{left:60px;top:486px;width:960px;height:8px;border-radius:4px;background:rgba(127,170,172,.35)}
+.rail i{left:0;top:0;height:8px;border-radius:4px;background:#36bbb2}
+.rail u{top:-14px;width:36px;height:36px;border-radius:50%;background:#fff;border:8px solid #36bbb2;box-shadow:0 0 0 10px rgba(54,187,178,.25)}
+.w3{left:0;top:540px;width:1080px;height:1300px;perspective:2200px}
+.ph{left:260px;top:40px;width:560px;height:1120px;transform-style:preserve-3d}
+.ph .ed{inset:0;border-radius:82px;background:linear-gradient(100deg,#2a3235,#7f8a8d 12%,#22292b 50%,#8d989b 88%,#2b3335)}
+.ph .fr{inset:0;border-radius:82px;background:#0b0f10;border:4px solid #566165}
+.scr{inset:20px;border-radius:64px;overflow:hidden;background:#f3f8f8}
+.isl{left:190px;top:40px;width:180px;height:48px;border-radius:24px;background:#000}
+.s{inset:0;font-family:var(--f-u)}
+.sh{left:0;right:0;top:0;height:190px;background:#fff;border-bottom:2px solid #dfeaea}
+.sh b{position:absolute;left:36px;top:92px;font:700 34px/1.1 var(--f-u);white-space:nowrap}
+.sh span{position:absolute;left:36px;top:138px;font-size:24px;color:#547074;white-space:nowrap}
+.bub{padding:22px 26px;border-radius:30px;font-size:30px;line-height:1.35;width:400px}
+.bub.in{left:28px;background:#e1eaea;color:#12292b;border-bottom-left-radius:8px}
+.bub.out{right:28px;background:#1e6aa9;color:#fff;border-bottom-right-radius:8px}
+.tag{font:600 23px/1 var(--f-u);color:#176f69;white-space:nowrap}
+.noti{left:24px;width:472px;background:#fff;border-radius:34px;padding:24px 26px;height:172px;box-shadow:0 20px 40px -18px rgba(0,30,40,.45)}
+.noti b{position:absolute;left:104px;top:26px;font:700 28px/1.1 var(--f-u);white-space:nowrap}
+.noti span{position:absolute;left:104px;top:68px;right:16px;font-size:26px;line-height:1.3;color:#3d585c}
+.noti i{left:24px;top:28px;width:60px;height:60px;border-radius:16px;background:#36bbb2;color:#fff;font:700 34px/60px var(--f-u);text-align:center;font-style:normal}
+.lock{left:0;right:0;top:140px;text-align:center;font:600 120px/1 var(--f-u);color:#fff}
+.lockd{left:0;right:0;top:270px;text-align:center;font:500 30px/1 var(--f-u);color:#cfe9e8}
+.panel{background:#fff;border-radius:34px;box-shadow:0 70px 120px -40px rgba(0,25,35,.65),0 0 0 2px rgba(30,106,169,.12);font-family:var(--f-u);overflow:hidden}
+.ptop{left:0;right:0;top:0;height:92px;background:#235656;color:#fff;font:600 34px/92px var(--f-u);padding-left:36px;white-space:nowrap}
+.fl{left:40px;right:40px;height:100px;border-bottom:2px solid #e2ecec}
+.fl span{position:absolute;left:0;top:14px;font-size:24px;color:#547074}.fl b{position:absolute;left:0;top:46px;font:600 34px/1.2 var(--f-u);white-space:nowrap}
+.slot{left:32px;width:456px;height:92px;border-radius:20px;border:3px solid #9fcac8;font:600 34px/86px var(--f-u);text-align:center;color:#235656;background:#fff}
+.btn{left:32px;width:456px;height:96px;border-radius:48px;background:#1e6aa9;color:#fff;text-align:center;font:600 34px/96px var(--f-u)}
+.ring{border-radius:50%;border:8px solid #36bbb2}
+.ck{border-radius:50%;background:#28a06b}
+.ck:after{content:"";position:absolute;left:37%;top:20%;width:24%;height:46%;border:solid #fff;border-width:0 .12em .12em 0;transform:rotate(45deg)}
+.hook{left:60px;right:60px;font:142px/1 var(--f-d);color:#fff;white-space:nowrap}
+.end{left:0;right:0;text-align:center}
+</style>
+<div class="page">
+<div class="top">
+ <div><div class="vp" id="mvp"><div class="st" id="mst"></div></div>
+ <div class="ctl"><button id="play" type="button">Play with voice</button><input id="scrub" aria-label="Timeline" type="range" min="0" step="0.05" value="0"><output id="tout"></output></div>
+ <div class="ctl"><label for="voice">Voice</label><select id="voice"><option value="af_sarah">A - Sarah</option><option value="af_heart">B - Heart</option><option value="af_aoede">C - Aoede</option><option value="am_puck">D - Puck</option><option value="am_fenrir">E - Fenrir</option></select></div></div>
+ <div><h1>From inquiry to booked call</h1>
+ <p class="lead">Version 2 shows the whole path. The lead comes in through the website form, the form passes it to the CRM, and the CRM moves it through the pipeline and workflow until it becomes a booked call.</p>
+ <dl class="spec">
+ <dt>Content row</dt><dd>92, Monday, Services</dd>
+ <dt>Channels</dt><dd>Facebook, Instagram, LinkedIn</dd>
+ <dt>Format</dt><dd>Process demo reel, 9:16, 1080 × 1920, 30 fps</dd>
+ <dt>Length</dt><dd id="len"></dd>
+ <dt>Lead source</dt><dd>Website contact form. Facebook, Instagram, LinkedIn and missed calls are shown as other ways in.</dd>
+ <dt>CRM path</dt><dd>Form, duplicate check, source tag, contact record, pipeline, workflow, booking, stage update, calendar</dd>
+ <dt>On-screen text</dt><dd>A step label on every step and key words only, no subtitles</dd>
+ <dt>Logo</dt><dd>GMG logo and name on every shot, large on the last frame</dd>
+ <dt>Sound</dt><dd>Five voice options over Music BG.mp3. Switch voices under the player.</dd></dl></div>
+</div>
+<h2>Shots</h2><div class="cards" id="cards"></div>
+<h2>Voice-over script</h2><ol class="script" id="script"></ol><p class="lead" id="wc"></p>
+<h2>Please check before rendering</h2>
+<ul class="notes">
+<li><b>CRM flow.</b> Confirm it matches the real GMG setup, mainly the next-morning follow-up and the reminder one hour before.</li>
+<li><b>Length.</b> The content row says about 20 seconds. The added detail brings it to 68.4 seconds.</li>
+<li><b>Ending.</b> A tip and the GMG sign-off replace “Message us”.</li>
+<li><b>Names.</b> Maya Torres, the contact details, the website address and the messages are made up.</li>
+</ul></div>
+<script>
+const cl=x=>Math.max(0,Math.min(1,x)),L=(a,b,p)=>a+(b-a)*p;
+const eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,bk=x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2);
+const P=(t,a,b,f=eo)=>f(cl((t-a)/(b-a)));
+function E(p,c,s='',h='',tag='div'){const e=document.createElement(tag);if(c)e.className=c;e.style.cssText=s;e.innerHTML=h;p.appendChild(e);return e}
+const S=(e,o)=>Object.assign(e.style,o);
+const SH=[
+{t:'Hook',d:2.8,k:2,v:'Night stage. The headline fills the upper frame and the phone lies tilted below on 9:14.',m:'Lines rise one after another. A marker sweeps under “book itself”. The phone floats up.',w:'ONE INQUIRY. WATCH IT BOOK ITSELF.',vo:'One inquiry. Watch it book itself!'},
+{t:'Any source',d:6.3,k:5.4,v:'Five source cards: Website form, Facebook message, Instagram message, LinkedIn message, Missed call.',m:'Dimmed cards fly in from alternate sides, then each brightens as it is named. At the end Website form lights up teal and the others dim.',w:'STEP 1 · ANY SOURCE',vo:'It can start anywhere! Your website, a Facebook or Instagram message, LinkedIn, or a missed call.'},
+{t:'Website form',d:6.4,k:5.4,v:'The phone shows a business website’s contact page. Maya’s name, phone, email, service and message fill in.',m:'The phone turns in. Each field fills in order, then Send is tapped.',w:'STEP 2 · WEBSITE FORM',vo:'This one starts on the website. Monday, 9:14 PM, Maya fills out the contact form!'},
+{t:'Sent to the CRM',d:5.9,k:2.9,v:'Form panel above, CRM panel below. The four pieces of data travel from one to the other.',m:'Four chips leave the form one by one and land in the matching CRM fields. A green check pops.',w:'STEP 3 · SENT TO THE CRM',vo:'She hits send, and the form passes her details straight into the CRM. No retyping!'},
+{t:'Contact record',d:5.5,k:4.7,v:'The contact record: duplicate check, source, page, service interest, first message and time.',m:'The record rises in 3D. Rows fill in; the duplicate check turns green first, then the source tag appears.',w:'STEP 4 · CONTACT RECORD',vo:'The CRM checks for a duplicate, tags the source, and opens her contact record.'},
+{t:'New lead in pipeline',d:4.9,k:3.9,v:'Pipeline with three stages: New lead, Contacted, Booked. Maya’s card is in New lead. A team alert sits below.',m:'The card drops into New lead. The assigned-team alert slides up.',w:'STEP 5 · NEW LEAD',vo:'She lands in the pipeline as a new lead, and the assigned team gets an alert.'},
+{t:'Workflow starts',d:4.7,k:3.6,v:'A vertical workflow: Form submitted, Send text, Send email, Wait until 9 AM, Send follow-up.',m:'A teal line runs down. Each node ticks green as it passes, then it pauses at Wait.',w:'STEP 6 · WORKFLOW STARTS',vo:'Now the workflow starts! A text and an email go out, with a booking link.'},
+{t:'Follow-up sent',d:4.7,k:3.7,v:'Night turns to day. The phone chat shows the first reply with its link, then the morning follow-up.',m:'Daylight sweeps up. The earlier reply is already there, then the follow-up pops in.',w:'STEP 7 · FOLLOW-UP SENT',vo:'No booking yet? It waits until morning, then sends a friendly follow-up.'},
+{t:'Client picks a time',d:5.4,k:3.9,v:'The booking page with Wednesday’s open times. 10:00 AM turns teal.',m:'The page slides up. A tap ring lands on 10:00 AM, then Confirm presses and turns green.',w:'STEP 8 · CLIENT PICKS A TIME',vo:'Maya opens the link, and sees only the open times. She picks Wednesday at ten!'},
+{t:'Moved to Booked',d:3.9,k:3.1,v:'Back to the pipeline. Maya’s card is now in Booked, with “Follow-ups stopped” below.',m:'The card lifts, glides from Contacted to Booked and lands with a check. The stop bar slides up.',w:'STEP 9 · MOVED TO BOOKED',vo:'Right away, her card moves to Booked, and the follow-ups stop.'},
+{t:'Confirm and remind',d:3.9,k:3.1,v:'Maya’s phone: Booking confirmed, then Reminder: your call is in one hour.',m:'The confirmation drops in, then the reminder pushes it down.',w:'STEP 10 · CONFIRM + REMIND',vo:'A confirmation goes out, then a reminder one hour before.'},
+{t:'Booked call',d:6.1,k:5.2,v:'Week calendar with Call with Maya on Wednesday 10 AM. Below it: Source, Messages and Notes.',m:'The calendar rises and the block stamps in. Three detail chips pop up, then “No chasing” is marked.',w:'STEP 11 · BOOKED CALL · No chasing',vo:'And the call is on your calendar, with her source, messages, and notes in one place. No chasing!'},
+{t:'Quick tip and sign-off',d:7.9,k:7,v:'LIST YOUR LEAD SOURCES, / MAP EACH STEP, / THEN AUTOMATE. Large GMG logo, “Leave it to GMG!” and “Follow for more systems tips”.',m:'Tip lines rise as they are spoken. The logo pops with a ring pulse, then the sign-off. Hold.',w:'QUICK TIP · LIST YOUR LEAD SOURCES, MAP EACH STEP, THEN AUTOMATE · Leave it to GMG!',vo:'Quick tip! List where your leads come from, then map each step before you automate. Leave it to GMG!'}];
+let acc=0;SH.forEach(s=>{s.a=acc;acc+=s.d});const TOTAL=acc,A=SH.map(s=>s.a);
+const LAB=['Any source','Website form','Sent to the CRM','Contact record','New lead','Workflow starts','Follow-up sent','Client picks a time','Moved to Booked','Confirm + remind','Booked call'];
+const M='Mon 9:14 PM',WHEN=[M,M,M,M,M,M,'Mon 9:15 PM','Tue 9:00 AM','Tue 9:06 AM','Tue 9:06 AM','Wed 9:00 AM','Wed 10:00 AM',''];
+const H=[1500,24,0,0,.8],POSE=[[560,38,-24,10,1],H,[0,5,-14,1,1],H,H,H,H,[0,4,14,-1,1],[0,5,-12,1,1],H,[0,4,15,-1,1],H,H];
+function make(st){
+ E(st,'night');const day=E(st,'day');
+ const o1=E(st,'orb','left:850px;top:1560px;width:300px;height:300px'),o2=E(st,'orb','left:-110px;top:700px;width:190px;height:190px');
+ const w3=E(st,'w3'),ph=E(w3,'ph');
+ for(let i=0;i<9;i++)E(ph,'ed',`transform:translateZ(${-i*5}px)`);
+ E(ph,'fr','transform:translateZ(1px)');const sc=E(ph,'scr','transform:translateZ(2px)');E(ph,'isl','transform:translateZ(3px)');
+ const N=(p,h,b,c)=>E(p,'noti','top:390px',`<i style="background:${c}">${h[0]}</i><b>${h}</b><span>${b}</span>`);
+ const s1=E(sc,'s','background:linear-gradient(160deg,#1e6aa9,#235656 60%,#0d2a30)');E(s1,'lock','','9:14');E(s1,'lockd','','Monday');
+ const sf=E(sc,'s','background:#fff');E(sf,'','left:0;right:0;top:0;height:170px;background:#e9f2f2');E(sf,'','left:30px;right:30px;top:100px;height:52px;border-radius:26px;background:#fff;font:500 25px/52px var(--f-u);padding-left:24px;color:#3d585c','yourbusiness.com/contact');
+ E(sf,'','left:32px;top:194px;font:700 42px/1 var(--f-u);color:#235656;white-space:nowrap','Contact us');
+ const ff=[['Name','Maya Torres'],['Phone','(555) 010-0142'],['Email','maya@example.com'],['Service','Website redesign'],['Message','Any openings this week?']].map((f,i)=>{E(sf,'','left:32px;top:'+(264+i*126)+'px;font:500 23px/1 var(--f-u);color:#547074',f[0]);const b=E(sf,'',`left:32px;width:456px;top:${294+i*126}px;height:76px;border:3px solid #c3d8d8;border-radius:14px;font:600 29px/70px var(--f-u);padding-left:20px;white-space:nowrap`);b.v=f[1];return b});
+ const sb=E(sf,'btn','top:926px','Send');
+ const s2=E(sc,'s','background:#f3f8f8');E(s2,'bub in','top:224px','Any openings this week?');
+ E(s2,'bub out','top:362px','Thanks, Maya! We got your message. Pick a time that suits you: <b style="text-decoration:underline">book here</b>');E(s2,'tag','right:32px;top:584px','Sent automatically');
+ const b3=E(s2,'bub out','top:636px','Good morning, Maya. Wednesday still has open times: <b style="text-decoration:underline">book here</b>'),g3=E(s2,'tag','right:32px;top:860px','Follow-up · Tue 9:00 AM');E(s2,'sh','','<b>Maya Torres</b><span>Source: Website form</span>');
+ const s3=E(sc,'s','background:#eef7f7');E(s3,'sh','','<b>Book a call</b><span>Wednesday · open times</span>');
+ const slots=['9:00 AM','10:00 AM','2:30 PM'].map((x,i)=>E(s3,'slot',`top:${240+i*120}px`,x)),bt=E(s3,'btn','top:650px','Confirm'),tap=E(s3,'ring','left:210px;top:356px;width:100px;height:100px');
+ const s4=E(sc,'s','background:linear-gradient(160deg,#7cd3cc,#1e6aa9)');E(s4,'lock','','9:00');E(s4,'lockd','','Wednesday');
+ const n3=N(s4,'Reminder','Your call is in one hour, at 10:00 AM.','#1e6aa9'),n2=N(s4,'Booking confirmed','Wednesday at 10:00 AM.','#28a06b');
+ const src=[['W','Website form','#178f86'],['f','Facebook message','#1e6aa9'],['I','Instagram message','#b8457f'],['in','LinkedIn message','#235656'],['C','Missed call','#d9532f']].map((x,i)=>E(w3,'panel',`left:${i%2?200:100}px;top:${30+i*196}px;width:780px;height:162px`,`<i style="left:30px;top:28px;width:106px;height:106px;border-radius:28px;background:${x[2]};color:#fff;font:700 54px/106px var(--f-u);text-align:center;font-style:normal">${x[0]}</i><b style="position:absolute;left:172px;top:54px;font:700 46px/1.15 var(--f-u);white-space:nowrap">${x[1]}</b>`));
+ const pan=(top,h,ti,c)=>{const p=E(w3,'panel',`left:80px;top:${top}px;width:920px;height:${h}px`);const q=E(p,'ptop','',ti);if(c)q.style.background=c;return p};
+ const tf=pan(20,400,'Website form','#1e6aa9'),tc=pan(630,460,'GMG CRM · New contact');
+ const wire=E(w3,'','left:534px;top:420px;width:12px;height:210px;background:repeating-linear-gradient(#36bbb2 0 22px,transparent 22px 42px)');
+ const KV=[['Name','Maya Torres'],['Phone','(555) 010-0142'],['Email','maya@example.com'],['Service','Website redesign']];
+ KV.forEach((f,i)=>E(tc,'',`left:${36+i%2*434}px;top:${122+(i>>1)*156}px;font:500 25px/1 var(--f-u);color:#547074`,f[0]));
+ const chips=KV.map((f,i)=>E(w3,'',`left:${110+i%2*434}px;top:${142+(i>>1)*128}px;width:414px;height:96px;border-radius:20px;background:#d4eeed;font:600 34px/96px var(--f-u);color:#12292b;text-align:center;white-space:nowrap;box-shadow:0 14px 26px -14px rgba(0,30,40,.6)`,f[1]));
+ const ck0=E(tc,'ck','right:24px;top:8px;width:76px;height:76px;font-size:80px');
+ const rec=pan(60,950,'Maya Torres · Contact record');
+ const rr=[['Duplicate check','No match found'],['Source','Website form'],['Page','/contact'],['Interested in','Website redesign'],['First message','Any openings this week?'],['Received','Monday, 9:14 PM']].map((f,i)=>E(rec,'fl',`top:${112+i*136}px;height:124px`,`<span style="font-size:27px">${f[0]}</span><b style="font-size:40px;top:54px">${f[1]}</b>`));
+ rr[1].lastChild.style.cssText+='background:#36bbb2;color:#06262a;padding:2px 20px;border-radius:12px;top:50px';
+ const ck1=E(rr[0],'ck','right:6px;top:12px;width:92px;height:92px;font-size:100px');
+ const pl=pan(60,660,'GMG CRM · Pipeline');
+ [['New lead','#1e6aa9'],['Contacted','#d08a1c'],['Booked','#28a06b']].forEach((c,i)=>E(pl,'',`left:${20+i*300}px;top:116px;width:280px;height:524px;border-radius:22px;background:#eef5f5;border-top:10px solid ${c[1]};font:700 34px/90px var(--f-u);text-align:center`,c[0]));
+ const pc=E(pl,'','left:34px;top:240px;width:252px;height:200px;border-radius:20px;background:#fff;box-shadow:0 24px 40px -18px rgba(0,30,40,.6);padding:22px;font:700 32px/1.3 var(--f-u)','Maya Torres<br><span style="font-weight:500;font-size:25px;color:#3d585c">Website form<br>Website redesign</span>');
+ const pk=E(pc,'ck','right:-14px;bottom:-30px;width:80px;height:80px;font-size:88px');
+ const toast=(x,c)=>E(w3,'panel',`left:80px;top:780px;width:920px;height:150px;border-radius:30px`,`<i style="left:28px;top:30px;width:90px;height:90px;border-radius:50%;background:${c}"></i><b style="position:absolute;left:150px;top:50px;font:700 40px/1.2 var(--f-u);white-space:nowrap">${x}</b>`);
+ const t1=toast('New lead alert: assigned team','#1e6aa9'),t2=toast('Follow-ups stopped','#d9532f');
+ const wf=E(w3,'','left:0;top:0;width:1080px;height:1200px');const ln=E(wf,'','left:170px;top:90px;width:10px;height:864px;background:#7faaac66'),lf=E(ln,'','left:0;top:0;width:10px;background:#36bbb2');
+ const nodes=['Form submitted','Send text','Send email','Wait until 9:00 AM','Send follow-up'].map((x,i)=>{const k=i==1||i==2,e=E(wf,'panel',`left:250px;top:${20+i*216}px;width:730px;height:150px`,`<b style="position:absolute;left:40px;top:${k?26:48}px;font:700 44px/1.15 var(--f-u);white-space:nowrap">${x}</b>${k?'<span style="position:absolute;left:40px;top:84px;font:500 30px/1.2 var(--f-u);color:#3d585c">with booking link</span>':''}`);return [e,E(wf,'',`left:135px;top:${55+i*216}px;width:80px;height:80px;border-radius:50%;background:#fff;border:8px solid #36bbb2`),E(wf,i===3?'':'ck',`left:125px;top:${45+i*216}px;width:100px;height:100px;font-size:105px;border-radius:50%;${i===3?'background:#d08a1c':''}`,i===3?'<b style="position:absolute;left:34px;top:26px;width:10px;height:48px;background:#fff"></b><b style="position:absolute;left:56px;top:26px;width:10px;height:48px;background:#fff"></b>':'')]});
+ const cal=E(w3,'panel','left:70px;top:20px;width:940px;height:700px');E(cal,'ptop','','Calendar · This week');
+ ['Mon','Tue','Wed','Thu','Fri'].forEach((d,i)=>{E(cal,'',`left:${110+i*164}px;top:112px;width:164px;text-align:center;font:600 32px/50px var(--f-u);color:${i==2?'#1e6aa9':'#547074'}`,d);E(cal,'',`left:${110+i*164}px;top:176px;width:2px;height:624px;background:#e0ebeb`)});
+ ['9 AM','10 AM','11 AM','12 PM'].forEach((h,i)=>{E(cal,'',`left:14px;top:${186+i*124}px;font:500 25px/1 var(--f-u);color:#547074;white-space:nowrap`,h);E(cal,'',`left:0;right:0;top:${176+i*124}px;height:2px;background:#e0ebeb`)});
+ const ev=E(cal,'','left:430px;top:302px;width:380px;height:122px;border-radius:18px;background:#1e6aa9;color:#fff;font:700 34px/1.3 var(--f-u);padding:17px 24px;box-shadow:0 24px 40px -14px rgba(30,106,169,.8)','Call with Maya<br><span style="font-weight:500;font-size:28px">Wed 10:00 AM</span>');
+ const ck2=E(cal,'ck','left:762px;top:268px;width:96px;height:96px;font-size:105px');
+ const det=[['Source','Website form'],['Messages','3 in thread'],['Notes','Redesign']].map((x,i)=>E(w3,'panel',`left:${70+i*320}px;top:770px;width:300px;height:170px;border-radius:26px`,`<span style="position:absolute;left:28px;top:28px;font:500 28px/1 var(--f-u);color:#547074">${x[0]}</span><b style="position:absolute;left:28px;top:80px;font:700 37px/1.2 var(--f-u);white-space:nowrap">${x[1]}</b>`));
+ const nc=E(st,'','left:60px;right:60px;top:1530px;text-align:center;font:92px/1 var(--f-d);color:#235656','<span class="mk">No chasing.</span>');
+ const hk=['One inquiry.','Watch it','<span class="mk">book itself.</span>'].map((x,i)=>E(st,'hook',`top:${300+i*150}px`,x)),hm=hk[2].firstChild;
+ const lab=E(st,'lab'),rail=E(st,'rail'),rf=E(rail,'','','','i'),rd=E(rail,'','','','u');
+ const tip=[['Quick tip','font:48px/1 var(--f-b);color:#1e6aa9;top:300px'],['List your lead sources,','font:94px/1 var(--f-d);color:#235656;top:380px'],['map each step,','font:94px/1 var(--f-d);color:#235656;top:492px'],['<span class="mk">then automate.</span>','font:112px/1 var(--f-d);color:#1e6aa9;top:604px']].map(x=>E(st,'end',x[1],x[0]));
+ const lr=E(st,'','left:330px;top:820px;width:420px;height:420px;border-radius:50%;background:#fff','<img src="img/logo.png" alt="" style="left:30px;top:30px;width:360px;height:360px;object-fit:contain">');
+ const lv=E(st,'end','top:1295px;font:104px/1 var(--f-d);color:#235656','Leave it to GMG!'),fw=E(st,'end','top:1424px;font:46px/1 var(--f-b);color:#3d585c','Follow for more systems tips');
+ E(st,'chrome','','<img src="img/logo.png" alt=""><b>GLOBAL MARKETING GROUP</b><span>Your partner in Excellence</span>');
+ const when=E(st,'when');let li=-1;
+ const show=(e,v)=>{e.style.visibility=v?'visible':'hidden'};
+ return T=>{
+  let i=SH.findIndex(s=>T<s.a+s.d);if(i<0)i=12;const t=T-A[i],r=n=>T-A[n];
+  const rise=(e,n,ry)=>{const w=n===3||n===9?.45:0,p=P(r(n),.1+w,.9+w,eio)*(1-P(r(n),SH[n].d-.4,SH[n].d,eio));show(e,p>.001);S(e,{opacity:cl(p*2),transform:`translate3d(0,${(1-p)*260}px,0) rotateX(${L(36,5,p)}deg) rotateY(${ry*p+Math.sin(T*.7)*2}deg) scale(${L(.7,1,p)})`})};
+  const pop=(e,x,o='50% 50%')=>S(e,{opacity:cl(x/.12),transform:`scale(${L(.6,1,P(x,0,.4,bk))})`,transformOrigin:o});
+  const dp=P(r(7),-.1,1,eio);S(day,{clipPath:`circle(${dp*175}% at 50% 110%)`});
+  S(o1,{transform:`translateY(${Math.sin(T*.9)*26}px)`});S(o2,{transform:`translateY(${Math.cos(T*.8)*30}px)`});
+  const a=POSE[Math.max(0,i-1)],b=POSE[i],p=i?P(t,0,POSE[i]===H?.6:.9,eio):1,q=b.map((_,n)=>L(a[n],b[n],p));if(i===0)q[0]+=(1-P(t,0,1.2))*500;
+  S(ph,{transform:`translateY(${q[0]+Math.sin(T*1.3)*8}px) rotateX(${q[1]}deg) rotateY(${q[2]+Math.sin(T*.8)*2.5}deg) rotateZ(${q[3]}deg) scale(${q[4]})`});show(ph,q[0]<1490);
+  // the screen is removed (display) so hidden phones never leak a visible child
+  const ds=(e,v)=>{e.style.display=v&&q[0]<1490?'block':'none'};
+  ds(s1,i<2);ds(sf,i===2||i===3);ds(s2,i===7||(i===8&&t<.75));ds(s3,i===8||i===9);ds(s4,i>=10);
+  ff.forEach((e,n)=>{const s=1.5+n*.62,x=cl((r(2)-s)/.5);e.textContent=e.v.slice(0,Math.round(x*e.v.length));e.style.borderColor=x>0&&x<1?'#36bbb2':'#c3d8d8'});
+  S(sb,{transform:`scale(${1-Math.sin(cl((r(2)-5)/.4)*Math.PI)*.1})`,background:r(2)>5.2?'#1f7f55':'#1e6aa9'});sb.textContent=r(2)>5.2?'Sent':'Send';
+  pop(b3,r(7)-2.2,'100% 100%');S(g3,{opacity:P(r(7),2.6,2.9)});
+  S(s3,{transform:`translateY(${(1-P(r(8),.1,.7,eio))*100}%)`});const sel=r(8)>3.1;S(slots[1],{background:sel?'#36bbb2':'#fff',color:sel?'#06262a':'#235656',borderColor:sel?'#36bbb2':'#9fcac8'});
+  S(tap,{opacity:r(8)>2.7&&r(8)<3.6?1-P(r(8),3.1,3.6):0,transform:`scale(${r(8)<3.1?L(2,.7,P(r(8),2.7,3.1)):L(.7,1.8,P(r(8),3.1,3.6))})`});
+  S(bt,{transform:`scale(${1-Math.sin(cl((r(8)-4)/.3)*Math.PI)*.08})`,background:r(8)>4.15?'#1f7f55':'#1e6aa9'});
+  const c1=P(r(10),.8,1.2,bk),c2=P(r(10),1.9,2.3,bk);S(n2,{opacity:cl((r(10)-.8)/.1),transform:`translateY(${(1-c1)*-120+c2*196}px)`});S(n3,{opacity:cl((r(10)-1.9)/.15),transform:`translateY(${(1-c2)*-120}px)`});
+  const so=P(r(1),5.9,6.3,eio);src.forEach((e,n)=>{const s=.25+n*.16,x=P(r(1),s,s+.55,bk),nm=P(r(1),[1.5,2.3,2.9,3.8,4.4][n],[1.8,2.6,3.2,4.1,4.7][n]),hi=P(r(1),5,5.4);show(e,i===1&&r(1)>s);S(e,{opacity:cl(x*2)*(1-so)*L(.4,1,nm)*(n?1-hi*.65:1),transform:`translateX(${(1-x)*(n%2?700:-700)}px) rotateY(${n%2?-7:7}deg) scale(${1+Math.sin(nm*Math.PI)*.05+(n?0:hi*.06)})`,background:!n&&hi>.5?'#bff0ea':'#fff'})});
+  rise(tf,3,-4);rise(tc,3,4);const tv=i===3;show(wire,tv);S(wire,{opacity:P(r(3),1.05,1.35)*(1-P(r(3),5.3,5.6)),backgroundPositionY:T*90+'px'});
+  chips.forEach((e,n)=>{const x=P(r(3),1.5+n*.45,2.5+n*.45,eio);show(e,tv);S(e,{opacity:P(r(3),1.05,1.35)*(1-P(r(3),5.3,5.6)),transform:`translate3d(0,${x*(652+(n>>1)*28)}px,${40+Math.sin(x*Math.PI)*120}px)`,background:x>.9?'#bff0ea':'#d4eeed'})});S(ck0,{transform:`scale(${P(r(3),4,4.4,bk)})`});
+  rise(rec,4,-6);rr.forEach((e,n)=>{const s=[.9,1.8,2.5,2.9,3.3,3.7][n];S(e,{opacity:P(r(4),s,s+.3),transform:`translateX(${(1-P(r(4),s,s+.3))*-40}px)`})});S(ck1,{transform:`scale(${P(r(4),1.3,1.7,bk)})`});
+  const pn=i<9?5:9;rise(pl,pn,5);
+  if(pn===5){const x=P(r(5),1,1.5,bk);S(pc,{opacity:cl((r(5)-1)/.1),transform:`translateY(${(1-x)*-160}px)`});S(pk,{transform:'scale(0)'})}
+  else{const x=P(r(9),1.3,2,eio);S(pc,{opacity:1,transform:`translate(${L(300,600,x)}px,${-Math.sin(x*Math.PI)*50}px) rotate(${Math.sin(x*Math.PI)*6}deg)`});S(pk,{transform:`scale(${P(r(9),2,2.3,bk)})`})}
+  [[t1,5,2.6],[t2,9,2.2]].forEach(([e,n,s])=>{const x=P(r(n),s,s+.4,bk)*(1-P(r(n),SH[n].d-.35,SH[n].d-.05));show(e,i===n&&r(n)>s);S(e,{opacity:cl(x),transform:`translateY(${(1-x)*120}px)`})});
+  wf.style.display=i===6?'block':'none';const wo=P(r(6),4.3,4.7,eio);S(wf,{opacity:1-wo,transform:`translateY(${-wo*120}px)`});const run=P(r(6),1,3.4,x=>x)*3;lf.style.height=run*216+'px';
+  nodes.forEach(([e,d,c],n)=>{const x=P(r(6),.1+n*.14,.6+n*.14,bk);S(e,{opacity:cl(x),transform:`translateX(${(1-x)*300}px) rotateY(-5deg)`});S(d,{transform:`scale(${cl(x)})`});S(c,{transform:`scale(${n<4?P(r(6),1+n*.8,1.3+n*.8,bk):0})`})});
+  rise(cal,11,6);S(ev,{opacity:cl((r(11)-1.1)/.1),transform:`scale(${L(1.6,1,P(r(11),1.1,1.45,bk))})`});S(ck2,{transform:`scale(${P(r(11),1.5,1.85,bk)})`});
+  det.forEach((e,n)=>{const s=2.4+n*.6;show(e,i===11);pop(e,r(11)-s);e.style.opacity*=1-P(r(11),5.7,6)});
+  S(nc,{opacity:P(r(11),4.3,4.6)*(1-P(r(11),5.8,6.1)),transform:`translateY(${(1-P(r(11),4.3,4.6))*30}px)`});nc.firstChild.style.backgroundSize=`${P(r(11),4.5,5,eio)*100}% 44%`;
+  const ho=P(T,A[1]-.35,A[1]+.05,eio);hk.forEach((h,n)=>{const x=P(T,n*.35,.5+n*.35);S(h,{opacity:x*(1-ho),transform:`translateY(${(1-x)*70-ho*80}px)`})});hm.style.backgroundSize=`${P(T,1.1,1.7,eio)*100}% 44%`;
+  if(i!==li){li=i;lab.innerHTML=i>0&&i<12?`<div class="num">Step ${i}</div><div class="tt">${LAB[i-1]}</div>`:'';when.textContent=WHEN[i]}
+  S(lab,{color:dp>.6?'#235656':'#fff',opacity:P(t,.15,.5)*(1-P(t,SH[i].d-.2,SH[i].d)),transform:`translateY(${(1-P(t,.15,.5))*36}px)`});
+  S(when,{background:dp>.6?'#235656':'#36bbb2',color:dp>.6?'#fff':'#06262a',opacity:1-P(r(12),-.1,0),transform:`scale(${L(.85,1,P(t,0,.35,bk))})`});
+  S(rail,{opacity:P(r(1),0,.4)*(1-P(r(12),-.3,0))});const pr=i<1?0:L(Math.max(0,i-2),Math.min(i,11)-1,P(t,.1,.7,eio))/10*100;rf.style.width=pr+'%';rd.style.left=`calc(${pr}% - 18px)`;
+  tip.forEach((e,n)=>{const s=[0,.45,2.4,3.6][n],x=P(r(12),s,s+.5);S(e,{opacity:x,transform:`translateY(${(1-x)*50}px)`})});tip[3].firstChild.style.backgroundSize=`${P(r(12),4.2,4.8,eio)*100}% 44%`;
+  const pu=P(r(12),5.1,5.9);S(lr,{transform:`scale(${P(r(12),4.7,5.15,bk)})`,boxShadow:`0 0 0 ${pu*70}px rgba(54,187,178,${.4*(1-pu)}),0 40px 80px -30px rgba(20,60,70,.6)`});
+  S(lv,{opacity:P(r(12),5.2,5.5),transform:`scale(${L(.8,1,P(r(12),5.2,5.6,bk))})`});S(fw,{opacity:P(r(12),6,6.4)});
+ }}
+const fit=vp=>vp.firstElementChild.style.transform=`scale(${vp.clientWidth/1080})`;
+const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
+const $=id=>document.getElementById(id),up=make($('mst'));ro.observe($('mvp'));fit($('mvp'));
+let T=2,playing=false,fresh=true,sound=false,last=null;const scrub=$('scrub'),play=$('play'),au=new Audio('audio/af_sarah.mp3');au.preload='auto';scrub.max=TOTAL;
+function lbl(){play.textContent=playing?'Pause':'Play with voice'}
+function render(x){up(x);scrub.value=x;$('tout').textContent=`${x.toFixed(1)} / ${TOTAL.toFixed(1)} s`}
+function seek(x){fresh=false;T=x;try{au.currentTime=x}catch(e){}render(x)}
+function start(){if(fresh||T>TOTAL-.2)seek(0);playing=true;sound=true;lbl();au.currentTime=T;au.play().catch(()=>{sound=false})}
+function stop(){playing=false;au.pause();lbl()}
+play.onclick=()=>playing?stop():start();scrub.oninput=()=>seek(+scrub.value);
+$('voice').onchange=e=>{const was=playing,at=T;sound=false;au.onloadedmetadata=()=>{au.currentTime=T;if(was){sound=true;au.play().catch(()=>{sound=false})}};au.src='audio/'+e.target.value+'.mp3'};
+function loop(ts){if(playing){T=sound&&!au.paused?au.currentTime:T+(last?Math.min(.1,(ts-last)/1000):0);if(T>=TOTAL-.1){T=TOTAL-.1;stop()}render(T)}last=ts;requestAnimationFrame(loop)}
+render(T);$('len').textContent=`${TOTAL.toFixed(1)} seconds, 13 shots`;
+let words=0;
+SH.forEach((s,i)=>{const c=E($('cards'),'card'),vp=E(c,'vp','','','button');vp.type='button';vp.setAttribute('aria-label','Play from shot '+(i+1));
+ const st=E(vp,'st');make(st)(s.a+s.k);ro.observe(vp);fit(vp);
+ vp.onclick=()=>{seek(s.a+.01);start();$('mvp').scrollIntoView({block:'center'})};
+ E(c,'','',`<div class="ch"><h3>${i+1}. ${s.t}</h3><span>${s.a.toFixed(1)}–${(s.a+s.d).toFixed(1)} s</span></div><dl><dt>Visual</dt><dd>${s.v}</dd><dt>Motion</dt><dd>${s.m}</dd><dt>On-screen words</dt><dd>${s.w}</dd><dt>Voice-over</dt><dd>${s.vo}</dd></dl>`);
+ E($('script'),'','',s.vo,'li');words+=s.vo.split(/\s+/).length});
+$('wc').textContent=`${words} words. Shot lengths are timed to the recordings, so all five voices fit the same cut.`;
+if(location.hash==='#render'){ro.disconnect();const st=$('mst');document.body.appendChild(st);[...document.body.children].forEach(c=>{if(c!==st&&c.tagName!=='SCRIPT')c.style.display='none'});S(st,{transform:'none',position:'fixed'});window.TOTAL=TOTAL;window.renderAt=x=>{T=x;render(x)}}
+else requestAnimationFrame(loop);
+</script>
+</content>
+</invoke>
+<invoke name="Bash">
+<parameter name="command">SP=/c/Users/Acer/AppData/Local/Temp/claude/efc1b881d4d3d995/c52933e5-5d1c-4846-8ea9-bd42f103cafd/scratchpad
+cd "/c/Users/Acer/Documents/GlobelMarketing/GMG Video Content/Storyboards/Storyboard - Inquiry to Booked Call"; F="Storyboard - Inquiry to Booked Call.html"
+(sed '/^<\/style>/q' "v1 - 24s storyboard (backup).html" | sed 's/^button{font/select{font:16px var(--f-b);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px}\nbutton{font/'; cat $SP/new.html) > "$F"
+grep -oP "vo:'\K[^']*" "$F" | awk 'BEGIN{print "From inquiry to booked call - VO 8 (detailed, lively, 68.4 s)\n"}{print NR". "$0}' > "../../VOs/VO 8 Options - Inquiry to Booked Call (detailed)/VO 8 Script - Inquiry to Booked Call.txt"; wc -l ../../VOs/VO\ 8*/*.txt
+(echo '<!doctype html><meta charset=utf-8><style>body{margin:0}</style>'; cat "$F") > $SP/pv/i.html; W=$(cygpath -m $SP)
+"/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" --headless=new --user-data-dir="$W/prof" --hide-scrollbars --allow-file-access-from-files --window-size=1280,5600 --virtual-time-budget=3000 --screenshot="$W/pv2.png" "file:///$W/pv/i.html" 2>&1 | tail -1
+FF=/c/Users/Acer/AppData/Local/Temp/claude/37788a98be4143b6/385b4242-3db5-4ead-9ccf-89a0ad6362c2/scratchpad/ffmpeg.exe
+"$FF" -v error -nostdin -y -i $W/pv2.png -vf "crop=1280:2800:0:0" $W/p1.png; "$FF" -v error -nostdin -y -i $W/pv2.png -vf "crop=1280:2800:0:2800" $W/p2.png

@@ -1,0 +1,14 @@
+VO 5 - Smart Calendar Systems (storyboard v2, 10 shots)
+
+1  Does Tuesday work? How about three? Sorry, we're booked. Sound familiar?
+2  Let Global Marketing Group manage your team and your time with smart calendar systems.
+3  Clients pick an open slot and book themselves. No back and forth.
+4  Confirmations and reminders go out on their own. No missed meetings.
+5  Every booking goes straight to the assigned team. Smoother workflows.
+6  Every calendar in one place, with focus time protected.
+7  Start the week with a calendar that works for you.
+8  Not sure where your hours are going?
+9  So consider this your invitation. Let GMG set up a calendar that works for you and your team. No pressure. No obligation.
+10 Leave it to GMG. Message us today.
+
+Generated with Kokoro-82M (Apache 2.0), run locally. 0.7 s gap between shots; final timing is set to the picture at render.

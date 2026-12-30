@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biggest Challenge Poll Storyboard</title>
+<meta name="claude:search" content="A video storyboard for a Saturday engagement poll: what is your biggest challenge right now, A marketing, B operations or C lead management. Play the animated 16:9 preview with music and sound effects, then read each shot, the voice-over script and the sound-effect list. Teal and blue motion-graphics style.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:"Norwester";src:url(fonts/norwester.otf);font-display:swap}
+@font-face{font-family:"Glacial Indifference";src:url(fonts/GlacialIndifference-Regular.otf);font-display:swap}
+:root{--bg:#f1f6f6;--panel:#fff;--ink:#12292b;--muted:#4f6b6f;--line:#d0e1e1;--accent:#1e6aa9;
+--f-d:"Norwester",Impact,sans-serif;--f-b:"Glacial Indifference","Segoe UI",sans-serif;--f-u:"Inter","Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1719;--panel:#122326;--ink:#e3f0ef;--muted:#9ab6b8;--line:#22393c;--accent:#6fb0e6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1719;--panel:#122326;--ink:#e3f0ef;--muted:#9ab6b8;--line:#22393c;--accent:#6fb0e6;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f-b)}
+.page{max-width:1240px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page h1,.page h2,.page h3{font-family:var(--f-d);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+.page h1{font-size:clamp(34px,5vw,54px)}.page h2{font-size:30px;margin:56px 0 18px}.page h3{font-size:22px}
+.lead{color:var(--muted);max-width:65ch;margin:12px 0 24px;font-size:19px}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;margin:24px 0 0}.spec dt{color:var(--muted)}.spec dd{margin:0}
+.vp{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#0d2a30;display:block;border:0;padding:0}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.ctl input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+.ctl label{display:flex;gap:6px;align-items:center;font-size:16px;white-space:nowrap}.ctl label input{accent-color:var(--accent);width:18px;height:18px}
+.pb,select{font:16px var(--f-b);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}.card .vp{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+output{font-variant-numeric:tabular-nums;font-size:15px;color:var(--muted);white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}.card{min-width:0}
+.ch{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:14px 0 8px}.ch span{color:var(--muted);font-size:15px;white-space:nowrap}
+.card dl{margin:0;font-size:16px}.card dt{color:var(--accent);margin-top:8px;font-size:15px}.card dd{margin:0}
+.script{max-width:65ch;margin:0;padding-left:1.6em;font-size:19px}.notes{max-width:70ch;padding-left:1.2em}.notes li,.script li{margin-bottom:8px}
+.vtab{width:100%;max-width:900px;border-collapse:collapse;font-size:17px}.vtab th,.vtab td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.vtab th{color:var(--muted);font-weight:400;font-size:15px}
+.tw{overflow-x:auto}
+.vtab button{font:15px var(--f-b);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+/* ---------- 1920x1080 stage ---------- */
+.st{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;font:400 22px/1.35 var(--f-u);color:#18313a;background:#0a2229;text-align:left}
+.st .a{position:absolute}.st svg{display:block;flex:none}
+.night,.day,.scn{position:absolute;inset:0}
+.night{background:linear-gradient(135deg,#1a4646 0%,#235656 35%,#1d5b7e 70%,#1e6aa9 100%)}
+.day{background:linear-gradient(135deg,#ffffff 0%,#e6f6f5 30%,#bfe6e3 65%,#9cc9e6 100%)}
+.scn{perspective:2600px}
+.chrome{position:absolute;left:60px;top:34px;height:92px;background:#fff;border-radius:46px;box-shadow:0 16px 40px -16px rgba(0,30,40,.5);display:flex;align-items:center;gap:14px;padding:0 34px 0 10px;z-index:9}
+.chrome img{width:80px;height:80px;object-fit:contain}.chrome b{display:block;font:400 32px/1 var(--f-d);color:#235656}.chrome span{display:block;font:21px/1.2 var(--f-b);color:#4f6b6f;margin-top:4px}
+.when{position:absolute;right:60px;top:48px;height:64px;padding:0 28px;border-radius:32px;font:600 30px/64px var(--f-u);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mk{background:linear-gradient(rgba(54,187,178,.55),rgba(54,187,178,.55)) 0 88%/0 44% no-repeat}
+.row{display:flex;align-items:center}.sp{flex:1}
+.hook{position:absolute;font:124px/1 var(--f-d);color:#fff;white-space:nowrap}
+.tip{position:absolute;left:130px;font-family:var(--f-d);white-space:nowrap}
+.red{color:#f0532d}
+.lt{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#36bbb2;color:#06262a;font-family:var(--f-d);line-height:1;padding-top:.08em;flex:none}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff;background:#178f86;flex:none}
+.chip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:18px;background:#e3eefa;color:#17588f;font-size:19px;font-weight:500;white-space:nowrap}
+.meta{font-size:17px;color:#5b7680}
+.ck{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#23885a;color:#fff}
+.ico{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.toast{position:absolute;height:96px;border-radius:16px;background:#fff;box-shadow:0 26px 50px -16px rgba(0,30,40,.6),0 0 0 1px #dde7eb;padding:0 26px;gap:18px;font-size:21px;white-space:nowrap;z-index:6}.toast b{display:block;font-size:24px}
+.aw{position:absolute;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 50px 90px -40px rgba(0,25,35,.6),0 0 0 1px rgba(20,60,80,.12)}
+.awh{height:64px;background:#eef3f5;border-bottom:1px solid #dde7eb;padding:0 22px;gap:12px;font-size:22px;font-weight:600;color:#2d464d}
+.bar{position:absolute;left:110px;right:110px;top:968px;height:76px;border-radius:20px;background:#235656;color:#fff;font:34px/76px var(--f-d);text-align:center;letter-spacing:.5px}
+.tcard{position:absolute;border-radius:26px;background:#fff;padding:32px 36px;box-shadow:0 60px 100px -36px rgba(0,30,40,.55)}
+.stamp{position:absolute;border:9px solid #f0532d;color:#f0532d;font:84px/1 var(--f-d);padding:18px 30px 10px;border-radius:18px;white-space:nowrap;background:rgba(255,255,255,.88);z-index:5}
+/* poll cards (shot 2) */
+.pc{position:absolute;width:500px;height:590px;border-radius:30px;background:#fff;box-shadow:0 40px 80px -36px rgba(0,40,50,.55);display:flex;flex-direction:column;align-items:center;padding:34px 34px 0;text-align:center}
+.pc .ic{width:160px;height:160px;border-radius:42px;background:#eef7f6;display:flex;align-items:center;justify-content:center;margin:26px 0 24px}
+.pc b{font:66px/1 var(--f-d);color:#235656;font-weight:400}.pc span{font:30px/1.3 var(--f-b);color:#41565e;margin-top:16px;text-wrap:balance}
+/* option shots */
+.sly{position:absolute;left:110px;width:820px;border-radius:24px;background:#fff;padding:28px 34px 30px;box-shadow:0 40px 80px -36px rgba(0,40,50,.5);border-left:10px solid #36bbb2}
+.sly i{display:block;font:normal 24px/1 var(--f-d);color:#178f86;letter-spacing:1px}.sly p{margin:14px 0 0;font:38px/1.25 var(--f-b);color:#18313a}
+.tk{height:68px;border-bottom:1px solid #edf2f4;padding:0 24px;gap:18px;font-size:23px;white-space:nowrap}
+.cb{width:30px;height:30px;border-radius:8px;border:2.5px solid #b7c8ce;flex:none;display:flex;align-items:center;justify-content:center}
+.note{position:absolute;width:270px;height:210px;padding:24px 24px;font:31px/1.25 var(--f-b);color:#3a3220;box-shadow:0 30px 40px -24px rgba(0,30,40,.55)}
+/* tally (tip) */
+.col{position:absolute;bottom:0;width:120px;border-radius:14px 14px 0 0}
+.cmt{gap:18px;align-items:flex-start;padding:20px 0;border-bottom:1px solid #edf2f4}.cmt b{font-size:23px}.cmt p{margin:4px 0 0;font-size:24px;color:#2d464d}
+.opt{height:84px;border-radius:16px;background:#f4f8fa;margin-top:16px;position:relative;overflow:hidden;gap:18px;padding:0 22px;font-size:26px;font-weight:600}
+.opt .fill{position:absolute;left:0;top:0;bottom:0;background:#d4eeed;z-index:0}.opt>*:not(.fill){position:relative;z-index:1}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>What’s your biggest challenge right now?</h1>
+<p class="lead">A Saturday engagement poll as a short video. It asks one question with three answers (A Marketing, B Operations, C Lead management), shows what each one looks like in a real week, gives a quick tip for finding your own bottleneck, then asks viewers to vote in the comments.</p>
+<div class="vp" id="mvp"><div class="st" id="mst"></div></div>
+<div class="ctl"><button class="pb" id="play" type="button">Play with voice</button><select id="voice" aria-label="Voice option"></select><label><input type="checkbox" id="sfx" checked>Sound effects</label><label><input type="checkbox" id="mus" checked>Music</label><input id="scrub" aria-label="Timeline" type="range" min="0" step="0.05" value="0"><output id="tout"></output></div>
+<dl class="spec"><dt>Content row</dt><dd>Saturday, Engagement, Graphic Design (Poll). Digital Marketing, CRM &amp; Sales Automation, and Executive Assistant Services. Facebook, Instagram, LinkedIn. Audience: small business owners</dd><dt>Headline</dt><dd>Let Global Marketing Group ask, what is your biggest challenge right now?</dd><dt>On-screen answers</dt><dd>A) Marketing. B) Operations. C) Lead management. Vote in the comments.</dd><dt>Format</dt><dd>16:9, 1920 × 1080, 30 fps</dd><dt>Length</dt><dd id="len"></dd><dt>Look</dt><dd>The sheet’s design as motion: three large answer cards A, B and C with simple icons on an Ice Blue (#D4EEED) panel, the headline in Primary Blue (#1E6AA9), letter badges in Signal Aqua (#36BBB2), GMG logo top left, and a short Deep Teal (#235656) line at the bottom</dd><dt>Caption</dt><dd>Quick Saturday question. What is your biggest challenge right now? A) Marketing, getting seen and getting leads. B) Operations, too many tasks and not enough hours. C) Lead management, keeping track of people who show interest. Drop your letter in the comments and tell us why. We read every answer and will share a tip for the most common one next week.</dd><dt>Hashtags</dt><dd>#SaturdayVibes #BusinessChallenges #SmallBusinessOwner #LeadManagement #OperationsManagement #Business #BusinessOwner #SmallBusinessTips #Entrepreneurship #GlobalMarketingGroup</dd><dt>Ending</dt><dd>Red A. B. OR C?, the logo, “Leave it to GMG!” and “Follow for next week’s tip”</dd><dt>Sound</dt><dd>Music BG under the voice, plus sound effects (listed below; untick “Sound effects” to compare)</dd><dt>Voice</dt><dd>Six VO 14 options in the menu under the video. All six fit the same cut, and the shot lengths and word beats follow it</dd></dl>
+<h2>Voice options</h2>
+<div class="tw"><table class="vtab"><thead><tr><th>Option</th><th>Voice</th><th>Feel</th><th></th></tr></thead><tbody id="vtab"></tbody></table></div>
+<h2>Shots</h2><div class="cards" id="cards"></div>
+<h2>Voice-over script</h2><ol class="script" id="script"></ol>
+<h2>Sound effects</h2><div class="tw"><table class="vtab"><thead><tr><th>Time</th><th>Shot</th><th>Effect</th><th>On screen</th></tr></thead><tbody id="sfxtab"></tbody></table></div>
+<h2>Please check before rendering</h2>
+<ul class="notes">
+<li><b>Video, not a still.</b> The sheet lists this as a graphic design poll. I made it a video like the others and used the sheet’s design for shot 2, which can also be exported as the still poll post.</li>
+<li><b>The vote ask is kept.</b> “Vote A, B, or C in the comments” asks for a comment, not a sale, so it stays. There is no “Message us”, offer or service pitch. The sheet’s purpose note (“we reply in comments and follow up by message”) is internal and is not on screen.</li>
+<li><b>Added to teach.</b> Each answer gets a short “Sounds like you if…” sign (shots 3 to 5), and shot 6 is a quick tip: tally a week of hold-ups to find your real bottleneck. These are not in the sheet.</li>
+<li><b>Sample data.</b> All names, posts, tasks and comments are made up.</li>
+</ul></div>
+<script>
+const cl=x=>Math.max(0,Math.min(1,x)),L=(a,b,p)=>a+(b-a)*p;
+const eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,bk=x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2);
+const P=(t,a,b,f=eo)=>f(cl((t-a)/(b-a)));
+function E(p,c,s='',h='',tag='div'){const e=document.createElement(tag);if(c)e.className=c;e.style.cssText=s;e.innerHTML=h;p.appendChild(e);return e}
+const S=(e,o)=>Object.assign(e.style,o);
+const IC={mega:'M3 10v4h4l8 5V5l-8 5zM18.5 8.5a5 5 0 0 1 0 7',gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3',users:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 3.5a4 4 0 0 1 0 7.5M22 21c0-3-2-5-4.5-5.7',heart:'M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z',msg:'M21 12a8 8 0 0 1-12.3 6.7L4 20l1.3-4.7A8 8 0 1 1 21 12z',share:'M4 13v7h16v-7M12 3v12M7 8l5-5 5 5',mail:'M3 6h18v12H3zM3 7l9 7 9-7',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l4 2',check:'M5 12l5 5L20 7',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',task:'M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11',x:'M6 6l12 12M18 6 6 18',flag:'M5 21V4M5 4h11l-2 4 2 4H5'};
+const I=(n,z=24,c='currentColor',w=2)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[n]}"/></svg>`;
+const ck=(z=40)=>`<div class="ck" style="width:${z}px;height:${z}px">${I('check',z*.62,'#fff',3)}</div>`;
+const av=(t,z=52,c='#178f86')=>`<div class="av" style="width:${z}px;height:${z}px;font-size:${z*.38}px;background:${c}">${t}</div>`;
+const lt=(l,z)=>`<div class="lt" style="width:${z}px;height:${z}px;font-size:${z*.56}px">${l}</div>`;
+const pop=(e,x,o='50% 50%')=>S(e,{opacity:cl(x/.12),transform:`scale(${L(.6,1,P(x,0,.4,bk))})`,transformOrigin:o});
+const rise=(e,x,dy=40)=>S(e,{opacity:P(x,0,.4),transform:`translateY(${(1-P(x,0,.4))*dy}px)`});
+const show=(e,on)=>e.style.display=on?'':'none';
+function toast(r,s,ic,c,h,b){return E(r,'row toast',s,`<div class="ico" style="width:56px;height:56px;border-radius:14px;background:${c}">${I(ic,30,'#fff')}</div><div><b>${h}</b>${b}</div>`)}
+const OPT=[['A','Marketing','Getting seen and getting leads','mega'],['B','Operations','Too many tasks, not enough hours','gear'],['C','Lead management','Keeping track of people who show interest','users']];
+// ---- option shots 3 to 5: left text is shared, right side is each answer's own picture ----
+function optScene(r,k,lines,sign,vis){const o=OPT[k];
+ const hd=E(r,'a row',`left:110px;top:176px;gap:28px`,`${lt(o[0],124)}<span style="font:${o[1].length>12?78:96}px/1 var(--f-d);color:#235656;white-space:nowrap;padding-top:8px">${o[1]}</span>`);
+ const ln=lines.map((x,i)=>E(r,'a',`left:110px;top:${350+i*92}px;font:80px/1 var(--f-d);color:#1e6aa9;white-space:nowrap`,x));
+ const sl=E(r,'sly',`top:${350+lines.length*92+44}px`,`<i>SOUNDS LIKE YOU IF…</i><p>${sign}</p>`);
+ const u=vis(r);
+ return(t,d)=>{const x=P(t,d-.4,d,eio),B=BT[k];pop(hd,t-.05,'0 50%');hd.style.opacity*=1-x;
+  ln.forEach((e,i)=>{rise(e,t-B[0]-i*.3,50);e.style.opacity*=1-x;const m=e.querySelector('.mk');if(m)m.style.backgroundSize=`${P(t,B[0]+.6,B[0]+1.1,eio)*100}% 44%`});
+  const p=P(t,B[1],B[1]+.5,eio);S(sl,{opacity:p*(1-x),transform:`translateX(${(1-p)*-60}px)`});u(t,d,x)}}
+const SC=[
+{t:'Hook',d:5.4,k:4.6,w:'Saturday',v:'Dark teal night. A Signal Aqua pill: QUICK SATURDAY QUESTION. Under it, in big white letters: WHAT’S YOUR / BIGGEST CHALLENGE / RIGHT NOW? At right, three large aqua letter badges A, B and C float at different heights.',m:'The pill pops in, then the three lines slam in one after another and a marker sweeps “challenge”. The badges pop in one by one (pops) and bob out of step with each other.',
+ b(r){const kp=E(r,'a','left:110px;top:240px;height:74px;padding:0 32px;border-radius:37px;background:#36bbb2;color:#06262a;font:42px/78px var(--f-d);white-space:nowrap','Quick Saturday question');
+ const hk=['What’s your','biggest <span class="mk">challenge</span>','right now?'].map((x,i)=>E(r,'hook',`left:110px;top:${370+i*140}px`,x));
+ const bd=[[1330,250],[1570,450],[1350,660]].map((p,i)=>E(r,'a',`left:${p[0]}px;top:${p[1]}px;filter:drop-shadow(0 30px 40px rgba(0,20,30,.55))`,lt('ABC'[i],210)));
+ return(t,d)=>{const x=P(t,d-.4,d,eio);pop(kp,t-.1,'0 50%');kp.style.opacity*=1-x;
+ hk.forEach((h,i)=>{const a=1.85+i*.28,q=P(t,a,a+.3,bk);S(h,{opacity:cl((t-a)/.1)*(1-x),transform:`translateY(${(1-q)*-40}px) scale(${L(1.25,1,q)})`,transformOrigin:'0 50%'})});hk[1].querySelector('.mk').style.backgroundSize=`${P(t,2.75,3.25,eio)*100}% 44%`;
+ bd.forEach((e,i)=>{const a=3.75+i*.3,q=P(t,a,a+.4,bk);S(e,{opacity:cl((t-a)/.1)*(1-x),transform:`translateY(${Math.sin(t*1.6+i*2.1)*14}px) rotate(${Math.sin(t*1.2+i)*4}deg) scale(${L(.4,1,q)})`})})}}},
+{t:'The poll',d:6.4,k:5.4,w:'Saturday',v:'Daylight. The sheet’s design: the question WHAT’S YOUR BIGGEST CHALLENGE RIGHT NOW? in Primary Blue across the top, an Ice Blue panel with three large white cards. A: megaphone, MARKETING, “Getting seen and getting leads”. B: gear, OPERATIONS, “Too many tasks, not enough hours”. C: people, LEAD MANAGEMENT, “Keeping track of people who show interest”. A Deep Teal line at the bottom: Vote A, B, or C in the comments.',m:'Daylight sweeps up and the question rises in. Each card flips up on its letter (whoosh and pop), then the teal line slides up (swish).',
+ b(r){const hl=E(r,'a','left:110px;top:170px;font:70px/1 var(--f-d);color:#1e6aa9;white-space:nowrap','What’s your biggest challenge right now?');
+ const pn=E(r,'a','left:110px;top:278px;width:1700px;height:670px;border-radius:40px;background:#d4eeed');
+ const cs=OPT.map((o,i)=>E(r,'pc',`left:${160+i*550}px;top:322px`,`${lt(o[0],110)}<div class="ic">${I(o[3],104,'#235656',1.6)}</div><b>${o[1]}</b><span>${o[2]}</span>`));
+ const bar=E(r,'bar','','Vote A, B, or C in the comments.');
+ return(t,d)=>{const x=P(t,d-.45,d,eio);rise(hl,t-.2,40);hl.style.opacity*=1-x;const pp=P(t,.1,.7,eio);S(pn,{opacity:pp*(1-x),transform:`scale(${L(.94,1,pp)})`});
+ cs.forEach((e,i)=>{const a=BT2[i],q=P(t,a,a+.5,bk);S(e,{opacity:cl((t-a)/.12)*(1-x),transform:`translateY(${(1-q)*120}px) rotateX(${L(40,0,cl(q))}deg)`,transformOrigin:'50% 100%'})});
+ S(bar,{opacity:P(t,4.6,5)*(1-x),transform:`translateY(${(1-P(t,4.6,5,eio))*90}px)`})}}},
+{t:'A · Marketing',d:8.3,k:7.6,v:'Left: badge A and MARKETING, then GETTING SEEN / AND GETTING LEADS. and a white card: “Sounds like you if… people like your posts, but nobody asks for a quote.” Right: a sample social post (“Summer special”) whose likes keep climbing, and under it a red “0 quote requests this week” alert.',m:'The title pops, the lines rise and a marker sweeps “leads”. The post rises in and its heart count ticks up 3 to 48 (soft pops). On “nobody asks for a quote”, the red alert drops in (error buzz) while the likes keep climbing.',
+ b(r){return optScene(r,0,['Getting seen','and getting <span class="mk">leads.</span>'],'People like your posts, but nobody asks for a quote.',r=>{
+ const w=E(r,'aw','left:1030px;top:190px;width:780px;height:640px'),
+ h=E(w,'a row','left:0;right:0;top:0;height:96px;padding:0 26px;gap:16px',`${av('YB',58,'#1e6aa9')}<div><b style="font-size:24px;display:block">Your Business</b><span class="meta">2 h · Public</span></div>`);
+ E(w,'a','left:0;right:0;top:96px;padding:0 26px;font-size:23px;color:#2d464d','Summer special is here! Book this month and save.');
+ E(w,'a','left:26px;right:26px;top:150px;height:330px;border-radius:16px;background:linear-gradient(135deg,#36bbb2,#1e6aa9);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px','<span style="font:84px/1 var(--f-d)">Summer special</span><span style="font:36px/1 var(--f-b)">20% off every booking</span>');
+ const rx=E(w,'a row','left:26px;right:26px;top:500px;height:60px;gap:12px;font-size:24px;color:#5b7680',`${I('heart',32,'#e0245e',2.4)}<b class="lk" style="color:#18313a;font-size:26px">3</b><span class="sp"></span><span>12 comments</span><span>·</span><span>4 shares</span>`),lk=rx.querySelector('.lk');
+ E(w,'a row','left:0;right:0;bottom:0;height:72px;border-top:1px solid #edf2f4;justify-content:space-around;font-size:22px;color:#5b7680;font-weight:600',`<span class="row" style="gap:10px">${I('heart',26)}Like</span><span class="row" style="gap:10px">${I('msg',26)}Comment</span><span class="row" style="gap:10px">${I('share',26)}Share</span>`);
+ const n=toast(r,'left:1150px;top:880px;box-shadow:0 26px 50px -16px rgba(0,30,40,.6),0 0 0 3px #f0532d','mail','#f0532d','0 quote requests','this week');
+ return(t,d,x)=>{const p=P(t,.3,1.1,eio);S(w,{opacity:cl(p*2)*(1-x),transform:`translateY(${(1-p)*160}px) rotateY(${-8*(1-p)}deg)`});lk.textContent=Math.round(L(3,48,P(t,1.2,7.6,x=>x)));
+ const q=P(t,BT[0][2],BT[0][2]+.35,bk);S(n,{opacity:cl((t-BT[0][2])/.08)*(1-x),transform:`translateY(${(1-q)*-50}px)`})}})}},
+{t:'B · Operations',d:8.0,k:7.3,wf:t=>{const m=17*60+Math.round(P(t,.6,7.6,x=>x)*280/5)*5,h=Math.floor(m/60)-12;return `${h}:${String(m%60).padStart(2,'0')} PM`},v:'Left: badge B and OPERATIONS, then TOO MANY TASKS, / NOT ENOUGH HOURS. and the card: “Sounds like you if… your to-do list is longer at night than it was in the morning.” Right: a “Today” task list that keeps growing while the time pill runs from 5:00 PM to 9:40 PM.',m:'The list rises in and tasks keep dropping onto it (pops) while the count climbs to 23 and only 2 are ticked. The clock pill races (clock ticks). On “longer at night”, a red “+15 more” row lands at the bottom (thud).',
+ b(r){return optScene(r,1,['Too many tasks,','not enough <span class="mk">hours.</span>'],'Your to-do list is longer at night than it was in the morning.',r=>{
+ const w=E(r,'aw','left:1030px;top:190px;width:780px;height:760px'),h=E(w,'row awh','',`${I('task',26,'#2d464d')}<span>Today</span><span class="sp"></span><span class="chip cnt" style="background:#fde6dc;color:#b3261e;font-weight:700">0 tasks</span>`),cnt=h.querySelector('.cnt');
+ const T=['Reply to 14 emails','Send 3 invoices','Fix the schedule for Monday','Post on social media','Order supplies','Call back the supplier','Run payroll','Update the website hours','Follow up on quotes'];
+ const rows=T.map((s,i)=>{const e=E(w,'a row tk',`left:0;right:0;top:${64+i*68}px`,`<div class="cb">${i<2?I('check',20,'#23885a',3.4):''}</div><span style="${i<2?'text-decoration:line-through;color:#8aa2a9':''}">${s}</span><span class="sp"></span><span class="meta">${['9 AM','10 AM','11 AM','1 PM','2 PM','3 PM','4 PM','5 PM','6 PM'][i]}</span>`);if(i<2)e.firstChild.style.borderColor='#23885a';return e});
+ const more=E(w,'a row tk','left:0;right:0;top:676px;height:84px;background:#fff1ec;color:#b3261e;font-weight:700;border:0',`${I('flag',26,'#b3261e')}<span>+15 more tasks</span><span class="sp"></span><span style="font-weight:600">2 of 23 done</span>`);
+ return(t,d,x)=>{const p=P(t,.3,1,eio);S(w,{opacity:cl(p*2)*(1-x),transform:`translateY(${(1-p)*160}px) rotateY(${-8*(1-p)}deg)`});
+ let n=0;rows.forEach((e,i)=>{const a=.8+i*.36;S(e,{opacity:P(t,a,a+.15),transform:`translateX(${(1-P(t,a,a+.3,bk))*60}px)`});if(t>a)n=i+1});
+ const a2=BT[1][2],q=P(t,a2,a2+.35,bk);S(more,{opacity:cl((t-a2)/.08),transform:`translateY(${(1-q)*-40}px)`});if(t>a2)n=23;cnt.textContent=n+' tasks'}})}},
+{t:'C · Lead management',d:8.4,k:7.4,v:'Left: badge C and LEAD MANAGEMENT, then KEEPING TRACK / OF PEOPLE WHO / SHOW INTEREST. and the card: “Sounds like you if… you find an old inquiry and wonder if anyone ever replied.” Right: sticky notes scattered at angles (“Call Jen back?”, “Ray: quote sent??”, “Who is 555-0142?”…) and an old website inquiry with a red NO REPLY? stamp.',m:'The notes slap down one after another (pops) and drift. On “an old inquiry”, an email card slides over them, “Website inquiry · Oct 12”, and the red NO REPLY? stamp slams on it (impact hit and shake).',
+ b(r){return optScene(r,2,['Keeping track','of people who','show <span class="mk">interest.</span>'],'You find an old inquiry and wonder if anyone ever replied.',r=>{
+ const N=[[1080,200,-6,'#fff3a8','Call Jen back?'],[1390,180,5,'#ffd9d0','Ray: quote sent??'],[1090,470,4,'#d6ecff','Mia · website form, Tue'],[1440,460,-4,'#fff3a8','DM: “still available?”'],[1150,720,-3,'#e3f4d7','Follow up… Thursday?'],[1490,730,6,'#ffd9d0','Who is 555-0142?']].map(n=>{const e=E(r,'note',`left:${n[0]}px;top:${n[1]}px;background:${n[3]}`,n[4]);e.r=n[2];return e});
+ const em=E(r,'aw','left:1080px;top:420px;width:720px;height:290px;z-index:4',`<div class="row awh">${I('mail',26,'#2d464d')}<span>Website inquiry</span><span class="sp"></span><span class="meta" style="font-weight:400">Oct 12</span></div><div class="row" style="gap:18px;padding:26px 26px 0">${av('NO',58,'#6a5bb5')}<div><b style="font-size:24px;display:block">Nora Owens</b><span style="font-size:24px;color:#2d464d">Hi, are you taking new clients this month?</span></div></div>`);
+ const stp=E(r,'stamp','left:1330px;top:598px;font-size:70px','No reply?');
+ return(t,d,x)=>{N.forEach((e,i)=>{const a=.4+i*.32,q=P(t,a,a+.35,bk);S(e,{opacity:cl((t-a)/.08)*(1-x),transform:`translateY(${Math.sin(t*1.2+i*1.7)*6}px) rotate(${e.r}deg) scale(${L(1.4,1,q)})`})});
+ const a=BT[2][1]+.3,p=P(t,a,a+.5,eio);S(em,{opacity:cl(p*2)*(1-x),transform:`translateX(${(1-p)*300}px) rotate(${-2*p}deg)`});
+ const h=BT[2][2],q=P(t,h,h+.25,bk);S(stp,{opacity:cl((t-h)/.06)*(1-x),transform:`rotate(-10deg) scale(${L(2.2,1,q)})`})}})}},
+{t:'Quick tip',d:11.0,k:9.4,v:'A Quick tip label over NOT SURE? / TRACK IT FOR / ONE WEEK., with “Each time something holds you up, add a tally under A, B or C.” under it. Right: a “This week” card with three columns over the letter badges A, B and C, and a day chip running Mon to Fri.',m:'The label pops and the lines rise, a marker sweeps “one week”. The card rises, then each day the three columns grow by their tallies (soft ticks). On “the tallest column”, column C gets a ring and a “Your bottleneck” flag (ding, chime).',
+ b(r){const q=E(r,'a','left:130px;top:190px;height:64px;padding:0 26px;border-radius:32px;background:#36bbb2;color:#06262a;font:38px/66px var(--f-d)','Quick tip');
+ const T=[['Not sure?','#235656'],['Track it for','#235656'],['<span class="mk">one week.</span>','#1e6aa9']].map((x,i)=>E(r,'tip',`top:${290+i*124}px;color:${x[1]};font-size:118px;line-height:1`,x[0])),sub=E(r,'a','left:134px;top:690px;width:860px;font:42px/1.3 var(--f-b);color:#41565e','Each time something holds you up, add a tally under A, B or C.');
+ const c=E(r,'tcard','left:1110px;top:220px;width:700px;height:720px',`<div class="row"><b style="font:700 32px/1.2 var(--f-u)">This week</b><span class="sp"></span><span class="chip dy" style="background:#d4eeed;color:#235656;font-weight:700">Mon</span></div><div class="meta" style="font-size:20px;margin-top:6px">What held me up</div>`),dy=c.querySelector('.dy');
+ const ar=E(c,'a','left:70px;right:70px;top:150px;height:420px;border-bottom:3px solid #d3dfe4'),V=[[1,1,2,1,0],[2,1,2,2,1],[2,3,2,3,2]];
+ const cols=V.map((v,i)=>{const e=E(ar,'col',`left:${i*190+25}px;height:0;background:${['#9cc9e6','#7fd3cc','#36bbb2'][i]}`);e.n=E(ar,'a',`left:${i*190+25}px;width:120px;text-align:center;font:700 34px/1 var(--f-u);color:#235656`,'0');e.v=v;E(c,'a',`left:${70+i*190+25+5}px;top:590px`,lt('ABC'[i],110));return e});
+ const fl=E(c,'a chip','left:404px;top:96px;background:#ffedd5;color:#c2410c;font-weight:700;font-size:20px;height:42px;z-index:3',`${I('flag',20,'#c2410c',2.5)}Your bottleneck`);
+ return(t,d)=>{const x=P(t,d-.4,d,eio);pop(q,t-.1,'0 50%');q.style.opacity*=1-x;T.forEach((e,n)=>{rise(e,t-.3-n*.35,50);e.style.opacity*=1-x});T[2].querySelector('.mk').style.backgroundSize=`${P(t,1.6,2.1,eio)*100}% 44%`;S(sub,{opacity:P(t,2.6,3.1)*(1-x)});
+ const p=P(t,.5,1.3,eio);S(c,{opacity:cl(p*2)*(1-x),transform:`translateY(${(1-p)*200}px) rotateY(${-6*(1-p)}deg)`});
+ const D0=3.3,DS=.85,dd=Math.min(4,Math.max(0,Math.floor((t-D0)/DS)));dy.textContent=['Mon','Tue','Wed','Thu','Fri'][dd];
+ cols.forEach((e,i)=>{let s=0;e.v.forEach((v,j)=>{s+=v*P(t,D0+j*DS,D0+j*DS+.35,bk)});e.style.height=s*32+'px';e.n.style.bottom=s*32+14+'px';e.n.textContent=Math.round(s)});
+ const h=BT6;cols[2].style.boxShadow=t>h?`0 0 0 ${5*P(t,h,h+.3)}px #f59e0b`:'';pop(fl,t-h-.1,'50% 100%')}}},
+{t:'Vote in the comments',d:9.0,k:8.6,w:'Sat 10:15 AM',v:'A sample of the post as it will look: at left the question with three answer bars (A Marketing, B Operations, C Lead management) and their counts; at right, comments arriving: “C! We lose track after the first call.” “B. Never enough hours.” “A, nobody finds us online.” “C for sure.” Then an alert: “Next week: a tip for the top answer”.',m:'The post rises in. Each comment pops in (message pop) and its letter’s bar grows with it. On “we read every answer”, the comments get a teal tick one by one (soft ticks); on “next week” the alert slides in (chime).',
+ b(r){const w=E(r,'aw','left:110px;top:200px;width:1700px;height:640px');
+ const lf=E(w,'a','left:0;top:0;bottom:0;width:780px;padding:30px 36px;border-right:1px solid #edf2f4',`<div class="row" style="gap:16px"><div style="width:62px;height:62px;border-radius:50%;background:#fff url(img/logo.png) center/56px no-repeat;box-shadow:0 0 0 2px #d4eeed;flex:none"></div><div><b style="font-size:24px;display:block">Global Marketing Group</b><span class="meta">Saturday · Public</span></div></div><div style="font:34px/1.3 var(--f-b);margin:24px 0 10px;color:#18313a">Quick Saturday question. What is your biggest challenge right now?</div>`);
+ const op=OPT.map(o=>{const e=E(lf,'row opt','',`<div class="fill"></div>${lt(o[0],52)}<span>${o[1]}</span><span class="sp"></span><span class="n" style="font-variant-numeric:tabular-nums">0</span>`);e.f=e.firstChild;e.n=e.querySelector('.n');return e});
+ const tot=E(lf,'meta','margin-top:18px;font-size:20px','0 votes · Drop your letter in the comments');
+ const rt=E(w,'a','left:780px;right:0;top:0;bottom:0;padding:26px 40px',`<div class="row" style="gap:12px;font:600 24px/1 var(--f-u);color:#2d464d;padding-bottom:6px">${I('msg',26,'#2d464d')}Comments</div>`);
+ const CM=[['ML','Maria L.','#d08a1c','C! We lose track after the first call.',2],['DP','Dev P.','#6a5bb5','B. Never enough hours in the day.',1],['JK','Jordan K.','#1e6aa9','A, nobody finds us online yet.',0],['SR','Sam R.','#178f86','C for sure. Leads everywhere.',2]];
+ const cm=CM.map(c=>{const e=E(rt,'row cmt','',`${av(c[0],56,c[2])}<div class="sp"><b>${c[1]}</b><p>${c[3]}</p></div><div class="tk2" style="opacity:0">${ck(34)}</div>`);e.k=e.querySelector('.tk2');e.c=c;return e});
+ const n=toast(r,'left:1150px;top:880px','cal','#36bbb2','Next week: a tip for the top answer','We read every comment');
+ return(t,d)=>{const x=P(t,d-.45,d,eio),p=P(t,0,.8,eio);S(w,{opacity:cl(p*2)*(1-x),transform:`translateY(${(1-p)*200}px) rotateX(${L(14,0,p)}deg) scale(${L(.92,1,p)})`});
+ const v=[0,0,0];cm.forEach((e,i)=>{const a=BT7[i];pop(e,t-a,'0 50%');const g=P(t,a,a+.5,eio);v[e.c[4]]+=g;const kk=BT7[4]+i*.25;pop(e.k,t-kk)});
+ const tv=v.reduce((a,b)=>a+b,0);op.forEach((e,i)=>{e.f.style.width=(tv?v[i]/4*100:0)+'%';e.n.textContent=Math.round(v[i])});tot.firstChild.textContent=`${Math.round(tv)} votes · Drop your letter in the comments`;
+ pop(n,t-BT7[5]);n.style.opacity*=1-x}}},
+{t:'A, B or C?',d:7.2,k:6.8,v:'A. / B. / OR C? in big red letters at left. Large GMG logo and name at right, then Leave it to GMG! and Follow for next week’s tip.',m:'Each red line slams in on its letter with an impact hit and a short screen shake. The logo pops with a ring pulse, and the sign-off pops as it is spoken (chime).',
+ b(r){const W=['A.','B.','or C?'].map((x,i)=>E(r,'tip red',`top:${250+i*210}px;font-size:200px;line-height:1;transform-origin:0 50%`,x));
+ const lr=E(r,'a','left:1260px;top:180px;width:460px;height:460px;border-radius:50%','<img src="img/logo.png" alt="" style="width:460px;height:460px;object-fit:contain;filter:drop-shadow(0 26px 34px rgba(20,60,70,.35))">'),nm=E(r,'a','left:1090px;width:800px;top:680px;text-align:center;font:62px/1 var(--f-d);color:#235656;white-space:nowrap','Global Marketing Group'),so=E(r,'a','left:1090px;width:800px;top:770px;text-align:center;font:58px/1 var(--f-d);color:#1e6aa9','Leave it to GMG!'),fo=E(r,'a','left:1090px;width:800px;top:856px;text-align:center;font:34px/1 var(--f-b);color:#41565e','Follow for next week’s tip');
+ return t=>{W.forEach((e,i)=>{const h=HITS[i],q=P(t,h-.08,h+.22,bk);S(e,{opacity:cl((t-h+.08)/.06),transform:`scale(${L(1.6,1,q)})`})});
+ const pu=P(t,SO-.9,SO-.1);S(lr,{opacity:P(t,2.75,3.1),transform:`scale(${P(t,2.75,3.2,bk)})`,boxShadow:`0 0 0 ${pu*70}px rgba(54,187,178,${.3*(1-pu)})`});S(nm,{opacity:P(t,3.05,3.4)});pop(so,t-SO);S(fo,{opacity:P(t,SO+.6,SO+1)})}}}];
+// beats from the VO 14 cut (VOs/VO 14 Options - Biggest Challenge Poll/timing.json)
+const BT2=[1,2.48,3.9],BT=[[1.5,3.57,6.07],[1.74,3.92,5.96],[1.78,4.15,5.81]],BT6=8.1,BT7=[1.15,1.75,2.35,2.95,3.72,5.55],HITS=[1.03,1.75,2.45],SO=3.53;
+const VO=['Quick Saturday question. What is your biggest challenge right now?','Is it A, marketing? B, operations? Or C, lead management?','A: marketing. Getting seen, and getting leads. It sounds like you if people like your posts, but nobody asks for a quote.','B: operations. Too many tasks, and not enough hours. Your to-do list is longer at night than it was in the morning.','C: lead management. Keeping track of people who show interest. You find an old inquiry, and wonder if anyone ever replied.','Quick tip: not sure? For one week, add a tally under A, B, or C, each time something holds you up. The tallest column is your real bottleneck.','Drop your letter in the comments, and tell us why. We read every answer, and next week, we will share a tip for the most common one.','So, A, B, or C? Leave it to GMG!'];
+let acc=0;SC.forEach((s,i)=>{s.a=acc;acc+=s.d;s.vo=VO[i]});const TOTAL=acc;const DAY=1,LAST=SC.length-1;
+// ---- sound effects: [shot, time in shot, effect] ----
+const SFX0=[[0,.1,'pop'],[0,1.3,'hit'],[0,3,'pop'],[0,3.3,'pop'],[0,3.6,'pop'],
+ [1,0,'whoosh'],...BT2.flatMap(b=>[[1,b,'swish'],[1,b+.2,'pop']]),[1,4.6,'swish'],
+ [2,0,'whoosh'],[2,.05,'pop'],[2,1.5,'pop'],[2,2.6,'pop'],[2,3.8,'pop'],[2,BT[0][2],'error'],
+ [3,0,'whoosh'],[3,.05,'pop'],...[0,1,2,3,4,5,6,7,8].map(i=>[3,.8+i*.36,'pop']),[3,1.2,'tick'],[3,2.4,'tick'],[3,3.6,'tick'],[3,4.8,'tick'],[3,BT[1][2],'thud'],
+ [4,0,'whoosh'],[4,.05,'pop'],...[0,1,2,3,4,5].map(i=>[4,.4+i*.32,'pop']),[4,BT[2][1]+.3,'swish'],[4,BT[2][2],'hit'],
+ [5,0,'whoosh'],[5,.1,'pop'],...[0,1,2,3,4].map(j=>[5,3.4+j*.8,'tick']),[5,BT6,'ding'],[5,BT6+.3,'chime'],
+ [6,0,'whoosh'],...BT7.slice(0,4).map(b=>[6,b,'send']),[6,BT7[5],'chime'],
+ [7,0,'whoosh'],...HITS.map(h=>[7,h,'hit']),[7,2.75,'swish'],[7,SO,'chime']];
+const SFX=SFX0.map(([i,x,k])=>[SC[i].a+x,k,i]).sort((a,b)=>a[0]-b[0]);
+const SFXNAME={whoosh:'Whoosh (scene change)',swish:'Light swish',send:'Message pop',pop:'Pop',tick:'Clock tick',ding:'Ding',chime:'Success chime',error:'Error buzz',thud:'Soft thud',hit:'Impact hit'};
+const ON={whoosh:'Scene change',swish:'Card or panel moves',send:'A comment arrives',pop:'A card, badge, task or note lands',tick:'Time passes',ding:'Highlight',chime:'Done / sign-off',error:'No quote requests',thud:'Task pile overflows',hit:'Big word or stamp lands'};
+const SHAKE=[SC[0].a+1.3,SC[4].a+BT[2][2],...HITS.map(h=>SC[LAST].a+h)];
+function make(st,only){
+ E(st,'night');const day=E(st,'day');
+ const sc=SC.map((s,i)=>{if(only!=null&&only!==i)return null;const r=E(st,'scn');return{r,u:s.b(r)}});
+ const when=E(st,'when');E(st,'chrome','','<img src="img/logo.png" alt=""><div><b>GLOBAL MARKETING GROUP</b><span>Your partner in Excellence</span></div>');
+ return T=>{let i=SC.findIndex(s=>T<s.a+s.d);if(i<0)i=LAST;const s=SC[i],t=T-s.a,dp=P(T-SC[DAY].a,-.1,1,eio);
+  S(day,{clipPath:`circle(${dp*150}% at 50% 115%)`});
+  sc.forEach((x,j)=>{if(x)x.r.style.display=j===i?'block':'none'});if(sc[i]){sc[i].u(t,s.d);const k=SHAKE.reduce((a,h)=>a+(T>=h?Math.exp(-(T-h)*14):0),0);sc[i].r.style.transform=k>.01?`translate(${Math.sin(T*90)*14*k}px,${Math.cos(T*77)*10*k}px)`:''}
+  const wt=s.wf?s.wf(t):(s.w||'');if(when.textContent!==wt)when.textContent=wt;
+  S(when,{background:dp>.6?'#235656':'#36bbb2',color:dp>.6?'#fff':'#06262a',opacity:wt?1:0,transform:`scale(${L(.85,1,P(t,0,.35,bk))})`})}}
+const fit=vp=>vp.firstElementChild.style.transform=`scale(${vp.clientWidth/1920})`;
+const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target))),$=id=>document.getElementById(id),up=make($('mst'));ro.observe($('mvp'));fit($('mvp'));
+let T=SC[1].a+SC[1].k,playing=false,fresh=true,last=null;const scrub=$('scrub'),play=$('play');scrub.max=TOTAL;
+// ---- WebAudio synths for the effects ----
+let ac=null,bus=null;
+function actx(){if(!ac){ac=new AudioContext();const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=4;bus=ac.createGain();bus.gain.value=.85;bus.connect(c).connect(ac.destination)}return ac}
+function noise(len){const b=ac.createBuffer(1,Math.ceil(ac.sampleRate*len),ac.sampleRate),d=b.getChannelData(0);let s=7;for(let j=0;j<d.length;j++){s=(s*16807)%2147483647;d[j]=s/1073741823.5-1}const n=ac.createBufferSource();n.buffer=b;return n}
+function env(g,n,a,peak,dec){g.gain.setValueAtTime(0.0001,n);g.gain.exponentialRampToValueAtTime(peak,n+a);g.gain.exponentialRampToValueAtTime(0.0001,n+a+dec)}
+function tone(n,f,type,peak,a,dec,f2){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+a+dec);env(g,n,a,peak,dec);o.connect(g).connect(bus);o.start(n);o.stop(n+a+dec+.05)}
+function nz(n,len,type,f,f2,q,peak,a){const s=noise(len),fl=ac.createBiquadFilter(),g=ac.createGain();fl.type=type;fl.Q.value=q;fl.frequency.setValueAtTime(f,n);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,n+len);env(g,n,a,peak,len-a);s.connect(fl).connect(g).connect(bus);s.start(n)}
+const FX={
+ whoosh:n=>nz(n,.55,'bandpass',300,2600,1.1,.5,.22),swish:n=>nz(n,.3,'bandpass',900,3800,1.4,.28,.1),
+ send:n=>{tone(n,660,'sine',.18,.005,.08);tone(n+.06,990,'sine',.16,.005,.14)},
+ pop:n=>{tone(n,880,'sine',.22,.005,.09);tone(n+.075,1320,'sine',.2,.005,.16)},
+ tick:n=>{nz(n,.03,'highpass',3500,0,.7,.35,.002);tone(n,2600,'square',.04,.002,.025)},
+ ding:n=>{tone(n,1568,'sine',.16,.005,.55);tone(n,2349,'sine',.06,.005,.4)},
+ chime:n=>{[1047,1319,1568].forEach((f,j)=>tone(n+j*.075,f,'sine',.13,.005,.5))},
+ error:n=>{[0,.12].forEach(x=>tone(n+x,190,'square',.07,.005,.09))},
+ thud:n=>{tone(n,90,'sine',.5,.004,.25,50);nz(n,.12,'lowpass',600,150,.7,.2,.003)},
+ hit:n=>{tone(n,130,'sine',.75,.004,.45,42);nz(n,.25,'lowpass',1400,200,.7,.35,.003)}};
+function fire(k){if(!$('sfx').checked)return;try{actx();FX[k](ac.currentTime+.01)}catch(e){}}
+// ---- voice options ----
+const VOX=[['heart','A','Heart','US female','Warm and friendly, the voice used on the last videos'],['bella','B','Bella','US female','Bright and upbeat'],['sarah','C','Sarah','US female','Calm, clear and businesslike'],['puck','D','Puck','US male','Lively and quick'],['michael','E','Michael','US male','Steady, deeper and confident'],['emma','F','Emma','UK female','Polished British accent']];
+const vsel=$('voice');vsel.innerHTML=VOX.map(v=>`<option value="${v[0]}">${v[1]} · ${v[2]}, ${v[3]}</option>`).join('');
+VOX.forEach(v=>{const tr=E($('vtab'),'','',`<td>${v[1]}</td><td>${v[2]}, ${v[3]}</td><td>${v[4]}</td><td><button type="button">Play from start</button></td>`,'tr');tr.querySelector('button').onclick=()=>{vsel.value=v[0];vsel.onchange();seek(0);start();$('mvp').scrollIntoView({block:'center'})}});
+const src=()=>`audio/vo14${$('mus').checked?'m':''}_${vsel.value}.mp3`;
+let au=new Audio(src()),sound=false;au.preload='auto';
+vsel.onchange=$('mus').onchange=()=>{const was=playing;if(was)stop();au.pause();au=new Audio(src());au.preload='auto';try{au.currentTime=T}catch(e){}if(was)start()};
+function lbl(){play.textContent=playing?'Pause':'Play with voice'}
+function render(x){up(x);scrub.value=x;$('tout').textContent=`${x.toFixed(1)} / ${TOTAL.toFixed(1)} s`}
+function seek(x){fresh=false;T=x;try{au.currentTime=x}catch(e){}render(x)}
+function start(){if(fresh||T>TOTAL-.2)seek(0);playing=true;lbl();try{actx().resume()}catch(e){}sound=true;try{au.currentTime=T}catch(e){}au.play().catch(()=>{sound=false})}
+function stop(){playing=false;au.pause();lbl()}
+play.onclick=()=>playing?stop():start();scrub.oninput=()=>seek(+scrub.value);
+function loop(ts){if(playing){const p=T;T=sound&&!au.paused?au.currentTime:T+(last?Math.min(.1,(ts-last)/1000):0);SFX.forEach(c=>{if(p<c[0]&&T>=c[0]&&T-c[0]<.25)fire(c[1])});if(T>=TOTAL-.05){T=TOTAL-.05;stop()}render(T)}last=ts;requestAnimationFrame(loop)}
+render(T);$('len').textContent=`${TOTAL.toFixed(1)} seconds, ${SC.length} shots`;
+SC.forEach((s,i)=>{const c=E($('cards'),'card'),vp=E(c,'vp','width:100%','','button');vp.type='button';vp.setAttribute('aria-label','Play from shot '+(i+1));const st=E(vp,'st');make(st,i)(s.a+s.k);ro.observe(vp);fit(vp);
+ vp.onclick=()=>{seek(s.a+.01);start();$('mvp').scrollIntoView({block:'center'})};
+ E(c,'','',`<div class="ch"><h3>${i+1}. ${s.t}</h3><span>${s.a.toFixed(1)}–${(s.a+s.d).toFixed(1)} s</span></div><dl><dt>Visual</dt><dd>${s.v}</dd><dt>Motion and sound</dt><dd>${s.m}</dd><dt>Voice-over</dt><dd>${s.vo}</dd></dl>`);E($('script'),'','',s.vo,'li')});
+SFX.forEach(([x,k,i])=>E($('sfxtab'),'','',`<td>${x.toFixed(2)} s</td><td>${i+1}. ${SC[i].t}</td><td>${SFXNAME[k]}</td><td>${ON[k]}</td>`,'tr'));
+if(location.hash.startsWith('#render')){ro.disconnect();const st=$('mst');document.body.appendChild(st);[...document.body.children].forEach(c=>{if(c!==st&&c.tagName!=='SCRIPT')c.style.display='none'});S(st,{transform:'none',position:'fixed'});window.TOTAL=TOTAL;window.SFX=SFX;window.SO=SO;window.renderAt=x=>{T=x;render(x)};const at=location.hash.split('@')[1];if(at)setTimeout(()=>window.renderAt(+at),300)}
+else requestAnimationFrame(loop);
+</script>
+</body>
+</html>

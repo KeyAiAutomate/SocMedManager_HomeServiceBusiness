@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scattered Leads, One System Storyboard</title>
+<meta name="claude:search" content="A video storyboard for a short problem-and-solution social video about bringing leads from emails, texts, spreadsheets and messages into one business system. Play the animated 16:9 preview with a choice of voice-overs, music and sound effects, then read each shot, the script and the sound-effect list. Teal and blue motion-graphics style with app mock-ups.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:"Norwester";src:url(fonts/norwester.otf);font-display:swap}
+@font-face{font-family:"Glacial Indifference";src:url(fonts/GlacialIndifference-Regular.otf);font-display:swap}
+:root{--bg:#f1f6f6;--panel:#fff;--ink:#12292b;--muted:#4f6b6f;--line:#d0e1e1;--accent:#1e6aa9;
+--f-d:"Norwester",Impact,sans-serif;--f-b:"Glacial Indifference","Segoe UI",sans-serif;--f-u:"Inter","Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1719;--panel:#122326;--ink:#e3f0ef;--muted:#9ab6b8;--line:#22393c;--accent:#6fb0e6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1719;--panel:#122326;--ink:#e3f0ef;--muted:#9ab6b8;--line:#22393c;--accent:#6fb0e6;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f-b)}
+.page{max-width:1240px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page h1,.page h2,.page h3{font-family:var(--f-d);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+.page h1{font-size:clamp(34px,5vw,54px)}.page h2{font-size:30px;margin:56px 0 18px}.page h3{font-size:22px}
+.lead{color:var(--muted);max-width:65ch;margin:12px 0 24px;font-size:19px}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;margin:24px 0 0}.spec dt{color:var(--muted)}.spec dd{margin:0}
+.vp{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#0d2a30;display:block;border:0;padding:0}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.ctl input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+.ctl label{display:flex;gap:6px;align-items:center;font-size:16px;white-space:nowrap}.ctl label input{accent-color:var(--accent);width:18px;height:18px}
+.pb,select{font:16px var(--f-b);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px}.pb,.card .vp{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+output{font-variant-numeric:tabular-nums;font-size:15px;color:var(--muted);white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}.card{min-width:0}
+.ch{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:14px 0 8px}.ch span{color:var(--muted);font-size:15px;white-space:nowrap}
+.card dl{margin:0;font-size:16px}.card dt{color:var(--accent);margin-top:8px;font-size:15px}.card dd{margin:0}
+.script{max-width:65ch;margin:0;padding-left:1.6em;font-size:19px}.notes{max-width:70ch;padding-left:1.2em}.notes li,.script li{margin-bottom:8px}
+.vtab{width:100%;max-width:900px;border-collapse:collapse;font-size:17px}.vtab th,.vtab td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.vtab th{color:var(--muted);font-weight:400;font-size:15px}
+.vtab button{font:15px var(--f-b);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.tw{overflow-x:auto}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+/* ---------- 1920x1080 stage ---------- */
+.st{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;font:400 22px/1.35 var(--f-u);color:#18313a;background:#0a2229;text-align:left}
+.st .a{position:absolute}.st svg{display:block;flex:none}
+.night,.day,.scn{position:absolute;inset:0}
+.night{background:linear-gradient(135deg,#1a4646 0%,#235656 35%,#1d5b7e 70%,#1e6aa9 100%)}
+.day{background:linear-gradient(135deg,#ffffff 0%,#e6f6f5 30%,#bfe6e3 65%,#9cc9e6 100%)}
+.scn{perspective:2600px}
+.chrome{position:absolute;left:60px;top:34px;height:92px;background:#fff;border-radius:46px;box-shadow:0 16px 40px -16px rgba(0,30,40,.5);display:flex;align-items:center;gap:14px;padding:0 34px 0 10px;z-index:9}
+.chrome img{width:80px;height:80px;object-fit:contain}.chrome b{display:block;font:400 32px/1 var(--f-d);color:#235656}.chrome span{display:block;font:21px/1.2 var(--f-b);color:#4f6b6f;margin-top:4px}
+.when{position:absolute;right:60px;top:48px;height:64px;padding:0 28px;border-radius:32px;font:600 30px/64px var(--f-u);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lab{position:absolute;left:110px;top:150px;display:flex;align-items:center;gap:22px}
+.lab .num{background:#36bbb2;color:#06262a;font:34px/1 var(--f-d);padding:12px 18px 9px;border-radius:10px}.lab .tt{font:72px/1 var(--f-d);white-space:nowrap}
+.mk{background:linear-gradient(rgba(54,187,178,.55),rgba(54,187,178,.55)) 0 88%/0 44% no-repeat}
+.row{display:flex;align-items:center}.sp{flex:1}
+.hook{position:absolute;font:130px/1 var(--f-d);color:#fff;white-space:nowrap}
+.tip{position:absolute;left:130px;font-family:var(--f-d);white-space:nowrap}
+.red{color:#f0532d}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff;background:#178f86;flex:none}
+.chip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:18px;background:#e3eefa;color:#17588f;font-size:19px;font-weight:500;white-space:nowrap}
+.meta{font-size:17px;color:#5b7680}
+.ck{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#23885a;color:#fff}
+.ico{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.toast{position:absolute;height:96px;border-radius:16px;background:#fff;box-shadow:0 26px 50px -16px rgba(0,30,40,.6),0 0 0 1px #dde7eb;padding:0 26px;gap:18px;font-size:21px;white-space:nowrap;z-index:6}.toast b{display:block;font-size:24px}
+.cur{position:absolute;left:0;top:0;z-index:8}
+/* scattered source cards (hook) */
+.src{position:absolute;width:400px;border-radius:22px;background:linear-gradient(#3d484d,#283135);color:#e8f0f1;padding:22px 24px;box-shadow:0 40px 70px -30px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.08)}
+.src .ti{width:60px;height:60px;border-radius:16px;background:#4d5a60;display:flex;align-items:center;justify-content:center;flex:none}
+.src b{font-size:25px;display:block}.src .sm{font-size:18px;color:#a9bcc0}
+.bdg{min-width:40px;height:40px;border-radius:20px;background:#f0532d;color:#fff;font:700 21px/40px var(--f-u);text-align:center;padding:0 10px}
+.src .pv{margin-top:16px;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.07);font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* app windows (shot 2) */
+.aw{position:absolute;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 50px 90px -40px rgba(0,25,35,.6),0 0 0 1px rgba(20,60,80,.12)}
+.awh{height:58px;background:#eef3f5;border-bottom:1px solid #dde7eb;padding:0 20px;gap:12px;font-size:21px;font-weight:600;color:#2d464d}
+.lr{height:86px;padding:0 20px;gap:16px;border-bottom:1px solid #edf2f4;font-size:20px}.lr b{display:block;font-size:21px}.lr .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xs{width:100%;border-collapse:collapse;font:19px var(--f-u)}.xs td,.xs th{border:1px solid #d6e2d8;height:56px;padding:0 14px;text-align:left;white-space:nowrap}.xs th{background:#e7f3ea;color:#2f5a3c;font-weight:600;height:44px}.xs td:first-child,.xs th:first-child{width:46px;text-align:center;background:#f3f6f4;color:#8aa2a9;padding:0}
+/* phone (shot 3) */
+.phone{position:absolute;background:#0b1114;border-radius:60px;padding:16px;box-shadow:0 60px 90px -30px rgba(0,30,40,.7),inset 0 0 0 4px #566165}
+.phone>div{border-radius:46px;height:100%;overflow:hidden;position:relative;background:#fff}
+.notch{position:absolute;left:50%;margin-left:-64px;top:18px;width:128px;height:36px;border-radius:18px;background:#000;z-index:2}
+.bub{max-width:320px;padding:14px 18px;font-size:22px;line-height:1.36;border-radius:22px}
+.bub.them{align-self:flex-start;background:#eef3f5;color:#18313a;border-bottom-left-radius:6px}
+.stamp{position:absolute;border:9px solid #f0532d;color:#f0532d;font:96px/1 var(--f-d);padding:18px 30px 10px;border-radius:18px;white-space:nowrap;background:rgba(255,255,255,.85);z-index:5}
+/* one CRM (shot 4) */
+.dk{position:absolute;width:112px;height:112px;border-radius:30px;background:linear-gradient(#4a555a,#2c3539);display:flex;align-items:center;justify-content:center;box-shadow:0 26px 40px -18px rgba(0,25,35,.7)}
+.dkl{position:absolute;width:200px;margin-left:-44px;text-align:center;font:24px/1 var(--f-d);color:#3a4449}
+.dash{position:absolute;background:#fff;border-radius:24px;box-shadow:0 60px 100px -40px rgba(0,30,40,.55),0 0 0 1px #dde7eb;overflow:hidden}
+.drow{height:96px;padding:0 28px;gap:18px;border-top:1px solid #edf2f4;font-size:22px}
+.bar{position:absolute;left:110px;right:110px;top:968px;height:76px;border-radius:20px;background:#235656;color:#fff;font:34px/76px var(--f-d);text-align:center;letter-spacing:.5px}
+/* CRM window (shots 5-7) */
+.win{position:absolute;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 70px 120px -40px rgba(0,25,35,.7),0 0 0 1px rgba(20,60,80,.14)}
+.side{position:absolute;left:0;top:0;bottom:0;width:236px;background:#14323a;color:#c5dadd;padding:22px 0;font-size:21px}
+.side .lg{gap:12px;padding:0 18px 18px;color:#fff;font-weight:600;align-items:flex-start}.side .lg b{display:block;font-size:18px;line-height:1.2}.side .lg em{display:block;font-style:normal;font-weight:500;font-size:15px;color:#7fe3d8;margin-top:3px}.side .lg i{width:48px;height:48px;border-radius:50%;background:#fff url(img/logo.png) center/42px no-repeat}
+.side .it{gap:14px;height:52px;padding:0 22px}.side .it.on{background:#0a2027;color:#fff;box-shadow:inset 5px 0 #36bbb2}
+.main{position:absolute;left:236px;right:0;top:0;bottom:0;background:#f4f8fa}
+.hd{height:70px;background:#fff;border-bottom:1px solid #dde7eb;padding:0 28px;gap:30px;font-size:21px;color:#546b74}.hd b{font-size:27px;color:#18313a}.hd .on{color:#1e6aa9;box-shadow:0 4px #1e6aa9;line-height:66px;font-weight:600}
+.fld{height:48px;border:1px solid #cfdce1;border-radius:8px;background:#fff;padding:0 16px;gap:10px;font-size:20px;color:#546b74;white-space:nowrap}
+.prim{height:48px;border-radius:8px;background:#1e6aa9;color:#fff;font:600 20px/48px var(--f-u);padding:0 20px;white-space:nowrap}
+.tbl{position:absolute;left:24px;right:24px;top:94px;bottom:24px;background:#fff;border:1px solid #dde7eb;border-radius:12px;overflow:hidden}
+.tr{position:absolute;left:0;right:0;height:92px;display:grid;grid-template-columns:370px 270px 250px 1fr 150px;align-items:center;padding:0 24px;border-bottom:1px solid #edf2f4;background:#fff}
+.tr.th{height:54px;background:#f6f9fa;font:600 16px/1 var(--f-u);letter-spacing:.6px;text-transform:uppercase;color:#6d858d}
+.cell{display:flex;align-items:center;gap:14px;white-space:nowrap;font-size:21px}
+.col{position:absolute;top:0;bottom:0;z-index:4;pointer-events:none;background:rgba(30,106,169,.08);box-shadow:inset 0 0 0 2px rgba(30,106,169,.35);border-radius:6px}
+.call{height:42px;border-radius:8px;background:#23885a;color:#fff;font:600 18px/42px var(--f-u);padding:0 16px;gap:8px}
+/* tip */
+.tcard{position:absolute;border-radius:26px;background:#fff;padding:32px 36px;box-shadow:0 60px 100px -36px rgba(0,30,40,.55)}
+.ff{border:2px solid #d3dfe4;border-radius:12px;height:66px;padding:0 18px;gap:12px;font-size:24px;margin-top:8px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Scattered leads, one system</h1>
+<p class="lead">A problem-and-solution video. Leads sit in four places (emails, texts, a spreadsheet and social DMs), one text gets missed and the lead is lost. Then all four flow into Our Business Solution system, one list where every contact has a source, a status and a next step, so you know who to call first.</p>
+<div class="vp" id="mvp"><div class="st" id="mst"></div></div>
+<div class="ctl"><button class="pb" id="play" type="button">Play with voice</button><select id="voice" aria-label="Voice option"></select><label><input type="checkbox" id="sfx" checked>Sound effects</label><label><input type="checkbox" id="mus" checked>Music</label><input id="scrub" aria-label="Timeline" type="range" min="0" step="0.05" value="0"><output id="tout"></output></div>
+<dl class="spec"><dt>Content row</dt><dd>Monday, Services, Service Highlight, Graphic Design (Problem and Solution). CRM &amp; Sales Automation. Facebook, Instagram, LinkedIn</dd><dt>Headline</dt><dd>Let Global Marketing Group bring your scattered leads into one place.</dd><dt>On-screen text</dt><dd>Emails. Texts. Spreadsheets. Messages. Our Business Solution system. (The sheet says “One CRM”; changed on request.)</dd><dt>Format</dt><dd>16:9, 1920 × 1080, 30 fps</dd><dt>Length</dt><dd id="len"></dd><dt>Look</dt><dd>The sheet’s design as motion: four dark-grey icons with aqua (#36BBB2) arrows flowing into one clean dashboard card for Our Business Solution system on an Ice Blue (#D4EEED) panel, Primary Blue (#1E6AA9) headline, GMG logo top left, and a Deep Teal (#235656) bar at the bottom</dd><dt>Sample leads</dt><dd>Sofia Ramirez (email), Marcus Hill (text), Priya Shah (spreadsheet), Lena Brooks (social DM), Tom Reed (website form), Grace Kim (phone call), Dana Nguyen (tip)</dd><dt>Ending</dt><dd>A tip, then the red words ONE LIST. EVERY LEAD. NOTHING MISSED., the logo, “Leave it to GMG!” and “Follow for more tips”</dd><dt>Sound</dt><dd>Music BG under the voice, plus sound effects (listed below; untick “Sound effects” to compare)</dd><dt>Voice</dt><dd>Six VO 13 options in the menu under the video. All six fit the same cut</dd></dl>
+<h2>Voice options</h2>
+<div class="tw"><table class="vtab"><thead><tr><th>Option</th><th>Voice</th><th>Feel</th><th></th></tr></thead><tbody id="vtab"></tbody></table></div>
+<h2>Shots</h2><div class="cards" id="cards"></div>
+<h2>Voice-over script</h2><ol class="script" id="script"></ol>
+<h2>Sound effects</h2><div class="tw"><table class="vtab"><thead><tr><th>Time</th><th>Shot</th><th>Effect</th><th>On screen</th></tr></thead><tbody id="sfxtab"></tbody></table></div>
+<h2>Please check before rendering</h2>
+<ul class="notes">
+<li><b>Video, not a still.</b> The sheet lists this as a graphic design post. I made it a video like the others, using the sheet’s design notes for the key shot (shot 4). I can also export that frame as a still post.</li>
+<li><b>Ending.</b> The sheet’s CTA “Want your leads organized? Message GMG to explore a better system.” and the line “GMG sets up and manages the CRM…” are left out, because GMG videos teach rather than sell. It ends with a tip and “Leave it to GMG!” instead.</li>
+<li><b>Script.</b> The voice follows the sheet’s caption, shortened, with “texts” added so it matches the on-screen words. “CRM” is replaced with “Our Business Solution system” on screen and in the voice.</li>
+<li><b>Sample data.</b> All names, messages and times are made up. The system screens are mock-ups labelled Global Marketing Group Solution for Business.</li>
+</ul></div>
+<script>
+const cl=x=>Math.max(0,Math.min(1,x)),L=(a,b,p)=>a+(b-a)*p;
+const eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,bk=x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2);
+const P=(t,a,b,f=eo)=>f(cl((t-a)/(b-a)));
+function E(p,c,s='',h='',tag='div'){const e=document.createElement(tag);if(c)e.className=c;e.style.cssText=s;e.innerHTML=h;p.appendChild(e);return e}
+const S=(e,o)=>Object.assign(e.style,o);
+const IC={home:'M3 11 12 4l9 7v9H3zM9 20v-6h6v6',chat:'M4 5h16v11H9l-5 4z',msg:'M21 12a8 8 0 0 1-12.3 6.7L4 20l1.3-4.7A8 8 0 1 1 21 12z',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6',opp:'M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v11h-4z',bolt:'M13 2 5 14h6l-1 8 9-13h-6z',mail:'M3 6h18v12H3zM3 7l9 7 9-7',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l4 2',check:'M5 12l5 5L20 7',phone:'M6 3h4l2 5-3 2c1 3 3 5 5 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 13 4 5c0-1 1-2 2-2z',globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',bell:'M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4',gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3',task:'M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11',search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5',sheet:'M4 4h16v16H4zM4 9h16M4 14h16M10 4v16',sort:'M7 4v16M3 16l4 4 4-4M14 6h7M14 11h5M14 16h3',arrow:'M5 12h14M13 6l6 6-6 6',x:'M6 6l12 12M18 6 6 18',flag:'M5 21V4M5 4h11l-2 4 2 4H5'};
+const I=(n,z=24,c='currentColor',w=2)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[n]}"/></svg>`;
+const ck=(z=40)=>`<div class="ck" style="width:${z}px;height:${z}px">${I('check',z*.62,'#fff',3)}</div>`;
+const av=(t,z=52,c='#178f86')=>`<div class="av" style="width:${z}px;height:${z}px;font-size:${z*.38}px;background:${c}">${t}</div>`;
+const CUR='<svg width="54" height="54" viewBox="0 0 24 24"><path d="M5 2l14 11-6.5 1L9.5 21z" fill="#12292b" stroke="#fff" stroke-width="1.6"/></svg>';
+const SIDE=on=>`<div class="side"><div class="row lg"><i style="flex:none"></i><div><b>Global Marketing Group</b><em>Solution for Business</em></div></div>${[['home','Dashboard'],['chat','Conversations'],['cal','Calendars'],['user','Contacts'],['opp','Opportunities'],['task','Tasks'],['bolt','Automation'],['gear','Settings']].map(x=>`<div class="row it ${x[1]===on?'on':''}">${I(x[0],24)}<span>${x[1]}</span></div>`).join('')}</div>`;
+const pop=(e,x,o='50% 50%')=>S(e,{opacity:cl(x/.12),transform:`scale(${L(.6,1,P(x,0,.4,bk))})`,transformOrigin:o});
+const slide=(e,x,dx=-30)=>S(e,{opacity:P(x,0,.35),transform:`translateX(${(1-P(x,0,.35))*dx}px)`});
+const rise=(e,x,dy=40)=>S(e,{opacity:P(x,0,.4),transform:`translateY(${(1-P(x,0,.4))*dy}px)`});
+const out=(e,t,d)=>{e.style.opacity*=1-P(t,d-.4,d-.1)};
+const typeT=(e,t,a,b)=>{const q=cl((t-a)/(b-a));e.textContent=e.v.slice(0,Math.round(q*e.v.length))};
+const show=(e,on)=>e.style.display=on?'':'none';
+const click=(t,c)=>1-Math.sin(cl((t-c+.1)/.25)*Math.PI)*.2;
+function toast(r,s,ic,c,h,b){return E(r,'row toast',s,`<div class="ico" style="width:56px;height:56px;border-radius:14px;background:${c}">${I(ic,30,'#fff')}</div><div><b>${h}</b>${b}</div>`)}
+// the six sample leads; o = their place once sorted by next step due
+const ST={New:['#e3eefa','#17588f'],Contacted:['#d4eeed','#235656'],'Quote sent':['#fdf0d5','#8a5a00'],Booked:['#e2f4ea','#14603d']};
+const LEADS=[['SR','Sofia Ramirez','#178f86','mail','Email','Contacted','Send quote · Thu',4],['MH','Marcus Hill','#d08a1c','msg','Text','New','Call · Today 10:00 AM',0],['PS','Priya Shah','#6a5bb5','sheet','Spreadsheet','Quote sent','Follow up · Wed',3],['LB','Lena Brooks','#1e6aa9','chat','Social DM','Booked','Visit · Sat 11:00 AM',5],['TR','Tom Reed','#5b7680','globe','Website form','New','Call · Today 2:00 PM',1],['GK','Grace Kim','#23885a','phone','Phone call','Contacted','Email info · Tue',2]];
+const SRCC={Email:'#1e6aa9',Text:'#d08a1c',Spreadsheet:'#2f8a4c',['Social DM']:'#6a5bb5',['Website form']:'#178f86',['Phone call']:'#5b7680'};
+// ---- CRM contacts list (shots 5 to 7) ----
+function crmList(r){
+ const w=E(r,'win','left:110px;top:250px;width:1700px;height:790px',SIDE('Contacts')),m=E(w,'main');
+ const hd=E(m,'row hd','','<b>Contacts</b><span class="on">All leads</span><span>Smart lists</span><span class="sp"></span>'),sf=E(hd,'row fld','',`${I('sort',22)}<span>Sort: Newest</span>`);E(hd,'prim','','+ Add contact');
+ const tb=E(m,'tbl'),X=[[394,270],[664,250],[914,328]],cols=X.map(([x,wd])=>E(tb,'col',`left:${x}px;width:${wd}px;opacity:0`));
+ const th=E(tb,'tr th','top:0','<span>Name</span><span>Source</span><span>Status</span><span>Next step</span><span></span>');
+ const rows=LEADS.map((d,i)=>{const e=E(tb,'tr',`top:${54+i*92}px`,`<div class="cell">${av(d[0],50,d[2])}<b style="font-weight:600">${d[1]}</b></div><div class="cell sr"><span class="chip" style="background:#f1f5f7;color:${SRCC[d[4]]};height:38px">${I(d[3],20,SRCC[d[4]])}${d[4]}</span></div><div class="cell sx"><span class="meta">—</span></div><div class="cell nx"><span class="meta">—</span></div><div class="cell"><span class="row call">${I('phone',18,'#fff')}<span>Call</span></span></div>`);
+  e.src=e.querySelector('.sr .chip');e.st=e.querySelector('.sx');e.nx=e.querySelector('.nx');e.call=e.querySelector('.call');e.d=d;return e});
+ return {w,m,sf,cols,rows,tb}}
+function fillStatus(e){const c=ST[e.d[5]];e.st.innerHTML=`<span class="chip" style="background:${c[0]};color:${c[1]}">${e.d[5]}</span>`;e.st.chip=e.st.firstChild}
+function fillNext(e){e.nx.innerHTML=`${I(e.d[7]===0?'flag':'clock',22,e.d[7]<2?'#c2410c':'#5b7680')}<span></span>`;e.nx.tx=e.nx.lastChild;e.nx.tx.v=e.d[6];e.nx.tx.textContent=e.d[6];if(e.d[7]<2)e.nx.tx.style.cssText='color:#c2410c;font-weight:600'}
+const SC=[
+{t:'Hook',d:5.1,k:4.4,v:'Dark teal night. Left: WHERE ARE / YOUR LEADS? in big white letters, with “Emails, texts, spreadsheets, messages…” under it. Right: four dark-grey cards scattered at angles, each with a red unread badge: Inbox (3 new leads), Texts (2 unread), Leads_final_v3.xlsx (14 rows), Social DMs (4 new).',m:'The question slams in and a marker sweeps “leads?”. The four cards pop in one by one as each place is named, then bob and drift out of step with each other, so the frame feels cluttered.',
+ b(r){const hk=['Where are','your <span class="mk">leads?</span>'].map((x,i)=>E(r,'hook',`left:110px;top:${360+i*150}px`,x)),sub=E(r,'a','left:116px;top:680px;font:40px/1.3 var(--f-b);color:#bfe3e0;white-space:nowrap','Emails, texts, spreadsheets, messages…');
+ const C=[[1040,230,-5,'mail','Inbox','3 new leads','Quote for a new website?',3],[1460,330,4,'msg','Texts','2 unread','Hi, can I get a quote this week?',2],[1060,590,3,'sheet','Leads_final_v3.xlsx','14 rows','Priya · event sign-up · call??',1],[1480,700,-4,'chat','Social DMs','4 new','Do you have openings Saturday?',4]].map(c=>{const e=E(r,'src',`left:${c[0]}px;top:${c[1]}px`,`<div class="row" style="gap:16px"><div class="ti">${I(c[3],32,'#cfdadd')}</div><div class="sp"><b>${c[4]}</b><span class="sm">${c[5]}</span></div><div class="bdg">${c[7]}</div></div><div class="pv">${c[6]}</div>`);e.r=c[2];return e});
+ return(t,d)=>{const x=P(t,d-.4,d,eio);hk.forEach((h,i)=>{const q=P(t,.15+i*.25,.45+i*.25,bk);S(h,{opacity:cl((t-.15-i*.25)/.1)*(1-x),transform:`translateY(${(1-q)*-40}px) scale(${L(1.25,1,q)})`,transformOrigin:'0 50%'})});hk[1].querySelector('.mk').style.backgroundSize=`${P(t,.8,1.3,eio)*100}% 44%`;
+ S(sub,{opacity:P(t,3.4,3.9)*(1-x)});
+ C.forEach((e,i)=>{const a=[1.45,2.25,2.95,3.5][i],q=P(t,a,a+.4,bk);S(e,{opacity:cl((t-a)/.1)*(1-x),transform:`translateY(${Math.sin(t*1.7+i*1.9)*12}px) rotate(${e.r+Math.sin(t*1.3+i)*1.5}deg) scale(${L(.5,1,q)})`})})}}},
+{t:'Four places',d:5,k:3.6,v:'Daylight. Four app windows in a grid: an email inbox with Sofia’s “Quote for a new website?”, a text list with Marcus’s “Hi, can I get a quote this week?”, a spreadsheet of leads with a “call??” note, and social DMs with Lena’s “Do you have openings Saturday?”.',m:'Daylight sweeps up as the windows rise in. A pointer checks the inbox, the spreadsheet and the DMs, and each gets a green tick (click). It never opens the texts. On “missed”, Marcus’s row flashes red with a “Missed” tag (error buzz).',
+ b(r){const W=[[110,270,'mail','Inbox','3 new'],[990,270,'msg','Texts','2 unread'],[110,650,'sheet','Leads_final_v3.xlsx','Last edited 3 weeks ago'],[990,650,'chat','Social DMs','4 new']].map(([x,y,ic,ti,mt])=>{const e=E(r,'aw',`left:${x}px;top:${y}px;width:820px;height:340px`,`<div class="row awh">${I(ic,24,'#2d464d')}<span>${ti}</span><span class="sp"></span><span class="meta" style="font-weight:400">${mt}</span></div>`);e.k=E(e,"a","right:14px;top:3px;z-index:3",ck(52));return e});
+ const lr=(p,a,n,m,tm,b)=>E(p,'row lr','',`${a}<div class="sp" style="min-width:0"><b style="${b?'':'font-weight:500'}">${n}</b><div class="meta">${m}</div></div><span class="meta" style="font-size:16px">${tm}</span>`);
+ lr(W[0],av('SR',48,'#178f86'),'Sofia Ramirez','Quote for a new website?','9:02 AM',1);lr(W[0],av('N',48,'#9aaab0'),'Newsletter','This week’s deals inside','8:40 AM');lr(W[0],av('$',48,'#9aaab0'),'Invoice #2207','Payment received, thank you','8:15 AM');
+ const mh=lr(W[1],av('MH',48,'#d08a1c'),'Marcus Hill','Hi, can I get a quote this week?','9:12 AM',1);lr(W[1],av('?',48,'#9aaab0'),'(555) 014-2290','Is this the right number?','Sun');lr(W[1],av('JD',48,'#9aaab0'),'Jamie D.','See you then!','Sat');
+ const dot=E(mh,'','width:14px;height:14px;border-radius:50%;background:#1e6aa9;flex:none'),ms=E(mh,'chip','background:#fde6dc;color:#b3261e;font-weight:700;opacity:0;position:absolute;right:120px',`${I('x',18,'#b3261e',3)}Missed`);mh.style.position='relative';
+ E(W[2],'','padding:12px 16px','<table class="xs"><tr><th></th><th>Name</th><th>Phone</th><th>Notes</th></tr><tr><td>12</td><td>Priya Shah</td><td>555-0187</td><td>event sign-up, call??</td></tr><tr><td>13</td><td>T. Reed</td><td></td><td>from form?</td></tr><tr><td>14</td><td></td><td></td><td></td></tr></table>');
+ lr(W[3],av('LB',48,'#1e6aa9'),'Lena Brooks','Do you have openings Saturday?','10:31 AM',1);lr(W[3],av('AC',48,'#9aaab0'),'Ad comment','price?','Yesterday');lr(W[3],av('RK',48,'#9aaab0'),'Rae K.','Love this!','Mon');
+ const cu=E(r,'cur','',CUR),PTH=[[1500,1000],[560,470],[560,850],[1440,850],[1700,1000]],CL=[.95,1.55,2.15],WIN=[0,2,3];
+ return(t,d)=>{const x=P(t,d-.45,d,eio);W.forEach((e,i)=>{const p=P(t,.2+i*.12,.8+i*.12,eio);S(e,{opacity:cl(p*2)*(1-x),transform:`translateY(${(1-p)*140+x*-40}px) rotateX(${L(16,0,p)}deg)`})});
+ W.forEach((e,i)=>{const j=WIN.indexOf(i);if(j<0){e.k.style.opacity=0;return}pop(e.k,t-CL[j]-.08);e.querySelector('.awh .meta').style.opacity=1-P(t,CL[j],CL[j]+.1)});
+ const MV=[[.45,.85],[1.15,1.45],[1.75,2.05],[2.3,2.7]];let cx=PTH[0][0],cy=PTH[0][1];MV.forEach(([a,b],j)=>{const f=P(t,a,b,eio);cx=L(cx,PTH[j+1][0],f);cy=L(cy,PTH[j+1][1],f)});
+ const k=CL.reduce((m,c)=>m*click(t,c),1);S(cu,{opacity:P(t,.4,.6)*(1-P(t,2.4,2.7)),transform:`translate(${cx}px,${cy}px) scale(${k})`});
+ const m=t>2.6;mh.style.background=m?`rgba(240,83,45,${.1+.08*Math.sin(t*14)})`:'';mh.style.boxShadow=m?'inset 6px 0 #f0532d':'';pop(ms,t-2.6,'100% 50%');ms.style.opacity*=1;W[1].style.boxShadow=m?'0 50px 90px -40px rgba(0,25,35,.6),0 0 0 4px #f0532d':''}}},
+{t:'The missed lead',d:5,k:3.6,wf:t=>t<.7?'Mon 9:12 AM':['Tue','Wed','Thu'][Math.min(2,Math.floor((t-.7)/.4))]+(t<1.9?' · no reply':' 4:40 PM'),v:'Marcus’s text thread on a phone: “Hi, can I get a quote this week?”, Mon 9:12 AM, unread. At right: A MISSED LEAD / RARELY TRIES / TWICE. (the last word red). The time pill at top right counts Tue, Wed, Thu.',m:'The phone slides in. The days tick by in the time pill (clock ticks) and a “No reply yet” line counts 1, 2, 3 days. Marcus’s second text lands, “Never mind, went with another company.” (message pop), and a red LEAD LOST stamp slams over the phone (impact and shake). The lines at right rise in on the words.',
+ b(r){const ph=E(r,'phone','left:250px;top:230px;width:470px;height:810px'),sc=E(ph,'');E(sc,'notch');
+ E(sc,'a row','left:0;right:0;top:64px;height:96px;padding:0 24px;gap:14px;border-bottom:1px solid #edf2f4',`${av('MH',58,'#d08a1c')}<div><b style="font-size:24px;display:block">Marcus Hill</b><span class="meta">Mobile</span></div>`);
+ const ch=E(sc,'a','left:20px;right:20px;top:190px;display:flex;flex-direction:column;gap:12px');E(ch,'meta','align-self:center;font-size:16px','Mon 9:12 AM');
+ E(ch,'bub them','','Hi, can I get a quote this week?');const nr=E(ch,'meta','font-size:17px;color:#b3261e;font-weight:600;margin:4px 0 0 6px'),dl=E(ch,'meta','align-self:center;font-size:16px;margin-top:20px','Thu 4:40 PM'),m2=E(ch,'bub them','','Never mind, went with another company.');
+ const stp=E(r,'stamp','left:240px;top:800px','Lead lost');
+ const T=[['A missed lead','#235656',110],['rarely tries','#235656',110],['twice.','#f0532d',170]].map((x,i)=>E(r,'tip',`left:860px;top:${[320,450,580][i]}px;color:${x[1]};font-size:${x[2]}px;line-height:1`,x[0]));
+ return(t,d)=>{const x=P(t,d-.4,d,eio),p=P(t,0,.6,eio);S(ph,{opacity:cl(p*2)*(1-x),transform:`translateX(${(1-p)*-200}px) rotateY(${(1-p)*12}deg)`});
+ const n=Math.min(3,Math.max(0,Math.floor((t-.7)/.4)+1));nr.textContent=n?`No reply yet · ${n} day${n>1?'s':''}`:'Unread';show(dl,t>1.95);show(m2,t>1.95);pop(m2,t-1.95,'0 100%');
+ const q=P(t,2.6,2.85,bk);S(stp,{opacity:cl((t-2.6)/.06)*(1-x),transform:`rotate(-12deg) scale(${L(2.2,1,q)})`});
+ T.forEach((e,i)=>{const a=[.45,1,1.6][i];rise(e,t-a,50);e.style.opacity*=1-x})}}},
+{t:'Our Business Solution system',d:8.1,k:7.2,v:'The sheet’s design. Left: four dark-grey icon tiles (Emails, Texts, Spreadsheets, Messages). Aqua arrows run from each into one clean card, “All leads”, on an Ice Blue panel. Across the top the words EMAILS. TEXTS. SPREADSHEETS. MESSAGES. build, then become OUR BUSINESS SOLUTION SYSTEM. in Primary Blue. A Deep Teal bar at the bottom: “Bring your scattered leads into one place.”',m:'Each tile pops on its word, its aqua arrow draws with a travelling dot (swoosh), and that lead drops into the card (pop). On “our Business Solution system” the four words fold away, OUR BUSINESS SOLUTION SYSTEM. lands (chime), the card gets a teal ring and “4 sources · 1 list”, and the bar slides up.',
+ b(r){const B=BEAT,src=[['mail','Emails','Sofia Ramirez','Email'],['msg','Texts','Marcus Hill','Text'],['sheet','Spreadsheets','Priya Shah','Spreadsheet'],['chat','Messages','Lena Brooks','Social DM']];
+ const wl=E(r,'a row','left:110px;top:168px;gap:26px;font:66px/1 var(--f-d);color:#3a4449;white-space:nowrap'),ws=src.map(s=>E(wl,'','',s[1]+'.')),one=E(r,'a','left:110px;top:160px;font:92px/1 var(--f-d);color:#1e6aa9;white-space:nowrap;transform-origin:0 50%','Our Business Solution system.');
+ const pn=E(r,'a','left:700px;top:290px;width:1110px;height:650px;border-radius:40px;background:#d4eeed'),ds=E(r,'dash','left:760px;top:330px;width:990px;height:570px');
+ E(ds,'a row','left:0;right:0;top:0;height:110px;padding:0 28px;gap:16px',`<div style="width:56px;height:56px;border-radius:50%;background:#fff url(img/logo.png) center/50px no-repeat;box-shadow:0 0 0 2px #d4eeed;flex:none"></div><div class="sp"><b style="font:700 30px/1.2 var(--f-u);display:block">All leads</b><span class="meta">Global Marketing Group Solution for Business</span></div>`);
+ const cnt=E(ds.firstChild,'chip','background:#d4eeed;color:#235656;font-weight:600','0 leads');
+ const rows=src.map((s,i)=>E(ds,'a row drow',`left:0;right:0;top:${110+i*96}px`,`${av(LEADS[i][0],52,LEADS[i][2])}<b class="sp" style="font-weight:600">${s[2]}</b><span class="chip" style="background:#f1f5f7;color:${SRCC[s[3]]}">${I(s[0],20,SRCC[s[3]])}${s[3]}</span><span class="chip">New</span>`));
+ const tag=E(ds,'a row','left:28px;right:28px;bottom:14px;height:56px;justify-content:center;gap:12px;font:600 24px/1 var(--f-u);color:#235656',`${ck(36)}4 sources · 1 list · 0 missed`);
+ const tiles=src.map((s,i)=>{const y=300+i*165;const e=E(r,'dk',`left:200px;top:${y}px`,I(s[0],56,'#d9e4e6',1.8));e.l=E(r,'dkl',`left:200px;top:${y+122}px`,s[1]);return e});
+ const sv=E(r,'a','left:0;top:0;z-index:3',`<svg width="1920" height="1080" fill="none">${src.map((s,i)=>{const y0=356+i*165,y1=330+110+i*96+48;return `<path pathLength="1" stroke-dasharray="1" stroke="#36bbb2" stroke-width="6" stroke-linecap="round" d="M330 ${y0}C560 ${y0} 560 ${y1} 752 ${y1}"/><path d="M738 ${y1-12}l16 12-16 12" stroke="#36bbb2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle r="12" fill="#36bbb2" stroke="#fff" stroke-width="4"/>`}).join('')}</svg>`);
+ const ln=[...sv.querySelectorAll('path:not([d*="l16"])')],hd=[...sv.querySelectorAll('path[d*="l16"]')],dt=[...sv.querySelectorAll('circle')];
+ const bar=E(r,'bar','','Bring your scattered leads into one place.');
+ return(t,d)=>{const x=P(t,d-.4,d,eio),O=B[4],f=P(t,O-.1,O+.25,eio);
+ const pp=P(t,0,.6,eio);S(pn,{opacity:pp*(1-x),transform:`scale(${L(.92,1,pp)})`});S(ds,{opacity:pp*(1-x),transform:`translateY(${(1-pp)*80}px)`,boxShadow:t>O?`0 60px 100px -40px rgba(0,30,40,.55),0 0 0 ${4*P(t,O,O+.3)}px #36bbb2`:''});
+ ws.forEach((w,i)=>{const q=P(t,B[i]-.05,B[i]+.25,bk);S(w,{opacity:cl((t-B[i]+.05)/.08),transform:`scale(${L(1.4,1,q)})`,display:'inline-block'})});S(wl,{opacity:(1-f)*(1-x),transform:`translateY(${f*-30}px)`});
+ const q=P(t,O,O+.35,bk);S(one,{opacity:cl((t-O)/.08)*(1-x),transform:`scale(${L(1.5,1,q)})`});
+ tiles.forEach((e,i)=>{pop(e,t-B[i]);e.style.opacity*=1-x;S(e.l,{opacity:P(t,B[i],B[i]+.3)*(1-x)})});
+ let n=0;ln.forEach((l,i)=>{const a=P(t,B[i]+.1,B[i]+.65,eio);l.style.strokeDashoffset=1-a;l.style.opacity=hd[i].style.opacity=(t>B[i]+.1?1:0)*(1-x);hd[i].style.opacity*=P(t,B[i]+.55,B[i]+.65);
+  const pt=l.getPointAtLength(l.getTotalLength()*a);dt[i].setAttribute('cx',pt.x);dt[i].setAttribute('cy',pt.y);dt[i].style.opacity=(a>0&&a<1?1:0)*(1-x);
+  slide(rows[i],t-B[i]-.6,-40);if(t>B[i]+.6)n++});
+ cnt.textContent=n+(n===1?' lead':' leads');rise(tag,t-O-.3,20);S(bar,{opacity:P(t,O+.5,O+.9)*(1-x),transform:`translateY(${(1-P(t,O+.5,O+.9,eio))*90}px)`})}}},
+{t:'Every contact',d:6.4,k:5.4,w:'Mon 9:30 AM',v:'Our Business Solution system (labelled Global Marketing Group Solution for Business), Contacts. A list of six leads, each with where they came from: Email, Text, Spreadsheet, Social DM, Website form, Phone call. Status and Next step are still empty.',m:'The window rises in. The rows slide in one after another (soft pops), the Source column lights up on “no matter where they found you”, and a “6 leads · 1 list” alert slides in (ding).',
+ b(r){const c=crmList(r),n=toast(r,'left:1330px;top:930px','user','#178f86','6 leads · 1 list','From 6 different places');
+ return(t,d)=>{const p=P(t,0,.8,eio);S(c.w,{opacity:cl(p*2),transform:`translateY(${(1-p)*200}px) rotateX(${L(14,0,p)}deg) scale(${L(.9,1,p)})`});
+ c.rows.forEach((e,i)=>slide(e,t-.6-i*.22,-40));c.cols[0].style.opacity=P(t,3.4,3.7)*(1-P(t,5.4,5.7));pop(n,t-4.3);out(n,t,d)}}},
+{t:'Status and next step',d:5.2,k:4.2,w:'Mon 9:30 AM',v:'The same list, held still. Each row now gets a Status chip (New, Contacted, Quote sent, Booked) and a Next step with a date. The two due today are in orange.',m:'The Status column lights up and the chips pop down the list (pops). Then the Next step column lights up and each next step types in (typing keys).',
+ b(r){const c=crmList(r);c.rows.forEach(e=>{fillStatus(e);fillNext(e)});
+ return(t,d)=>{c.cols[1].style.opacity=P(t,.3,.6)*(1-P(t,1.6,1.9));c.cols[2].style.opacity=P(t,1.6,1.9)*(1-P(t,3.8,4.1));
+ c.rows.forEach((e,i)=>{pop(e.st.chip,t-.55-i*.14,'0 50%');e.nx.style.opacity=P(t,1.75+i*.16,1.85+i*.16);typeT(e.nx.tx,t,1.75+i*.16,2.15+i*.16)})}}},
+{t:'Who to call first',d:5,k:3.7,w:'Mon 9:30 AM',v:'The pointer clicks Sort and picks “Next step due”. The rows reorder, and Marcus Hill, the text lead, rises to the top with a “Call first” flag. The pointer clicks his Call button.',m:'Click, the rows glide into their new order (swish), Marcus’s row gets an orange ring and flag (ding), click on Call, then a “Calling Marcus Hill” alert (chime). The window then leaves.',
+ b(r){const c=crmList(r);c.rows.forEach(e=>{fillStatus(e);fillNext(e)});const sl=c.sf.lastChild,mh=c.rows[1];
+ const fl=E(mh.firstChild,'chip','background:#ffedd5;color:#c2410c;font-weight:700;height:32px;font-size:16px;opacity:0',`${I('flag',16,'#c2410c',2.5)}Call first`);
+ const n=toast(r,'left:1330px;top:930px','phone','#23885a','Calling Marcus Hill…','Text lead · caught the same morning'),cu=E(r,'cur','',CUR);
+ return(t,d)=>{const x=P(t,d-.45,d,eio);sl.textContent=t>1.05?'Sort: Next step due':'Sort: Newest';c.sf.style.boxShadow=t>.9&&t<1.6?'0 0 0 3px #1e6aa9':'';
+ const s=P(t,1.2,1.9,eio);c.rows.forEach((e,i)=>{const y=L(i,e.d[7],s)*92;e.style.top=54+y+'px';e.style.zIndex=i===1?3:1});
+ const hi=t>2.15;mh.style.background=hi?'#fff7ed':'#fff';mh.style.boxShadow=hi?`inset 0 0 0 ${3*P(t,2.15,2.4)}px #f59e0b`:'';pop(fl,t-2.2,'0 50%');
+ const a=P(t,.3,.9,eio),b=P(t,2.4,3.0,eio);let X=L(1600,1330,a),Y=L(760,300,a);X=L(X,1690,b);Y=L(Y,390,b);S(cu,{opacity:P(t,.2,.4)*(1-x),transform:`translate(${X}px,${Y}px) scale(${click(t,1.05)*click(t,3.15)})`});
+ mh.call.style.background=t>3.2?'#1b6e48':'#23885a';mh.call.lastChild.textContent=t>3.2?'Calling…':'Call';
+ pop(n,t-3.35);n.style.opacity*=1-x;S(c.w,{opacity:1-x,transform:`translateY(${-x*60}px) scale(${L(1,.96,x)})`})}}},
+{t:'Quick tip',d:7.4,k:6.3,v:'A Quick tip label over GIVE EVERY / NEW LEAD A / NEXT STEP / ON DAY ONE., with “No next step means no follow-up.” under it. Right: a new lead card for Dana Nguyen (Website form, just now) with a Next step field marked Required, then filled with “Call Dana” due Today 3:00 PM.',m:'The label pops, the lines rise one by one and a marker sweeps “next step”. The card rises with its empty field outlined in red, then the next step and due time type in (typing keys), the outline turns green and “Next step set” ticks in (chime).',
+ b(r){const q=E(r,'a','left:130px;top:190px;height:64px;padding:0 26px;border-radius:32px;background:#36bbb2;color:#06262a;font:38px/66px var(--f-d)','Quick tip');
+ const T=[['Give every','#235656'],['new lead a','#235656'],['<span class="mk">next step</span>','#1e6aa9'],['on day one.','#1e6aa9']].map((x,i)=>E(r,'tip',`top:${290+i*118}px;color:${x[1]};font-size:112px;line-height:1`,x[0])),sub=E(r,'a','left:134px;top:780px;width:900px;font:42px/1.3 var(--f-b);color:#41565e','No next step means no follow-up.');
+ const c=E(r,'tcard','left:1150px;top:270px;width:660px;height:600px',`<div class="row" style="gap:20px">${av('DN',80,'#178f86')}<div class="sp"><div style="font:700 32px/1.2 var(--f-u)">Dana Nguyen</div><div class="meta" style="font-size:20px">Website form · just now</div></div><span class="chip">New lead</span></div><div class="meta" style="margin-top:34px;font-size:19px">Next step</div>`);
+ const f1=E(c,'row ff','',`${I('flag',26,'#c2410c')}<span class="v"></span>`),rq=E(c,'meta','color:#b3261e;font-size:17px;margin-top:6px;font-weight:600','Required for every new lead');E(c,'meta','margin-top:18px;font-size:19px','Due');
+ const f2=E(c,'row ff','',`${I('clock',26,'#5b7680')}<span class="v"></span>`),ok=E(c,'row chip','margin-top:28px;background:#e2f4ea;color:#14603d;font-size:21px;height:44px',`${I('check',22,'#14603d',3)}Next step set`);
+ const v1=f1.querySelector('.v'),v2=f2.querySelector('.v');v1.v='Call Dana about her website';v2.v='Today · 3:00 PM';
+ return(t,d)=>{const x=P(t,d-.4,d,eio);pop(q,t-.1,'0 50%');q.style.opacity*=1-x;T.forEach((e,n)=>{rise(e,t-.3-n*.35,50);e.style.opacity*=1-x});T[2].querySelector('.mk').style.backgroundSize=`${P(t,2.4,2.9,eio)*100}% 44%`;S(sub,{opacity:P(t,4.3,4.8)*(1-x)});
+ const p=P(t,.5,1.3,eio);S(c,{opacity:cl(p*2)*(1-x),transform:`translateY(${(1-p)*200}px) rotateY(${-6*(1-p)}deg)`});
+ typeT(v1,t,2.6,3.4);typeT(v2,t,3.5,3.9);const done=t>4.1;f1.style.borderColor=t<2.6?'#f0532d':done?'#23885a':'#1e6aa9';f2.style.borderColor=done?'#23885a':'#d3dfe4';rq.style.opacity=t<2.6?1:0;rise(ok,t-4.1,20)}}},
+{t:'One list. Every lead. Nothing missed.',d:9,k:8.6,v:'ONE LIST. / EVERY LEAD. / NOTHING MISSED. in big red letters at left. Large GMG logo and name at right, then Leave it to GMG! and Follow for more tips.',m:'Each red line slams in on its words with an impact hit and a short screen shake. The logo pops with a ring pulse, and the sign-off pops as it is spoken (chime).',
+ b(r){const W=['One list.','Every lead.','Nothing missed.'].map((x,i)=>E(r,'tip red',`top:${270+i*200}px;font-size:${i<2?184:140}px;line-height:1;transform-origin:0 50%`,x));
+ const lr=E(r,'a','left:1260px;top:180px;width:460px;height:460px;border-radius:50%','<img src="img/logo.png" alt="" style="width:460px;height:460px;object-fit:contain;filter:drop-shadow(0 26px 34px rgba(20,60,70,.35))">'),nm=E(r,'a','left:1090px;width:800px;top:680px;text-align:center;font:62px/1 var(--f-d);color:#235656;white-space:nowrap','Global Marketing Group'),so=E(r,'a','left:1090px;width:800px;top:770px;text-align:center;font:58px/1 var(--f-d);color:#1e6aa9','Leave it to GMG!'),fo=E(r,'a','left:1090px;width:800px;top:856px;text-align:center;font:34px/1 var(--f-b);color:#41565e','Follow for more tips');
+ return t=>{W.forEach((e,i)=>{const h=HITS[i],q=P(t,h-.08,h+.22,bk);S(e,{opacity:cl((t-h+.08)/.06),transform:`scale(${L(1.6,1,q)})`})});
+ const pu=P(t,SO,SO+.8);S(lr,{opacity:P(t,4.3,4.7),transform:`scale(${P(t,4.3,4.8,bk)})`,boxShadow:`0 0 0 ${pu*70}px rgba(54,187,178,${.3*(1-pu)})`});S(nm,{opacity:P(t,4.7,5.1)});pop(so,t-SO);S(fo,{opacity:P(t,SO+.6,SO+1)})}}}];
+// beats from the VO 13 cut (timing.json, rel): shot 4 words, the last shot's red lines and sign-off
+const BEAT=[.5,1.77,2.84,3.86,4.89],HITS=[.9,1.9,2.94],SO=5.6;
+const VO=['Are your leads scattered across emails, texts, spreadsheets, and messages?','When leads live in four places, someone always gets missed.','And a missed lead rarely tries twice.','Emails. Texts. Spreadsheets. Messages. Bring them all into our Business Solution system.','Our Business Solution system puts every contact in one list, no matter where they found you.','Each one shows a status, and a next step.','So you always know who to call first.','Quick tip: give every new lead a next step on the day it comes in. No next step means no follow-up.','One list. Every lead. Nothing missed. Leave it to GMG!'];
+let acc=0;SC.forEach((s,i)=>{s.a=acc;acc+=s.d;s.vo=VO[i]});const TOTAL=acc;
+const LAB=[null,[0,'4 places to check'],[0,'One missed text'],null,[1,'Every contact'],[2,'Status + next step'],[3,'Who to call first'],null,null],DAY=1,LAST=SC.length-1;
+// ---- sound effects: [shot, time in shot, effect]; the MP4 render mixes the same list ----
+const SFX0=[[0,.1,'whoosh'],[0,.15,'hit'],[0,1.45,'pop'],[0,2.25,'pop'],[0,2.95,'pop'],[0,3.5,'pop'],
+ [1,0,'whoosh'],[1,.95,'click'],[1,1.55,'click'],[1,2.15,'click'],[1,2.6,'error'],
+ [2,0,'swish'],[2,.7,'tick'],[2,1.1,'tick'],[2,1.5,'tick'],[2,1.95,'pop'],[2,2.6,'hit'],
+ [3,0,'whoosh'],...BEAT.slice(0,4).flatMap(b=>[[3,b,'pop'],[3,b+.15,'send']]),[3,BEAT[4],'chime'],[3,BEAT[4]+.5,'swish'],
+ [4,0,'whoosh'],[4,.6,'pop'],[4,1.04,'pop'],[4,1.48,'pop'],[4,4.3,'ding'],
+ [5,.55,'pop'],[5,1.75,'keys'],[5,2.4,'keys'],
+ [6,1.05,'click'],[6,1.2,'swish'],[6,2.2,'ding'],[6,3.15,'click'],[6,3.35,'chime'],[6,4.6,'whoosh'],
+ [7,0,'whoosh'],[7,.1,'pop'],[7,2.6,'keys'],[7,3.5,'keys'],[7,4.1,'chime'],
+ [8,0,'whoosh'],[8,HITS[0],'hit'],[8,HITS[1],'hit'],[8,HITS[2],'hit'],[8,4.3,'swish'],[8,SO,'chime']];
+const SFX=SFX0.map(([i,x,k])=>[SC[i].a+x,k,i]).sort((a,b)=>a[0]-b[0]);
+const SFXNAME={whoosh:'Whoosh (scene change)',swish:'Light swish',send:'Swoosh',pop:'Pop',tick:'Clock tick',keys:'Typing keys',ding:'Ding',chime:'Success chime',click:'Mouse click',error:'Error buzz',hit:'Impact hit'};
+const SHAKE=[SC[2].a+2.6,...HITS.map(h=>SC[LAST].a+h)];
+function make(st,only){
+ E(st,'night');const day=E(st,'day');
+ const sc=SC.map((s,i)=>{if(only!=null&&only!==i)return null;const r=E(st,'scn');return{r,u:s.b(r)}});
+ const lab=E(st,'lab'),when=E(st,'when');E(st,'chrome','','<img src="img/logo.png" alt=""><div><b>GLOBAL MARKETING GROUP</b><span>Your partner in Excellence</span></div>');let li=-1;
+ return T=>{let i=SC.findIndex(s=>T<s.a+s.d);if(i<0)i=LAST;const s=SC[i],t=T-s.a,dp=P(T-SC[DAY].a,-.1,1,eio);
+  S(day,{clipPath:`circle(${dp*150}% at 50% 115%)`});
+  sc.forEach((x,j)=>{if(x)x.r.style.display=j===i?'block':'none'});if(sc[i]){sc[i].u(t,s.d);const k=SHAKE.reduce((a,h)=>a+(T>=h?Math.exp(-(T-h)*14):0),0);sc[i].r.style.transform=k>.01?`translate(${Math.sin(T*90)*14*k}px,${Math.cos(T*77)*10*k}px)`:''}
+  if(i!==li){li=i;lab.innerHTML=LAB[i]?(LAB[i][0]?`<div class="num">${LAB[i][0]}</div>`:'')+`<div class="tt">${LAB[i][1]}</div>`:''}
+  const wt=s.wf?s.wf(t):(s.w||'');if(when.textContent!==wt)when.textContent=wt;
+  S(lab,{color:dp>.6?'#235656':'#fff',opacity:P(t,.1,.45)*(1-P(t,s.d-.2,s.d)),transform:`translateX(${(1-P(t,.1,.45))*-40}px)`});
+  S(when,{background:dp>.6?'#235656':'#36bbb2',color:dp>.6?'#fff':'#06262a',opacity:wt?1:0,transform:`scale(${L(.85,1,P(t,0,.35,bk))})`})}}
+const fit=vp=>vp.firstElementChild.style.transform=`scale(${vp.clientWidth/1920})`;
+const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target))),$=id=>document.getElementById(id),up=make($('mst'));ro.observe($('mvp'));fit($('mvp'));
+let T=SC[3].a+SC[3].k,playing=false,fresh=true,last=null;const scrub=$('scrub'),play=$('play');scrub.max=TOTAL;
+// ---- WebAudio synths for the effects ----
+let ac=null,bus=null;
+function actx(){if(!ac){ac=new AudioContext();const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=4;bus=ac.createGain();bus.gain.value=.85;bus.connect(c).connect(ac.destination)}return ac}
+function noise(len){const b=ac.createBuffer(1,Math.ceil(ac.sampleRate*len),ac.sampleRate),d=b.getChannelData(0);let s=7;for(let j=0;j<d.length;j++){s=(s*16807)%2147483647;d[j]=s/1073741823.5-1}const n=ac.createBufferSource();n.buffer=b;return n}
+function env(g,n,a,peak,dec){g.gain.setValueAtTime(0.0001,n);g.gain.exponentialRampToValueAtTime(peak,n+a);g.gain.exponentialRampToValueAtTime(0.0001,n+a+dec)}
+function tone(n,f,type,peak,a,dec,f2){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+a+dec);env(g,n,a,peak,dec);o.connect(g).connect(bus);o.start(n);o.stop(n+a+dec+.05)}
+function nz(n,len,type,f,f2,q,peak,a){const s=noise(len),fl=ac.createBiquadFilter(),g=ac.createGain();fl.type=type;fl.Q.value=q;fl.frequency.setValueAtTime(f,n);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,n+len);env(g,n,a,peak,len-a);s.connect(fl).connect(g).connect(bus);s.start(n)}
+const FX={
+ whoosh:n=>nz(n,.55,'bandpass',300,2600,1.1,.5,.22),swish:n=>nz(n,.3,'bandpass',900,3800,1.4,.28,.1),
+ send:n=>{tone(n,520,'sine',.18,.01,.14,1500);nz(n,.16,'highpass',2500,6000,.7,.08,.02)},
+ pop:n=>{tone(n,880,'sine',.22,.005,.09);tone(n+.075,1320,'sine',.2,.005,.16)},
+ tick:n=>{nz(n,.03,'highpass',3500,0,.7,.35,.002);tone(n,2600,'square',.04,.002,.025)},
+ keys:n=>{[0,.09,.16,.27,.35,.43,.55,.62].forEach((x,j)=>nz(n+x,.035,'bandpass',2200+(j%3)*600,0,2,.16,.003))},
+ ding:n=>{tone(n,1568,'sine',.16,.005,.55);tone(n,2349,'sine',.06,.005,.4)},
+ chime:n=>{[1047,1319,1568].forEach((f,j)=>tone(n+j*.075,f,'sine',.13,.005,.5))},
+ click:n=>{nz(n,.05,'bandpass',3200,0,.9,.5,.002);tone(n,1900,'sine',.18,.002,.035,900)},
+ error:n=>{[0,.12].forEach(x=>tone(n+x,190,'square',.07,.005,.09))},
+ hit:n=>{tone(n,130,'sine',.75,.004,.45,42);nz(n,.25,'lowpass',1400,200,.7,.35,.003)}};
+function fire(k){if(!$('sfx').checked)return;try{actx();FX[k](ac.currentTime+.01)}catch(e){}}
+// ---- voice options ----
+const VOX=[['heart','A','Heart','US female','Warm and friendly, the voice used on the last videos'],['bella','B','Bella','US female','Bright and upbeat'],['sarah','C','Sarah','US female','Calm, clear and businesslike'],['puck','D','Puck','US male','Lively and quick'],['michael','E','Michael','US male','Steady, deeper and confident'],['emma','F','Emma','UK female','Polished British accent']];
+const vsel=$('voice');vsel.innerHTML=VOX.map(v=>`<option value="${v[0]}">${v[1]} · ${v[2]}, ${v[3]}</option>`).join('');
+VOX.forEach(v=>{const tr=E($('vtab'),'','',`<td>${v[1]}</td><td>${v[2]}, ${v[3]}</td><td>${v[4]}</td><td><button type="button">Play from start</button></td>`,'tr');tr.querySelector('button').onclick=()=>{vsel.value=v[0];vsel.onchange();seek(0);start();$('mvp').scrollIntoView({block:'center'})}});
+const src=()=>`audio/vo13${$('mus').checked?'m':''}_${vsel.value}.mp3`;
+let au=new Audio(src()),sound=false;au.preload='auto';
+vsel.onchange=$('mus').onchange=()=>{const was=playing;if(was)stop();au.pause();au=new Audio(src());au.preload='auto';try{au.currentTime=T}catch(e){}if(was)start()};
+function lbl(){play.textContent=playing?'Pause':'Play with voice'}
+function render(x){up(x);scrub.value=x;$('tout').textContent=`${x.toFixed(1)} / ${TOTAL.toFixed(1)} s`}
+function seek(x){fresh=false;T=x;try{au.currentTime=x}catch(e){}render(x)}
+function start(){if(fresh||T>TOTAL-.2)seek(0);playing=true;lbl();try{actx().resume()}catch(e){}sound=true;try{au.currentTime=T}catch(e){}au.play().catch(()=>{sound=false})}
+function stop(){playing=false;au.pause();lbl()}
+play.onclick=()=>playing?stop():start();scrub.oninput=()=>seek(+scrub.value);
+function loop(ts){if(playing){const p=T;T=sound&&!au.paused?au.currentTime:T+(last?Math.min(.1,(ts-last)/1000):0);SFX.forEach(c=>{if(p<c[0]&&T>=c[0]&&T-c[0]<.25)fire(c[1])});if(T>=TOTAL-.05){T=TOTAL-.05;stop()}render(T)}last=ts;requestAnimationFrame(loop)}
+render(T);$('len').textContent=`${TOTAL.toFixed(1)} seconds, ${SC.length} shots`;
+SC.forEach((s,i)=>{const c=E($('cards'),'card'),vp=E(c,'vp','width:100%','','button');vp.type='button';vp.setAttribute('aria-label','Play from shot '+(i+1));const st=E(vp,'st');make(st,i)(s.a+s.k);ro.observe(vp);fit(vp);
+ vp.onclick=()=>{seek(s.a+.01);start();$('mvp').scrollIntoView({block:'center'})};
+ E(c,'','',`<div class="ch"><h3>${i+1}. ${s.t}</h3><span>${s.a.toFixed(1)}–${(s.a+s.d).toFixed(1)} s</span></div><dl><dt>Visual</dt><dd>${s.v}</dd><dt>Motion and sound</dt><dd>${s.m}</dd><dt>Voice-over</dt><dd>${s.vo}</dd></dl>`);E($('script'),'','',s.vo,'li')});
+const ON={whoosh:'Scene change',swish:'Panel or view change',send:'Arrow flows into the system',pop:'A card, row or message arrives',tick:'Days pass with no reply',keys:'Text types in',ding:'Highlight or alert',chime:'Done / in one place',click:'Pointer clicks',error:'Missed lead',hit:'Big word or stamp lands'};
+SFX.forEach(([x,k,i])=>E($('sfxtab'),'','',`<td>${x.toFixed(2)} s</td><td>${i+1}. ${SC[i].t}</td><td>${SFXNAME[k]}</td><td>${ON[k]}</td>`,'tr'));
+if(location.hash.startsWith('#render')){ro.disconnect();const st=$('mst');document.body.appendChild(st);[...document.body.children].forEach(c=>{if(c!==st&&c.tagName!=='SCRIPT')c.style.display='none'});S(st,{transform:'none',position:'fixed'});window.TOTAL=TOTAL;window.SFX=SFX;window.SO=SO;window.renderAt=x=>{T=x;render(x)};const at=location.hash.split('@')[1];if(at)setTimeout(()=>window.renderAt(+at),300)}
+else requestAnimationFrame(loop);
+</script>
+</body>
+</html>

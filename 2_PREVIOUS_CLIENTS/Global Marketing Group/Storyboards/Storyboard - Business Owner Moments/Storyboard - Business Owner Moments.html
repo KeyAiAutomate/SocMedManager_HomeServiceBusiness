@@ -1,0 +1,198 @@
+<title>Business Owner Moments Storyboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:"Norwester";src:url(fonts/norwester.otf);font-display:swap}
+@font-face{font-family:"Glacial Indifference";src:url(fonts/GlacialIndifference-Regular.otf);font-display:swap}
+/* Layout: wide 16:9 animatic, spec list, two-column shot grid, script, open points. */
+:root{--bg:#f1f6f6;--panel:#fff;--ink:#12292b;--muted:#4f6b6f;--line:#d0e1e1;--accent:#1e6aa9;
+--f-d:"Norwester",Impact,sans-serif;--f-b:"Glacial Indifference","Segoe UI",sans-serif;--f-u:"Inter","Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1719;--panel:#122326;--ink:#e3f0ef;--muted:#9ab6b8;--line:#22393c;--accent:#6fb0e6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1719;--panel:#122326;--ink:#e3f0ef;--muted:#9ab6b8;--line:#22393c;--accent:#6fb0e6;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 var(--f-b);margin:0}
+.page{max-width:1240px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page h1,.page h2,.page h3{font-family:var(--f-d);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+.page h1{font-size:clamp(32px,5vw,52px)}.page h2{font-size:30px;margin:56px 0 18px}.page h3{font-size:22px}
+.lead{color:var(--muted);max-width:65ch;margin:12px 0 24px;font-size:19px}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;margin:24px 0 0}.spec dt{color:var(--muted)}.spec dd{margin:0}
+.vp{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#0d2a30;display:block;border:0;padding:0}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.ctl input{flex:1;min-width:120px;accent-color:var(--accent)}
+.pb{font:16px var(--f-b);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 18px}.pb,.card .vp{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+output{font-variant-numeric:tabular-nums;font-size:15px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}.card{min-width:0}
+.ch{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:14px 0 8px}.ch span{color:var(--muted);font-size:15px;white-space:nowrap}
+.card dl{margin:0;font-size:16px}.card dt{color:var(--accent);margin-top:8px;font-size:15px}.card dd{margin:0}
+.script{max-width:65ch;margin:0;padding-left:1.6em;font-size:19px}.notes{max-width:70ch;padding-left:1.2em}.notes li,.script li{margin-bottom:8px}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+/* 1920x1080 stage */
+.st{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;font:400 26px/1.3 var(--f-u);color:#18313a;text-align:left}
+.st canvas,.bgd{position:absolute;inset:0;width:1920px;height:1080px}
+.a{position:absolute}
+.brand{position:absolute;left:60px;top:40px;height:88px;background:#fff;border-radius:44px;box-shadow:0 14px 34px -16px rgba(0,30,40,.6);display:flex;align-items:center;gap:14px;padding:0 32px 0 8px}
+.brand img{width:76px;height:76px;object-fit:contain}.brand b{display:block;font:400 30px/1 var(--f-d);color:#235656}.brand span{display:block;font:20px/1.2 var(--f-b);color:#4f6b6f;margin-top:4px}
+.num{position:absolute;left:60px;top:190px;width:190px;height:220px;border-radius:30px;font:190px/236px var(--f-d);text-align:center}
+.big{position:absolute;left:278px;top:206px;font:80px/1.15 var(--f-d);white-space:nowrap}
+.big div{transform-origin:0 100%}
+.mk{background-image:linear-gradient(var(--mk),var(--mk));background-repeat:no-repeat;background-position:0 90%}
+.panel{position:absolute;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 60px 100px -36px rgba(0,20,30,.75)}
+.toast{position:absolute;left:60px;width:690px;height:124px;border-radius:26px;background:#fff;display:flex;align-items:center;gap:22px;padding:0 28px;box-shadow:0 34px 60px -24px rgba(0,20,30,.75)}
+.toast b{display:block;font-size:30px}.toast span{font-size:25px;color:#4f6b6f}.toast em{font-style:normal;margin-left:auto;color:#5b7680;font-size:22px;white-space:nowrap;align-self:flex-start;margin-top:26px}
+.ic{width:72px;height:72px;border-radius:20px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font:700 38px var(--f-u)}
+.sh{display:grid;grid-template-columns:48px 170px 190px 1fr;font-size:22px}.sh>div{border-right:1px solid #d5e0e3;border-bottom:1px solid #d5e0e3;height:54px;line-height:54px;padding:0 14px;white-space:nowrap;overflow:hidden}
+.sh .h{background:#e9f0f2;font-weight:600}.st .lay{position:absolute;left:0;top:0;width:1672px;height:941px;transform-origin:0 0}.st .lay img{position:absolute;left:0;top:0;width:1672px;height:941px;max-width:none}.pf{width:78px;height:78px;border-radius:50%;background-size:170%;background-position:52% 30%;flex:none}.pcard{position:absolute;border-radius:22px;border:7px solid #fff;background-repeat:no-repeat;background-origin:border-box;box-shadow:0 34px 60px -24px rgba(0,25,35,.75)}.pcard b{position:absolute;left:-18px;top:-22px;width:84px;height:92px;border-radius:20px;color:#fff;font:400 76px/100px var(--f-d);text-align:center;box-shadow:0 14px 24px -10px rgba(0,20,30,.7)}.pcard.sel{border-color:#36bbb2;box-shadow:0 0 0 8px rgba(54,187,178,.5)}.cb{width:64px;height:64px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font:700 30px var(--f-u)}
+.sh .yel{background:#ffe27a;color:#4a3a05;font-weight:600}.chipx{position:absolute;height:60px;line-height:60px;padding:0 28px;border-radius:30px;font-weight:600;white-space:nowrap}.sheet{width:100%;border-radius:10px;display:block}
+.sh .red{background:#fde3dc;color:#b3330f;font-weight:600}
+.stamp{position:absolute;font:62px/1 var(--f-d);border:8px solid;border-radius:16px;padding:16px 26px 10px;white-space:nowrap;background:rgba(255,255,255,.92)}
+.evn{position:absolute;border-radius:14px;padding:14px 20px;color:#fff;font-size:25px;box-shadow:0 18px 34px -14px rgba(0,20,30,.6)}.evn b{display:block;font-size:30px}
+.tile{position:absolute;width:210px;height:250px;border-radius:32px;font:190px/268px var(--f-d);text-align:center;box-shadow:0 40px 70px -26px rgba(0,30,40,.6)}
+</style>
+<div class="page">
+<h1>Which of these business owner moments is you?</h1>
+<p class="lead">A short, funny skit for Saturday. One owner lives through three moments every owner knows, then finally relaxes. Viewers comment their number. This version uses your realistic photos in every shot.</p>
+<div class="vp" id="mvp"><div class="st" id="mst"></div></div>
+<div class="ctl"><button class="pb" id="play" type="button">Play with voice</button><label for="voice">Voice</label><select class="pb" id="voice"><option value="af_heart">A Heart, US female</option><option value="af_bella">B Bella, US female</option><option value="af_sarah">C Sarah, US female</option><option value="am_puck">D Puck, US male</option><option value="am_michael">E Michael, US male</option><option value="bf_emma">F Emma, UK female</option></select><input id="scrub" aria-label="Timeline" type="range" min="0" step="0.05" value="0"><output id="tout"></output></div>
+<p id="err" hidden></p>
+<dl class="spec"><dt>Content row</dt><dd>97, Saturday, Engagement. Facebook, Instagram, LinkedIn</dd><dt>Format</dt><dd>16:9, 1920 × 1080, 30 fps, the same as the Follow Up Schedule video</dd><dt>Length</dt><dd id="len"></dd><dt>Style</dt><dd>Realistic photo scenes with depth, camera moves, steam, candlelight, phone glow and sunlight</dd><dt>Sound</dt><dd>Light, playful music with comic sound effects. Choose one of six voices above</dd><dt>Call to action</dt><dd>Comment 1, 2, 3, or 4 below</dd></dl>
+<h2>Shots</h2><div class="cards" id="cards"></div>
+<h2>Voice-over script</h2><ol class="script" id="script"></ol>
+<h2>Please check before rendering</h2>
+<ul class="notes"><li><b>Format.</b> The content sheet says vertical. This storyboard is 16:9, matching the Follow Up Schedule video.</li><li><b>Length.</b> The sheet says about 16 seconds. The added detail and voice-over bring this to 54.4 seconds.</li><li><b>Voice.</b> Pick A to F. All six are timed to the same cut.</li><li><b>Photos.</b> The people stay still like a photo while the camera, light, steam, papers and graphics move. Full body movement would need AI video clips made from these photos.</li><li><b>New cutaway.</b> Guy With Truck now gets his own full-screen shot.</li></ul>
+</div>
+<script type="module">
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x)),L=(a,b,p)=>a+(b-a)*p;
+const eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,bk=x=>1+2.4*Math.pow(x-1,3)+1.4*Math.pow(x-1,2);
+const P=(t,a,b,f=eo)=>f(cl((t-a)/(b-a)));
+const E=(p,c,s='',h='',tag='div')=>{const e=document.createElement(tag);if(c)e.className=c;e.style.cssText=s;e.innerHTML=h;p.appendChild(e);return e};
+const S=(e,o)=>Object.assign(e.style,o);
+const pop=(e,t,a,r=0)=>S(e,{opacity:cl((t-a)/.1),transform:`rotate(${r}deg) scale(${L(.5,1,P(t,a,a+.4,bk))})`});
+const buzz=t=>[.5,1.4,2.2].some(a=>t>a&&t<a+.5)?1:0;
+/* ---------- overlays ---------- */
+const COL=['#36bbb2','#1e6aa9','#f0532d','#235656'];
+function head(r,n,l1,l2,c,ink,mk){
+ const b=E(r,'num',`background:${c};color:#fff`,n),h=E(r,'big',`color:${ink};--mk:${mk}`),a=E(h,'','',l1),z=E(h,'','',`<span class="mk">${l2}</span>`),m=z.firstChild;
+ return t=>{pop(b,t,.05,-4);[a,z].forEach((x,i)=>{const p=P(t,.2+i*.22,.6+i*.22);S(x,{opacity:p,transform:`translateY(${(1-p)*60}px)`})});m.style.backgroundSize=P(t,.8,1.25,eio)*100+'% 42%'}}
+function toast(r,y,c,g,h,b,w=''){return E(r,'toast',`top:${y}px`,`<div class="ic" style="background:${c}">${g}</div><div><b>${h}</b><span>${b}</span></div>${w?`<em>${w}</em>`:''}`)}
+const slide=(e,t,a)=>{const p=P(t,a,a+.5,bk);S(e,{opacity:cl((t-a)/.12),transform:`translateX(${(1-p)*-160}px)`})};
+const DUR=[3.4,3.9,3.1,4.7,3.4,3.0,1.7,2.1,4.0,3.3,3.9,5.8,5.2,6.9];
+const AQ='rgba(54,187,178,.6)',WM='rgba(255,255,255,.9)';
+const slam=(e,t,a)=>{const s=P(t,a,a+.25,eio);S(e,{opacity:cl((t-a)/.1),transform:`rotate(-5deg) scale(${L(2.2,1,s)})`})};
+const chip=(r,s)=>E(r,'chipx',s);
+const face=(n,s='')=>`<div class="pf" style="background-image:url(img/p/${n}.jpg);${s}"></div>`;
+const ptoast=(r,y,n,h,b,w)=>E(r,'toast',`top:${y}px`,`${face(n)}<div><b>${h}</b><span>${b}</span></div>${w?`<em>${w}</em>`:''}`);
+/* photo card with a number badge: photo, horizontal focus */
+const CARD=[['buzz',.83],['may',.735],['phones',.72],['relaxed',.77]];
+function pcard(r,i,x,y,w,h){const iw=h*1672/941,px=Math.max(0,Math.min(iw-w,iw*CARD[i][1]-w/2));return E(r,'pcard',`left:${x}px;top:${y}px;width:${w}px;height:${h}px;background-image:url(img/p/${CARD[i][0]}.jpg);background-size:${iw}px ${h}px;background-position:-${px}px 0`,`<b style="background:${COL[i]}">${i+1}</b>`)}
+const MO=[
+{scrim:'rgba(255,255,255,.35)',
+ ov(r){const h=E(r,'big','left:60px;top:170px;font-size:104px;color:#174a4d;--mk:'+AQ),ls=['Which of these','business owner','moments <span class="mk">is you?</span>'].map(x=>E(h,'','',x)),ts=[0,1,2,3].map(i=>pcard(r,i,60+i*228,600,206,330));
+ return(b,t)=>{ls.forEach((x,i)=>{const p=P(t,.1+i*.25,.5+i*.25);S(x,{opacity:p,transform:`translateY(${(1-p)*70}px)`})});ls[2].lastChild.style.backgroundSize=P(t,1,1.4,eio)*100+'% 42%';ts.forEach((x,i)=>{const p=P(t,.9+i*.25,1.5+i*.25,bk);S(x,{opacity:cl((t-.9-i*.25)/.1),transform:`translateY(${(1-p)*260}px) rotate(${(i%2?2:-2)+Math.sin(t*2+i)*.6}deg)`})})}}},
+{scrim:'rgba(6,14,16,.55)',
+ ov(r){const h=head(r,1,'Phone buzzes','at dinner',COL[0],'#fff','rgba(54,187,178,.75)'),c=chip(r,'left:60px;top:430px;background:#f2b632;color:#14262e'),rm=toast(r,520,'#36857f','♪','Reminder','No work tonight. Enjoy!','7:30 PM'),T=[toast(r,520,'#1e6aa9','!','New lead','Hi! Are you open right now?','7:32 PM'),toast(r,656,'#1e6aa9','?','New lead','Hello? Anyone there?','7:41 PM'),toast(r,792,'#c23a12','!!','New lead','Okay, I will try someone else.','7:58 PM')],st=E(r,'stamp','left:300px;top:940px;color:#c23a12;font-size:54px','Dinner is cold');
+ return(b,t,g)=>{h(g);c.textContent=['7:30 PM · Dinner is hot','7:32 PM · First bite','8:04 PM · Still replying'][b];S(c,{opacity:P(t,.1,.4),background:b===2?'#f7c9bb':'#f2b632'});slide(rm,g,1.1);if(b)S(rm,{opacity:1-P(t,.35,.6),transform:`translateX(${P(t,.35,.6)*-500}px) rotate(-6deg)`});slide(T[0],b===0?-1:b===1?t:9,.6);slide(T[1],b===2?t:-1,.4);slide(T[2],b===2?t:-1,1.1);slam(st,b===2?t:-1,3)}}},
+{scrim:'rgba(255,255,255,.45)',
+ ov(r0){const r=E(r0,'bgd'),h=head(r,2,'The spreadsheet','you forgot',COL[1],'#123c62',WM),p=E(r,'panel','left:60px;top:440px;width:690px;height:494px','<div style="background:#235656;color:#fff;height:62px;line-height:62px;padding:0 24px;font-weight:600">leads_FINAL_v7_use-this-one.xlsx</div>');
+ const gr=E(p,'sh'),D=[['','Name','Phone','Status'],['2','Dana R.','555-01??','Call back??'],['3','Dana R.','(blank)','Duplicate?'],['4','Guy w/ truck','sticky note','Asked for quote'],['5','Marcus L.','#REF!','Followed up?'],['6','Lena P.','555-0117','Said yes (when?)'],['7','???','???','URGENT'],['8','','','']],red=[],row=[];
+ D.forEach((q,i)=>q.forEach((c,j)=>{const e=E(gr,(i===0||j===0)?'h':'');e.textContent=c;if(i===3)row.push(e);if(i&&j>1&&/[?#(]|sticky|URGENT/.test(c))red.push(e)}));
+ const st=E(r,'stamp','left:210px;top:900px;color:#c23a12','Last updated: May'),nt=E(r0,'a','left:1440px;top:560px;width:370px;height:350px;background:#ffe27a;padding:44px 38px;font:60px/1.12 var(--f-d);color:#4a3a05;box-shadow:0 40px 60px -24px rgba(0,20,30,.7)','Guy w/ truck<br>call him?<br><span style="font:28px var(--f-b)">number: ???</span>');
+ return(b,t,g)=>{h(g);r.style.opacity=b===2?0:1;const q=b===3?P(t,.05,.5,bk):P(g,.5,1.2,bk);S(p,{opacity:b===3?1:cl((g-.5)/.15),transform:`perspective(1800px) rotateY(${L(b===3?20:50,6,q)}deg) translateX(${(1-q)*-160}px)`});red.forEach((e,i)=>e.classList.toggle('red',b>1||(b===1&&t>.15+i*.11)));row.forEach(e=>e.classList.toggle('yel',b===3));slam(st,b===1?t:-1,1.75);const n=b===2?P(t,.3,.75,bk):0;S(nt,{opacity:cl(n*3),transform:`translateY(${(1-n)*-200}px) rotate(${4+Math.sin(t*2.4)*1.2}deg)`})}}},
+{scrim:'rgba(255,246,240,.4)',
+ ov(r){const h=head(r,3,'Two clients.','Same time.',COL[2],'#7a2410',WM),p=E(r,'panel','left:60px;top:440px;width:660px;height:500px','<div style="height:72px;line-height:72px;padding:0 28px;font-weight:700;font-size:30px;border-bottom:1px solid #dde7eb">Tuesday</div>');
+ ['9:00','10:00','11:00'].forEach((x,i)=>E(p,'a',`left:0;right:0;top:${72+i*142}px;height:142px;border-bottom:1px solid #dde7eb;padding:16px 24px;color:#546b74`,x));
+ const evh=(n,nm)=>`<div style="display:flex;gap:14px;align-items:center">${face(n,'width:66px;height:66px;border-radius:50%')}<div><b>${nm}</b>10:00</div></div>`,a=E(p,'evn','left:128px;top:224px;width:280px;height:116px;background:#1e6aa9',evh('nora','Nora Vale')),b2=E(p,'evn','left:352px;top:240px;width:280px;height:116px;background:#1f857e',evh('sam','Sam Ortiz')),ok=E(p,'chipx','left:440px;top:254px;background:#dff3e8;color:#17633d','Booked'),st=E(r,'stamp','left:250px;top:470px;color:#c23a12;font-size:54px','Double booked'),call=[['nora','Nora Vale'],['sam','Sam Ortiz']].map((n,i)=>{const e=E(r,'toast',`left:${i?90:60}px;width:620px;top:${796+i*132}px;height:118px`,`${face(n[0])}<div><b>${n[1]}</b><span>Incoming call</span></div><i class="cb" style="margin-left:auto;background:#c23a12">✕</i><i class="cb" style="background:#23885a">✓</i>`);return e});
+ return(b,t,g)=>{h(g);const q=P(g,.5,1.1,bk);S(p,{opacity:cl((g-.5)/.15),transform:`perspective(1800px) rotateY(${L(50,6,q)}deg)`});const hit=b===2||(b===1&&t>1.05),k=b===1&&hit?Math.sin(t*60)*9*Math.max(0,1-(t-1.05)/1.2):0,z=b===2?1:b===1?P(t,.7,1.05,eio):0;
+  if(!hit)pop(a,g,1.3);else S(a,{opacity:1,transform:`translateX(${-k}px) rotate(-3deg)`});pop(ok,b===0?t:-1,2);S(b2,{opacity:b===2?1:b===1?cl((t-.7)/.1):0,transform:`translate(${k}px,${(1-z)*-420}px) rotate(${z*4}deg)`,background:hit?'#b3330f':'#1f857e'});a.style.background=hit?'#d04a20':'#1e6aa9';slam(st,b===0?-1:b===2?9:t,1.6);
+  call.forEach((e,i)=>{const n=b===2?P(t,.2+i*.35,.6+i*.35,bk):0;S(e,{opacity:cl(n*3),transform:`translateY(${(1-n)*120}px) rotate(${n?Math.sin(t*38+i)*.8:0}deg)`})})}}},
+{scrim:'rgba(255,255,255,.22)',
+ ov(r){const h=head(r,4,'All handled.','You relax.',COL[3],'#12403f',WM),T=[toast(r,440,'#23885a','✓','Lead answered','Reply sent automatically','7:32 PM'),toast(r,576,'#23885a','✓','Lead list updated','Every contact is current','Today'),toast(r,712,'#23885a','✓','Calendar clear','One client per time slot','Tuesday')],c=chip(r,'left:60px;top:870px;background:#235656;color:#fff;font-size:32px;height:72px;line-height:72px;border-radius:36px');c.textContent='Weekend mode: on';
+ return(b,t,g)=>{h(g);T.forEach((x,i)=>slide(x,g,[1,2.5,3.8][i]));pop(c,b?t:-1,.5)}}},
+{scrim:'rgba(255,255,255,.2)',end:1,
+ ov(r){const h=E(r,'big','left:60px;top:60px;font-size:96px;color:#12403f;--mk:'+WM),ls=['Which number','are you <span class="mk">today?</span>'].map(x=>E(h,'','',x)),ts=[0,1,2,3].map(i=>pcard(r,i,60+i*176,300,158,236)),
+ c=E(r,'a','left:60px;top:568px;width:686px;height:92px;border-radius:46px;background:#fff;padding:0 40px;font-size:34px;line-height:92px;box-shadow:0 30px 60px -26px rgba(0,40,50,.6)'),cta=E(r,'a','left:60px;top:684px;font:54px/1.2 var(--f-d);color:#12403f;text-shadow:0 0 24px #fff,0 0 12px #fff;white-space:nowrap','Comment 1, 2, 3, or 4 below'),
+ lg=E(r,'a','left:60px;top:800px;width:686px;height:210px;border-radius:105px;background:#fff;display:flex;align-items:center;gap:22px;padding:0 24px;box-shadow:0 40px 80px -30px rgba(0,40,50,.7)','<img src="img/logo.png" alt="" style="width:170px;height:170px;object-fit:contain"><div><b style="font:400 52px/1.05 var(--f-d);color:#235656;display:block;white-space:nowrap">GLOBAL<br>MARKETING GROUP</b><span style="font:28px var(--f-b);color:#4f6b6f">Your partner in Excellence</span></div>');const MSG='I’m a 4 today!';
+ return(b,t)=>{ls.forEach((x,i)=>{const p=P(t,.1+i*.2,.5+i*.2);S(x,{opacity:p,transform:`translateY(${(1-p)*50}px)`})});ls[1].lastChild.style.backgroundSize=P(t,.9,1.4,eio)*100+'% 42%';ts.forEach((x,i)=>{pop(x,t,.6+i*.15,i%2?2:-2);const q=cl((t-2.4-i*.32)/.4);if(t>2.4)S(x,{transform:`translateY(${-Math.sin(q*Math.PI)*36}px) rotate(${i%2?2:-2}deg)`});x.classList.toggle('sel',i===3&&t>4.7)});S(c,{opacity:P(t,2.2,2.5)});S(cta,{opacity:P(t,2.2,2.6)});const n=Math.floor(cl((t-3.7)/1)*MSG.length);c.innerHTML=n?MSG.slice(0,n)+(t<4.9&&Math.floor(t*3)%2?'|':''):'<span style="color:#5b7680">Add a comment</span>';pop(lg,t,4.7)}}}];
+/* p photo, f focus in photo pixels, z zoom from-to, fx effects drawn over the photo */
+const SC=[
+{m:0,b:0,k:2.8,p:'think',f:[1300,420],z:[1,1.06],fx:[],t:'Hook',v:'The owner on the aqua wall, thinking. The question sits on the left above four photo cards, one for each moment. A large question mark floats behind him.',ch:'Hand on chin, looking toward the cards.',cam:'Slow push in. He moves slightly faster than the wall.',tx:'Which of these business owner moments is you? 1 2 3 4',m2:'Lines rise one at a time. The marker sweeps “is you?”. The photo cards rise in one by one.',sfx:'Four rising pops.',vo:'Which of these business owner moments is you?'},
+{m:1,b:0,k:3.3,p:'dinner',f:[1300,400],z:[1.02,1.07],fx:['steam','candle'],t:'Moment 1: dinner is hot',v:'Warm, candlelit dining room. He lifts the first forkful of spaghetti. The phone lies dark on the table.',ch:'Big happy smile at the fork.',cam:'Slow push in with a light handheld sway.',tx:'1 Phone buzzes at dinner. 7:30 PM, Dinner is hot. Reminder: No work tonight. Enjoy!',m2:'The teal panel wipes away. Steam rises, candlelight flickers and the reminder slides in.',sfx:'Soft dinner music, cutlery clink.',vo:'Number one! Dinner is hot, and you finally sit down.'},
+{m:1,b:1,k:1.7,p:'buzz',f:[1380,330],z:[1.03,1.1],fx:['glow','candle'],t:'Moment 1: the first buzz',v:'The fork freezes at his mouth and his eyes slide to the glowing phone. The reminder flies off and a lead message takes its place.',ch:'Wide eyes, mouth open, mid-bite.',cam:'Fast punch in, then two buzz shakes.',tx:'7:32 PM, First bite. New lead: Hi! Are you open right now?',m2:'Blue light pulses from the phone, and rings spread across the table with each buzz.',sfx:'Music stops on the first buzz. Two phone buzzes.',vo:'Then your phone buzzes. It’s a new lead!'},
+{m:1,b:2,k:4,p:'cold',f:[1330,320],z:[1.08,1.01],fx:['face'],t:'Moment 1: dinner is cold',v:'Slumped over the phone, untouched plate, no steam. Two more messages stack up, and the last lead gives up.',ch:'Tired, cheek on hand, blue light on the face.',cam:'Slow pull back to show the cold plate.',tx:'8:04 PM, Still replying. Dinner is cold',m2:'Phone light flickers on his face. Messages stack and the stamp slams.',sfx:'Buzz, buzz, stamp thud, sad trombone note.',vo:'And again. And again! By the time you reply, dinner is cold.'},
+{m:2,b:0,k:2.7,p:'open',f:[1270,300],z:[1,1.05],fx:['sweep'],t:'Moment 2: open the sheet',v:'Bright office. He opens the laptop with confidence. The lead spreadsheet swings in on the left.',ch:'Calm, confident smile.',cam:'Slow push in.',tx:'2 The spreadsheet you forgot. leads_FINAL_v7_use-this-one.xlsx',m2:'The blue panel wipes away, light sweeps across the laptop, and the sheet swings in.',sfx:'Laptop opening, file-open click.',vo:'Number two! You open your spreadsheet of leads.'},
+{m:2,b:1,k:2.5,p:'may',f:[1240,320],z:[1.03,1.1],fx:['papers'],t:'Moment 2: since May',v:'Papers fly around the desk. Blanks, duplicates and errors turn red on the sheet.',ch:'Hands in hair, jaw dropped at the laptop.',cam:'Punch in to the face.',tx:'Last updated: May',m2:'More papers fall in front of and around him. Cells turn red and the stamp slams on “May”.',sfx:'Error blips, paper rustle, stamp thud.',vo:'The one you forgot to update... since May!'},
+{m:2,b:2,k:1.4,p:'truck',f:[780,260],z:[1.02,1.09],fx:[],t:'Moment 2: meanwhile, Guy With Truck',v:'Full-screen comedy cutaway. A man leans on his white truck, still waiting and checking his phone.',ch:'Guy With Truck, puzzled and patient.',cam:'Slow dramatic push in on his face.',tx:'Guy w/ truck, call him? number: ???',m2:'Hard cut. The sticky note drops onto the garage side and swings.',sfx:'Music drops out. A single cricket.',vo:'Who is Guy With Truck?'},
+{m:2,b:3,k:1.6,p:'note',f:[1350,280],z:[1.08,1.03],fx:['note'],t:'Moment 2: the sticky note',v:'Back at the messy desk, he squints at a sticky note. Row 4 is highlighted on the sheet.',ch:'Confused frown, hand on chin.',cam:'Slow drift back.',tx:'Written on the note: Guy w/ truck??',m2:'Hard cut back. The row highlights as he studies the note.',sfx:'Paper peel, music sneaks back in.',vo:'And did anyone call him back?'},
+{m:3,b:0,k:3,p:'booked',f:[1250,300],z:[1,1.05],fx:[],t:'Moment 3: the first booking',v:'Proud thumbs-up on the peach wall. Nora Vale, with her photo, lands on Tuesday at 10:00.',ch:'Big proud smile, thumbs-up, phone in hand.',cam:'Slow push in.',tx:'3 Two clients. Same time. Booked',m2:'The orange panel wipes away, the calendar swings in, and the booking pops.',sfx:'Happy calendar ping.',vo:'Number three! A client books Tuesday at ten. Nice!'},
+{m:3,b:1,k:2.6,p:'crash',f:[1250,320],z:[1.02,1.1],fx:['flash'],t:'Moment 3: the crash',v:'Sam Ortiz, with his photo, drops onto the same slot. Both cards knock together and turn red.',ch:'Hands in hair, eyes on the calendar.',cam:'Quick punch in with a shake and a soft red flash on impact.',tx:'Double booked',m2:'The second card falls, both cards shake, and the stamp slams.',sfx:'Second ping, crash, stamp thud.',vo:'Then another client books the exact same time.'},
+{m:3,b:2,k:2.3,p:'phones',f:[1250,320],z:[1.02,1.07],fx:['rings'],t:'Moment 3: both phones ring',v:'A ringing phone in each hand. Two incoming call cards appear with the clients’ photos.',ch:'Messy hair, crooked tie, full panic.',cam:'Nervous handheld sway.',tx:'Incoming call: Nora Vale. Incoming call: Sam Ortiz',m2:'Ring lines pulse from both phones and the call cards vibrate.',sfx:'Two ringtones playing over each other.',vo:'Now both phones are ringing, and there’s only one of you!'},
+{m:4,b:0,k:4.9,p:'weekend',f:[1250,420],z:[1,1.06],fx:['sun','mug1'],t:'Moment 4: everything is handled',v:'Sunny Saturday garden. He sits back with coffee while the three earlier problems come back with green checks.',ch:'Relaxed smile, legs crossed, coffee up.',cam:'Wide shot, slow and smooth push in.',tx:'4 All handled. You relax. Lead answered, Lead list updated, Calendar clear',m2:'The dark teal panel wipes away. Sunlight drifts, and each check slides in as the voice names it.',sfx:'Music turns warm. Birds, a soft chime per check.',vo:'Number four. Leads get a reply, the list updates itself, and nothing overlaps.'},
+{m:4,b:1,k:3,p:'relaxed',f:[1280,300],z:[1.01,1.07],fx:['sun','mug2'],t:'Moment 4: you finally relax',v:'Closer shot. Eyes closed, one hand behind the head, steam rising from the mug.',ch:'Deep, happy calm.',cam:'Slow push in, the calmest move in the video.',tx:'Weekend mode: on',m2:'A soft dissolve from the wide shot. Steam curls, sunlight drifts, and the tag pops in.',sfx:'Long exhale, birds.',vo:'Everything is handled automatically. And you? You finally relax.'},
+{m:5,b:0,k:5.8,p:'pick',f:[1300,330],z:[1.07,1.0],fx:['sun'],t:'Pick your number',v:'A wink and a thumbs-up to the viewer. The four photo cards, a comment box and the large GMG logo on the left.',ch:'Friendly wink straight to camera.',cam:'Slow pull back, holding for the final 2 seconds.',tx:'Which number are you today? Comment 1, 2, 3, or 4 below. Global Marketing Group, Your partner in Excellence',m2:'Cards hop as the voice counts them. The comment types “I’m a 4 today!”, card 4 lights up and the logo settles.',sfx:'Four pops, typing clicks, music resolves.',vo:'So, which number are you today? Comment one, two, three, or four below!'}];
+let TOTAL=0;SC.forEach((s,i)=>{s.d=DUR[i];s.a=TOTAL;TOTAL+=s.d});SC.forEach(s=>{s.g=SC.find(x=>x.m===s.m).a;s.last=SC.filter(x=>x.m===s.m).pop()===s});
+/* ---------- photo stage ---------- */
+const KX=1920/1672,SW=[.6,1.5],noise=t=>Math.sin(t*1.1)*.5+Math.sin(t*2.3+1)*.3+Math.sin(t*.7+2)*.2;
+function shot(st,s){
+ const w=E(st,'bgd','overflow:hidden;background:#0d2a30'),bg=E(w,'lay','',`<img src="img/p/${s.p}.jpg" alt="">`),mid=E(w,'lay'),fg=E(w,'lay','',`<img src="img/p/${s.p}-fg.webp" alt="">`);
+ if(s.p==='think')E(mid,'a','left:690px;top:-60px;font:900px/1 var(--f-d);color:rgba(255,255,255,.55)','?');
+ if(s.fx.includes('note'))E(mid,'a','left:1068px;top:226px;width:112px;height:114px;display:flex;align-items:center;justify-content:center;text-align:center;font:25px/1.05 var(--f-d);color:#4a3a05;transform:rotate(5deg)','Guy w/<br>truck??');
+ const cv=s.fx.length?E(w,'','position:absolute;inset:0;width:1920px;height:1080px','','canvas'):null,sc=E(w,'bgd',`background:linear-gradient(90deg,${MO[s.m].scrim} 0%,${MO[s.m].scrim} 28%,rgba(255,255,255,0) 56%)`);E(w,'bgd','box-shadow:inset 0 0 260px rgba(0,15,20,.28)');
+ if(s.m===2&&s.b===2)sc.style.display='none';
+ if(cv){cv.width=1920;cv.height=1080}
+ return{w,u(t){const d=s.d,q=cl(t/d),punch=s.b>0&&s.m!==4?Math.sin(cl(t/.5)*Math.PI/2):1,z=L(s.z[0],s.z[1],q)*L(.97,1,punch)+.012,hh=s.p==='phones'?2.2:s.p==='weekend'||s.p==='relaxed'||s.p==='pick'||s.p==='think'?.5:1;
+  let sx=noise(t*.9)*3*hh,sy=noise(t*.8+5)*2.4*hh;
+  if(s.p==='buzz'&&SW.some(a=>t>a&&t<a+.45)){sx+=Math.sin(t*90)*5;sy+=Math.sin(t*77)*3}
+  if(s.p==='crash'&&t>1.05){const k=Math.max(0,1-(t-1.05)/.6);sx+=Math.sin(t*80)*14*k;sy+=Math.sin(t*66)*9*k}
+  if(s.p==='phones'){sx+=Math.sin(t*70)*1.6}
+  const T=(e,k)=>{const x=s.f[0],y=s.f[1];e.style.transform=`scale(${KX}) translate(${x+sx*k}px,${y+sy*k}px) scale(${z*k}) translate(${-x}px,${-y}px)`};
+  const par=1+.012*Math.abs(q)+.003;T(bg,1);T(mid,1);
+  // the cut-out grows from the bottom of the frame, so it always covers the copy in the photo behind it
+  const fx=s.f[0];fg.style.transform=bg.style.transform+` translate(${fx}px,941px) scale(${par}) translate(${-fx}px,-941px)`;
+  if(s.fx.includes('note'))mid.style.transform=bg.style.transform;
+  if(s.p==='think')mid.firstChild.style.cssText+=`;opacity:${P(t,.3,.8)};transform:translateY(${Math.sin(t*1.6)*10+(1-P(t,.3,.9))*80}px) rotate(${8+Math.sin(t)*2}deg)`;
+  if(cv)fxDraw(cv.getContext('2d'),s,t,z)}}}
+function blob(c,x,y,r,col,a){if(a<=0)return;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col.replace('A',a));g.addColorStop(1,col.replace('A',0));c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
+function steam(c,t,x,y,n,h,a,sz=1){for(let i=0;i<n;i++){const q=(t*.28+i/n)%1,xx=x+(Math.sin(q*5+i*2.1+t*.6)*22+((i*37)%50-25))*sz;blob(c,xx,y-q*h,(22+q*62)*sz,'rgba(255,255,255,A)',a*Math.sin(q*Math.PI))}}
+function fxDraw(c,s,t,z){c.clearRect(0,0,1920,1080);
+ const M=(x,y)=>[(s.f[0]+(x-s.f[0])*z)*KX,(s.f[1]+(y-s.f[1])*z)*KX];
+ for(const f of s.fx){c.save();
+ if(f==='steam'){c.globalCompositeOperation='screen';const[x,y]=M(1190,800);steam(c,t+9,x,y,16,330,.22)}
+ if(f==='mug1'){const[x,y]=M(1195,318);steam(c,t+9,x,y,9,120,.2,.5)}
+ if(f==='mug2'){const[x,y]=M(1060,425);steam(c,t+9,x,y,10,210,.2,.8)}
+ if(f==='candle'){c.globalCompositeOperation='screen';const[x,y]=M(1600,820),k=.2+.06*Math.sin(t*9)+.05*Math.sin(t*14+1);blob(c,x,y,520,'rgba(255,150,50,A)',k);const[x2,y2]=M(1170,15);blob(c,x2,y2,420,'rgba(255,190,110,A)',.14+.02*Math.sin(t*5))}
+ if(f==='glow'){c.globalCompositeOperation='screen';const[x,y]=M(550,876);let k=.12;SW.forEach(a=>{if(t>a)k+=.5*Math.max(0,1-(t-a)/.7)});blob(c,x,y,560,'rgba(60,150,255,A)',k);c.strokeStyle='rgba(140,205,255,1)';SW.forEach(a=>[0,.18,.36].forEach(o=>{const q=(t-a-o)/.8;if(q>0&&q<1){c.globalAlpha=(1-q)*.8;c.lineWidth=6*(1-q)+1;c.beginPath();c.ellipse(x,y,160+q*300,40+q*80,0,0,7);c.stroke()}}))}
+ if(f==='face'){c.globalCompositeOperation='screen';const[x,y]=M(1250,430);blob(c,x,y,380,'rgba(80,130,255,A)',.15+.07*Math.sin(t*7)*Math.sin(t*2.3));const[x2,y2]=M(1580,870);blob(c,x2,y2,300,'rgba(255,140,50,A)',.12+.03*Math.sin(t*9))}
+ if(f==='sweep'){c.globalCompositeOperation='screen';const q=P(t,.7,1.9,eio),[x,y]=M(760+q*420,680);blob(c,x,y,230,'rgba(255,255,255,A)',.35*Math.sin(q*Math.PI))}
+ if(f==='papers'){for(let i=0;i<5;i++){const q=((t*.26+i*.21)%1),x=[820,1040,1800,1120,930][i]+Math.sin(t*1.7+i*2)*70,y=-160+q*1350,w=[170,120,190,130,110][i],a=t*1.5+i*2;c.save();c.translate(x,y);c.rotate(Math.sin(a*.7)*.8+i);c.transform(1,Math.sin(a)*.35,0,Math.cos(a*1.1)*.75+.1,0,0);c.filter=i%3===0?'blur(5px)':'blur(1.2px)';c.shadowColor='rgba(0,20,30,.25)';c.shadowBlur=18;const v=232+Math.round(Math.sin(a)*18);c.fillStyle=`rgb(${v},${v},${v+3})`;c.beginPath();c.moveTo(-w*.5,-w*.7);c.quadraticCurveTo(0,-w*.6,w*.5,-w*.7);c.lineTo(w*.5,w*.7);c.quadraticCurveTo(0,w*.8,-w*.5,w*.7);c.fill();c.restore()}}
+ if(f==='flash'){const k=t>1.05?Math.max(0,1-(t-1.05)/.7):0;c.fillStyle=`rgba(210,40,10,${k*.28})`;c.fillRect(0,0,1920,1080)}
+ if(f==='rings'){c.lineCap='round';c.strokeStyle='#c23a12';[[850,315,-.25],[1500,360,.1]].forEach((p,n)=>{const[x,y]=M(p[0],p[1]);for(let i=0;i<3;i++){const q=(t*1.6+i/3+n*.17)%1;c.globalAlpha=Math.sin(q*Math.PI)*.8;c.lineWidth=9;[-1,1].forEach(d=>{c.beginPath();const r=110+q*70,m=d<0?Math.PI:0;c.arc(x,y+60,r,m-.45+p[2]*.3,m+.45+p[2]*.3);c.stroke()})}})}
+ if(f==='sun'){c.globalCompositeOperation='screen';const sx=1060+Math.sin(t*.3)*30;blob(c,sx,-60,900,'rgba(255,226,150,A)',.34+.03*Math.sin(t*1.3));for(let i=0;i<14;i++){const q=(t*.05+i*.0717)%1,x=((i*271)%1920)+Math.sin(t*.5+i)*40,y=1080-q*900;blob(c,x,y,10+(i%4)*9,'rgba(255,240,190,A)',.32*Math.sin(q*Math.PI))}}
+ c.restore()}}
+function make(st){const ph=E(st,'bgd','isolation:isolate'),ov=E(st,'bgd'),br=E(st,'brand','','<img src="img/logo.png" alt=""><div><b>GLOBAL MARKETING GROUP</b><span>Your partner in Excellence</span></div>'),wp=E(st,'bgd');let cur=-1,u;const sh={};
+ const get=i=>sh[i]||(sh[i]=shot(ph,SC[i]));
+ return x=>{let i=SC.findIndex(s=>x<s.a+s.d);if(i<0)i=SC.length-1;const s=SC[i],t=x-s.a,g=x-s.g,m=s.m,mo=MO[m];if(m!==cur){cur=m;ov.innerHTML='';u=mo.ov(ov)}u(s.b,t,g);br.style.display=mo.end?'none':'flex';
+  // hard cuts inside a comedy moment, slow dissolves for the calm ending
+  const fade=i>0&&(m===4&&s.b===1||m===5)?.6:0,pr=fade&&t<fade;if(st.id&&i+1<SC.length)get(i+1);get(i).u(t);if(pr)get(i-1).u(SC[i-1].d);
+  Object.keys(sh).forEach(k=>{k=+k;const on=k===i||(pr&&k===i-1);S(sh[k].w,{visibility:on?'visible':'hidden',zIndex:k===i?2:1,opacity:k===i&&pr?t/fade:1})});
+  const out=m<4&&s.last?P(t,s.d-.28,s.d,eio):0,inn=m>0&&m<5&&s.b===0?P(t,0,.4,eio):1;wp.style.background=out>0?COL[m]:COL[Math.max(0,Math.min(3,m-1))];wp.style.transform=out>0?`translateX(${(out-1)*1930}px)`:`translateX(${inn*1930}px)`}}
+const fit=vp=>{vp.firstElementChild.style.transform=`scale(${vp.clientWidth/1920})`},ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
+const up=make($('mst'));ro.observe($('mvp'));fit($('mvp'));
+const au=new Audio('audio/af_heart.mp3');au.preload='auto';let T=SC[1].a+3.3,sound=false,playing=false,fresh=true,last=0;const scrub=$('scrub'),play=$('play');scrub.max=TOTAL;
+function render(x){up(x);scrub.value=x;$('tout').textContent=`${x.toFixed(1)} / ${TOTAL.toFixed(1)} s`}
+function seek(x){fresh=false;T=x;try{au.currentTime=x}catch(e){}render(x)}
+function go(){try{au.currentTime=T}catch(e){}sound=true;au.play().catch(()=>{sound=false})}
+$('voice').onchange=e=>{au.pause();au.src=`audio/${e.target.value}.mp3`;au.onloadedmetadata=()=>{try{au.currentTime=T}catch(x){}if(playing)go()}};
+function start(){if(fresh||T>TOTAL-.2)seek(0);playing=true;play.textContent='Pause';go()}
+play.onclick=()=>{if(playing){playing=false;au.pause();play.textContent='Play with voice'}else start()};scrub.oninput=()=>seek(+scrub.value);
+function loop(ts){if(playing){T=sound&&!au.paused&&au.currentTime>0?au.currentTime:T+Math.min(.1,(ts-last)/1000);if(T>=TOTAL-.02){T=TOTAL-.02;playing=false;au.pause();play.textContent='Play again'}render(T)}last=ts;requestAnimationFrame(loop)}
+$('len').textContent=`${TOTAL.toFixed(1)} seconds, ${SC.length} shots`;
+const stills=SC.map((s,i)=>{const c=E($('cards'),'card'),vp=E(c,'vp','','','button');vp.type='button';vp.setAttribute('aria-label','Play from shot '+(i+1));const st=E(vp,'st');ro.observe(vp);fit(vp);const f=make(st);f(s.a+s.k);
+ vp.onclick=()=>{seek(s.a+.01);start();$('mvp').scrollIntoView({block:'center'})};
+ E(c,'','',`<div class="ch"><h3>${i+1}. ${s.t}</h3><span>${s.a.toFixed(1)}–${(s.a+s.d).toFixed(1)} s</span></div><dl><dt>Visual</dt><dd>${s.v}</dd><dt>Person</dt><dd>${s.ch}</dd><dt>Camera</dt><dd>${s.cam}</dd><dt>On-screen text</dt><dd>${s.tx}</dd><dt>Motion</dt><dd>${s.m2}</dd><dt>Sound</dt><dd>${s.sfx}</dd><dt>Voice-over</dt><dd>${s.vo}</dd></dl>`);E($('script'),'','',s.vo,'li');return()=>f(s.a+s.k)});
+render(T);
+await document.fonts.load('40px Norwester').catch(()=>{});await Promise.all([...document.images].map(m=>m.decode().catch(()=>{})));
+stills.forEach(f=>f());render(T);
+if(location.hash==='#render'){ro.disconnect();const st=$('mst');document.body.appendChild(st);document.querySelector('.page').style.display='none';S(st,{transform:'none',position:'fixed'});window.TOTAL=TOTAL;window.renderAt=x=>{T=x;render(x)}}
+else requestAnimationFrame(loop);
+window.READY=true;
+</script>

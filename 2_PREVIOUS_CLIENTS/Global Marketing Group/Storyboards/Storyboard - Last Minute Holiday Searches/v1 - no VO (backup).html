@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last Minute Holiday Searches Storyboard</title>
+<meta name="claude:search" content="A video storyboard for a Christmas week reel: customers are asking AI apps where to go, and AI recommends businesses it clearly understands. Four ways to get on the list: consistent info, service pages, FAQ, fresh reviews. Play the animated 16:9 preview with music and sound effects, then read each shot, the voice-over script and the sound-effect list.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:"Norwester";src:url(fonts/norwester.otf);font-display:swap}
+@font-face{font-family:"Glacial Indifference";src:url(fonts/GlacialIndifference-Regular.otf);font-display:swap}
+:root{--bg:#f1f6f6;--panel:#fff;--ink:#12292b;--muted:#4f6b6f;--line:#d0e1e1;--accent:#1e6aa9;
+--f-d:"Norwester",Impact,sans-serif;--f-b:"Glacial Indifference","Segoe UI",sans-serif;--f-u:"Inter","Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1719;--panel:#122326;--ink:#e3f0ef;--muted:#9ab6b8;--line:#22393c;--accent:#6fb0e6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1719;--panel:#122326;--ink:#e3f0ef;--muted:#9ab6b8;--line:#22393c;--accent:#6fb0e6;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f-b)}
+.page{max-width:1240px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page h1,.page h2,.page h3{font-family:var(--f-d);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+.page h1{font-size:clamp(34px,5vw,54px)}.page h2{font-size:30px;margin:56px 0 18px}.page h3{font-size:22px}
+.lead{color:var(--muted);max-width:65ch;margin:12px 0 24px;font-size:19px}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;margin:24px 0 0}.spec dt{color:var(--muted)}.spec dd{margin:0}
+.vp{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#0d2a30;display:block;border:0;padding:0}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.ctl input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+.ctl label{display:flex;gap:6px;align-items:center;font-size:16px;white-space:nowrap}.ctl label input{accent-color:var(--accent);width:18px;height:18px}
+.pb{font:16px var(--f-b);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}.card .vp{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+output{font-variant-numeric:tabular-nums;font-size:15px;color:var(--muted);white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}.card{min-width:0}
+.ch{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:14px 0 8px}.ch span{color:var(--muted);font-size:15px;white-space:nowrap}
+.card dl{margin:0;font-size:16px}.card dt{color:var(--accent);margin-top:8px;font-size:15px}.card dd{margin:0}
+.script{max-width:65ch;margin:0;padding-left:1.6em;font-size:19px}.notes{max-width:70ch;padding-left:1.2em}.notes li,.script li{margin-bottom:8px}
+.vtab{width:100%;max-width:900px;border-collapse:collapse;font-size:17px}.vtab th,.vtab td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.vtab th{color:var(--muted);font-weight:400;font-size:15px}
+.tw{overflow-x:auto}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+/* ---------- 1920x1080 stage ---------- */
+.st{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;font:400 22px/1.35 var(--f-u);color:#18313a;background:#0a2229;text-align:left}
+.st .a{position:absolute}.st svg{display:block;flex:none}
+.night,.day,.scn{position:absolute;inset:0}
+.night{background:linear-gradient(135deg,#1a4646 0%,#235656 35%,#1d5b7e 70%,#1e6aa9 100%)}
+.day{background:linear-gradient(135deg,#ffffff 0%,#e6f6f5 30%,#bfe6e3 65%,#9cc9e6 100%)}
+.scn{perspective:2600px}
+.chrome{position:absolute;left:60px;top:34px;height:92px;background:#fff;border-radius:46px;box-shadow:0 16px 40px -16px rgba(0,30,40,.5);display:flex;align-items:center;gap:14px;padding:0 34px 0 10px;z-index:9}
+.chrome img{width:80px;height:80px;object-fit:contain}.chrome b{display:block;font:400 32px/1 var(--f-d);color:#235656}.chrome span{display:block;font:21px/1.2 var(--f-b);color:#4f6b6f;margin-top:4px}
+.when{position:absolute;right:60px;top:48px;height:64px;padding:0 28px;border-radius:32px;font:600 30px/64px var(--f-u);white-space:nowrap}
+.mk{background:linear-gradient(rgba(54,187,178,.55),rgba(54,187,178,.55)) 0 88%/0 44% no-repeat}
+.row{display:flex;align-items:center}.sp{flex:1}
+.hook{position:absolute;left:110px;font:124px/1 var(--f-d);color:#fff;white-space:nowrap}
+.kw{position:absolute;left:110px;font:96px/1 var(--f-d);color:#d4eeed;white-space:nowrap}
+.tip{position:absolute;left:130px;font-family:var(--f-d);white-space:nowrap}
+.pill{position:absolute;height:70px;padding:0 30px;border-radius:35px;background:#36bbb2;color:#06262a;font:40px/74px var(--f-d);white-space:nowrap}
+.lt{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#36bbb2;color:#06262a;font-family:var(--f-d);line-height:1;padding-top:.08em;flex:none}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff;background:#178f86;flex:none}
+.chip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:18px;background:#e3eefa;color:#17588f;font-size:19px;font-weight:500;white-space:nowrap}
+.meta{font-size:17px;color:#5b7680}
+.ck{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#23885a;color:#fff;flex:none}
+.ico{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.bar{position:absolute;left:110px;right:110px;top:968px;height:76px;border-radius:20px;background:#235656;color:#fff;font:34px/76px var(--f-d);text-align:center;letter-spacing:.5px}
+.tcard{position:absolute;border-radius:26px;background:#fff;padding:32px 36px;box-shadow:0 60px 100px -36px rgba(0,30,40,.55)}
+.stamp{position:absolute;border:9px solid #f0532d;color:#f0532d;font:78px/1 var(--f-d);padding:18px 30px 10px;border-radius:18px;white-space:nowrap;background:rgba(255,255,255,.92);z-index:5}
+/* phone with an AI chat app */
+.ph{position:absolute;width:460px;height:880px;border-radius:66px;background:#0f1c20;box-shadow:0 60px 100px -40px rgba(0,15,20,.8),inset 0 0 0 2px #3a5157}
+.ph .scr{position:absolute;inset:14px;border-radius:54px;background:#f6f9fa;overflow:hidden}
+.ph .isl{position:absolute;left:50%;top:14px;width:120px;height:34px;margin-left:-60px;border-radius:17px;background:#0f1c20;z-index:3}
+.sbar{position:absolute;left:0;right:0;top:0;height:60px;padding:0 38px;font:600 20px/60px var(--f-u);color:#18313a}
+.aph{position:absolute;left:0;right:0;top:60px;height:74px;padding:0 24px;gap:12px;border-bottom:1px solid #e3ebee;font:600 24px/1 var(--f-u);background:#fff}
+.aph i{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#36bbb2,#1e6aa9);display:flex;align-items:center;justify-content:center}
+.msgs{position:absolute;left:0;right:0;top:134px;bottom:132px;padding:20px 20px;overflow:hidden;display:flex;flex-direction:column;gap:14px}
+.ub{align-self:flex-end;max-width:340px;background:#1e6aa9;color:#fff;border-radius:22px 22px 6px 22px;padding:14px 18px;font-size:22px;line-height:1.3}
+.ab{align-self:flex-start;width:100%;background:#fff;border:1px solid #e1e9ec;border-radius:22px 22px 22px 6px;padding:16px 18px 6px;font-size:20px;line-height:1.3}
+.li{display:flex;gap:12px;padding:12px 0;border-top:1px solid #eef3f5;align-items:flex-start}.li b{display:block;font-size:21px}.li .meta{font-size:16px}
+.nb{width:34px;height:34px;border-radius:50%;background:#e3eefa;color:#17588f;font:700 18px/34px var(--f-u);text-align:center;flex:none}
+.sk{height:14px;border-radius:7px;background:#e4ecef;margin-top:8px}
+.inp{position:absolute;left:18px;right:18px;bottom:26px;min-height:82px;border-radius:28px;background:#fff;border:1px solid #d6e2e6;padding:12px 12px 12px 22px;font-size:21px;line-height:1.3;gap:10px;align-items:flex-end}
+.inp .tx{flex:1;min-height:27px;color:#18313a}.inp .ph0{color:#8aa2a9}
+.car{display:inline-block;width:2px;height:24px;background:#1e6aa9;vertical-align:-4px;margin-left:1px}
+.snd{width:52px;height:52px;border-radius:50%;background:#1e6aa9;display:flex;align-items:center;justify-content:center;flex:none}
+.tok{display:inline-block;padding:1px 10px;border-radius:10px;background:#d4eeed;color:#235656;font-weight:600}
+.ub .tok{background:rgba(255,255,255,.22);color:#fff}
+.dots{display:flex;gap:8px;padding:16px 18px;background:#fff;border:1px solid #e1e9ec;border-radius:22px 22px 22px 6px;align-self:flex-start}.dots span{width:12px;height:12px;border-radius:50%;background:#9db3b9}
+/* laptop with a service page */
+.lap{position:absolute;width:900px}
+.lid{position:relative;width:900px;height:580px;border-radius:26px 26px 10px 10px;background:#1a2a2f;padding:22px;box-shadow:0 60px 100px -40px rgba(0,25,35,.7)}
+.scr2{position:relative;width:100%;height:100%;border-radius:8px;background:#fff;overflow:hidden}
+.base{position:relative;width:1000px;height:30px;margin-left:-50px;border-radius:4px 4px 30px 30px;background:linear-gradient(#eef3f5,#b9c6ca);box-shadow:0 30px 40px -20px rgba(0,25,35,.6)}
+.base:after{content:"";position:absolute;left:50%;top:0;width:150px;margin-left:-75px;height:10px;border-radius:0 0 10px 10px;background:#a9b7bb}
+.brw{position:absolute;left:0;right:0;top:0;height:44px;background:#eef3f5;border-bottom:1px solid #dde7eb;gap:8px;padding:0 14px;z-index:2}
+.brw i{width:12px;height:12px;border-radius:50%;background:#d0dbdf}
+.url{flex:1;margin-left:12px;height:28px;border-radius:14px;background:#fff;font:15px/28px var(--f-u);color:#4f6b6f;padding:0 14px}
+.pg{position:absolute;left:0;right:0;top:44px}
+.sec{margin:0 26px;border-radius:14px;position:relative}
+.hl{position:absolute;inset:-8px;border-radius:16px;box-shadow:0 0 0 4px #36bbb2;background:rgba(54,187,178,.08);opacity:0}
+.hrs{display:grid;grid-template-columns:1fr auto;gap:6px 30px;font-size:19px;margin-top:10px}
+.faq{border-top:1px solid #e3ebee;padding:12px 0;font-size:19px;font-weight:600;gap:10px}
+.ok{gap:12px;height:64px;padding:0 24px 0 12px;border-radius:32px;background:#fff;box-shadow:0 20px 40px -20px rgba(0,40,50,.5);font:600 24px/1 var(--f-u);color:#235656;white-space:nowrap;position:absolute}
+/* checklist */
+.cl{position:absolute;left:110px;width:800px;height:108px;gap:24px}
+.cl b{display:block;font:400 46px/1 var(--f-d);color:#235656;padding-top:4px}.cl span{display:block;font:27px/1.2 var(--f-b);color:#41565e;margin-top:6px}
+.cbx{width:62px;height:62px;border-radius:16px;border:3.5px solid #9fb9bf;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.vis{position:absolute;inset:32px 36px}
+.lst{height:156px;border-radius:18px;border:1px solid #e1e9ec;padding:0 22px;gap:18px;margin-bottom:18px}
+.fld{font-size:20px;line-height:1.5}.fld b{font-size:22px}
+.tile{position:absolute;width:356px;height:236px;border-radius:20px;border:1px solid #e1e9ec;padding:22px 22px;background:#fbfdfd}
+.tile b{display:block;font:400 34px/1.05 var(--f-d);color:#235656;margin-top:14px}
+.acc{border:1px solid #e1e9ec;border-radius:16px;margin-top:14px;overflow:hidden}
+.acc .q{height:72px;padding:0 22px;gap:14px;font:600 23px/1.2 var(--f-u)}
+.acc .ans{padding:0 22px 0 62px;font-size:22px;color:#2d464d;overflow:hidden;height:0}
+.rv{border:1px solid #e1e9ec;border-radius:18px;padding:22px 24px;margin-top:20px}
+.rp{margin:16px 0 0 34px;border-left:4px solid #36bbb2;background:#f2faf9;border-radius:0 14px 14px 0;padding:16px 20px;font-size:21px}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Last minute holiday searches</h1>
+<p class="lead">A Christmas week reel. A customer asks an AI app for a plumber who is open this week, the AI names three businesses, and yours is not one of them. The video shows why AI recommends the businesses it clearly understands, gives four ways to make that easier, and ends with a tip viewers can try today.</p>
+<div class="vp" id="mvp"><div class="st" id="mst"></div></div>
+<div class="ctl"><button class="pb" id="play" type="button">Play preview</button><label><input type="checkbox" id="sfx" checked>Sound effects</label><label><input type="checkbox" id="mus" checked>Music</label><input id="scrub" aria-label="Timeline" type="range" min="0" step="0.05" value="0"><output id="tout"></output></div>
+<dl class="spec"><dt>Content row</dt><dd>Monday, December 21, 2026. Services. Reel / TikTok video. Website Development and Digital Marketing. Topic: last minute holiday searches</dd><dt>On-screen lines from the sheet</dt><dd>Christmas week. Customers are asking AI where to go. / Is your business on the list? / AI recommends businesses it clearly understands. / Consistent info, Service pages, FAQ, Fresh reviews</dd><dt>Format</dt><dd>16:9, 1920 × 1080, 30 fps</dd><dt>Length</dt><dd id="len"></dd><dt>Look</dt><dd>Same as the last GMG videos: a dark teal to blue gradient for the hook, then the light aqua daylight gradient. No background shapes. Phone and laptop screens are clean mock-ups. GMG logo pill top left in every shot. Key words only, no subtitles</dd><dt>Ending</dt><dd>“Be the business AI recommends” with the four checks, the GMG logo, “Leave it to GMG!”, “Follow for more tips”, and the Deep Teal line “Merry Christmas from Global Marketing Group”</dd><dt>Sound</dt><dd>Music BG plus sound effects (listed below; untick “Sound effects” to compare). No voice yet: the preview plays music only, and shot lengths are estimates from the script</dd><dt>Caption</dt><dd>Kept as in the sheet, minus the last paragraph and the booking links (see the notes at the bottom)</dd><dt>Hashtags</dt><dd>#GlobalMarketingGroup #AISearch #LocalSEO #WebsiteDevelopment #DigitalMarketing #ChatGPTForBusiness #HolidayMarketing #OnlineVisibility #SmallBusinessOwner #GrowYourBusiness</dd></dl>
+<h2>Shots</h2><div class="cards" id="cards"></div>
+<h2>Voice-over script</h2><ol class="script" id="script"></ol>
+<h2>Sound effects</h2><div class="tw"><table class="vtab"><thead><tr><th>Time</th><th>Shot</th><th>Effect</th><th>On screen</th></tr></thead><tbody id="sfxtab"></tbody></table></div>
+<h2>Please check before the voice-over</h2>
+<ul class="notes">
+<li><b>Longer than the sheet.</b> The sheet asks for 20 to 25 seconds. With the four tips and the survey figure spoken, this runs about 55 seconds, like the last few videos. I can cut it to a 25-second version (hook, list, four ticks, sign-off) if you prefer.</li>
+<li><b>16:9, not vertical.</b> The sheet says Reel / TikTok. I used 16:9 as on the last renders; a 9:16 version is possible.</li>
+<li><b>No selling.</b> “GMG builds the pages that get you found” became “4 ways to get on the list”, and “Message GMG Today” and the red button became a tip (“ask an AI app who it recommends”) and the usual “Leave it to GMG!” sign-off. In the caption I would also drop “Message us to see where you stand” and the three booking and audit links. Tell me if you want any of them back.</li>
+<li><b>Survey figure.</b> Shot 3 uses the caption’s figure: 45% of consumers used ChatGPT or another AI tool for local recommendations in BrightLocal’s 2026 Local Consumer Review Survey, up from 6% a year earlier. Please confirm it against the report before posting, since it is shown on screen with the source name.</li>
+<li><b>Sample data.</b> Brightline Plumbing, Rapid Flow, Northside Pipe &amp; Drain, Holly Lane, the phone number, hours and review are all made up. The chat app is a generic “AI Assistant”, not a real product’s look.</li>
+</ul></div>
+<script>
+const cl=x=>Math.max(0,Math.min(1,x)),L=(a,b,p)=>a+(b-a)*p;
+const eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,bk=x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2);
+const P=(t,a,b,f=eo)=>f(cl((t-a)/(b-a)));
+function E(p,c,s='',h='',tag='div'){const e=document.createElement(tag);if(c)e.className=c;e.style.cssText=s;e.innerHTML=h;p.appendChild(e);return e}
+const S=(e,o)=>Object.assign(e.style,o);
+const IC={check:'M5 12l5 5L20 7',x:'M6 6l12 12M18 6 6 18',up:'M12 19V5M5 12l7-7 7 7',spark:'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2 2.2.8-2.2.8L19 22l-.8-2.2-2.2-.8 2.2-.8z',
+ pin:'M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z',
+ users:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 3.5a4 4 0 0 1 0 7.5M22 21c0-3-2-5-4.5-5.7',doc:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7',
+ q:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01',chev:'M6 9l6 6 6-6',
+ star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l4 2',phone:'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',
+ reply:'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 6 6v5',store:'M4 10v10h16V10M3 4h18l-1 6H4zM9 20v-6h6v6'};
+const I=(n,z=24,c='currentColor',w=2,f='none')=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[n]}"/></svg>`;
+const ck=(z=40)=>`<div class="ck" style="width:${z}px;height:${z}px">${I('check',z*.62,'#fff',3)}</div>`;
+const av=(t,z=52,c='#178f86')=>`<div class="av" style="width:${z}px;height:${z}px;font-size:${z*.38}px;background:${c}">${t}</div>`;
+const stars=(n=5,z=26)=>`<span class="row" style="gap:2px">${I('star',z,'#f5a524',1.5,'#f5a524').repeat(n)}</span>`;
+const pop=(e,x,o='50% 50%')=>S(e,{opacity:cl(x/.12),transform:`scale(${L(.6,1,P(x,0,.4,bk))})`,transformOrigin:o});
+const rise=(e,x,dy=40)=>S(e,{opacity:P(x,0,.4),transform:`translateY(${(1-P(x,0,.4))*dy}px)`});
+const fadeAll=(es,x)=>es.forEach(e=>e.style.opacity*=1-x);
+// ---- phone with a generic AI chat app ----
+function phone(r,s){const p=E(r,'ph',s,`<div class="scr"><div class="row sbar"><span>4:52</span><span class="sp"></span><span>5G ▮</span></div><div class="row aph"><i>${I('spark',24,'#fff',1.6,'#fff')}</i><span>AI Assistant</span><span class="sp"></span><span class="meta" style="font-weight:500">New chat</span></div><div class="msgs"></div><div class="row inp"><div class="tx"></div><div class="snd">${I('up',28,'#fff',2.6)}</div></div></div><div class="isl"></div>`);
+ return{p,m:p.querySelector('.msgs'),tx:p.querySelector('.tx')}}
+// segments: strings type letter by letter, {c:'…'} tokens appear whole
+function typeInto(el,segs,n,caret){let h='',k=0;for(const s of segs){if(typeof s==='string'){const m=Math.max(0,Math.min(s.length,n-k));h+=s.slice(0,m);k+=s.length}else{if(n>k)h+=`<span class="tok">${s.c}</span>`;k+=4}}
+ if(h!==el.dataset.h){el.dataset.h=h;el.innerHTML=h+(caret?'<span class="car"></span>':'')}}
+const segLen=segs=>segs.reduce((a,s)=>a+(typeof s==='string'?s.length:4),0);
+const segHtml=segs=>segs.map(s=>typeof s==='string'?s:`<span class="tok">${s.c}</span>`).join('');
+const Q1=['last minute plumber open this week near me'];
+const Q2=['Best ',{c:'business like yours'},' in ',{c:'your city'}];
+const PL=[['Rapid Flow Plumbing','4.8','Open until 8 PM · 2.1 mi'],['Northside Pipe & Drain','4.7','Same-day visits · 3.4 mi'],['Holly Lane Plumbing','4.9','Open Christmas Eve · 4.0 mi']];
+const answer=(m,rows)=>E(m,'ab','',`<div style="font-weight:600;margin-bottom:8px">Here are 3 plumbers open this week near you:</div>`+rows.map((x,i)=>`<div class="li"><div class="nb">${i+1}</div><div><b>${x[0]}</b><span class="meta row" style="gap:6px">${I('star',16,'#f5a524',1.5,'#f5a524')}${x[1]} · ${x[2]}</span></div></div>`).join(''));
+const PHX='left:1330px;top:150px';
+const SC=[
+{t:'Hook: Christmas week',d:6.6,k:5.6,w:'Mon, Dec 21',v:'Dark teal night. Left: an aqua pill CHRISTMAS WEEK, then three quick key words, A PLUMBER. A GIFT. A BOOKING., which give way to the big white hook CUSTOMERS ARE / ASKING AI / WHERE TO GO. Right: a phone with a plain “AI Assistant” chat app. Someone types “last minute plumber open this week near me” and sends it.',m:'The pill pops, the phone rises in, and the question types out letter by letter (keyboard clicks). The three key words pop in one by one, then clear for the hook, which slams in line by line (impact hit) while a marker sweeps “AI”. The message sends (message pop) and the AI’s “typing” dots start.',
+ b(r){const pl=E(r,'pill','left:110px;top:200px','Christmas week');
+ const kw=['A plumber.','A gift.','A booking.'].map((x,i)=>E(r,'kw',`top:${330+i*118}px`,x));
+ const hk=['Customers are','asking <span class="mk">AI</span>','where to go.'].map((x,i)=>E(r,'hook',`top:${330+i*140}px`,x));
+ const f=phone(r,PHX),ub=E(f.m,'ub','',Q1[0]),dt=E(f.m,'dots','','<span></span><span></span><span></span>');
+ return(t,d)=>{const x=P(t,d-.4,d,eio);pop(pl,t-.1,'0 50%');pl.style.opacity*=1-x;
+  const p=P(t,.2,1,eio);S(f.p,{opacity:cl(p*2),transform:`translateY(${(1-p)*160}px) rotateY(${-10*(1-p)}deg)`});
+  const n=Math.round(L(0,Q1[0].length,P(t,1,3.4,x=>x)));typeInto(f.tx,Q1,t<3.8?n:0,t<3.8&&Math.floor(t*2.5)%2===0);if(t<1)f.tx.innerHTML='<span class="ph0">Ask anything</span>',f.tx.dataset.h='';
+  pop(ub,t-3.8,'100% 100%');show(ub,t>3.8);show(dt,t>4.3);dt.querySelectorAll('span').forEach((s,i)=>s.style.transform=`translateY(${Math.sin(t*9-i*.9)*5}px)`);
+  kw.forEach((e,i)=>{pop(e,t-1.2-i*.55,'0 50%');e.style.opacity*=1-P(t,3.45,3.75)});
+  hk.forEach((h,i)=>{const a=3.85+i*.28,q=P(t,a,a+.3,bk);S(h,{opacity:cl((t-a)/.1)*(1-x),transform:`translateY(${(1-q)*-40}px) scale(${L(1.25,1,q)})`,transformOrigin:'0 50%'})});hk[1].querySelector('.mk').style.backgroundSize=`${P(t,4.75,5.2,eio)*100}% 44%`}}},
+{t:'Is your business on the list?',d:5.6,k:5.2,w:'Mon, Dec 21',v:'Still night, the phone held in the same place. The AI answers: “Here are 3 plumbers open this week near you”: Rapid Flow Plumbing, Northside Pipe &amp; Drain, Holly Lane Plumbing, each with stars and a short note. Left: IS YOUR BUSINESS / ON THE LIST? and a dashed “Your Business” card, which gets a red NOT LISTED stamp.',m:'The answer opens and the three names drop in one by one (pops). The question rises in and a marker sweeps “list?” (swish). The empty “Your Business” card pops in, then the red NOT LISTED stamp slams on it (impact hit and a short screen shake).',
+ b(r){const f=phone(r,PHX);E(f.m,'ub','',Q1[0]);const ab=answer(f.m,PL),li=[...ab.querySelectorAll('.li')];f.tx.innerHTML='<span class="ph0">Ask anything</span>';
+ const hd=['Is your business','on the <span class="mk">list?</span>'].map((x,i)=>E(r,'hook',`top:${210+i*130}px;font-size:112px`,x));
+ const yc=E(r,'a row',`left:110px;top:520px;width:1060px;height:170px;border-radius:26px;border:4px dashed rgba(212,238,237,.6);background:rgba(255,255,255,.08);padding:0 34px;gap:26px`,`<div class="ico" style="width:96px;height:96px;border-radius:24px;background:rgba(212,238,237,.18)">${I('store',54,'#d4eeed',1.8)}</div><div><b style="display:block;font:400 54px/1 var(--f-d);color:#fff">Your Business</b><span style="font:30px/1.4 var(--f-b);color:#bfe0de">Open this week · great reviews</span></div>`);
+ const sp=E(r,'stamp','left:735px;top:560px;font-size:62px','Not listed');
+ return(t,d)=>{const x=P(t,d-.4,d,eio);S(f.p,{opacity:1-x});
+  const p=P(t,.1,.5,eio);S(ab,{opacity:p,transform:`translateY(${(1-p)*20}px)`});li.forEach((e,i)=>pop(e,t-.5-i*.3,'0 50%'));
+  hd.forEach((e,i)=>{rise(e,t-1.4-i*.3,50);e.style.opacity*=1-x});hd[1].querySelector('.mk').style.backgroundSize=`${P(t,2.1,2.6,eio)*100}% 44%`;
+  pop(yc,t-2.7,'0 50%');yc.style.opacity*=1-x;const h=HIT2,q=P(t,h,h+.25,bk);S(sp,{opacity:cl((t-h)/.06)*(1-x),transform:`rotate(-8deg) scale(${L(2.2,1,q)})`})}}},
+{t:'The shift',d:8.6,k:8.2,v:'Daylight. Headline LOCAL SEARCH IS MOVING TO AI. A white card: “Consumers who used ChatGPT or another AI tool to find local business recommendations”, with two bars: 2026 at 45% and 2025 at 6%. A chip “7.5× in one year” and a small source line: BrightLocal, Local Consumer Review Survey 2026.',m:'The daylight sweeps up from the bottom (whoosh). The card rises in. On “forty-five percent” the 2026 bar grows and its number counts up (soft ticks, then a ding). On “six percent” the 2025 bar grows to a short stub (swish). The 7.5× chip pops in last (pop).',
+ b(r){const hl=E(r,'a','left:110px;top:180px;font:76px/1 var(--f-d);color:#1e6aa9;white-space:nowrap','Local search is moving to <span class="mk">AI.</span>');
+ const c=E(r,'tcard','left:110px;top:320px;width:1700px;height:540px;padding:44px 56px',`<div style="font:36px/1.3 var(--f-b);color:#2d464d;max-width:1200px">Consumers who used ChatGPT or another AI tool to find local business recommendations</div>`);
+ const R=[['2026',45,'#36bbb2',BS[0]],['2025',6,'#9cc9e6',BS[1]]].map((v,i)=>{const y=180+i*150;E(c,'a',`left:56px;top:${y}px;font:76px/1 var(--f-d);color:#235656`,v[0]);
+  E(c,'a',`left:260px;top:${y-4}px;width:1150px;height:84px;border-radius:18px;background:#eef4f6`);const b=E(c,'a',`left:260px;top:${y-4}px;width:0;height:84px;border-radius:18px;background:${v[2]}`);
+  const n=E(c,'a',`left:300px;top:${y}px;font:700 66px/76px var(--f-u);color:#235656;font-variant-numeric:tabular-nums`,'0%');return{b,n,v}});
+ const cp=E(c,'a chip','right:56px;top:46px;height:56px;padding:0 22px;border-radius:28px;font-size:28px;font-weight:700;background:#ffedd5;color:#c2410c','7.5× in one year');
+ const src=E(c,'a meta','left:56px;bottom:34px;font-size:22px','Source: BrightLocal, Local Consumer Review Survey 2026');
+ return(t,d)=>{const x=P(t,d-.4,d,eio);rise(hl,t-.4,40);hl.style.opacity*=1-x;hl.querySelector('.mk').style.backgroundSize=`${P(t,1,1.5,eio)*100}% 44%`;
+  const p=P(t,.6,1.4,eio);S(c,{opacity:cl(p*2)*(1-x),transform:`translateY(${(1-p)*180}px) rotateX(${L(12,0,p)}deg)`});
+  R.forEach(o=>{const g=P(t,o.v[3],o.v[3]+(o.v[1]>10?1:.4),eio),w=1150*o.v[1]/60*g;o.b.style.width=w+'px';o.n.textContent=Math.round(o.v[1]*g)+'%';o.n.style.left=(260+Math.max(w,0)+24)+'px'});
+  pop(cp,t-BS[2],'100% 50%');S(src,{opacity:P(t,1.4,1.9)})}}},
+{t:'What AI understands',d:7.6,k:7.2,v:'Left: AI RECOMMENDS / BUSINESSES IT / CLEARLY UNDERSTANDS. Right: a laptop showing a clear service page for “Brightline Plumbing”: Emergency plumbing in Orlando, a Christmas week hours box (Dec 21–23 7 AM–8 PM, Dec 24 7 AM–2 PM, Dec 25 Closed, Dec 26 9 AM–5 PM) and a “Questions customers ask” FAQ. Under the laptop, three checks: What you do, When you’re open, Real answers.',m:'The laptop rises in and the page scrolls gently. As each part is named, a teal outline frames it on the page and its check pops in under the laptop (ding). The left lines rise in with a marker on “understands.”',
+ b(r){const T=['AI recommends','businesses it','clearly','<span class="mk">understands.</span>'].map((x,i)=>E(r,'tip',`left:110px;top:${230+i*112}px;font-size:98px;line-height:1;color:${i<2?'#235656':'#1e6aa9'}`,x));
+ const lp=E(r,'lap','left:900px;top:190px','<div class="lid"><div class="scr2"></div></div><div class="base"></div>'),sc=lp.querySelector('.scr2');
+ E(sc,'row brw','',`<i></i><i></i><i></i><div class="url">brightlineplumbing.com/emergency-plumbing</div>`);
+ const pg=E(sc,'pg','',`<div class="row" style="height:64px;padding:0 26px;gap:12px;border-bottom:1px solid #eef3f5"><div class="ico" style="width:36px;height:36px;border-radius:9px;background:#1e6aa9">${I('phone',20,'#fff')}</div><b style="font:400 26px/1 var(--f-d);color:#1e6aa9">Brightline Plumbing</b><span class="sp"></span><span class="meta" style="font-size:16px">Services · Areas · Reviews · FAQ</span><span class="chip" style="height:34px;font-size:16px;background:#1e6aa9;color:#fff">(407) 555-0186</span></div>`);
+ const s1=E(pg,'sec','margin-top:22px;padding:6px 0',`<div class="hl"></div><div style="font:400 44px/1 var(--f-d);color:#18313a">Emergency plumbing in Orlando</div><div style="font-size:19px;color:#41565e;margin-top:10px;max-width:640px">Burst pipes, leaks and clogs for homes and small shops. Same-day visits across Orange County.</div>`);
+ const s2=E(pg,'sec','margin-top:26px;padding:18px 22px;background:#f2faf9;border:1px solid #cfeae7',`<div class="hl"></div><div class="row" style="gap:10px;font-weight:700;font-size:21px;color:#235656">${I('clock',22,'#235656')}Christmas week hours</div><div class="hrs"><span>Mon–Wed, Dec 21–23</span><b>7 AM – 8 PM</b><span>Thu, Dec 24</span><b>7 AM – 2 PM</b><span>Fri, Dec 25</span><b style="color:#b3261e">Closed</b><span>Sat, Dec 26</span><b>9 AM – 5 PM</b></div>`);
+ const s3=E(pg,'sec','margin-top:26px;padding:4px 0',`<div class="hl"></div><div style="font:400 30px/1 var(--f-d);color:#18313a;margin-bottom:8px">Questions customers ask</div>`+['Are you open on Christmas Eve?','Do you charge extra on holidays?','Which areas do you serve?'].map(q=>`<div class="row faq">${I('q',22,'#1e6aa9')}<span>${q}</span><span class="sp"></span>${I('chev',20,'#8aa2a9')}</div>`).join(''));
+ const HL=[s1,s2,s3].map(s=>s.querySelector('.hl'));
+ const OK=['What you do','When you’re open','Real answers'].map((x,i)=>E(r,'row ok',`left:${[930,1210,1555][i]}px;top:850px`,`${ck(42)}${x}`));
+ return(t,d)=>{const x=P(t,d-.4,d,eio);T.forEach((e,i)=>{rise(e,t-.3-i*.3,50);e.style.opacity*=1-x});T[3].querySelector('.mk').style.backgroundSize=`${P(t,1.6,2.1,eio)*100}% 44%`;
+  const p=P(t,.2,1.1,eio);S(lp,{opacity:cl(p*2)*(1-x),transform:`translateY(${(1-p)*180}px) rotateY(${L(-14,-6,p)}deg)`});
+  pg.style.transform=`translateY(${-P(t,B4[1]+.2,B4[2]+.3,eio)*170}px)`;
+  HL.forEach((h,i)=>{h.style.opacity=P(t,B4[i],B4[i]+.3)*(1-P(t,B4[i]+1.3,B4[i]+1.7))});OK.forEach((e,i)=>{pop(e,t-B4[i]-.1);e.style.opacity*=1-x})}}},
+{t:'4 ways to get on the list',d:13.2,k:5.3,v:'Left: 4 WAYS TO GET / ON THE LIST. and a checklist: 1 Consistent info (same name, address, phone and hours), 2 Service pages (what you do, who it’s for, where), 3 FAQ (the questions customers really ask), 4 Fresh reviews (keep them coming, reply to every one). Right: a white card whose picture changes for each tip: the same listing on Google, your website and Facebook with matching ticks; four service pages; an FAQ that opens; a new five-star review with the owner’s reply.',m:'The title rises in. On each tip its box ticks (ding) and the right card swaps to that tip’s picture (out, then in, swish). Inside the card: the listing ticks pop one by one, the page tiles pop in, the FAQ answers slide open (soft clicks), and the owner’s reply slides in under the review (message pop).',
+ b(r){const hd=['4 ways to get','on the <span class="mk">list.</span>'].map((x,i)=>E(r,'tip',`left:110px;top:${180+i*96}px;font-size:88px;line-height:1;color:${i?'#1e6aa9':'#235656'}`,x));
+ const W=[['Consistent info','Same name, address, phone and hours'],['Service pages','What you do, who it’s for, where'],['FAQ','The questions customers really ask'],['Fresh reviews','Keep them coming, reply to every one']];
+ const cls=W.map((w,i)=>{const e=E(r,'row cl',`top:${410+i*136}px`,`<div class="cbx"></div><div><b>${w[0]}</b><span>${w[1]}</span></div>`);e.b=e.firstChild;return e});
+ const c=E(r,'tcard','left:1000px;top:230px;width:820px;height:660px;padding:0');
+ // a) consistent info
+ const v1=E(c,'vis','',`<div style="font:400 34px/1 var(--f-d);color:#235656;margin:8px 0 22px">Same info everywhere</div>`);
+ const SRC=[['pin','#1e6aa9','Google Business Profile'],['globe','#36bbb2','Your website'],['users','#235656','Facebook page']];
+ const l1=SRC.map(s=>{const e=E(v1,'row lst','',`<div class="ico" style="width:64px;height:64px;border-radius:16px;background:${s[1]}">${I(s[0],34,'#fff')}</div><div class="fld sp"><span class="meta" style="font-size:18px">${s[2]}</span><br><b>Brightline Plumbing</b><br>(407) 555-0186 · 7 AM – 8 PM</div><div class="k">${ck(46)}</div>`);e.k=e.querySelector('.k');return e});
+ // b) service pages
+ const v2=E(c,'vis','',`<div style="font:400 34px/1 var(--f-d);color:#235656;margin:8px 0 0">One page for every service</div>`);
+ const l2=[['Emergency repair','/emergency-plumbing'],['Water heaters','/water-heaters'],['Drain cleaning','/drain-cleaning'],['Leak detection','/leak-detection']].map((s,i)=>E(v2,'tile',`left:${(i%2)*382}px;top:${70+Math.floor(i/2)*256}px`,`<div class="ico" style="width:56px;height:56px;border-radius:14px;background:#e3eefa">${I('doc',30,'#1e6aa9')}</div><b>${s[0]}</b><div class="meta" style="margin-top:8px">${s[1]}</div><div class="row" style="gap:8px;margin-top:22px"><span class="chip" style="height:32px;font-size:16px">What</span><span class="chip" style="height:32px;font-size:16px">Who</span><span class="chip" style="height:32px;font-size:16px">Where</span></div>`));
+ // c) FAQ
+ const v3=E(c,'vis','',`<div style="font:400 34px/1 var(--f-d);color:#235656;margin:8px 0 10px">Questions customers ask</div>`);
+ const l3=[['Are you open on Christmas Eve?','Yes, 7 AM to 2 PM on Thursday, Dec 24.'],['Do you charge extra on holidays?','No. Same prices all week, no holiday fee.'],['Which areas do you serve?','Orlando, Winter Park and all of Orange County.']].map(q=>{const e=E(v3,'acc','',`<div class="row q">${I('q',26,'#1e6aa9')}<span>${q[0]}</span><span class="sp"></span><span class="cv">${I('chev',24,'#8aa2a9')}</span></div><div class="ans">${q[1]}</div>`);e.a=e.querySelector('.ans');e.c=e.querySelector('.cv');return e});
+ // d) fresh reviews
+ const v4=E(c,'vis','',`<div style="font:400 34px/1 var(--f-d);color:#235656;margin:8px 0 14px">Fresh reviews, every reply</div><div class="row" style="gap:14px;font-size:22px"><b style="font:700 44px/1 var(--f-u)">4.9</b>${stars(5,28)}<span class="meta" style="font-size:20px">128 reviews · newest 2 days ago</span></div>`);
+ const rv=E(v4,'rv','',`<div class="row" style="gap:16px">${av('DM',56,'#6a5bb5')}<div><b style="font-size:23px;display:block">Dana M.</b>${stars(5,22)}</div><span class="sp"></span><span class="meta">2 days ago</span></div><div style="font-size:23px;margin-top:14px;color:#2d464d">Came out on Dec 23 and fixed our leak in an hour. On time and friendly.</div>`);
+ const rp=E(v4,'rp','',`<div class="row" style="gap:10px;font-weight:700;color:#235656">${I('reply',22,'#235656')}Brightline Plumbing (owner)<span class="sp"></span><span class="chip" style="height:30px;font-size:15px;background:#dff3e8;color:#1d6b46">Replied</span></div><div style="margin-top:8px;color:#2d464d">Thank you, Dana! Merry Christmas from all of us.</div>`);
+ const rv2=E(v4,'rv','padding:16px 24px;opacity:.75',`<div class="row" style="gap:14px">${av('MT',44,'#d08a1c')}<b style="font-size:21px">Marcus T.</b>${stars(5,18)}<span class="sp"></span><span class="meta">1 week ago</span></div><div style="font-size:20px;margin-top:8px;color:#2d464d">Fair price, and they called ahead. Will use again.</div>`);
+ const V=[v1,v2,v3,v4];
+ return(t,d)=>{const x=P(t,d-.4,d,eio);hd.forEach((e,i)=>{rise(e,t-.2-i*.3,50);e.style.opacity*=1-x});hd[1].querySelector('.mk').style.backgroundSize=`${P(t,.9,1.4,eio)*100}% 44%`;
+  cls.forEach((e,i)=>{rise(e,t-.8-i*.15,30);e.style.opacity*=1-x;const on=t>B5[i];e.b.innerHTML=on?I('check',40,'#fff',3.4):'';S(e.b,{background:on?'#23885a':'#fff',borderColor:on?'#23885a':'#9fb9bf',transform:`scale(${on?L(1.35,1,P(t,B5[i],B5[i]+.3,bk)):1})`});
+   e.querySelector('b').style.color=t>B5[i]&&(i===3||t<B5[i+1])?'#1e6aa9':'#235656'});
+  const p=P(t,B5[0]-.5,B5[0]+.3,eio);S(c,{opacity:cl(p*2)*(1-x),transform:`translateY(${(1-p)*160}px) rotateY(${-8*(1-p)}deg)`});
+  V.forEach((v,i)=>{const a=B5[i],b=i<3?B5[i+1]:99;S(v,{opacity:(i?P(t,a,a+.35):1)*(1-P(t,b-.35,b)),transform:`translateX(${(1-(i?P(t,a,a+.35,eio):1))*50}px)`});show(v,t>(i?a:0)-.01&&t<b)});
+  l1.forEach((e,i)=>{rise(e,t-B5[0]-.1-i*.2,30);pop(e.k,t-B5[0]-1-i*.45)});
+  l2.forEach((e,i)=>pop(e,t-B5[1]-.3-i*.3));
+  l3.forEach((e,i)=>{rise(e,t-B5[2]-.1-i*.15,30);const o=i<2?P(t,B5[2]+.7+i*.9,B5[2]+1.1+i*.9,eio):0;e.a.style.height=o*58+'px';e.c.style.transform=`rotate(${o*180}deg)`});
+  rise(rv,t-B5[3]-.3,40);rise(rv2,t-B5[3]-.5,40);rv2.style.opacity*=.75;const q=P(t,B5[3]+1.2,B5[3]+1.6,eio);S(rp,{opacity:q,transform:`translateX(${(1-q)*60}px)`})}}},
+{t:'Quick tip: try it today',d:7.4,k:6.6,v:'Left: an aqua QUICK TIP pill, TRY IT / TODAY., and “Ask an AI app for the best business like yours in your city. See who shows up.” Right: the phone again. The message reads “Best [business like yours] in [your city]”, with the two blanks as soft aqua tokens. The answer lists three places: two grey placeholder rows and a dashed teal row “Your business?”.',m:'The pill pops and the lines rise with a marker on “today.” The phone rises in, the message types (keyboard clicks) with the tokens popping in whole, and sends (message pop). The answer rows fill in (pops), and the last row glows teal with a soft pulse (chime).',
+ b(r){const pl=E(r,'pill','left:130px;top:200px','Quick tip');
+ const T=[['Try it','#235656'],['<span class="mk">today.</span>','#1e6aa9']].map((x,i)=>E(r,'tip',`top:${310+i*134}px;color:${x[1]};font-size:132px;line-height:1`,x[0]));
+ const sub=E(r,'a','left:134px;top:620px;width:900px;font:44px/1.3 var(--f-b);color:#41565e','Ask an AI app for the best business like yours in your city. See who shows up.');
+ const f=phone(r,PHX),ub=E(f.m,'ub','',segHtml(Q2));
+ const ab=E(f.m,'ab','',`<div style="font-weight:600;margin-bottom:8px">Top picks near you:</div>`+[0,1].map(i=>`<div class="li"><div class="nb">${i+1}</div><div class="sp"><div class="sk" style="width:${[200,170][i]}px;height:18px;margin-top:4px"></div><div class="sk" style="width:${[250,220][i]}px"></div></div></div>`).join(''));
+ const you=E(ab,'li','border:3px dashed #36bbb2;border-radius:14px;padding:12px;margin:8px 0 10px;background:#f2faf9',`<div class="nb" style="background:#36bbb2;color:#06262a">3</div><div><b style="color:#235656">Your business?</b><span class="meta">Ask, and see who shows up</span></div>`);
+ const rows=[...ab.querySelectorAll('.li')];
+ return(t,d)=>{const x=P(t,d-.4,d,eio);pop(pl,t-.1,'0 50%');pl.style.opacity*=1-x;T.forEach((e,i)=>{rise(e,t-.3-i*.3,50);e.style.opacity*=1-x});T[1].querySelector('.mk').style.backgroundSize=`${P(t,.9,1.4,eio)*100}% 44%`;S(sub,{opacity:P(t,TP[1],TP[1]+.5)*(1-x)});
+  const p=P(t,.2,1,eio);S(f.p,{opacity:cl(p*2)*(1-x),transform:`translateY(${(1-p)*160}px) rotateY(${-10*(1-p)}deg)`});
+  const n=Math.round(L(0,segLen(Q2),P(t,1,TP[0]-.2,x=>x)));typeInto(f.tx,Q2,t<TP[0]?n:0,t<TP[0]&&Math.floor(t*2.5)%2===0);if(t<1||t>=TP[0])f.tx.innerHTML='<span class="ph0">Ask anything</span>',f.tx.dataset.h='';
+  pop(ub,t-TP[0],'100% 100%');show(ub,t>TP[0]);S(ab,{opacity:P(t,TP[0]+.5,TP[0]+.8)});show(ab,t>TP[0]+.5);rows.forEach((e,i)=>pop(e,t-TP[0]-.8-i*.35,'0 50%'));
+  const g=P(t,TP[2],TP[2]+.6);you.style.boxShadow=`0 0 0 ${g*14}px rgba(54,187,178,${.35*(1-g)})`}}},
+{t:'Be the business AI recommends',d:6.8,k:6.4,v:'A clean two-column end card. Left: BE THE BUSINESS / AI RECOMMENDS. and four matching check cards in a 2 × 2 grid: Consistent info, Service pages, FAQ, Fresh reviews. Right, past a thin divider: the GMG logo, Global Marketing Group, Leave it to GMG! and Follow for more tips. The Deep Teal line at the bottom: Merry Christmas from Global Marketing Group.',m:'The headline rises in with a marker on “recommends.” The four check cards pop in one after another (pops). The divider draws down, the logo pops with a soft ring pulse, and the sign-off pops as it is spoken (chime). The bottom line slides up last (swish).',
+ b(r){const hd=['Be the business','AI <span class="mk">recommends.</span>'].map((x,i)=>E(r,'a',`left:130px;top:${200+i*100}px;font:88px/1 var(--f-d);color:${i?'#1e6aa9':'#235656'};white-space:nowrap`,x));
+ const W=['Consistent info','Service pages','FAQ','Fresh reviews'].map((w,i)=>E(r,'a row',`left:${130+(i%2)*400}px;top:${440+Math.floor(i/2)*140}px;width:370px;height:112px;border-radius:22px;background:#fff;box-shadow:0 30px 60px -30px rgba(0,40,50,.5);padding:0 24px;gap:18px`,`${ck(50)}<span style="font:40px/1 var(--f-d);color:#235656;white-space:nowrap;padding-top:4px">${w}</span>`));
+ const dv=E(r,'a','left:1000px;top:250px;width:3px;height:620px;border-radius:2px;background:rgba(35,86,86,.22);transform-origin:50% 0');
+ const lr=E(r,'a','left:1260px;top:230px;width:340px;height:340px;border-radius:50%','<img src="img/logo.png" alt="" style="width:340px;height:340px;object-fit:contain;filter:drop-shadow(0 22px 30px rgba(20,60,70,.35))">'),nm=E(r,'a','left:1030px;width:800px;top:588px;text-align:center;font:58px/1 var(--f-d);color:#235656;white-space:nowrap','Global Marketing Group'),so=E(r,'a','left:1030px;width:800px;top:670px;text-align:center;font:56px/1 var(--f-d);color:#1e6aa9','Leave it to GMG!'),fo=E(r,'a','left:1030px;width:800px;top:752px;text-align:center;font:34px/1 var(--f-b);color:#41565e','Follow for more tips');
+ const bar=E(r,'bar','','Merry Christmas from Global Marketing Group');
+ return t=>{hd.forEach((e,i)=>rise(e,t-.15-i*.25,40));hd[1].querySelector('.mk').style.backgroundSize=`${P(t,.8,1.3,eio)*100}% 44%`;
+  W.forEach((e,i)=>pop(e,t-1.1-i*.3,'0 50%'));
+  dv.style.transform=`scaleY(${P(t,2.4,3,eio)})`;
+  const pu=P(t,SO-.6,SO+.2);S(lr,{opacity:P(t,2.6,2.95),transform:`scale(${L(.7,1,P(t,2.6,3.1,bk))})`,boxShadow:`0 0 0 ${pu*60}px rgba(54,187,178,${.28*(1-pu)})`});S(nm,{opacity:P(t,2.9,3.25)});pop(so,t-SO);S(fo,{opacity:P(t,SO+.6,SO+1)});
+  S(bar,{opacity:P(t,SO+.9,SO+1.3),transform:`translateY(${(1-P(t,SO+.9,SO+1.3,eio))*90}px)`})}}}];
+// beats (estimates until the voice is recorded)
+const HIT2=3.7,BS=[2.6,5.9,7.1],B4=[3.0,4.3,5.5],B5=[2.0,5.0,7.8,10.4],TP=[3.0,4.2,5.3],SO=3.6;
+const show=(e,on)=>e.style.display=on?'':'none';
+const VO=['It’s Christmas week. People need a plumber, a gift, or a booking, right now. And more of them are asking AI where to go.','The AI gives them three names. Is your business on the list?','In BrightLocal’s 2026 survey, forty-five percent of consumers used ChatGPT or another AI tool to find local businesses. A year earlier, it was six percent.','AI recommends the businesses it clearly understands: a clear service page, your holiday hours, and real answers to real questions.','Four ways to make that easier. One: the same name, address, phone, and hours everywhere. Two: a page for every service. Three: an FAQ with the questions customers really ask. Four: fresh reviews, and a reply to every one.','Quick tip: today, ask an AI app for the best business like yours in your city, and see who shows up.','Be the business AI recommends. Leave it to GMG!'];
+let acc=0;SC.forEach((s,i)=>{s.a=acc;acc+=s.d;s.vo=VO[i]});const TOTAL=acc;const DAY=2,LAST=SC.length-1;
+// ---- sound effects: [shot, time in shot, effect] ----
+const SFX0=[[0,.1,'pop'],[0,.2,'swish'],...[0,1,2,3,4,5,6,7,8,9].map(i=>[0,1.05+i*.24,'keys']),[0,1.2,'pop'],[0,1.75,'pop'],[0,2.3,'pop'],[0,3.8,'send'],[0,3.85,'hit'],
+ [1,.5,'pop'],[1,.8,'pop'],[1,1.1,'pop'],[1,2.1,'swish'],[1,2.7,'pop'],[1,HIT2,'hit'],
+ [2,0,'whoosh'],[2,.6,'swish'],...[0,1,2,3,4].map(i=>[2,BS[0]+i*.2,'tick']),[2,BS[0]+1,'ding'],[2,BS[1],'swish'],[2,BS[2],'pop'],
+ [3,0,'whoosh'],[3,.3,'swish'],...B4.map(b=>[3,b,'ding']),
+ [4,0,'whoosh'],[4,1.6,'swish'],...B5.map(b=>[4,b,'ding']),...B5.slice(1).map(b=>[4,b,'swish']),[4,B5[0]+1,'pop'],[4,B5[0]+1.45,'pop'],[4,B5[0]+1.9,'pop'],...[0,1,2,3].map(i=>[4,B5[1]+.3+i*.3,'pop']),[4,B5[2]+.7,'click'],[4,B5[2]+1.6,'click'],[4,B5[3]+1.2,'send'],
+ [5,0,'whoosh'],[5,.1,'pop'],...[0,1,2,3,4,5,6].map(i=>[5,1.05+i*.24,'keys']),[5,TP[0],'send'],[5,TP[0]+.8,'pop'],[5,TP[0]+1.15,'pop'],[5,TP[0]+1.5,'pop'],[5,TP[2],'chime'],
+ [6,0,'whoosh'],...[0,1,2,3].map(i=>[6,1.1+i*.3,'pop']),[6,2.6,'swish'],[6,SO,'chime'],[6,SO+.9,'swish']];
+const SFX=SFX0.map(([i,x,k])=>[SC[i].a+x,k,i]).sort((a,b)=>a[0]-b[0]);
+const SFXNAME={whoosh:'Whoosh (scene change)',swish:'Light swish',send:'Message pop',pop:'Pop',tick:'Soft tick',ding:'Ding',chime:'Success chime',keys:'Keyboard clicks',click:'Soft click',hit:'Impact hit'};
+const ON={whoosh:'Scene change',swish:'Card, panel or picture moves',send:'A message sends or a reply arrives',pop:'A word, card or row lands',tick:'Number counts up',ding:'A part is checked off',chime:'Highlight / sign-off',keys:'Typing the question',click:'FAQ answer opens',hit:'Big words or stamp land'};
+const SHAKE=[SC[1].a+HIT2];
+function make(st,only){
+ E(st,'night');const day=E(st,'day');
+ const sc=SC.map((s,i)=>{if(only!=null&&only!==i)return null;const r=E(st,'scn');return{r,u:s.b(r)}});
+ const when=E(st,'when');E(st,'chrome','','<img src="img/logo.png" alt=""><div><b>GLOBAL MARKETING GROUP</b><span>Your partner in Excellence</span></div>');
+ return T=>{let i=SC.findIndex(s=>T<s.a+s.d);if(i<0)i=LAST;const s=SC[i],t=T-s.a,dp=P(T-SC[DAY].a,-.1,1,eio);
+  S(day,{clipPath:`circle(${dp*150}% at 50% 115%)`});
+  sc.forEach((x,j)=>{if(x)x.r.style.display=j===i?'block':'none'});if(sc[i]){sc[i].u(t,s.d);const k=SHAKE.reduce((a,h)=>a+(T>=h?Math.exp(-(T-h)*14):0),0);sc[i].r.style.transform=k>.01?`translate(${Math.sin(T*90)*14*k}px,${Math.cos(T*77)*10*k}px)`:''}
+  const wt=s.w||'';if(when.textContent!==wt)when.textContent=wt;
+  S(when,{background:dp>.6?'#235656':'#36bbb2',color:dp>.6?'#fff':'#06262a',opacity:wt?1:0})}}
+const fit=vp=>vp.firstElementChild.style.transform=`scale(${vp.clientWidth/1920})`;
+const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target))),$=id=>document.getElementById(id),up=make($('mst'));ro.observe($('mvp'));fit($('mvp'));
+let T=SC[1].a+SC[1].k,playing=false,fresh=true,last=null;const scrub=$('scrub'),play=$('play');scrub.max=TOTAL;
+// ---- WebAudio synths for the effects ----
+let ac=null,bus=null;
+function actx(){if(!ac){ac=new AudioContext();const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=4;bus=ac.createGain();bus.gain.value=.85;bus.connect(c).connect(ac.destination)}return ac}
+function noise(len){const b=ac.createBuffer(1,Math.ceil(ac.sampleRate*len),ac.sampleRate),d=b.getChannelData(0);let s=7;for(let j=0;j<d.length;j++){s=(s*16807)%2147483647;d[j]=s/1073741823.5-1}const n=ac.createBufferSource();n.buffer=b;return n}
+function env(g,n,a,peak,dec){g.gain.setValueAtTime(0.0001,n);g.gain.exponentialRampToValueAtTime(peak,n+a);g.gain.exponentialRampToValueAtTime(0.0001,n+a+dec)}
+function tone(n,f,type,peak,a,dec,f2){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+a+dec);env(g,n,a,peak,dec);o.connect(g).connect(bus);o.start(n);o.stop(n+a+dec+.05)}
+function nz(n,len,type,f,f2,q,peak,a){const s=noise(len),fl=ac.createBiquadFilter(),g=ac.createGain();fl.type=type;fl.Q.value=q;fl.frequency.setValueAtTime(f,n);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,n+len);env(g,n,a,peak,len-a);s.connect(fl).connect(g).connect(bus);s.start(n)}
+const FX={
+ whoosh:n=>nz(n,.55,'bandpass',300,2600,1.1,.5,.22),swish:n=>nz(n,.3,'bandpass',900,3800,1.4,.28,.1),
+ send:n=>{tone(n,660,'sine',.18,.005,.08);tone(n+.06,990,'sine',.16,.005,.14)},
+ pop:n=>{tone(n,880,'sine',.22,.005,.09);tone(n+.075,1320,'sine',.2,.005,.16)},
+ tick:n=>{nz(n,.03,'highpass',3500,0,.7,.35,.002);tone(n,2600,'square',.04,.002,.025)},
+ keys:n=>{[0,.07,.15].forEach(x=>nz(n+x,.03,'bandpass',2800,0,1.2,.22,.002))},
+ click:n=>{tone(n,1800,'sine',.12,.002,.04);nz(n,.02,'highpass',4000,0,.7,.2,.002)},
+ ding:n=>{tone(n,1568,'sine',.16,.005,.55);tone(n,2349,'sine',.06,.005,.4)},
+ chime:n=>{[1047,1319,1568].forEach((f,j)=>tone(n+j*.075,f,'sine',.13,.005,.5))},
+ hit:n=>{tone(n,130,'sine',.75,.004,.45,42);nz(n,.25,'lowpass',1400,200,.7,.35,.003)}};
+function fire(k){if(!$('sfx').checked)return;try{actx();FX[k](ac.currentTime+.01)}catch(e){}}
+// ---- music bed (no voice yet) ----
+const au=new Audio('audio/music.mp3');au.preload='auto';au.volume=.6;let sound=false;
+$('mus').onchange=()=>{au.muted=!$('mus').checked};
+function lbl(){play.textContent=playing?'Pause':'Play preview'}
+function render(x){up(x);scrub.value=x;$('tout').textContent=`${x.toFixed(1)} / ${TOTAL.toFixed(1)} s`}
+function seek(x){fresh=false;T=x;try{au.currentTime=x}catch(e){}render(x)}
+function start(){if(fresh||T>TOTAL-.2)seek(0);playing=true;lbl();try{actx().resume()}catch(e){}sound=true;try{au.currentTime=T}catch(e){}au.play().catch(()=>{sound=false})}
+function stop(){playing=false;au.pause();lbl()}
+play.onclick=()=>playing?stop():start();scrub.oninput=()=>seek(+scrub.value);
+function loop(ts){if(playing){const p=T;T=sound&&!au.paused?au.currentTime:T+(last?Math.min(.1,(ts-last)/1000):0);SFX.forEach(c=>{if(p<c[0]&&T>=c[0]&&T-c[0]<.25)fire(c[1])});if(T>=TOTAL-.05){T=TOTAL-.05;stop()}render(T)}last=ts;requestAnimationFrame(loop)}
+render(T);$('len').textContent=`${TOTAL.toFixed(1)} seconds, ${SC.length} shots (estimated until the voice is recorded)`;
+SC.forEach((s,i)=>{const c=E($('cards'),'card'),vp=E(c,'vp','width:100%','','button');vp.type='button';vp.setAttribute('aria-label','Play from shot '+(i+1));const st=E(vp,'st');make(st,i)(s.a+s.k);ro.observe(vp);fit(vp);
+ vp.onclick=()=>{seek(s.a+.01);start();$('mvp').scrollIntoView({block:'center'})};
+ E(c,'','',`<div class="ch"><h3>${i+1}. ${s.t}</h3><span>${s.a.toFixed(1)}–${(s.a+s.d).toFixed(1)} s</span></div><dl><dt>Visual</dt><dd>${s.v}</dd><dt>Motion and sound</dt><dd>${s.m}</dd><dt>Voice-over</dt><dd>${s.vo}</dd></dl>`);E($('script'),'','',s.vo,'li')});
+SFX.forEach(([x,k,i])=>E($('sfxtab'),'','',`<td>${x.toFixed(2)} s</td><td>${i+1}. ${SC[i].t}</td><td>${SFXNAME[k]}</td><td>${ON[k]}</td>`,'tr'));
+if(location.hash.startsWith('#render')){ro.disconnect();const st=$('mst');document.body.appendChild(st);[...document.body.children].forEach(c=>{if(c!==st&&c.tagName!=='SCRIPT')c.style.display='none'});S(st,{transform:'none',position:'fixed'});window.TOTAL=TOTAL;window.SFX=SFX;window.SO=SO;window.renderAt=x=>{T=x;render(x)};const at=location.hash.split('@')[1];if(at)setTimeout(()=>window.renderAt(+at),300)}
+else requestAnimationFrame(loop);
+</script>
+</body>
+</html>
